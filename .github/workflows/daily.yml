@@ -18,6 +18,10 @@ jobs:
           python-version: "3.11"
       - name: Collect new items
         run: python scripts/collect.py
+      - name: Verify download links (drop dead ones, fall back to source page)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python scripts/verify_links.py
       - name: Rebuild site
         run: python scripts/build.py
       - name: Commit

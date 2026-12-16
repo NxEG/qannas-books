@@ -45,7 +45,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.3;margin:0}
 .searchbar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line2);
   border-radius:16px;padding:8px 8px 8px 16px;box-shadow:var(--shadow);max-width:720px}
 .searchbar svg{width:20px;height:20px;color:var(--muted);flex:0 0 auto}
-.searchbar input{flex:1;border:0;background:none;font:inherit;font-size:1.05rem;color:var(--ink);outline:none;padding:8px 0}
+.searchbar input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:1.05rem;color:var(--ink);outline:none;padding:8px 0}
 .searchbar input::placeholder{color:var(--muted);opacity:.8}
 .searchbar .btn{white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;
@@ -172,6 +172,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:38px 0 26px;back
   .mobile-only{display:inline-flex}
 }
 @media (max-width:560px){
+  .searchbar{padding:6px 6px 6px 12px;gap:6px}
+  .searchbar .btn{padding:8px 12px;font-size:.86rem}
+  .searchbar input{font-size:.95rem}
   .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
   .hero{padding-top:34px}
   .stats{gap:18px}

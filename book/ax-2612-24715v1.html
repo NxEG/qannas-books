@@ -1,0 +1,70 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts — قناص الكتب</title><meta name="description" content="Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight cla">
+<link rel="canonical" href="https://nxeg.github.io/qannas-books/book/ax-2612-24715v1.html">
+<meta property="og:title" content="Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts — قناص الكتب"><meta property="og:description" content="Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight cla">
+<meta property="og:type" content="website"><meta name="theme-color" content="#f6f1e6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("qk-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts", "author": {"@type": "Person", "name": "Abdulazeez Mohammed, Narin Bilal, Buse Yaren Kazangirler, Alimata Olabissi"}, "datePublished": "2026", "inLanguage": "en", "numberOfPages": null, "url": "https://arxiv.org/abs/2612.24715v1"}</script></head><body><header class="topbar"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="#a97a2f" stroke-width="1.6"/><circle cx="24" cy="24" r="8" stroke="#a97a2f" stroke-width="1.2" opacity=".7"/><path d="M24 2v9M24 37v9M2 24h9M37 24h9" stroke="#a97a2f" stroke-width="1.6"/><path d="M18 20h12v11a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#7a2d2d"/><path d="M18 20h12" stroke="#7a2d2d" stroke-width="2"/></svg><span>قناص الكتب<small>KITAB SNIPER</small></span></a>
+<nav class="nav"><a href="/">الرئيسية</a><a href="/#workspace">المكتبة</a><a href="/methodology.html">المنهجية والحقوق</a><a href="/log.html">سجل التحديثات</a></nav>
+<button class="icon-btn" id="theme-toggle" aria-label="تبديل الوضع الليلي">◐</button></div></header>
+<div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/?cat=research">أبحاث ودراسات</a> / Confidence-Routed Cascades From Encoders to Large Language M</nav>
+<div class="detail"><div class="coverbox"><div class="cover">
+<div class="fallback" style="--c1:#2f4858;--c2:#1d2b36;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff"><b>Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detec</b><span style="font-size:.7rem;letter-spacing:2px">PDF</span></div>
+
+</div></div><div>
+<span class="rights-pill open_access">وصول مفتوح</span>
+<h1>Confidence-Routed Cascades From Encoders to Large Language Models for Fast Detection of Unsafe and Jailbreak Prompts</h1>
+<div class="byline">Abdulazeez Mohammed, Narin Bilal, Buse Yaren Kazangirler, Alimata Olabissi · 2026</div>
+<div class="cta"><a class="btn" href="https://arxiv.org/pdf/2612.24715v1" target="_blank" rel="noopener nofollow">تحميل PDF مباشرة</a>
+<a class="btn ghost" href="https://arxiv.org/abs/2612.24715v1" target="_blank" rel="noopener nofollow">صفحة المصدر</a></div>
+<dl class="facts"><div><dt>المصدر</dt><dd>arXiv</dd></div><div><dt>التصنيف</dt><dd>أبحاث ودراسات</dd></div>
+<div><dt>اللغة</dt><dd>الإنجليزية</dd></div><div><dt>الصفحات</dt><dd>—</dd></div>
+<div><dt>التحميلات</dt><dd>0</dd></div><div><dt>الصيغة</dt><dd>PDF</dd></div></dl>
+<div class="prose"><h2>عن الكتاب</h2><p>Guardrails for large language model (LLM) chatbots must catch harmful requests and jailbreaks, avoid refusing safe prompts, and add little latency to every request. Lightweight classifiers are fast but brittle under distribution shift, while LLM-based guards are more robust but slow and billed per call. We study a two-stage cascade in which UltraBERT-150M, an encoder fine-tuned on ToxicChat, scores every prompt locally and defers only its least-confident prompts to JEV, a closed decision model served remotely. We formalize the cascade&#x27;s error, latency, and cost, showing that routing by validation quantiles is invariant to calibration, that the cascade beats a component on a metric exactly when it defers the region where that component errs, and that the deferral budget determines which model sets tail latency. With a 10% validation budget, the cascade sends about 8% of ToxicChat test prompts to JEV and reaches an F1 score of 83.5 (single encoder) and 84.8 (ensemble), significantly above UltraBERT alone (79.8) and matching or exceeding JEV alone (81.0). Random routing with the same number of JEV calls barely changes F1 (79.9), so the gain comes from the confidence signal rather than from consulting JEV. Mean latency falls from 256.7 to 38.7 ms per prompt, a 6.6-fold reduction. On 1,097 JailbreakBench attack prompts from five attack methods, the encoder detects only 61.3%, but 43% are deferred without retuning and detection rises to 83.2-85.9%. Out of domain, JEV alone remains more accurate; the remaining misses are confident encoder errors on adversarial-suffix attacks.</p>
+<h2>أساس الحقوق</h2><p>نسخة معتمدة من المؤلف منشورة على arXiv بوصول مفتوح.</p>
+<p><a href="https://arxiv.org/help/license" target="_blank" rel="noopener nofollow">نص الرخصة</a></p>
+<div class="note">الملف مستضاف عند المصدر الأصلي (arXiv). الموقع لا يستضيف أو يعيد نشر أي ملف.</div>
+<div class="pill-row"><span class=tag>cs.CR</span></div></div>
+</div></div>
+<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2></div></div><div class="grid"><article class="card"><a href="book/ax-2612-24791v1.html"><div class="cover">
+<div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>A Semi-stochastic Sinkhorn Algorithm for Entropic Optimal Tran</b><span>PDF</span></div>
+
+<span class="badge">PDF</span><span class="badge lang">الإنجليزية</span></div></a>
+<div class="body"><a href="book/ax-2612-24791v1.html"><h3>A Semi-stochastic Sinkhorn Algorithm for Entropic Optimal Transport in the Imbalanced Support-size Regime</h3></a>
+<div class="auth">Anzelle Lee, Guillaume Wang, Kenji Kawaguchi, Atsushi Nitanda</div>
+<div class="meta"><span>2026</span><span>·</span><span>أبحاث ودراسات</span></div>
+<div class="actions"><a class="btn sm" href="https://arxiv.org/pdf/2612.24791v1" target="_blank" rel="noopener nofollow">تحميل PDF</a>
+<a class="btn sm ghost" href="book/ax-2612-24791v1.html">التفاصيل</a></div></div></article><article class="card"><a href="book/ax-2612-24909v1.html"><div class="cover">
+<div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>A foundation model of visual brain activity across modalities </b><span>PDF</span></div>
+
+<span class="badge">PDF</span><span class="badge lang">الإنجليزية</span></div></a>
+<div class="body"><a href="book/ax-2612-24909v1.html"><h3>A foundation model of visual brain activity across modalities and species</h3></a>
+<div class="auth">Dongyang Li, Fan Ye, Liyuan Wang, Xiaoxuan Jia</div>
+<div class="meta"><span>2026</span><span>·</span><span>أبحاث ودراسات</span></div>
+<div class="actions"><a class="btn sm" href="https://arxiv.org/pdf/2612.24909v1" target="_blank" rel="noopener nofollow">تحميل PDF</a>
+<a class="btn sm ghost" href="book/ax-2612-24909v1.html">التفاصيل</a></div></div></article><article class="card"><a href="book/ax-2612-23250v1.html"><div class="cover">
+<div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>A necessary and sufficient criterion for live-point independen</b><span>PDF</span></div>
+
+<span class="badge">PDF</span><span class="badge lang">الإنجليزية</span></div></a>
+<div class="body"><a href="book/ax-2612-23250v1.html"><h3>A necessary and sufficient criterion for live-point independence in MCMC-based nested sampling</h3></a>
+<div class="auth">Colm Talbot, Metha Prathaban</div>
+<div class="meta"><span>2026</span><span>·</span><span>أبحاث ودراسات</span></div>
+<div class="actions"><a class="btn sm" href="https://arxiv.org/pdf/2612.23250v1" target="_blank" rel="noopener nofollow">تحميل PDF</a>
+<a class="btn sm ghost" href="book/ax-2612-23250v1.html">التفاصيل</a></div></div></article><article class="card"><a href="book/ax-2612-23510v1.html"><div class="cover">
+<div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>A simple origin for diverse scaling laws in neural activity</b><span>PDF</span></div>
+
+<span class="badge">PDF</span><span class="badge lang">الإنجليزية</span></div></a>
+<div class="body"><a href="book/ax-2612-23510v1.html"><h3>A simple origin for diverse scaling laws in neural activity</h3></a>
+<div class="auth">Benyuan Liu, Eslam Abdelaleem, Audrey Sederberg</div>
+<div class="meta"><span>2026</span><span>·</span><span>أبحاث ودراسات</span></div>
+<div class="actions"><a class="btn sm" href="https://arxiv.org/pdf/2612.23510v1" target="_blank" rel="noopener nofollow">تحميل PDF</a>
+<a class="btn sm ghost" href="book/ax-2612-23510v1.html">التفاصيل</a></div></div></article></div></div>
+</div><footer><div class="wrap"><div class="foot">
+<div><h4>قناص الكتب وال PDF</h4><p class="about">فهرس يومي للكتب والـPDF المتاحة قانونياً: ملكية عامة، مناهج مفتوحة، وأبحاث بوصول مفتوح. كل عنصر يحمل مصدره وأساس حقوقه ورابط تحميل مباشر.</p></div>
+<div><h4>المكتبة</h4><ul><li><a href="/#workspace">كل الكتب</a></li><li><a href="/?cat=textbooks">مناهج وكتب دراسية</a></li><li><a href="/?cat=research">أبحاث</a></li><li><a href="/?lang=ar">كتب عربية</a></li></ul></div>
+<div><h4>المصادر</h4><ul><li><a href="https://archive.org" rel="noopener">أرشيف الإنترنت</a></li><li><a href="https://openstax.org" rel="noopener">OpenStax</a></li><li><a href="https://arxiv.org" rel="noopener">arXiv</a></li></ul></div>
+<div><h4>عن الموقع</h4><ul><li><a href="/methodology.html">المنهجية والحقوق</a></li><li><a href="/log.html">سجل التحديثات</a></li><li><a href="/data/books.json">قاعدة البيانات (JSON)</a></li></ul></div>
+</div><div class="copy"><span>آخر تحديث: 2026-12-17 · 1,046 عنصر · التحديث اليومي آلي</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer></body></html>

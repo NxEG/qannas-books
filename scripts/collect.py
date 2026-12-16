@@ -1,0 +1,694 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+قناص الكتب وال PDF — collector.
+
+Builds/refreshes data/books.json from sources whose material can legally be
+redistributed or linked for free reading:
+
+  * Internet Archive  — institutional scans of works published before 1929 and
+                         items the Archive marks NOT_IN_COPYRIGHT / public domain.
+  * OpenStax           — open university textbooks (CC BY / CC BY-NC-SA), PDF.
+  * arXiv              — open-access preprints, PDF, author licence.
+
+No HTML scraping of search pages: every source is queried through its own
+public API, with a polite rate limit and an identifying User-Agent.
+
+Only the Python standard library is used so the daily GitHub Action needs no
+install step.
+"""
+import concurrent.futures as cf
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+BOOKS = os.path.join(DATA, "books.json")
+CACHE = os.path.join(DATA, "meta_cache.json")
+UPDATES = os.path.join(DATA, "updates.json")
+
+UA = "QannasBooksBot/1.0 (+https://nxeg.github.io/qannas-books/; catalogue maintenance)"
+TODAY = dt.date.today().isoformat()
+
+# ---------------------------------------------------------------- helpers
+
+
+def fetch(url, tries=3, timeout=45, sleep=1.2):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(sleep * (i + 1))
+    raise last
+
+
+def fetch_json(url, **kw):
+    return json.loads(fetch(url, **kw))
+
+
+def clean(text, limit=None):
+    if text is None:
+        return ""
+    if isinstance(text, (list, tuple)):
+        text = " ".join(str(t) for t in text if t)
+    text = html.unescape(str(text))
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if limit and len(text) > limit:
+        cut = text[:limit]
+        cut = cut[: cut.rfind(" ")] if " " in cut else cut
+        text = cut.rstrip(" ,;:.") + "…"
+    return text
+
+
+def norm_key(s):
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+# ---------------------------------------------------------------- language
+
+
+LANG_MAP = {
+    "arabic": ("ar", "العربية"), "english": ("en", "الإنجليزية"),
+    "french": ("fr", "الفرنسية"), "german": ("de", "الألمانية"),
+    "spanish": ("es", "الإسبانية"), "italian": ("it", "الإيطالية"),
+    "latin": ("la", "اللاتينية"), "persian": ("fa", "الفارسية"),
+    "turkish": ("tr", "التركية"), "urdu": ("ur", "الأردية"),
+    "hebrew": ("he", "العبرية"), "greek": ("el", "اليونانية"),
+    "russian": ("ru", "الروسية"), "dutch": ("nl", "الهولندية"),
+    "portuguese": ("pt", "البرتغالية"), "sanskrit": ("sa", "السنسكريتية"),
+    "judeo-arabic": ("ar", "العربية"), "chinese": ("zh", "الصينية"),
+    "japanese": ("ja", "اليابانية"), "hindi": ("hi", "الهندية"),
+    "swedish": ("sv", "السويدية"), "danish": ("da", "الدنماركية"),
+    "polish": ("pl", "البولندية"), "catalan": ("ca", "الكاتالونية"),
+    "syriac": ("syr", "السريانية"), "coptic": ("cop", "القبطية"),
+    "malay": ("ms", "الملايوية"), "ottoman turkish": ("tr", "التركية"),
+    "multiple": ("mul", "لغات متعددة"), "": ("und", "غير محددة"),
+}
+
+
+def lang_of(value):
+    if isinstance(value, list):
+        value = value[0] if value else ""
+    key = str(value or "").strip().lower()
+    if key in LANG_MAP:
+        return LANG_MAP[key]
+    for k, v in LANG_MAP.items():
+        if k and k in key:
+            return v
+    return ("und", clean(value, 30) or "غير محددة")
+
+
+# ---------------------------------------------------------------- rights
+
+# Institutional collections whose scans the holding library cleared for open
+# access. Used together with a pre-1929 imprint year.
+INSTITUTIONAL = {
+    "americana", "cdl", "toronto", "robarts", "university_of_toronto",
+    "mcgilluniversity", "mcgilluniversityislamicstudies",
+    "mcgilluniversityislamiclithographs", "library_of_americas",
+    "library_of_congress", "getty", "bostonlibrary", "universallibrary",
+    "wellcomelibrary", "smithsonian", "metropolitanmuseum", "folkscanomy",
+    "allen_county", "cornell", "harvard", "princeton", "yale",
+    "universityofcolorado", "emory", "northcarolina", "duke",
+}
+BLOCKED_COLLECTIONS = {
+    "inlibrary", "printdisabled", "lending library", "lendinglibrary",
+    "internetarchivelending", "openlibrary",
+}
+
+RIGHTS_LABEL = {
+    "public_domain": "ملكية عامة",
+    "open_license": "رخصة مفتوحة",
+    "open_access": "وصول مفتوح",
+}
+
+
+def ce_year(value):
+    """Best-effort Gregorian year. IA 'year' is sometimes Hijri."""
+    if value is None:
+        return None
+    s = str(value)
+    m = re.search(r"(1[0-9]{3}|20[0-2][0-9])", s)
+    if not m:
+        return None
+    y = int(m.group(1))
+    if 1200 <= y <= 1500:  # Hijri
+        return int(round(y * 0.970224 + 621.5774))
+    return y if 1000 <= y <= dt.date.today().year + 1 else None
+
+
+# ---------------------------------------------------------------- categories
+
+CATEGORIES = [
+    ("heritage", "تراث عربي وإسلامي"),
+    ("literature", "أدب وشعر"),
+    ("history", "تاريخ وجغرافيا"),
+    ("religion", "دين ودراسات إسلامية"),
+    ("philosophy", "فلسفة وعلم نفس"),
+    ("science", "علوم وطب"),
+    ("language", "لغة وقواميس"),
+    ("children", "أطفال وناشئة"),
+    ("reference", "مراجع وموسوعات"),
+    ("textbooks", "مناهج وكتب دراسية"),
+    ("research", "أبحاث ودراسات"),
+    ("forms", "نماذج وعقود"),
+]
+CAT_LABEL = dict(CATEGORIES)
+
+SUBJECT_RULES = [
+    ("children", ["juvenile", "children", "nursery", "fairy tale", "picture book",
+                  "أطفال", "الاطفال", "حكايات"]),
+    ("language", ["dictionary", "grammar", "lexicograph", "philolog", "arabic language",
+                  "قاموس", "معجم", "نحو", "لغة", "صرف", "بلاغة"]),
+    ("religion", ["islam", "quran", "koran", "hadith", "fiqh", "theology", "sufi",
+                  "شرعية", "إسلام", "اسلام", "فقه", "حديث", "تفسير", "قرآن", "قران",
+                  "عقيدة", "تصوف", "دين"]),
+    ("philosophy", ["philosophy", "psychology", "logic", "ethics", "metaphysic",
+                    "فلسفة", "فلسفه", "منطق", "نفس", "أخلاق"]),
+    ("science", ["science", "medicine", "medical", "physics", "chemistry", "biology",
+                 "mathematics", "astronomy", "botany", "zoology", "engineering",
+                 "علوم", "طب", "فيزياء", "كيمياء", "رياضيات", "فلك", "نبات", "حيوان"]),
+    ("history", ["history", "geograph", "travel", "chronicle", "biograph", "تاريخ",
+                 "جغرافيا", "رحلات", "تراجم", "سيرة", "بلدان"]),
+    ("literature", ["literature", "poetry", "novel", "fiction", "drama", "essays",
+                    "أدب", "شعر", "رواية", "روايات", "نثر", "مسرح", "ديوان", "مقامات"]),
+    ("reference", ["encyclopedia", "bibliograph", "catalogue", "catalog", "periodical",
+                   "موسوعة", "فهرس", "دورية", "مجلة"]),
+    ("forms", ["forms", "contract", "precedent", "legal forms", "notarial",
+               "عقود", "نماذج", "صكوك"]),
+    ("heritage", ["manuscript", "lithograph", "islamic studies", "arabic literature",
+                  "مخطوط", "تراث"]),
+]
+
+
+def pick_category(subjects, collections, lang_code, source):
+    if source == "openstax":
+        return "textbooks"
+    if source == "arxiv":
+        return "research"
+    blob = " ".join([clean(subjects).lower(), " ".join(collections).lower()])
+    for cat, keys in SUBJECT_RULES:
+        for k in keys:
+            if k in blob:
+                return cat
+    if "mcgilluniversityislamic" in " ".join(collections).lower():
+        return "heritage"
+    return "heritage" if lang_code == "ar" else "literature"
+
+
+# ---------------------------------------------------------------- archive.org
+
+IA_FIELDS = ["identifier", "title", "creator", "year", "date", "downloads",
+             "language", "collection", "subject", "publisher", "imagecount"]
+
+# Each entry: (query, rows, sort)
+IA_QUERIES = [
+    # Arabic heritage — institutional scans
+    ('mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversityislamicstudies)',
+     400, "downloads desc"),
+    ('mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversity)',
+     300, "downloads desc"),
+    ('mediatype:texts AND language:(Arabic) AND collection:(toronto)',
+     300, "downloads desc"),
+    ('mediatype:texts AND language:(Arabic) AND collection:(americana)',
+     120, "downloads desc"),
+    ('mediatype:texts AND language:(Arabic) AND possible-copyright-status:(NOT_IN_COPYRIGHT)',
+     150, "downloads desc"),
+    # World classics, English
+    ('mediatype:texts AND collection:(cdl) AND language:(English) AND format:(Text PDF)',
+     300, "downloads desc"),
+    ('mediatype:texts AND collection:(americana) AND language:(English) AND format:(Text PDF)',
+     300, "downloads desc"),
+    ('mediatype:texts AND collection:(toronto) AND language:(English) AND format:(Text PDF)',
+     250, "downloads desc"),
+    # Other languages
+    ('mediatype:texts AND collection:(cdl) AND language:(French) AND format:(Text PDF)',
+     120, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND language:(German) AND format:(Text PDF)',
+     120, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND language:(Spanish) AND format:(Text PDF)',
+     100, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND language:(Latin) AND format:(Text PDF)',
+     80, "downloads desc"),
+    # Subject-led pulls for breadth
+    ('mediatype:texts AND collection:(cdl) AND subject:(mathematics OR physics OR astronomy) AND format:(Text PDF)',
+     120, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND subject:(medicine OR anatomy OR surgery) AND format:(Text PDF)',
+     120, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND subject:(philosophy OR psychology OR ethics) AND format:(Text PDF)',
+     100, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND subject:(history OR geography OR travel) AND format:(Text PDF)',
+     120, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND subject:(poetry OR fiction OR drama OR essays) AND format:(Text PDF)',
+     120, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND subject:(dictionary OR grammar OR language) AND format:(Text PDF)',
+     100, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND subject:(children OR juvenile OR fairy tales) AND format:(Text PDF)',
+     100, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND subject:(encyclopedia OR bibliography OR catalogue) AND format:(Text PDF)',
+     80, "downloads desc"),
+    ('mediatype:texts AND collection:(cdl) AND subject:(law OR contracts OR forms) AND format:(Text PDF)',
+     100, "downloads desc"),
+]
+
+
+def ia_search(query, rows, sort):
+    params = [("q", query), ("rows", str(rows)), ("page", "1"),
+              ("output", "json"), ("sort[]", sort)]
+    for f in IA_FIELDS:
+        params.append(("fl[]", f))
+    url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(params)
+    doc = fetch_json(url)
+    return doc.get("response", {}).get("docs", [])
+
+
+KEEP_META = ("title", "creator", "date", "year", "language", "subject",
+             "collection", "publisher", "description", "licenseurl",
+             "possible-copyright-status", "access-restricted-item", "imagecount",
+             "volume", "identifier")
+
+
+def prune_meta(meta):
+    m = meta.get("metadata", {}) or {}
+    kept = {k: m[k] for k in KEEP_META if k in m}
+    files = [{"name": f.get("name"), "format": f.get("format"), "size": f.get("size")}
+             for f in (meta.get("files") or []) if str(f.get("name", "")).lower().endswith(".pdf")]
+    return {"metadata": kept, "files": files}
+
+
+def ia_meta(identifier):
+    url = "https://archive.org/metadata/" + urllib.parse.quote(identifier)
+    return fetch_json(url)
+
+
+def rights_for(meta, collections, year_ce):
+    m = meta.get("metadata", {}) or {}
+    files = meta.get("files", []) or []
+    if str(m.get("access-restricted-item", "")).lower() == "true":
+        return None
+    if any(str(f.get("private", "")).lower() == "true" for f in files):
+        return None
+    status = str(m.get("possible-copyright-status", "")).strip().upper()
+    lic = str(m.get("licenseurl", "")).lower()
+    colls = {c.lower() for c in collections}
+    if colls & BLOCKED_COLLECTIONS:
+        return None
+    if status == "IN_COPYRIGHT":
+        return None
+    if status == "NOT_IN_COPYRIGHT":
+        return {"key": "public_domain", "label": RIGHTS_LABEL["public_domain"],
+                "evidence": "سجل أرشيف الإنترنت: NOT_IN_COPYRIGHT",
+                "url": m.get("licenseurl") or ""}
+    if "publicdomain" in lic or "creativecommons.org/publicdomain" in lic:
+        return {"key": "public_domain", "label": RIGHTS_LABEL["public_domain"],
+                "evidence": "المصدر يضع علامة الملكية العامة (Public Domain Mark)",
+                "url": m.get("licenseurl") or ""}
+    if "creativecommons.org/licenses" in lic:
+        return {"key": "open_license", "label": RIGHTS_LABEL["open_license"],
+                "evidence": "رخصة مشاع إبداعي معلنة على السجل",
+                "url": m.get("licenseurl") or ""}
+    if (colls & INSTITUTIONAL) and year_ce and year_ce <= 1928:
+        return {"key": "public_domain", "label": RIGHTS_LABEL["public_domain"],
+                "evidence": "نسخة مؤسسية (مكتبة جامعية) لطبعة صدرت عام %d قبل 1929" % year_ce,
+                "url": m.get("licenseurl") or ""}
+    return None
+
+
+def ia_pdf(meta):
+    files = meta.get("files", []) or []
+    best = None
+    for f in files:
+        name = f.get("name", "")
+        if not name.lower().endswith(".pdf"):
+            continue
+        fmt = (f.get("format") or "").lower()
+        size = int(f.get("size") or 0) if str(f.get("size") or "0").isdigit() else 0
+        score = 0
+        if "text pdf" in fmt:
+            score += 3
+        if name.lower().endswith("_text.pdf"):
+            score -= 2
+        if size > 100_000:
+            score += 1
+        if best is None or score > best[0]:
+            best = (score, name, size)
+    return best
+
+
+def build_ia_record(doc, meta):
+    ident = doc["identifier"]
+    m = meta.get("metadata", {}) or {}
+    pdf = ia_pdf(meta)
+    if not pdf:
+        return None
+    title = clean(m.get("title") or doc.get("title"), 220)
+    if not title or len(title) < 3:
+        return None
+    if re.search(r"catalog of copyright|annual report|session laws|telephone directory|"
+                 r"list of members|year ?book of|trade directory|city directory|"
+                 r"catalogue of the library|index catalogue", title, re.I):
+        return None
+    creator = clean(m.get("creator") or doc.get("creator"), 120)
+    year = ce_year(m.get("date") or m.get("year") or doc.get("year") or doc.get("date"))
+    collections = doc.get("collection") or m.get("collection") or []
+    if isinstance(collections, str):
+        collections = [collections]
+    rights = rights_for(meta, collections, year)
+    if not rights:
+        return None
+    code, lang_label = lang_of(m.get("language") or doc.get("language"))
+    if code == "und" and re.search(r"[\u0600-\u06FF]", title):
+        code, lang_label = "ar", "العربية"
+    elif code == "und" and re.search(r"[\u0590-\u05FF]", title):
+        code, lang_label = "he", "العبرية"
+    subjects = m.get("subject") or doc.get("subject") or []
+    if isinstance(subjects, str):
+        subjects = re.split(r"[;,]", subjects)
+    subjects = [clean(s, 60) for s in subjects if clean(s)][:6]
+    cat = pick_category(subjects, collections, code, "archive")
+    pages = None
+    for f in meta.get("files", []):
+        if f.get("name", "").lower().endswith(".pdf") and str(f.get("size", "")).isdigit():
+            pages = int(m.get("imagecount") or 0) or None
+            break
+    downloads = int(doc.get("downloads") or 0)
+    desc = clean(m.get("description"), 900)
+    publisher = clean(m.get("publisher"), 120)
+    url = "https://archive.org/download/%s/%s" % (ident, urllib.parse.quote(pdf[1]))
+    return {
+        "id": "ia-" + ident,
+        "source": "archive",
+        "src_id": ident,
+        "title": title,
+        "author": creator,
+        "year": year,
+        "language": code,
+        "language_label": lang_label,
+        "category": cat,
+        "subjects": subjects,
+        "pages": pages,
+        "downloads": downloads,
+        "publisher": publisher,
+        "cover": "https://archive.org/services/img/" + urllib.parse.quote(ident),
+        "file_url": url,
+        "format": "PDF",
+        "source_url": "https://archive.org/details/" + urllib.parse.quote(ident),
+        "source_label": "أرشيف الإنترنت",
+        "rights": rights,
+        "desc": desc,
+        "added": TODAY,
+    }
+
+
+DOCS = os.path.join(DATA, "ia_docs.json")
+
+
+def collect_archive(existing):
+    if os.path.exists(DOCS) and os.environ.get("REFRESH") != "1":
+        try:
+            data = load(DOCS, {})
+            if len(data) > 500:
+                print("  archive candidates (cached):", len(data))
+                return data
+        except Exception:
+            pass
+    seen = {}
+    for q, rows, sort in IA_QUERIES:
+        try:
+            docs = ia_search(q, rows, sort)
+        except Exception as e:  # noqa: BLE001
+            print("  ! search failed:", q[:60], e, file=sys.stderr)
+            continue
+        for d in docs:
+            ident = d.get("identifier")
+            if ident and ident not in seen:
+                seen[ident] = d
+        time.sleep(0.5)
+    print("  archive candidates:", len(seen))
+    with open(DOCS, "w", encoding="utf-8") as fh:
+        json.dump(seen, fh, ensure_ascii=False)
+    return seen
+
+
+# ---------------------------------------------------------------- openstax
+
+
+OS_CACHE = os.path.join(DATA, "os_cache.json")
+
+
+def collect_openstax():
+    cached = load(OS_CACHE, {})
+    out = []
+    url = ("https://openstax.org/apps/cms/api/v2/pages/?type=books.Book"
+           "&fields=title&limit=200")
+    try:
+        listing = fetch_json(url)
+    except Exception as e:  # noqa: BLE001
+        print("  ! openstax listing failed:", e, file=sys.stderr)
+        return out
+    for item in listing.get("items", []):
+        pid = item.get("id")
+        page = cached.get(str(pid))
+        if not page:
+            try:
+                page = fetch_json("https://openstax.org/apps/cms/api/v2/pages/%s/" % pid)
+                cached[str(pid)] = page
+            except Exception:  # noqa: BLE001
+                continue
+        pdf = page.get("pdf_url") or ""
+        if not pdf:
+            continue
+        cover = page.get("cover_url") or ""
+        subjects = [c.get("subject_name", "") for c in (page.get("book_categories") or [])]
+        subjects = [s for s in subjects if s]
+        lic_name = clean(page.get("license_name"), 80)
+        lic_url = page.get("license_url") or ""
+        title = clean(page.get("title"), 200)
+        out.append({
+            "id": "os-%s" % pid,
+            "source": "openstax",
+            "src_id": str(pid),
+            "title": title,
+            "author": "OpenStax",
+            "year": ce_year((page.get("meta") or {}).get("first_published_at")),
+            "language": "en",
+            "language_label": "الإنجليزية",
+            "category": "textbooks",
+            "subjects": subjects[:5],
+            "pages": None,
+            "downloads": 0,
+            "publisher": "OpenStax (Rice University)",
+            "cover": cover,
+            "file_url": pdf,
+            "format": "PDF",
+            "source_url": page.get("meta", {}).get("html_url") or "",
+            "source_label": "OpenStax",
+            "rights": {"key": "open_license", "label": RIGHTS_LABEL["open_license"],
+                       "evidence": ("رخصة %s" % lic_name) if lic_name else "كتاب مفتوح من OpenStax",
+                       "url": lic_url},
+            "desc": clean(page.get("book_description") or page.get("deck"), 900),
+            "added": TODAY,
+        })
+        time.sleep(0.05)
+    with open(OS_CACHE, "w", encoding="utf-8") as fh:
+        json.dump(cached, fh, ensure_ascii=False)
+    print("  openstax books:", len(out))
+    return out
+
+
+# ---------------------------------------------------------------- arxiv
+
+ARXIV_CATS = ["cs.AI", "cs.LG", "cs.CR", "cs.HC", "econ.GN", "math.OC",
+              "stat.ML", "physics.data-an", "q-bio.NC", "eess.SP"]
+
+
+def collect_arxiv(per_cat=4):
+    out = []
+    for cat in ARXIV_CATS:
+        url = ("http://export.arxiv.org/api/query?search_query=cat:%s"
+               "&start=0&max_results=%d&sortBy=submittedDate&sortOrder=descending"
+               % (cat, per_cat))
+        try:
+            xml = fetch(url, timeout=60)
+        except Exception as e:  # noqa: BLE001
+            print("  ! arxiv failed", cat, e, file=sys.stderr)
+            continue
+        for entry in re.findall(r"<entry>(.*?)</entry>", xml, re.S):
+            def tag(t):
+                m = re.search(r"<%s[^>]*>(.*?)</%s>" % (t, t), entry, re.S)
+                return clean(m.group(1)) if m else ""
+            aid = tag("id").rsplit("/abs/", 1)[-1]
+            if not aid:
+                continue
+            title = tag("title")
+            summary = tag("summary")
+            published = tag("published")[:10]
+            authors = re.findall(r"<name>(.*?)</name>", entry)
+            out.append({
+                "id": "ax-" + aid.replace("/", "_"),
+                "source": "arxiv",
+                "src_id": aid,
+                "title": title,
+                "author": clean(", ".join(authors[:4]), 140),
+                "year": ce_year(published),
+                "language": "en",
+                "language_label": "الإنجليزية",
+                "category": "research",
+                "subjects": [cat],
+                "pages": None,
+                "downloads": 0,
+                "publisher": "arXiv",
+                "cover": "",
+                "file_url": "https://arxiv.org/pdf/" + aid,
+                "format": "PDF",
+                "source_url": "https://arxiv.org/abs/" + aid,
+                "source_label": "arXiv",
+                "rights": {"key": "open_access", "label": RIGHTS_LABEL["open_access"],
+                           "evidence": "نسخة معتمدة من المؤلف منشورة على arXiv بوصول مفتوح",
+                           "url": "https://arxiv.org/help/license"},
+                "desc": summary,
+                "added": TODAY,
+            })
+        time.sleep(3)  # arXiv asks for >= 3s between API calls
+    print("  arxiv papers:", len(out))
+    return out
+
+
+# ---------------------------------------------------------------- merge
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def quota_trim(records, quotas):
+    """Keep the strongest items per category, by downloads then completeness."""
+    by_cat = {}
+    for r in records:
+        by_cat.setdefault(r["category"], []).append(r)
+    kept = []
+    for cat, items in by_cat.items():
+        items.sort(key=lambda r: (-int(r.get("downloads") or 0),
+                                  -int(r.get("pages") or 0),
+                                  r["title"]))
+        kept.extend(items[: quotas.get(cat, 60)])
+    return kept
+
+
+def main():
+    os.makedirs(DATA, exist_ok=True)
+    books = load(BOOKS, [])
+    by_id = {b["id"]: b for b in books}
+    cache = {k: prune_meta(v) for k, v in load(CACHE, {}).items()}
+    first_run = not books
+
+    print("• archive.org")
+    docs = collect_archive(by_id)
+    # fetch metadata only for identifiers we do not have yet
+    todo = [d for d in docs.values() if ("ia-" + d["identifier"]) not in by_id]
+    todo.sort(key=lambda d: -int(d.get("downloads") or 0))
+    todo = todo[:900]
+    print("  metadata fetches:", len(todo))
+
+    def work(d):
+        ident = d["identifier"]
+        if ident in cache:
+            return ident, cache[ident]
+        try:
+            meta = ia_meta(ident)
+            return ident, prune_meta(meta)
+        except Exception:  # noqa: BLE001
+            return ident, None
+
+    results = []
+    with cf.ThreadPoolExecutor(max_workers=10) as ex:
+        for i, (ident, meta) in enumerate(ex.map(work, todo), 1):
+            if meta:
+                cache[ident] = meta
+                results.append((ident, meta))
+            if i % 30 == 0:
+                print("   …", i, "/", len(todo), flush=True)
+                with open(CACHE, "w", encoding="utf-8") as fh:
+                    json.dump(cache, fh, ensure_ascii=False)
+    print("  metadata ok:", len(results))
+
+    added = 0
+    for ident, meta in results:
+        doc = docs.get(ident)
+        if not doc:
+            continue
+        try:
+            rec = build_ia_record(doc, meta)
+        except Exception:  # noqa: BLE001
+            rec = None
+        if rec and rec["id"] not in by_id:
+            by_id[rec["id"]] = rec
+            added += 1
+        elif rec and rec["id"] in by_id:
+            old = by_id[rec["id"]]
+            for k in ("downloads", "pages", "cover", "file_url", "rights", "desc"):
+                if rec.get(k):
+                    old[k] = rec[k]
+            old["checked"] = TODAY
+
+    print("• openstax")
+    for rec in collect_openstax():
+        if rec["id"] not in by_id:
+            by_id[rec["id"]] = rec
+            added += 1
+
+    print("• arxiv")
+    have_research = sum(1 for r in by_id.values() if r["source"] == "arxiv")
+    for rec in (collect_arxiv() if have_research < 30 else []):
+        if rec["id"] not in by_id:
+            by_id[rec["id"]] = rec
+            added += 1
+
+    allrecs = list(by_id.values())
+    # drop records whose rights check is missing (defensive)
+    allrecs = [r for r in allrecs if r.get("rights") and r.get("file_url")]
+    quotas = {"heritage": 300, "literature": 90, "history": 70, "religion": 110,
+              "philosophy": 50, "science": 70, "language": 45, "children": 45,
+              "reference": 40, "textbooks": 140, "research": 60, "forms": 30}
+    allrecs = quota_trim(allrecs, quotas) if first_run else allrecs
+    allrecs.sort(key=lambda r: (-int(r.get("downloads") or 0), r["title"]))
+    with open(BOOKS, "w", encoding="utf-8") as fh:
+        json.dump(allrecs, fh, ensure_ascii=False, indent=1)
+    with open(CACHE, "w", encoding="utf-8") as fh:
+        json.dump(cache, fh, ensure_ascii=False)
+
+    # daily log
+    log = load(UPDATES, [])
+    entry = {"date": TODAY, "total": len(allrecs), "added": added,
+             "by_source": {}}
+    for r in allrecs:
+        entry["by_source"][r["source"]] = entry["by_source"].get(r["source"], 0) + 1
+    log = [e for e in log if e.get("date") != TODAY] + [entry]
+    log.sort(key=lambda e: e["date"])
+    with open(UPDATES, "w", encoding="utf-8") as fh:
+        json.dump(log, fh, ensure_ascii=False, indent=1)
+
+    if first_run:
+        added = len(allrecs)
+    print("total books:", len(allrecs), "| new today:", added)
+
+
+if __name__ == "__main__":
+    main()

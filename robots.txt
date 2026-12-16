@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nxeg.github.io/qannas-books/sitemap.xml

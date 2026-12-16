@@ -1,0 +1,168 @@
+# -*- coding: utf-8 -*-
+import json, os, re, html, datetime, collections
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D = os.path.join(ROOT, "data")
+books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
+log = json.load(open(os.path.join(D, "updates.json"), encoding="utf-8"))
+CAT = {"heritage":"تراث عربي وإسلامي","literature":"أدب وشعر","history":"تاريخ وجغرافيا",
+ "religion":"دين ودراسات إسلامية","philosophy":"فلسفة وعلم نفس","science":"علوم وطب",
+ "language":"لغة وقواميس","children":"أطفال وناشئة","reference":"مراجع وموسوعات",
+ "textbooks":"مناهج وكتب دراسية","research":"أبحاث ودراسات","forms":"نماذج وعقود"}
+SRC = {"archive":"أرشيف الإنترنت","openstax":"OpenStax","arxiv":"arXiv"}
+def esc(s): return html.escape(str(s or ""), quote=True)
+def slugify(s):
+    s = re.sub(r"[^a-z0-9\-]+", "-", (s or "").lower())
+    return re.sub(r"-{2,}", "-", s).strip("-")[:90] or "book"
+seen = set()
+for b in books:
+    if b.get("language") in (None, "", "und"):
+        b["language"] = "ar" if re.search(r"[\u0600-\u06FF]", b["title"]) else "en"
+        b["language_label"] = "العربية" if b["language"] == "ar" else "الإنجليزية"
+    b["cat_label"] = CAT.get(b["category"], b["category"])
+    b["source_label"] = SRC.get(b["source"], b["source_label"])
+    b["rights_label"] = b["rights"]["label"]
+    b["slug"] = slugify(b["id"])
+    while b["slug"] in seen:
+        b["slug"] += "-x"
+    seen.add(b["slug"])
+books.sort(key=lambda x: (-int(x.get("downloads") or 0), x["title"]))
+today = datetime.date.today().isoformat()
+n = len(books)
+langs = collections.Counter(b["language"] for b in books)
+cats = collections.Counter(b["category"] for b in books)
+last = log[-1]["date"] if log else today
+
+def img_tag(b, lazy=True):
+    if not b.get("cover"):
+        return ""
+    return ('<img loading="lazy" referrerpolicy="no-referrer" src="' + esc(b["cover"]) +
+            '" alt="' + esc(b["title"]) + '" onerror="this.style.display=\'none\'">')
+
+
+def card(b):
+    return f'''<article class="card"><a href="book/{b['slug']}.html"><div class="cover">
+<div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>{esc(b['title'][:62])}</b><span>PDF</span></div>
+{img_tag(b)}
+<span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}</span></div></a>
+<div class="body"><a href="book/{b['slug']}.html"><h3>{esc(b['title'])}</h3></a>
+<div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>
+<div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span></div>
+<div class="actions"><a class="btn sm" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">تحميل {esc(b['format'])}</a>
+<a class="btn sm ghost" href="book/{b['slug']}.html">التفاصيل</a></div></div></article>'''
+
+def head(title, desc, canonical, extra=""):
+    return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="website"><meta name="theme-color" content="#f6f1e6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<script>try{{var t=localStorage.getItem("qk-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>{extra}</head><body>'''
+
+NAV = '''<header class="topbar"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="#a97a2f" stroke-width="1.6"/><circle cx="24" cy="24" r="8" stroke="#a97a2f" stroke-width="1.2" opacity=".7"/><path d="M24 2v9M24 37v9M2 24h9M37 24h9" stroke="#a97a2f" stroke-width="1.6"/><path d="M18 20h12v11a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#7a2d2d"/><path d="M18 20h12" stroke="#7a2d2d" stroke-width="2"/></svg><span>قناص الكتب<small>KITAB SNIPER</small></span></a>
+<nav class="nav"><a href="/">الرئيسية</a><a href="/#workspace">المكتبة</a><a href="/methodology.html">المنهجية والحقوق</a><a href="/log.html">سجل التحديثات</a></nav>
+<button class="icon-btn" id="theme-toggle" aria-label="تبديل الوضع الليلي">◐</button></div></header>'''
+
+def foot():
+    return f'''<footer><div class="wrap"><div class="foot">
+<div><h4>قناص الكتب وال PDF</h4><p class="about">فهرس يومي للكتب والـPDF المتاحة قانونياً: ملكية عامة، مناهج مفتوحة، وأبحاث بوصول مفتوح. كل عنصر يحمل مصدره وأساس حقوقه ورابط تحميل مباشر.</p></div>
+<div><h4>المكتبة</h4><ul><li><a href="/#workspace">كل الكتب</a></li><li><a href="/?cat=textbooks">مناهج وكتب دراسية</a></li><li><a href="/?cat=research">أبحاث</a></li><li><a href="/?lang=ar">كتب عربية</a></li></ul></div>
+<div><h4>المصادر</h4><ul><li><a href="https://archive.org" rel="noopener">أرشيف الإنترنت</a></li><li><a href="https://openstax.org" rel="noopener">OpenStax</a></li><li><a href="https://arxiv.org" rel="noopener">arXiv</a></li></ul></div>
+<div><h4>عن الموقع</h4><ul><li><a href="/methodology.html">المنهجية والحقوق</a></li><li><a href="/log.html">سجل التحديثات</a></li><li><a href="/data/books.json">قاعدة البيانات (JSON)</a></li></ul></div>
+</div><div class="copy"><span>آخر تحديث: {last} · {n:,} عنصر · التحديث اليومي آلي</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
+
+chips = "".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{cats.get(k,0)}</b></button>' for k,v in CAT.items() if cats.get(k))
+top = books[:8]
+textbooks = [b for b in books if b["category"]=="textbooks"][:4]
+research = [b for b in books if b["category"]=="research"][:4]
+ar = [b for b in books if b["language"]=="ar"][:4]
+def rail(items, title):
+    if not items: return ""
+    return f'<div class="grid">{"".join(card(b) for b in items)}</div>'
+
+index = head("قناص الكتب وال PDF — فهرس يومي للكتب المتاحة قانونياً",
+  "فهرس عربي يومي يقتنص أفضل الكتب والـPDF المتاحة قانونياً: ملكية عامة، مناهج مفتوحة، أبحاث بوصول مفتوح. فلاتر وبحث وتحميل مباشر.",
+  "https://nxeg.github.io/qannas-books/") + NAV + f'''
+<section class="hero"><div class="wrap"><span class="kicker">تحديث يومي · {last}</span>
+<h1>قناص الكتب <em>والـPDF</em></h1>
+<p class="lead">فهرس يقتنص يومياً أقوى الكتب والمراجع والأبحاث المتاحة قانونياً للتحميل: نسخ ملكية عامة من مكتبات جامعية، مناهج مفتوحة، وأبحاث بوصول مفتوح. كل عنصر بمصدره وأساس حقوقه ورابط تحميل مباشر.</p>
+<form class="searchbar" id="search-form" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="ابحث باسم الكتاب أو المؤلف أو الموضوع… (اضغط /)" aria-label="بحث"><button class="btn" type="submit">اقتنص</button></form>
+<div class="stats"><div class="stat"><b>{n:,}</b><span>عنصر مفهرس</span></div><div class="stat"><b>{len([b for b in books if b['language']=='ar']):,}</b><span>كتاب عربي</span></div>
+<div class="stat"><b>{len(set(b['source'] for b in books))}</b><span>مصادر موثوقة</span></div><div class="stat"><b>{len(textbooks)+len(research):,}</b><span>مناهج وأبحاث</span></div></div>
+</div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><h2>أرفف القناص</h2><p>اختر رفاً لعرض كتبه، أو استخدم الفلاتر الكاملة بالأسفل.</p></div></div>
+<div class="chips">{"".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{cats.get(k,0)}</b></button>' for k,v in CAT.items() if cats.get(k))}</div></div></section>
+<section class="section" id="workspace"><div class="wrap"><div class="section-head"><div><h2>المكتبة</h2><p>بحث فوري داخل {n:,} عنصر، مع فلاتر التصنيف واللغة والمصدر والحقوق والحقبة.</p></div><a class="more" href="/methodology.html">كيف نختار؟</a></div>
+<div class="workspace"><aside class="filters" id="facets" aria-label="الفلاتر"></aside>
+<div><div class="toolbar"><span class="found" id="found">…</span><span class="grow"></span>
+<button class="btn ghost sm mobile-only" id="filters-toggle">الفلاتر</button>
+<select id="sort" aria-label="الترتيب"><option value="downloads">الأكثر تحميلاً</option><option value="title">أبجدياً</option><option value="year">الأحدث</option><option value="pages">الأطول</option></select>
+<button class="btn ghost sm" id="clear">مسح الفلاتر</button></div>
+<div class="grid" id="results">{"".join(card(b) for b in books[:24])}</div>
+<div id="empty" class="empty" style="display:none">لا نتائج مطابقة. جرّب كلمة أقصر أو امسح الفلاتر.</div>
+<div style="text-align:center;margin:26px 0"><button class="btn" id="more">عرض المزيد</button></div></div></div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><h2>الأكثر تحميلاً</h2><p>ترتيب مبني على عدّاد التحميل الفعلي في المصدر، وليس على رأي.</p></div></div>
+<div class="rank">{"".join(f'<a href="book/{b["slug"]}.html"><div><div class="t">{esc(b["title"])}</div><div class="s">{esc(b["author"] or "—")} · {b["year"] or ""} · {int(b["downloads"] or 0):,} تحميل</div></div></a>' for b in top)}</div></div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><h2>مناهج وكتب دراسية</h2><p>كتب جامعية مفتوحة برخص تسمح بالتحميل والمشاركة.</p></div><a class="more" href="/?cat=textbooks">الكل</a></div>{rail(textbooks,"t")}</div></section>
+<section class="section"><div class="wrap"><div class="section-head"><div><h2>أبحاث مختارة</h2><p>أوراق بوصول مفتوح، نسخة PDF مباشرة.</p></div><a class="more" href="/?cat=research">الكل</a></div>{rail(research,"r")}</div></section>
+{f'<section class="section"><div class="wrap"><div class="section-head"><div><h2>من الرف العربي</h2><p>نسخ عربية من مكتبات جامعية، معظمها ملكية عامة.</p></div><a class="more" href="/?lang=ar">الكل</a></div>{rail(ar,"a")}</div></section>' if ar else ''}
+''' + foot() + '<script src="/assets/app.js" defer></script></body></html>'
+open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(index)
+
+os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
+for b in books:
+    rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]][:4]
+    detail_img = ('<img referrerpolicy="no-referrer" src="' + esc(b["cover"]) + '" alt="' + esc(b["title"]) +
+                  '" style="position:relative;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">') if b.get("cover") else ""
+    page = head(f'{b["title"]} — قناص الكتب', (b["desc"] or b["title"])[:180], f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html',
+      '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Book","name":b["title"],
+      "author":{"@type":"Person","name":b["author"] or "غير محدد"},"datePublished":str(b["year"] or ""),
+      "inLanguage":b["language"],"numberOfPages":b["pages"] or None,"url":b["source_url"]},ensure_ascii=False)+'</script>') + NAV + f'''
+<div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/?cat={b['category']}">{esc(b['cat_label'])}</a> / {esc(b['title'][:60])}</nav>
+<div class="detail"><div class="coverbox"><div class="cover">
+<div class="fallback" style="--c1:#2f4858;--c2:#1d2b36;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff"><b>{esc(b['title'][:80])}</b><span style="font-size:.7rem;letter-spacing:2px">PDF</span></div>
+{detail_img}
+</div></div><div>
+<span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
+<h1>{esc(b['title'])}</h1>
+<div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>
+<div class="cta"><a class="btn" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">تحميل {esc(b['format'])} مباشرة</a>
+<a class="btn ghost" href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow">صفحة المصدر</a></div>
+<dl class="facts"><div><dt>المصدر</dt><dd>{esc(b['source_label'])}</dd></div><div><dt>التصنيف</dt><dd>{esc(b['cat_label'])}</dd></div>
+<div><dt>اللغة</dt><dd>{esc(b['language_label'])}</dd></div><div><dt>الصفحات</dt><dd>{b['pages'] or '—'}</dd></div>
+<div><dt>التحميلات</dt><dd>{int(b['downloads'] or 0):,}</dd></div><div><dt>الصيغة</dt><dd>{esc(b['format'])}</dd></div></dl>
+<div class="prose"><h2>عن الكتاب</h2><p>{esc(b['desc'] or 'لا يوجد وصف من المصدر. العنوان والبيانات مأخوذة من سجل المصدر الرسمي.')}</p>
+<h2>أساس الحقوق</h2><p>{esc(b['rights']['evidence'])}.</p>
+{'<p><a href="'+esc(b["rights"]["url"])+'" target="_blank" rel="noopener nofollow">نص الرخصة</a></p>' if b['rights'].get('url') else ''}
+<div class="note">الملف مستضاف عند المصدر الأصلي ({esc(b['source_label'])}). الموقع لا يستضيف أو يعيد نشر أي ملف.</div>
+{f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in b["subjects"][:6])}</div>' if b.get('subjects') else ''}</div>
+</div></div>
+{f'<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2></div></div><div class="grid">{"".join(card(x) for x in rel)}</div></div>' if rel else ''}
+</div>''' + foot() + '</body></html>'
+    open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(page)
+
+# log + methodology + misc
+rows = "".join(f'<tr><td>{e["date"]}</td><td>{e.get("total",0)}</td><td>{e.get("added",0)}</td><td>{", ".join(f"{SRC.get(k,k)}: {v}" for k,v in (e.get("by_source") or {}).items())}</td></tr>' for e in reversed(log))
+open(os.path.join(ROOT,"log.html"),"w",encoding="utf-8").write(head("سجل التحديثات — قناص الكتب","سجل يومي لعمليات الفحص والجمع: عدد العناصر وما أُضيف كل يوم.","https://nxeg.github.io/qannas-books/log.html")+NAV+f'''<div class="wrap section"><h1>سجل التحديثات</h1><p class="lead">كل تشغيل يومي يفحص المصادر، يضيف الجديد، ويعيد بناء الصفحة. الأرقام هنا من قاعدة البيانات نفسها.</p>
+<table class="table"><thead><tr><th>التاريخ</th><th>إجمالي العناصر</th><th>المضاف</th><th>التوزيع</th></tr></thead><tbody>{rows}</tbody></table></div>'''+foot()+'</body></html>')
+
+open(os.path.join(ROOT,"methodology.html"),"w",encoding="utf-8").write(head("المنهجية والحقوق — قناص الكتب","كيف نختار الكتب، وما هي المصادر المسموح بها، وكيف نتعامل مع حقوق النشر.","https://nxeg.github.io/qannas-books/methodology.html")+NAV+f'''<div class="wrap section prose"><h1>المنهجية والحقوق</h1>
+<p>الموقع فهرس، لا مكتبة. لا نستضيف أي ملف ولا نعيد نشره؛ كل رابط تحميل يفتح الملف من خادم المصدر الأصلي.</p>
+<h2>ما الذي نقبله</h2><p>ثلاثة أنواع فقط: (١) ملكية عامة موثقة — نسخ مؤسسية من مكتبات جامعية لطبعات صدرت قبل ١٩٢٩، أو عناصر يحمل سجل الأرشيف لها وسم NOT_IN_COPYRIGHT. (٢) رخصة مفتوحة تسمح بالتحميل والمشاركة مثل رخص مشاع إبداعي على كتب OpenStax. (٣) أبحاث بوصول مفتوح من arXiv حيث يحتفظ المؤلف بحق النشر المفتوح.</p>
+<h2>ما الذي نرفضه</h2><p>أي نسخة مقرصرة أو مرفوعة بغير حق لكتاب ما زال تحت حقوق النشر. عند الشك نستبعد العنصر، ونكتفي برابط المصدر الرسمي أو المكتبة التي تبيعه. لا نستخدم محركات تحميل غير قانونية ولا مواقع قرصنة.</p>
+<h2>كيف نجمع</h2><p>عبر واجهات API الرسمية لكل مصدر فقط (Archive.org Advanced Search وMetadata، OpenStax CMS API، arXiv API)، بوتيرة بطيئة ومعرّف واضح للبوت، احتراماً لشروط كل موقع وملف robots.txt. لا كشط لصفحات البحث.</p>
+<h2>الاختيار</h2><p>الترتيب يعتمد على إشارات موضوعية: عدد التحميلات الفعلي في المصدر، اكتمال البيانات (وصف، صفحات، مؤلف، تاريخ)، وتنوع التصنيفات واللغات. لا ننشر حكماً على جودة المحتوى لم نقرأه.</p>
+<h2>تصحيح أو إزالة</h2><p>إن كان عنصر لا يجب أن يكون هنا، أبلغنا عبر صفحة المصدر أو افتح ملاحظة في مستودع الموقع وسيُزال في التحديث التالي.</p>
+<p class="note">آخر تحديث للفهرس: {last} · عدد العناصر: {n:,}.</p></div>'''+foot()+'</body></html>')
+
+open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8").write(head("غير موجود — قناص الكتب","الصفحة غير موجودة.","https://nxeg.github.io/qannas-books/")+NAV+'<div class="wrap section"><h1>الصفحة غير موجودة</h1><p class="lead">الرابط قديم أو خاطئ. <a href="/">ارجع للمكتبة</a>.</p></div>'+foot()+'</body></html>')
+open(os.path.join(ROOT,"robots.txt"),"w").write("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n")
+urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
+open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>")
+open(os.path.join(ROOT,".nojekyll"),"w").write("")
+json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)
+print("built", n, "books;", len(urls), "urls")

@@ -1,5 +1,15 @@
 [
  {
+  "date": "2026-12-16",
+  "total": 1395,
+  "added": 433,
+  "by_source": {
+   "archive": 1232,
+   "arxiv": 39,
+   "openstax": 124
+  }
+ },
+ {
   "date": "2026-12-17",
   "total": 962,
   "added": 1897,

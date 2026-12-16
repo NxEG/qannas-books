@@ -41,6 +41,10 @@ n = len(books)
 langs = collections.Counter(b["language"] for b in books)
 cats = collections.Counter(b["category"] for b in books)
 last = log[-1]["date"] if log else today
+n_ar = sum(1 for b in books if b["language"] == "ar")
+n_tb = cats.get("textbooks", 0)
+n_res = cats.get("research", 0)
+n_forms = cats.get("forms", 0)
 
 def img_tag(b, lazy=True):
     if not b.get("cover"):
@@ -101,8 +105,8 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 <p class="lead">فهرس يقتنص يومياً أقوى الكتب والمراجع والأبحاث المتاحة قانونياً للتحميل: نسخ ملكية عامة من مكتبات جامعية، مناهج مفتوحة، وأبحاث بوصول مفتوح. كل عنصر بمصدره وأساس حقوقه ورابط تحميل مباشر.</p>
 <form class="searchbar" id="search-form" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="q" type="search" placeholder="ابحث باسم الكتاب أو المؤلف أو الموضوع… (اضغط /)" aria-label="بحث"><button class="btn" type="submit">اقتنص</button></form>
-<div class="stats"><div class="stat"><b>{n:,}</b><span>عنصر مفهرس</span></div><div class="stat"><b>{len([b for b in books if b['language']=='ar']):,}</b><span>كتاب عربي</span></div>
-<div class="stat"><b>{len(set(b['source'] for b in books))}</b><span>مصادر موثوقة</span></div><div class="stat"><b>{len(textbooks)+len(research):,}</b><span>مناهج وأبحاث</span></div></div>
+<div class="stats"><div class="stat"><b>{n:,}</b><span>عنصر مفهرس</span></div><div class="stat"><b>{n_ar:,}</b><span>كتاب عربي</span></div>
+<div class="stat"><b>{n_tb:,}</b><span>كتب دراسية مفتوحة</span></div><div class="stat"><b>{n_res:,}</b><span>أبحاث مفتوحة</span></div><div class="stat"><b>{n_forms:,}</b><span>نماذج وعقود</span></div></div>
 </div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>أرفف القناص</h2><p>اختر رفاً لعرض كتبه، أو استخدم الفلاتر الكاملة بالأسفل.</p></div></div>
 <div class="chips">{"".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{cats.get(k,0)}</b></button>' for k,v in CAT.items() if cats.get(k))}</div></div></section>

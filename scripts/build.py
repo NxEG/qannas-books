@@ -9,6 +9,16 @@ CAT = {"heritage":"تراث عربي وإسلامي","literature":"أدب وشع
  "language":"لغة وقواميس","children":"أطفال وناشئة","reference":"مراجع وموسوعات",
  "textbooks":"مناهج وكتب دراسية","research":"أبحاث ودراسات","forms":"نماذج وعقود"}
 SRC = {"archive":"أرشيف الإنترنت","openstax":"OpenStax","arxiv":"arXiv"}
+BASE = "/qannas-books"
+
+
+def fix(h):
+    for a in ("href", "src"):
+        h = h.replace('%s="/' % a, '%s="%s/' % (a, BASE))
+        h = h.replace('%s="book/' % a, '%s="%s/book/' % (a, BASE))
+    return h
+
+
 def esc(s): return html.escape(str(s or ""), quote=True)
 def slugify(s):
     s = re.sub(r"[^a-z0-9\-]+", "-", (s or "").lower())
@@ -111,7 +121,7 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>أبحاث مختارة</h2><p>أوراق بوصول مفتوح، نسخة PDF مباشرة.</p></div><a class="more" href="/?cat=research">الكل</a></div>{rail(research,"r")}</div></section>
 {f'<section class="section"><div class="wrap"><div class="section-head"><div><h2>من الرف العربي</h2><p>نسخ عربية من مكتبات جامعية، معظمها ملكية عامة.</p></div><a class="more" href="/?lang=ar">الكل</a></div>{rail(ar,"a")}</div></section>' if ar else ''}
 ''' + foot() + '<script src="/assets/app.js" defer></script></body></html>'
-open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(index)
+open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
 for b in books:
@@ -143,7 +153,7 @@ for b in books:
 </div></div>
 {f'<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2></div></div><div class="grid">{"".join(card(x) for x in rel)}</div></div>' if rel else ''}
 </div>''' + foot() + '</body></html>'
-    open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(page)
+    open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(fix(page))
 
 # log + methodology + misc
 rows = "".join(f'<tr><td>{e["date"]}</td><td>{e.get("total",0)}</td><td>{e.get("added",0)}</td><td>{", ".join(f"{SRC.get(k,k)}: {v}" for k,v in (e.get("by_source") or {}).items())}</td></tr>' for e in reversed(log))
@@ -159,10 +169,10 @@ open(os.path.join(ROOT,"methodology.html"),"w",encoding="utf-8").write(head("ا�
 <h2>تصحيح أو إزالة</h2><p>إن كان عنصر لا يجب أن يكون هنا، أبلغنا عبر صفحة المصدر أو افتح ملاحظة في مستودع الموقع وسيُزال في التحديث التالي.</p>
 <p class="note">آخر تحديث للفهرس: {last} · عدد العناصر: {n:,}.</p></div>'''+foot()+'</body></html>')
 
-open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8").write(head("غير موجود — قناص الكتب","الصفحة غير موجودة.","https://nxeg.github.io/qannas-books/")+NAV+'<div class="wrap section"><h1>الصفحة غير موجودة</h1><p class="lead">الرابط قديم أو خاطئ. <a href="/">ارجع للمكتبة</a>.</p></div>'+foot()+'</body></html>')
-open(os.path.join(ROOT,"robots.txt"),"w").write("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n")
+open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8").write(fix(head("غير موجود — قناص الكتب","الصفحة غير موجودة.","https://nxeg.github.io/qannas-books/")+NAV+'<div class="wrap section"><h1>الصفحة غير موجودة</h1><p class="lead">الرابط قديم أو خاطئ. <a href="/">ارجع للمكتبة</a>.</p></div>'+foot()+'</body></html>'))
+open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
 urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
-open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>")
-open(os.path.join(ROOT,".nojekyll"),"w").write("")
+open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))
+open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
 json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)
 print("built", n, "books;", len(urls), "urls")

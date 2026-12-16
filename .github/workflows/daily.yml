@@ -1,0 +1,31 @@
+name: daily-catalogue
+on:
+  schedule:
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-catalogue
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Collect new items
+        run: python scripts/collect.py
+      - name: Rebuild site
+        run: python scripts/build.py
+      - name: Commit
+        run: |
+          git config user.name "qannas-books-bot"
+          git config user.email "books@nxeg.local"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "daily: refresh catalogue $(date -u +%Y-%m-%d)"
+            git push
+          fi

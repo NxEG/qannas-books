@@ -1,10 +1,10 @@
 [
  {
   "date": "2026-12-17",
-  "total": 1046,
-  "added": 523,
+  "total": 962,
+  "added": 1897,
   "by_source": {
-   "archive": 883,
+   "archive": 799,
    "arxiv": 39,
    "openstax": 124
   }

@@ -2,6 +2,7 @@ name: daily-catalogue
 on:
   schedule:
     - cron: "20 3 * * *"
+    - cron: "20 15 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,7 +21,7 @@ jobs:
         run: python scripts/collect.py
       - name: Verify download links (drop dead ones, fall back to source page)
         continue-on-error: true
-        timeout-minutes: 20
+        timeout-minutes: 12
         run: python scripts/verify_links.py
       - name: Rebuild site
         run: python scripts/build.py

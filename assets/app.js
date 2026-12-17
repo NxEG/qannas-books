@@ -44,9 +44,14 @@
     "موسوعة": ["encyclopedia", "cyclopaedia"], "طبعة": ["edition"]
   };
 
+  var SYNN = {};
+  (function () {
+    for (var k in SYN) { if (SYN.hasOwnProperty(k)) SYNN[norm(k)] = SYN[k]; }
+  })();
+
   function alts(t) {
     var out = [t];
-    var s = SYN[t];
+    var s = SYNN[t];
     if (s) out = out.concat(s);
     return out;
   }

@@ -45,9 +45,9 @@ for b in books:
     b["cat_label"] = CAT.get(b["category"], b["category"])
     b["source_label"] = SRC.get(b["source"], b["source_label"])
     b["rights_label"] = b["rights"]["label"]
-    b["kw"] = " ".join([b["title"], b.get("author") or "", " ".join(b.get("subjects") or []),
-                       b["cat_label"], b["source_label"], b["language_label"],
-                       " ".join(CAT_SYN.get(b["category"], []))])[:900]
+    b["kw"] = (" ".join(CAT_SYN.get(b["category"], []) + [b["cat_label"], b["source_label"],
+                       b["language_label"], b["title"], b.get("author") or "",
+                       " ".join(b.get("subjects") or [])]))[:900]
     b["slug"] = slugify(b["id"])
     while b["slug"] in seen:
         b["slug"] += "-x"

@@ -23,6 +23,20 @@ def esc(s): return html.escape(str(s or ""), quote=True)
 def slugify(s):
     s = re.sub(r"[^a-z0-9\-]+", "-", (s or "").lower())
     return re.sub(r"-{2,}", "-", s).strip("-")[:90] or "book"
+CAT_SYN = {
+ "textbooks": ["مناهج", "منهج", "كتاب مدرسي", "كتب دراسية", "مدرسة", "تعليم", "جامعي"],
+ "research": ["بحث", "أبحاث", "ورقة علمية", "دراسة", "دراسات"],
+ "heritage": ["تراث", "مخطوط", "مخطوطات", "مطبوع حجري"],
+ "literature": ["أدب", "رواية", "روايات", "شعر", "قصص", "مسرح", "نثر"],
+ "history": ["تاريخ", "جغرافيا", "رحلات", "تراجم"],
+ "religion": ["دين", "إسلام", "فقه", "تفسير", "حديث", "عقيدة", "تصوف"],
+ "philosophy": ["فلسفة", "علم نفس", "منطق", "أخلاق"],
+ "science": ["علوم", "طب", "فيزياء", "كيمياء", "رياضيات", "فلك", "نبات", "حيوان"],
+ "language": ["لغة", "قاموس", "معجم", "نحو", "صرف", "بلاغة"],
+ "children": ["أطفال", "حكايات", "قصص أطفال", "ناشئة"],
+ "reference": ["مرجع", "موسوعة", "فهرس", "دورية"],
+ "forms": ["عقود", "نماذج", "عقد", "صك"],
+}
 seen = set()
 for b in books:
     if b.get("language") in (None, "", "und"):
@@ -31,6 +45,9 @@ for b in books:
     b["cat_label"] = CAT.get(b["category"], b["category"])
     b["source_label"] = SRC.get(b["source"], b["source_label"])
     b["rights_label"] = b["rights"]["label"]
+    b["kw"] = " ".join([b["title"], b.get("author") or "", " ".join(b.get("subjects") or []),
+                       b["cat_label"], b["source_label"], b["language_label"],
+                       " ".join(CAT_SYN.get(b["category"], []))])[:900]
     b["slug"] = slugify(b["id"])
     while b["slug"] in seen:
         b["slug"] += "-x"

@@ -23,14 +23,46 @@
 
   function terms(q) { return norm(q).split(" ").filter(Boolean); }
 
+  var SYN = {
+    "رياضيات": ["mathematic", "algebra", "geometr", "arithmetic", "حساب"],
+    "تاريخ": ["history", "historical", "chronolog"],
+    "طب": ["medicine", "medical", "surgery", "anatomy", "physician"],
+    "فيزياء": ["physic"], "كيمياء": ["chemis", "chemical"],
+    "فلسفة": ["philosoph"], "علم": ["science", "scientif"],
+    "أدب": ["literature", "literary", "poetry", "fiction"],
+    "شعر": ["poetry", "poems", "poet"], "رواية": ["novel", "fiction", "romance"],
+    "دين": ["islam", "religion", "theolog", "quran", "hadith"],
+    "لغة": ["language", "grammar", "dictionary", "linguistic"],
+    "قاموس": ["dictionary", "lexicon", "vocabular"],
+    "أطفال": ["juvenile", "children", "fairy", "nursery"],
+    "جغرافيا": ["geograph", "travel", "atlas"],
+    "اقتصاد": ["econom"], "برمجة": ["programming", "computer", "software"],
+    "هندسة": ["engineer", "geometry"], "قانون": ["law", "legal", "jurisprud"],
+    "زراعة": ["agricultur", "farm"], "طبخ": ["cook", "recipe", "culinary"],
+    "تربية": ["education", "pedagog", "teaching"], "منهج": ["textbook", "curriculum", "school"],
+    "بحث": ["research", "study", "paper"], "مخطوط": ["manuscript", "codex", "lithograph"],
+    "موسوعة": ["encyclopedia", "cyclopaedia"], "طبعة": ["edition"]
+  };
+
+  function alts(t) {
+    var out = [t];
+    var s = SYN[t];
+    if (s) out = out.concat(s);
+    return out;
+  }
+
   function score(b, ts) {
     if (!ts.length) return 1;
-    var hay = norm(b.title + " " + (b.author || "") + " " + (b.subjects || []).join(" ") + " " + (b.publisher || ""));
+    var hay = norm(b.title + " " + (b.author || "") + " " + (b.subjects || []).join(" ") + " " +
+      (b.publisher || "") + " " + (b.kw || ""));
     var s = 0;
     for (var i = 0; i < ts.length; i++) {
-      var t = ts[i], idx = hay.indexOf(t);
-      if (idx < 0) return 0;
-      s += norm(b.title).indexOf(t) >= 0 ? 3 : 1;
+      var variants = alts(ts[i]), hit = false;
+      for (var j = 0; j < variants.length; j++) {
+        if (hay.indexOf(variants[j]) >= 0) { hit = true; break; }
+      }
+      if (!hit) return 0;
+      s += norm(b.title).indexOf(ts[i]) >= 0 ? 3 : 1;
     }
     return s;
   }

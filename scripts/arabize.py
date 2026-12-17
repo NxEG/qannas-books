@@ -212,6 +212,8 @@ def main():
     for b in books:
         if b["language"] != "ar":
             continue
+        if b.get("original_title"):
+            continue  # already arabised; never overwrite the stored Latin original
         orig_t, orig_d = b["title"], b.get("desc") or ""
         new_t, how = title_ar(b)
         if how == "not-romanised":

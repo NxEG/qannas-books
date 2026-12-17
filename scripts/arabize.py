@@ -11,7 +11,9 @@ original_title / original_description for display as a secondary line.
 Anything whose record is too thin to identify gets an explicit descriptive
 title that says so; nothing is invented.
 """
-import json, os, re, unicodedata
+import json, os, re, sys, unicodedata
+
+REDO = "--redo" in sys.argv
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "data", "books.json")
@@ -39,7 +41,14 @@ WORDS = {
     "ibn": "بن", "bint": "بنت", "abu": "أبو", "abū": "أبو", "umm": "أم",
     "al": "ال", "el": "ال", "hadha": "هذا", "hādhā": "هذا", "hadhā": "هذا",
     "hādhihi": "هذه", "hadhihi": "هذه", "allamah": "علامة", "ʻallāmah": "علامة",
-    "mujarrabat": "مجربات", "mujarrabāt": "مجربات", "durrar": "درر", "quran": "القرآن", "qurʼān": "القرآن",
+    "mujarrabat": "مجربات", "mujarrabāt": "مجربات", "durrar": "درر",
+    "ala": "على", "ʻalá": "على", "alá": "على", "ila": "إلى", "ilá": "إلى",
+    "fi": "في", "fī": "في", "min": "من", "an": "عن", "ʻan": "عن",
+    "alaʹ": "على", "alaʼ": "على", "ilá": "إلى", "hatta": "حتى", "ḥattá": "حتى",
+    "maʻa": "مع", "bayna": "بين", "baʻda": "بعد", "qabla": "قبل",
+    "lughah": "لغة", "al-lughah": "اللغة", "lubab": "لباب", "lubāb": "لباب",
+    "istiqsa": "استقصى", "istiqṣá": "استقصى", "akhbar": "أخبار", "akhbār": "أخبار",
+    "duwal": "دول", "aqsa": "الأقصى", "aqṣá": "الأقصى", "quran": "القرآن", "qurʼān": "القرآن",
     "qur'ān": "القرآن", "hadith": "الحديث", "ḥadīth": "الحديث", "fiqh": "الفقه",
     "tafsir": "التفسير", "tafsīr": "التفسير", "sharh": "شرح", "sharḥ": "شرح",
     "kitab": "كتاب", "kitāb": "كتاب", "risala": "رسالة", "risāla": "رسالة",
@@ -97,7 +106,7 @@ def translit(text):
     text = norm(text)
     out = []
     for raw in re.split(r"[\s\-–—]+", text.replace("[", " ").replace("]", " ")):
-        w = raw.strip(",.;:()")
+        w = unicodedata.normalize("NFC", raw.strip(",.;:()"))
         if not w:
             continue
         low = w.lower()
@@ -107,7 +116,9 @@ def translit(text):
         if low in ("wa", "و"):
             out.append("و")
             continue
-        first_v = w[0].lower() if w[0].lower() in "aiu" else ""
+        _fv = w[0].lower()
+        first_v = {"a": "a", "i": "i", "u": "u", "ā": "a", "ī": "i", "ū": "u",
+                   "á": "a", "à": "a", "إ": "i", "أ": "a"}.get(_fv, "")
         buf, i = "", 0
         while i < len(w):
             hit = False
@@ -127,7 +138,7 @@ def translit(text):
             buf = buf[:-1] + "ة"
         if low.endswith("at") and buf.endswith("ت"):
             buf = buf[:-1] + "ة"
-        if not buf.startswith("ل"):
+        if not low.startswith("al") and not buf.startswith("ال"):
             if first_v == "i":
                 buf = "إ" + buf
             elif first_v in ("a", "u"):
@@ -139,11 +150,8 @@ def translit(text):
         if tok in ("ال", "و"):
             merged.append(tok)
         elif merged and merged[-1] in ("ال", "و"):
-            if merged[-1] == "ال":
-                if tok.startswith("ا"):
-                    tok = tok[1:]
-                elif tok.startswith("ل"):
-                    tok = tok[1:]
+            if merged[-1] == "ال" and tok.startswith("ا") and not tok.startswith("ال"):
+                tok = tok[1:]
             merged[-1] = merged[-1] + tok
         else:
             merged.append(tok)
@@ -151,6 +159,14 @@ def translit(text):
     res = re.sub(r"الل", "ال", res)
     res = re.sub(r"(?<![\u0631\u0644])([\u0621-\u064A])\1+", r"\1", res)  # shadda is not written
     res = re.sub(r"(?<![\u0621-\u064A])(ب|ل|ك)\s+(?=ال)", "", res)
+    res = re.sub(r"(?<=\s)عل(?=\s|$)", "على", res)
+    res = re.sub(r"(?<=\s)و\s+", "و", res)
+    res = re.sub(r"^و\s+", "و", res)
+    res = re.sub(r"\s+(ل|ب|ك)(?=\s|$)", " ", res)
+    res = re.sub(r"^Ibn\b", "ابن", res)
+    res = re.sub(r"\bIbn\b", "ابن", res)
+    res = re.sub(r"\s+(ف|و|ب|ل|ك)$", "", res)
+    res = re.sub(r"\s{2,}", " ", res).strip()
     return res
 
 
@@ -171,6 +187,13 @@ def title_ar(rec):
         return None, "too-short"
     if not structural and len(core.split()) < 2:
         return None, "low-confidence"
+    toks = ar.split()
+    ok_particles = {"في", "من", "عن", "بن", "و", "ال", "لا", "ما", "على", "إلى", "مع", "هذا", "هذه"}
+    short = [t for t in toks if len(t) <= 2 and t not in ok_particles]
+    if short or re.search(r"(^|\s)ء(\s|$)", ar) or re.search(r"(^|\s)[إأا](\s|$)", ar):
+        return None, "unreliable"
+    if sum(1 for t in toks if len(t) >= 3) < max(1, len(toks) // 3):
+        return None, "unreliable"
     return ar, "transliterated"
 
 
@@ -212,10 +235,22 @@ def main():
     for b in books:
         if b["language"] != "ar":
             continue
-        if b.get("original_title"):
+        if b.get("original_title") and not REDO:
             continue  # already arabised; never overwrite the stored Latin original
-        orig_t, orig_d = b["title"], b.get("desc") or ""
+        if REDO and b.get("original_title"):
+            orig_t = b["original_title"]
+            orig_d = b.get("original_description") or ""
+            b["title"] = orig_t
+        else:
+            orig_t, orig_d = b["title"], b.get("desc") or ""
         new_t, how = title_ar(b)
+        if re.search(r"[êûığşçÊÛİĞŞÇ]", orig_t) and not re.search(r"[\u0600-\u06FF]", orig_t):
+            b["language"], b["language_label"] = "tr", "التركية"
+            b["original_title"] = orig_t
+            b["title"] = "%s — عنوانه الأصلي بالتركية العثمانية" % CAT_PHRASE.get(b["category"], "كتاب")
+            b["desc"] = "عنوان السجل مكتوب بالتركية العثمانية بحروف لاتينية، ونصّه داخل الملف لم يُعرّف بعد. النسخة رقمية ومحفوظة في أرشيف الإنترنت."
+            stats["reclassified"] += 1
+            continue
         if how == "not-romanised":
             t = orig_t.lower()
             if re.search(r"[äöüß]|\b(der|die|das|und|über|von|zur)\b", t):
@@ -227,7 +262,7 @@ def main():
             stats["reclassified"] += 1
             continue
         if new_t is None:
-            new_t = "%s — بدون بيانات عنوان واضحة" % CAT_PHRASE.get(b["category"], "كتاب عربي")
+            new_t = "%s — بلا بيانات عنوان في السجل" % CAT_PHRASE.get(b["category"], "كتاب عربي")
             stats["fallback"] += 1
         elif how == "known":
             stats.setdefault("known", 0)

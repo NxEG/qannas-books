@@ -11,10 +11,10 @@
  },
  {
   "date": "2026-12-17",
-  "total": 962,
-  "added": 1897,
+  "total": 1773,
+  "added": 378,
   "by_source": {
-   "archive": 799,
+   "archive": 1610,
    "arxiv": 39,
    "openstax": 124
   }

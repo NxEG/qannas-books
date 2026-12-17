@@ -77,7 +77,7 @@ def card(b):
 {img_tag(b)}
 <span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}</span></div></a>
 <div class="body"><a href="book/{b['slug']}.html"><h3>{esc(b['title'])}</h3></a>
-<div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>
+<div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span></div>
 <div class="actions"><a class="btn sm" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">تحميل {esc(b['format'])}</a>
 <a class="btn sm ghost" href="book/{b['slug']}.html">التفاصيل</a></div></div></article>'''
@@ -161,7 +161,7 @@ for b in books:
 </div></div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
 <h1>{esc(b['title'])}</h1>
-<div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>
+<div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta"><a class="btn" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">تحميل {esc(b['format'])} مباشرة</a>
 <a class="btn ghost" href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow">صفحة المصدر</a></div>
 <dl class="facts"><div><dt>المصدر</dt><dd>{esc(b['source_label'])}</dd></div><div><dt>التصنيف</dt><dd>{esc(b['cat_label'])}</dd></div>
@@ -170,6 +170,7 @@ for b in books:
 <div class="prose"><h2>عن الكتاب</h2><p>{esc(b['desc'] or 'لا يوجد وصف من المصدر. العنوان والبيانات مأخوذة من سجل المصدر الرسمي.')}</p>
 <h2>أساس الحقوق</h2><p>{esc(b['rights']['evidence'])}.</p>
 {'<p><a href="'+esc(b["rights"]["url"])+'" target="_blank" rel="noopener nofollow">نص الرخصة</a></p>' if b['rights'].get('url') else ''}
+{('<h2>بيانات المصدر الأصلية</h2><p class="orig" style="direction:ltr;text-align:left">'+esc(b.get('original_description') or '')+'</p>') if b.get('original_description') else ''}
 <div class="note">الملف مستضاف عند المصدر الأصلي ({esc(b['source_label'])}). الموقع لا يستضيف أو يعيد نشر أي ملف.</div>
 {f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in b["subjects"][:6])}</div>' if b.get('subjects') else ''}</div>
 </div></div>

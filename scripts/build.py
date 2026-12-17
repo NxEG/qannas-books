@@ -142,7 +142,7 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>كتب دراسية مفتوحة</h2><p>كتب جامعية مفتوحة برخص تسمح بالتحميل والمشاركة. لا نضمّن أي منهج رسمي حتى نتحقق من مصدر رسمي يسمح بالنشر.</p></div><a class="more" href="/?cat=textbooks">الكل</a></div>{rail(textbooks,"t")}</div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>أبحاث مختارة</h2><p>أوراق بوصول مفتوح، نسخة PDF مباشرة.</p></div><a class="more" href="/?cat=research">الكل</a></div>{rail(research,"r")}</div></section>
 {f'<section class="section"><div class="wrap"><div class="section-head"><div><h2>من الرف العربي</h2><p>نسخ عربية من مكتبات جامعية، معظمها ملكية عامة.</p></div><a class="more" href="/?lang=ar">الكل</a></div>{rail(ar,"a")}</div></section>' if ar else ''}
-''' + foot() + '<script src="/assets/app.js?v={ASSET_V}" defer></script></body></html>'
+''' + foot() + '<script src="/assets/app.js?v=' + ASSET_V + '" defer></script></body></html>'
 open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)

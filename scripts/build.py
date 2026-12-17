@@ -54,6 +54,7 @@ for b in books:
     seen.add(b["slug"])
 books.sort(key=lambda x: (-int(x.get("downloads") or 0), x["title"]))
 today = datetime.date.today().isoformat()
+ASSET_V = datetime.datetime.utcnow().strftime("%Y%m%d%H%M")
 n = len(books)
 langs = collections.Counter(b["language"] for b in books)
 cats = collections.Counter(b["category"] for b in books)
@@ -90,7 +91,7 @@ def head(title, desc, canonical, extra=""):
 <meta property="og:type" content="website"><meta name="theme-color" content="#f6f1e6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v={ASSET_V}"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem("qk-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>{extra}</head><body>'''
 
 NAV = '''<header class="topbar"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="#a97a2f" stroke-width="1.6"/><circle cx="24" cy="24" r="8" stroke="#a97a2f" stroke-width="1.2" opacity=".7"/><path d="M24 2v9M24 37v9M2 24h9M37 24h9" stroke="#a97a2f" stroke-width="1.6"/><path d="M18 20h12v11a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#7a2d2d"/><path d="M18 20h12" stroke="#7a2d2d" stroke-width="2"/></svg><span>قناص الكتب<small>KITAB SNIPER</small></span></a>
@@ -141,7 +142,7 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>كتب دراسية مفتوحة</h2><p>كتب جامعية مفتوحة برخص تسمح بالتحميل والمشاركة. لا نضمّن أي منهج رسمي حتى نتحقق من مصدر رسمي يسمح بالنشر.</p></div><a class="more" href="/?cat=textbooks">الكل</a></div>{rail(textbooks,"t")}</div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>أبحاث مختارة</h2><p>أوراق بوصول مفتوح، نسخة PDF مباشرة.</p></div><a class="more" href="/?cat=research">الكل</a></div>{rail(research,"r")}</div></section>
 {f'<section class="section"><div class="wrap"><div class="section-head"><div><h2>من الرف العربي</h2><p>نسخ عربية من مكتبات جامعية، معظمها ملكية عامة.</p></div><a class="more" href="/?lang=ar">الكل</a></div>{rail(ar,"a")}</div></section>' if ar else ''}
-''' + foot() + '<script src="/assets/app.js" defer></script></body></html>'
+''' + foot() + '<script src="/assets/app.js?v={ASSET_V}" defer></script></body></html>'
 open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)

@@ -18,6 +18,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Collect new items
+        env:
+          REFRESH: "1"
         run: python scripts/collect.py
       - name: Arabise Arabic-shelf titles and descriptions
         run: python scripts/arabize.py

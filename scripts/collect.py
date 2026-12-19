@@ -243,6 +243,13 @@ IA_QUERIES = [
      100, "downloads desc"),
     ('mediatype:texts AND collection:(cdl) AND language:(Latin) AND format:(Text PDF)',
      80, "downloads desc"),
+    # Fresh uploads (catch newly added public-domain scans)
+    ('mediatype:texts AND collection:(cdl) AND format:(Text PDF)', 250, "addeddate desc"),
+    ('mediatype:texts AND collection:(americana) AND format:(Text PDF)', 200, "addeddate desc"),
+    ('mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversityislamicstudies)',
+     200, "addeddate desc"),
+    ('mediatype:texts AND language:(Arabic) AND possible-copyright-status:(NOT_IN_COPYRIGHT)',
+     150, "addeddate desc"),
     # Subject-led pulls for breadth
     ('mediatype:texts AND collection:(cdl) AND subject:(mathematics OR physics OR astronomy) AND format:(Text PDF)',
      120, "downloads desc"),
@@ -417,7 +424,11 @@ DOCS = os.path.join(DATA, "ia_docs.json")
 
 
 def collect_archive(existing):
-    if os.path.exists(DOCS) and os.environ.get("REFRESH") != "1":
+    fresh = False
+    if os.path.exists(DOCS):
+        age_h = (time.time() - os.path.getmtime(DOCS)) / 3600.0
+        fresh = age_h < 12
+    if fresh and os.environ.get("REFRESH") != "1":
         try:
             data = load(DOCS, {})
             if len(data) > 500:

@@ -31,10 +31,10 @@
  },
  {
   "date": "2026-12-19",
-  "total": 2645,
-  "added": 0,
+  "total": 2656,
+  "added": 11,
   "by_source": {
-   "archive": 2482,
+   "archive": 2493,
    "arxiv": 39,
    "openstax": 124
   }

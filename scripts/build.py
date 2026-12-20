@@ -179,16 +179,24 @@ for b in books:
     open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(fix(page))
 
 # log + methodology + misc
-rows = "".join(f'<tr><td>{e["date"]}</td><td>{e.get("total",0)}</td><td>{e.get("added",0)}</td><td>{", ".join(f"{SRC.get(k,k)}: {v}" for k,v in (e.get("by_source") or {}).items())}</td></tr>' for e in reversed(log))
+rows = "".join(f'<tr><td>{e["date"]}</td><td>{e.get("total",0)}</td><td>{e.get("added",0)}</td><td>{e.get("added_arabic","—")} / {e.get("added_other","—")}</td><td>{", ".join(f"{SRC.get(k,k)}: {v}" for k,v in (e.get("by_source") or {}).items())}</td></tr>' for e in reversed(log))
 open(os.path.join(ROOT,"log.html"),"w",encoding="utf-8").write(head("سجل التحديثات — قناص الكتب","سجل يومي لعمليات الفحص والجمع: عدد العناصر وما أُضيف كل يوم.","https://nxeg.github.io/qannas-books/log.html")+NAV+f'''<div class="wrap section"><h1>سجل التحديثات</h1><p class="lead">كل تشغيل يومي يفحص المصادر، يضيف الجديد، ويعيد بناء الصفحة. الأرقام هنا من قاعدة البيانات نفسها.</p>
-<table class="table"><thead><tr><th>التاريخ</th><th>إجمالي العناصر</th><th>المضاف</th><th>التوزيع</th></tr></thead><tbody>{rows}</tbody></table></div>'''+foot()+'</body></html>')
+<table class="table"><thead><tr><th>التاريخ</th><th>إجمالي العناصر</th><th>المضاف</th><th>عربي / غير عربي</th><th>التوزيع</th></tr></thead><tbody>{rows}</tbody></table></div>'''+foot()+'</body></html>')
 
+try:
+    _bl = json.load(open(os.path.join(D, "blocked_sources.json"), encoding="utf-8"))
+except Exception:
+    _bl = []
+blocked = "".join("<li><b>%s</b> — %s <span class=\"orig\">(%s)</span></li>" % (esc(x["name"]), esc(x["why"]), esc(x["checked"])) for x in _bl)
 open(os.path.join(ROOT,"methodology.html"),"w",encoding="utf-8").write(head("المنهجية والحقوق — قناص الكتب","كيف نختار الكتب، وما هي المصادر المسموح بها، وكيف نتعامل مع حقوق النشر.","https://nxeg.github.io/qannas-books/methodology.html")+NAV+f'''<div class="wrap section prose"><h1>المنهجية والحقوق</h1>
 <p>الموقع فهرس، لا مكتبة. لا نستضيف أي ملف ولا نعيد نشره؛ كل رابط تحميل يفتح الملف من خادم المصدر الأصلي.</p>
 <h2>ما الذي نقبله</h2><p>ثلاثة أنواع فقط: (١) ملكية عامة موثقة — نسخ مؤسسية من مكتبات جامعية لطبعات صدرت قبل ١٩٢٩، أو عناصر يحمل سجل الأرشيف لها وسم NOT_IN_COPYRIGHT. (٢) رخصة مفتوحة تسمح بالتحميل والمشاركة مثل رخص مشاع إبداعي على كتب OpenStax. (٣) أبحاث بوصول مفتوح من arXiv حيث يحتفظ المؤلف بحق النشر المفتوح.</p>
 <h2>ما الذي نرفضه</h2><p>أي نسخة مقرصرة أو مرفوعة بغير حق لكتاب ما زال تحت حقوق النشر. عند الشك نستبعد العنصر، ونكتفي برابط المصدر الرسمي أو المكتبة التي تبيعه. لا نستخدم محركات تحميل غير قانونية ولا مواقع قرصنة.</p>
 <h2>كيف نجمع</h2><p>عبر واجهات API الرسمية لكل مصدر فقط (Archive.org Advanced Search وMetadata، OpenStax CMS API، arXiv API)، بوتيرة بطيئة ومعرّف واضح للبوت، احتراماً لشروط كل موقع وملف robots.txt. لا كشط لصفحات البحث.</p>
 <h2>الاختيار</h2><p>الترتيب يعتمد على إشارات موضوعية: عدد التحميلات الفعلي في المصدر، اكتمال البيانات (وصف، صفحات، مؤلف، تاريخ)، وتنوع التصنيفات واللغات. لا ننشر حكماً على جودة المحتوى لم نقرأه.</p>
+<h2>مصادر مقفولة</h2>
+<p>جُرّبت المصادر دي ولم تُستخدم، ومسجّلة هنا عشان ما تتكررش المحاولة من غير سبب جديد:</p>
+<ul>{blocked}</ul>
 <h2>تصحيح أو إزالة</h2><p>إن كان عنصر لا يجب أن يكون هنا، أبلغنا عبر صفحة المصدر أو افتح ملاحظة في مستودع الموقع وسيُزال في التحديث التالي.</p>
 <p class="note">آخر تحديث للفهرس: {last} · عدد العناصر: {n:,}.</p></div>'''+foot()+'</body></html>')
 

@@ -719,6 +719,8 @@ def main():
     # daily log
     log = load(UPDATES, [])
     entry = {"date": TODAY, "total": len(allrecs), "added": added,
+             "added_arabic": sum(1 for r in allrecs if r.get("language") == "ar" and r.get("added") == TODAY),
+             "added_other": sum(1 for r in allrecs if r.get("language") != "ar" and r.get("added") == TODAY),
              "by_source": {}}
     for r in allrecs:
         entry["by_source"][r["source"]] = entry["by_source"].get(r["source"], 0) + 1

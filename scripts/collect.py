@@ -218,7 +218,7 @@ IA_FIELDS = ["identifier", "title", "creator", "year", "date", "downloads",
 IA_QUERIES = [
     # Arabic heritage — institutional scans
     ('mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversityislamicstudies)',
-     400, "downloads desc"),
+     800, "downloads desc"),
     ('mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversity)',
      300, "downloads desc"),
     ('mediatype:texts AND language:(Arabic) AND collection:(toronto)',
@@ -327,6 +327,11 @@ def rights_for(meta, collections, year_ce):
     if "creativecommons.org/licenses" in lic:
         return {"key": "open_license", "label": RIGHTS_LABEL["open_license"],
                 "evidence": "رخصة مشاع إبداعي معلنة على السجل",
+                "url": m.get("licenseurl") or ""}
+    if ((colls & INSTITUTIONAL) and not year_ce
+            and any(k in " ".join(colls) for k in ("manuscript", "lithograph", "calligraphy", "codex"))):
+        return {"key": "public_domain", "label": RIGHTS_LABEL["public_domain"],
+                "evidence": "نسخة مؤسسية لمخطوط أو مطبوع حجري قديم بلا تاريخ نشر حديث",
                 "url": m.get("licenseurl") or ""}
     if (colls & INSTITUTIONAL) and year_ce and year_ce <= 1928:
         return {"key": "public_domain", "label": RIGHTS_LABEL["public_domain"],
@@ -635,7 +640,8 @@ def main():
     docs = collect_archive(by_id)
     # fetch metadata only for identifiers we do not have yet
     todo = [d for d in docs.values() if ("ia-" + d["identifier"]) not in by_id]
-    todo.sort(key=lambda d: -int(d.get("downloads") or 0))
+    todo.sort(key=lambda d: (0 if "arabic" in str(d.get("language", "")).lower() else 1,
+                             -int(d.get("downloads") or 0)))
     todo = todo[:1600]
     print("  metadata fetches:", len(todo))
 

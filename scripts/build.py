@@ -72,6 +72,15 @@ def img_tag(b, lazy=True):
 
 
 def card(b):
+    if b.get("no_detail"):
+        return f'''<article class="card"><a href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow"><div class="cover">
+<div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>{esc(b['title'][:62])}</b><span>PDF</span></div>
+{img_tag(b)}
+<span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}</span></div></a>
+<div class="body"><a href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow"><h3>{esc(b['title'])}</h3></a>
+<div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
+<div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span>{'<span>·</span><span class="undoc">بلا ترخيص موثّق</span>' if b.get('no_detail') else ''}</div>
+<div class="actions">{'<a class="btn sm" href="' + esc(b['source_url']) + '" target="_blank" rel="noopener nofollow">صفحة الكتاب</a>' if b.get('no_detail') else '<a class="btn sm" href="' + esc(b['file_url']) + '" target="_blank" rel="noopener nofollow">تحميل ' + esc(b['format']) + '</a><a class="btn sm ghost" href="book/' + b['slug'] + '.html">التفاصيل</a>'}</div></div></article>'''
     return f'''<article class="card"><a href="book/{b['slug']}.html"><div class="cover">
 <div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>{esc(b['title'][:62])}</b><span>PDF</span></div>
 {img_tag(b)}
@@ -103,7 +112,7 @@ def foot():
 <div><h4>قناص الكتب وال PDF</h4><p class="about">فهرس يومي للكتب والـPDF المتاحة قانونياً: ملكية عامة، مناهج مفتوحة، وأبحاث بوصول مفتوح. كل عنصر يحمل مصدره وأساس حقوقه ورابط تحميل مباشر.</p></div>
 <div><h4>المكتبة</h4><ul><li><a href="/#workspace">كل الكتب</a></li><li><a href="/?cat=textbooks">مناهج وكتب دراسية</a></li><li><a href="/?cat=research">أبحاث</a></li><li><a href="/?lang=ar">كتب عربية</a></li></ul></div>
 <div><h4>المصادر</h4><ul><li><a href="https://archive.org" rel="noopener">أرشيف الإنترنت</a></li><li><a href="https://openstax.org" rel="noopener">OpenStax</a></li><li><a href="https://arxiv.org" rel="noopener">arXiv</a></li></ul></div>
-<div><h4>عن الموقع</h4><ul><li><a href="/methodology.html">المنهجية والحقوق</a></li><li><a href="/log.html">سجل التحديثات</a></li><li><a href="/data/books.json">قاعدة البيانات (JSON)</a></li></ul></div>
+<div><h4>عن الموقع</h4><ul><li><a href="/methodology.html">المنهجية والحقوق</a></li><li><a href="/report.html">إبلاغ عن حقوق أو حذف رابط</a></li><li><a href="/log.html">سجل التحديثات</a></li><li><a href="/data/books.json">قاعدة البيانات (JSON)</a></li></ul></div>
 </div><div class="copy"><span>آخر تحديث: {last} · {n:,} عنصر · التحديث اليومي آلي</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
 
 chips = "".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{cats.get(k,0)}</b></button>' for k,v in CAT.items() if cats.get(k))
@@ -146,7 +155,7 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
-for b in books:
+for b in [x for x in books if not x.get("no_detail")]:
     rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]][:4]
     detail_img = ('<img referrerpolicy="no-referrer" src="' + esc(b["cover"]) + '" alt="' + esc(b["title"]) +
                   '" style="position:relative;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">') if b.get("cover") else ""
@@ -191,6 +200,10 @@ blocked = "".join("<li><b>%s</b> — %s <span class=\"orig\">(%s)</span></li>" %
 open(os.path.join(ROOT,"methodology.html"),"w",encoding="utf-8").write(head("المنهجية والحقوق — قناص الكتب","كيف نختار الكتب، وما هي المصادر المسموح بها، وكيف نتعامل مع حقوق النشر.","https://nxeg.github.io/qannas-books/methodology.html")+NAV+f'''<div class="wrap section prose"><h1>المنهجية والحقوق</h1>
 <p>الموقع فهرس، لا مكتبة. لا نستضيف أي ملف ولا نعيد نشره؛ كل رابط تحميل يفتح الملف من خادم المصدر الأصلي.</p>
 <h2>ما الذي نقبله</h2><p>ثلاثة أنواع فقط: (١) ملكية عامة موثقة — نسخ مؤسسية من مكتبات جامعية لطبعات صدرت قبل ١٩٢٩، أو عناصر يحمل سجل الأرشيف لها وسم NOT_IN_COPYRIGHT. (٢) رخصة مفتوحة تسمح بالتحميل والمشاركة مثل رخص مشاع إبداعي على كتب OpenStax. (٣) أبحاث بوصول مفتوح من arXiv حيث يحتفظ المؤلف بحق النشر المفتوح.</p>
+<h2>حالات الحقوق الثلاث</h2><p>كل عنصر في الفهرس بيحمل واحدة من ثلاث حالات، ومكتوبة صريحة في الكارت وصفحة الكتاب:</p>
+<ul><li><b>موثّق ملكية عامة</b>: فيه توثيق فعلي (وسم NOT_IN_COPYRIGHT من الأرشيف، أو رخصة ملكية عامة، أو نسخة مؤسسية لطبعة قبل ١٩٢٩).</li>
+<li><b>بلا ترخيص موثّق</b>: السجل نفسه لا يحمل أي توثيق للحقوق — لا تاريخ نشر ولا وسم ولا رخصة. بنعرضه كرابط لصفحة الكتاب عند المصدر الأصلي فقط، مش بنستضيف الملف ولا بنقدّم تحميل مباشر، وما بنقولش عليه ملكية عامة.</li>
+<li><b>غير معروف</b>: بيانات ناقصة بتمنع أي حكم.</li></ul>
 <h2>ما الذي نرفضه</h2><p>أي نسخة مقرصرة أو مرفوعة بغير حق لكتاب ما زال تحت حقوق النشر. عند الشك نستبعد العنصر، ونكتفي برابط المصدر الرسمي أو المكتبة التي تبيعه. لا نستخدم محركات تحميل غير قانونية ولا مواقع قرصنة.</p>
 <h2>كيف نجمع</h2><p>عبر واجهات API الرسمية لكل مصدر فقط (Archive.org Advanced Search وMetadata، OpenStax CMS API، arXiv API)، بوتيرة بطيئة ومعرّف واضح للبوت، احتراماً لشروط كل موقع وملف robots.txt. لا كشط لصفحات البحث.</p>
 <h2>الاختيار</h2><p>الترتيب يعتمد على إشارات موضوعية: عدد التحميلات الفعلي في المصدر، اكتمال البيانات (وصف، صفحات، مؤلف، تاريخ)، وتنوع التصنيفات واللغات. لا ننشر حكماً على جودة المحتوى لم نقرأه.</p>
@@ -200,9 +213,14 @@ open(os.path.join(ROOT,"methodology.html"),"w",encoding="utf-8").write(head("ا�
 <h2>تصحيح أو إزالة</h2><p>إن كان عنصر لا يجب أن يكون هنا، أبلغنا عبر صفحة المصدر أو افتح ملاحظة في مستودع الموقع وسيُزال في التحديث التالي.</p>
 <p class="note">آخر تحديث للفهرس: {last} · عدد العناصر: {n:,}.</p></div>'''+foot()+'</body></html>')
 
+open(os.path.join(ROOT,"report.html"),"w",encoding="utf-8").write(fix(head("إبلاغ عن حقوق أو حذف رابط — قناص الكتب","الموقع فهرس روابط لمصادر خارجية. أي اعتراض حقوقي على رابط بيتم حذفه فورًا.","https://nxeg.github.io/qannas-books/report.html")+NAV+'''<div class="wrap section prose"><h1>إبلاغ عن حقوق أو طلب حذف رابط</h1>
+<p>«قناص الكتب وال PDF» فهرس روابط، وليس مكتبة. لا نستضيف أي ملف ولا نرفع نسخًا ولا نقدّم مرايا تحميل؛ كل زر بيوجّه لصفحة العنصر عند مصدره الأصلي (أرشيف الإنترنت، OpenStax، arXiv).</p>
+<h2>لو عندك اعتراض حقوقي</h2><p>لو كتاب أو ملف بتعتبره تحت حقوقك وموجود في الفهرس، ابعتلنا رابط الصفحة عندنا أو معرّف العنصر على أرشيف الإنترنت، وهنشيل الرابط من الفهرس في التحديث التالي — من غير شروط ومن غير جدال.</p>
+<h2>وسيلة التواصل</h2><p>افتح Issue في مستودع الموقع: <a href="https://github.com/NxEG/qannas-books/issues" target="_blank" rel="noopener">github.com/NxEG/qannas-books/issues</a> واكتب في العنوان «حذف رابط». ولو مفيش حساب، اكتب الاعتراض على صفحة العنصر نفسها عند المصدر الأصلي، وأرشيف الإنترنت بيستجيب لطلبات إزالة الحقوق.</p>
+<h2>سياستنا</h2><p>العناصر المكتوب عليها «موثّق ملكية عامة» لها توثيق فعلي في السجل. والعناصر المكتوب عليها «بلا ترخيص موثّق» بتظهر كروابط لصفحة المصدر فقط، وما بنستضيفش ملفاتها ولا بنقدّم تحميل مباشر منها، وما بنقولش عليها ملكية عامة.</p></div>'''+foot()+'</body></html>'))
 open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8").write(fix(head("غير موجود — قناص الكتب","الصفحة غير موجودة.","https://nxeg.github.io/qannas-books/")+NAV+'<div class="wrap section"><h1>الصفحة غير موجودة</h1><p class="lead">الرابط قديم أو خاطئ. <a href="/">ارجع للمكتبة</a>.</p></div>'+foot()+'</body></html>'))
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
-urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
+urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books if not b.get("no_detail")]
 open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
 json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)

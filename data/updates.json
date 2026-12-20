@@ -41,10 +41,12 @@
  },
  {
   "date": "2026-12-20",
-  "total": 3578,
+  "total": 5060,
   "added": 0,
+  "added_arabic": 1488,
+  "added_other": 927,
   "by_source": {
-   "archive": 3415,
+   "archive": 4897,
    "arxiv": 39,
    "openstax": 124
   }

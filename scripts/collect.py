@@ -130,10 +130,18 @@ BLOCKED_COLLECTIONS = {
 }
 
 RIGHTS_LABEL = {
-    "public_domain": "ملكية عامة",
+    "public_domain": "موثّق ملكية عامة",
     "open_license": "رخصة مفتوحة",
     "open_access": "وصول مفتوح",
+    "undocumented": "بلا ترخيص موثّق",
+    "unknown": "غير معروف",
 }
+
+# Collections whose material has no rights documentation at all. Items from
+# these are admitted as links to the source record page only, marked
+# "undocumented" — never as public domain.
+UNDOCUMENTED_COLLECTIONS = ["islamic_studies", "aljam3alibrary"]
+MAX_UNDOCUMENTED = 3000
 
 
 def ce_year(value):
@@ -486,6 +494,60 @@ def collect_archive(existing):
 OS_CACHE = os.path.join(DATA, "os_cache.json")
 
 
+def collect_undocumented(existing):
+    """Admit undocumented Arabic collections as source-page links only."""
+    out = []
+    have = {b["id"] for b in existing}
+    for coll in UNDOCUMENTED_COLLECTIONS:
+        q = "mediatype:texts AND language:(Arabic) AND collection:(%s)" % coll
+        try:
+            docs = ia_search(q, 1200, "downloads desc")
+        except Exception as e:  # noqa: BLE001
+            print("  ! undocumented query failed:", coll, e, file=sys.stderr)
+            continue
+        for d in docs:
+            ident = d.get("identifier")
+            if not ident or ("ia-" + ident) in have:
+                continue
+            title = clean(d.get("title"), 200)
+            if not title or len(title) < 4 or re.fullmatch(r"[\d\s.\-_]+", title):
+                continue
+            if re.fullmatch(r"(book|pdf|doc|file|img|scan)[\d\s._-]*", title, re.I):
+                continue
+            year = ce_year(d.get("date") or d.get("year"))
+            subj = d.get("subject") or []
+            if isinstance(subj, str):
+                subj = re.split(r"[;,]", subj)
+            subj = [clean(x, 60) for x in subj if clean(x)][:5]
+            code, lbl = lang_of(d.get("language"))
+            if code != "ar":
+                code, lbl = "ar", "العربية"
+            rec = {
+                "id": "ia-" + ident, "source": "archive", "src_id": ident,
+                "title": title, "author": clean(d.get("creator"), 120),
+                "year": year, "language": code, "language_label": lbl,
+                "category": pick_category(subj, [coll], code, "archive"),
+                "subjects": subj, "pages": int(d.get("imagecount") or 0) or None,
+                "downloads": int(d.get("downloads") or 0),
+                "publisher": clean(d.get("publisher"), 120),
+                "cover": "https://archive.org/services/img/" + ident,
+                "file_url": "https://archive.org/details/" + ident,
+                "format": "صفحة",
+                "source_url": "https://archive.org/details/" + ident,
+                "source_label": "أرشيف الإنترنت",
+                "rights": {"key": "undocumented", "label": RIGHTS_LABEL["undocumented"],
+                           "evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+                           "url": ""},
+                "desc": "", "added": TODAY, "no_detail": True,
+            }
+            out.append(rec)
+            if len(out) >= MAX_UNDOCUMENTED:
+                break
+        time.sleep(0.5)
+    print("  undocumented admitted:", len(out))
+    return out
+
+
 def collect_openstax():
     cached = load(OS_CACHE, {})
     out = []
@@ -690,6 +752,14 @@ def main():
             old["checked"] = TODAY
 
     print("  rights gate rejected:", rejected, "of", len(results))
+    print("• undocumented Arabic collections")
+    undoc = 0
+    for rec in collect_undocumented(list(by_id.values())):
+        if rec["id"] not in by_id:
+            by_id[rec["id"]] = rec
+            undoc += 1
+    print("  undocumented added:", undoc)
+
     print("• openstax")
     for rec in collect_openstax():
         if rec["id"] not in by_id:

@@ -93,13 +93,20 @@
   }
 
   function card(b) {
-    return '<article class="card"><a href="book/' + b.slug + '.html" aria-label="' + esc(b.title) + '">' + cover(b) + "</a>" +
-      '<div class="body"><a href="book/' + b.slug + '.html"><h3>' + esc(b.title) + "</h3></a>" +
+    var url = b.no_detail ? b.source_url : "book/" + b.slug + ".html";
+    var ext = b.no_detail ? ' target="_blank" rel="noopener nofollow"' : "";
+    var actions = b.no_detail
+      ? '<a class="btn sm" href="' + esc(b.source_url) + '" target="_blank" rel="noopener nofollow">صفحة الكتاب</a>'
+      : '<a class="btn sm" href="' + esc(b.file_url) + '" target="_blank" rel="noopener nofollow">تحميل ' + esc(b.format) + "</a>" +
+        '<a class="btn sm ghost" href="book/' + b.slug + '.html">التفاصيل</a>';
+    return '<article class="card"><a href="' + esc(url) + '"' + ext + ' aria-label="' + esc(b.title) + '">' + cover(b) + "</a>" +
+      '<div class="body"><a href="' + esc(url) + '"' + ext + "><h3>" + esc(b.title) + "</h3></a>" +
       '<div class="auth">' + esc(b.author || "مؤلف غير محدد") + "</div>" +
+      (b.original_title ? '<div class="orig">' + esc(b.original_title) + "</div>" : "") +
       '<div class="meta"><span>' + (b.year ? b.year : "بلا تاريخ") + "</span><span>·</span><span>" + esc(b.cat_label) + "</span>" +
+      (b.no_detail ? '<span>·</span><span class="undoc">بلا ترخيص موثّق</span>' : "") +
       (b.downloads ? "<span>·</span><span><b>" + fmt(b.downloads) + "</b> تحميل</span>" : "") + "</div>" +
-      '<div class="actions"><a class="btn sm" href="' + esc(b.file_url) + '" target="_blank" rel="noopener nofollow">تحميل ' + esc(b.format) + "</a>" +
-      '<a class="btn sm ghost" href="book/' + b.slug + '.html">التفاصيل</a></div></div></article>';
+      '<div class="actions">' + actions + "</div></div></article>";
   }
 
   function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + " ألف" : String(n); }

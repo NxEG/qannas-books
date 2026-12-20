@@ -243,6 +243,7 @@ IA_QUERIES = [
      100, "downloads desc"),
     ('mediatype:texts AND collection:(cdl) AND language:(Latin) AND format:(Text PDF)',
      80, "downloads desc"),
+    # Fresh uploads across institutional collections (window filled at runtime)
     # Fresh uploads (catch newly added public-domain scans)
     ('mediatype:texts AND collection:(cdl) AND format:(Text PDF)', 250, "addeddate desc"),
     ('mediatype:texts AND collection:(americana) AND format:(Text PDF)', 200, "addeddate desc"),
@@ -423,6 +424,26 @@ def build_ia_record(doc, meta):
 DOCS = os.path.join(DATA, "ia_docs.json")
 
 
+FRESH_COLLECTIONS = [
+    ("library_of_congress", 400), ("getty", 350), ("wellcomelibrary", 350),
+    ("universallibrary", 350), ("cornell", 300), ("newyorkpubliclibrary", 300),
+    ("smithsonian", 250), ("emory", 200), ("gutenberg", 250),
+    ("americana", 300), ("cdl", 300), ("toronto", 250),
+    ("mcgilluniversityislamicstudies", 200), ("mcgilluniversity", 200),
+]
+
+
+def fresh_queries(days=60):
+    today = dt.date.today()
+    start = today - dt.timedelta(days=days)
+    out = []
+    for coll, rows in FRESH_COLLECTIONS:
+        q = ("mediatype:texts AND collection:(%s) AND format:(Text PDF) AND addeddate:[%s TO %s]"
+             % (coll, start.isoformat(), today.isoformat()))
+        out.append((q, rows, "addeddate desc"))
+    return out
+
+
 def collect_archive(existing):
     fresh = False
     if os.path.exists(DOCS):
@@ -437,7 +458,7 @@ def collect_archive(existing):
         except Exception:
             pass
     seen = {}
-    for q, rows, sort in IA_QUERIES:
+    for q, rows, sort in list(IA_QUERIES) + fresh_queries():
         try:
             docs = ia_search(q, rows, sort)
         except Exception as e:  # noqa: BLE001
@@ -615,7 +636,7 @@ def main():
     # fetch metadata only for identifiers we do not have yet
     todo = [d for d in docs.values() if ("ia-" + d["identifier"]) not in by_id]
     todo.sort(key=lambda d: -int(d.get("downloads") or 0))
-    todo = todo[:900]
+    todo = todo[:1600]
     print("  metadata fetches:", len(todo))
 
     def work(d):
@@ -641,6 +662,7 @@ def main():
     print("  metadata ok:", len(results))
 
     added = 0
+    rejected = 0
     for ident, meta in results:
         doc = docs.get(ident)
         if not doc:
@@ -652,6 +674,8 @@ def main():
         if rec and rec["id"] not in by_id:
             by_id[rec["id"]] = rec
             added += 1
+        elif not rec:
+            rejected += 1
         elif rec and rec["id"] in by_id:
             old = by_id[rec["id"]]
             for k in ("downloads", "pages", "cover", "file_url", "rights", "desc"):
@@ -659,6 +683,7 @@ def main():
                     old[k] = rec[k]
             old["checked"] = TODAY
 
+    print("  rights gate rejected:", rejected, "of", len(results))
     print("• openstax")
     for rec in collect_openstax():
         if rec["id"] not in by_id:

@@ -514,6 +514,8 @@ def collect_undocumented(existing):
                 continue
             if re.fullmatch(r"(book|pdf|doc|file|img|scan)[\d\s._-]*", title, re.I):
                 continue
+            if not re.search(r"[\u0600-\u06FF]", title):
+                continue  # file-slug titles are not usable as book titles
             year = ce_year(d.get("date") or d.get("year"))
             subj = d.get("subject") or []
             if isinstance(subj, str):

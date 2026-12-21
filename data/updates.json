@@ -53,12 +53,12 @@
  },
  {
   "date": "2026-12-21",
-  "total": 5065,
-  "added": 5,
+  "total": 3836,
+  "added": 1,
   "added_arabic": 0,
-  "added_other": 5,
+  "added_other": 6,
   "by_source": {
-   "archive": 4902,
+   "archive": 3673,
    "arxiv": 39,
    "openstax": 124
   }

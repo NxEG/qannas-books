@@ -244,6 +244,8 @@ def main():
         else:
             orig_t, orig_d = b["title"], b.get("desc") or ""
         new_t, how = title_ar(b)
+        if b.get("rights", {}).get("key") == "undocumented":
+            continue  # these come from Arabic collections; never re-language them
         if re.search(r"[êûığşçÊÛİĞŞÇ]", orig_t) and not re.search(r"[\u0600-\u06FF]", orig_t):
             b["language"], b["language_label"] = "tr", "التركية"
             b["original_title"] = orig_t

@@ -66,7 +66,11 @@ def stamp(ts):
     if not ts:
         return "لا يوجد بعد"
     dtv = datetime.datetime.strptime(ts.replace("Z", ""), "%Y-%m-%dT%H:%M:%S")
-    dtv = dtv + datetime.timedelta(hours=3)  # Africa/Cairo
+    try:
+        from zoneinfo import ZoneInfo
+        dtv = dtv.replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("Africa/Cairo"))
+    except Exception:
+        dtv = dtv + datetime.timedelta(hours=2)
     return "%d %s %02d:%02d" % (dtv.day, MONTHS_AR[dtv.month - 1], dtv.hour, dtv.minute)
 
 

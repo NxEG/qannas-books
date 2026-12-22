@@ -54,6 +54,24 @@ for b in books:
     seen.add(b["slug"])
 books.sort(key=lambda x: (-int(x.get("downloads") or 0), x["title"]))
 today = datetime.date.today().isoformat()
+try:
+    _runs = json.load(open(os.path.join(D, "run_log.json"), encoding="utf-8"))
+except Exception:
+    _runs = []
+MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+             "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def stamp(ts):
+    if not ts:
+        return "لا يوجد بعد"
+    dtv = datetime.datetime.strptime(ts.replace("Z", ""), "%Y-%m-%dT%H:%M:%S")
+    dtv = dtv + datetime.timedelta(hours=3)  # Africa/Cairo
+    return "%d %s %02d:%02d" % (dtv.day, MONTHS_AR[dtv.month - 1], dtv.hour, dtv.minute)
+
+
+last_auto = next((r["ts"] for r in reversed(_runs) if r.get("type") == "auto"), None)
+last_manual = next((r["ts"] for r in reversed(_runs) if r.get("type") == "manual"), None)
 ASSET_V = datetime.datetime.utcnow().strftime("%Y%m%d%H%M")
 n = len(books)
 langs = collections.Counter(b["language"] for b in books)
@@ -113,7 +131,7 @@ def foot():
 <div><h4>المكتبة</h4><ul><li><a href="/#workspace">كل الكتب</a></li><li><a href="/?cat=textbooks">مناهج وكتب دراسية</a></li><li><a href="/?cat=research">أبحاث</a></li><li><a href="/?lang=ar">كتب عربية</a></li></ul></div>
 <div><h4>المصادر</h4><ul><li><a href="https://archive.org" rel="noopener">أرشيف الإنترنت</a></li><li><a href="https://openstax.org" rel="noopener">OpenStax</a></li><li><a href="https://arxiv.org" rel="noopener">arXiv</a></li></ul></div>
 <div><h4>عن الموقع</h4><ul><li><a href="/methodology.html">المنهجية والحقوق</a></li><li><a href="/report.html">إبلاغ عن حقوق أو حذف رابط</a></li><li><a href="/log.html">سجل التحديثات</a></li><li><a href="/data/books.json">قاعدة البيانات (JSON)</a></li></ul></div>
-</div><div class="copy"><span>آخر تحديث: {last} · {n:,} عنصر · التحديث اليومي آلي</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
+</div><div class="copy"><span>آخر تحديث تلقائي: {stamp(last_auto)} · آخر تحديث يدوي: {stamp(last_manual)} · {n:,} عنصر</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
 
 chips = "".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{cats.get(k,0)}</b></button>' for k,v in CAT.items() if cats.get(k))
 top = books[:8]

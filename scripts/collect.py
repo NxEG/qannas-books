@@ -19,6 +19,7 @@ install step.
 """
 import concurrent.futures as cf
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -141,6 +142,9 @@ RIGHTS_LABEL = {
 # these are admitted as links to the source record page only, marked
 # "undocumented" — never as public domain.
 UNDOCUMENTED_COLLECTIONS = ["islamic_studies", "aljam3alibrary"]
+# aljam3alibrary: 13k items whose titles are file slugs — parked until a
+# title can be recovered from the path itself.
+SKIP_UNDOCUMENTED = {"aljam3alibrary"}
 MAX_UNDOCUMENTED = 3000
 
 
@@ -281,14 +285,39 @@ IA_QUERIES = [
 ]
 
 
-def ia_search(query, rows, sort):
-    params = [("q", query), ("rows", str(rows)), ("page", "1"),
+CURSOR = os.path.join(DATA, "ia_cursor.json")
+
+
+def load_cursor():
+    try:
+        d = json.load(open(CURSOR, encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_cursor(c):
+    try:
+        with open(CURSOR, "w", encoding="utf-8") as fh:
+            json.dump(c, fh, ensure_ascii=False, indent=1, sort_keys=True)
+    except Exception as e:  # noqa: BLE001
+        print("  ! cursor save failed:", e, file=sys.stderr)
+
+
+def ckey(query, sort):
+    return hashlib.md5((query + "|" + sort).encode("utf-8")).hexdigest()[:12]
+
+
+def ia_search(query, rows, sort, page=1):
+    """Return (docs, numFound) for one page of an advancedsearch query."""
+    params = [("q", query), ("rows", str(rows)), ("page", str(page)),
               ("output", "json"), ("sort[]", sort)]
     for f in IA_FIELDS:
         params.append(("fl[]", f))
     url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(params)
     doc = fetch_json(url)
-    return doc.get("response", {}).get("docs", [])
+    resp = doc.get("response", {}) or {}
+    return resp.get("docs", []) or [], int(resp.get("numFound") or 0)
 
 
 KEEP_META = ("title", "creator", "date", "year", "language", "subject",
@@ -446,6 +475,10 @@ FRESH_COLLECTIONS = [
 ]
 
 
+FRESH_ARABIC = ["mcgilluniversityislamicstudies", "mcgilluniversity", "toronto",
+                "islamic_studies", "americana", "library_of_congress"]
+
+
 def fresh_queries(days=60):
     today = dt.date.today()
     start = today - dt.timedelta(days=days)
@@ -454,6 +487,12 @@ def fresh_queries(days=60):
         q = ("mediatype:texts AND collection:(%s) AND format:(Text PDF) AND addeddate:[%s TO %s]"
              % (coll, start.isoformat(), today.isoformat()))
         out.append((q, rows, "addeddate desc"))
+    # Arabic uploads are not caught by the collection windows above (no language
+    # filter there), so Arabic needs its own rolling window.
+    for coll in FRESH_ARABIC:
+        q = ("mediatype:texts AND language:(Arabic) AND collection:(%s) AND addeddate:[%s TO %s]"
+             % (coll, start.isoformat(), today.isoformat()))
+        out.append((q, 200, "addeddate desc"))
     return out
 
 
@@ -471,12 +510,27 @@ def collect_archive(existing):
         except Exception:
             pass
     seen = {}
+    cur = load_cursor()
     for q, rows, sort in list(IA_QUERIES) + fresh_queries():
+        rotate = "language:(Arabic)" in q
+        k = ckey(q, sort) if rotate else None
+        page = int((cur.get(k) or {}).get("page") or 1) if k else 1
         try:
-            docs = ia_search(q, rows, sort)
+            docs, total = ia_search(q, rows, sort, page)
         except Exception as e:  # noqa: BLE001
             print("  ! search failed:", q[:60], e, file=sys.stderr)
             continue
+        if rotate and k:
+            pages = max(1, (total + rows - 1) // rows)
+            nxt = page + 1 if page < pages else 1
+            cur[k] = {"page": nxt, "total": total, "rows": rows, "sort": sort,
+                      "query": q[:160], "last_page": page, "last_docs": len(docs),
+                      "seen_at": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")}
+            save_cursor(cur)
+            print("  cursor %-24s page %d/%d -> next %d (%d docs, %d total)"
+                  % (q.split("collection:(")[-1].split(")")[0][:24], page, pages, nxt, len(docs), total))
+            if not docs:
+                print("    (empty page — logged, moving on)")
         for d in docs:
             ident = d.get("identifier")
             if ident and ident not in seen:
@@ -498,13 +552,27 @@ def collect_undocumented(existing):
     """Admit undocumented Arabic collections as source-page links only."""
     out = []
     have = {b["id"] for b in existing}
+    cur = load_cursor()
     for coll in UNDOCUMENTED_COLLECTIONS:
+        if coll in SKIP_UNDOCUMENTED:
+            print("  skipping %s (no readable titles in its metadata)" % coll)
+            continue
         q = "mediatype:texts AND language:(Arabic) AND collection:(%s)" % coll
+        k = ckey(q, "downloads desc")
+        page = int((cur.get(k) or {}).get("page") or 1)
         try:
-            docs = ia_search(q, 1200, "downloads desc")
+            docs, total = ia_search(q, 1200, "downloads desc", page)
         except Exception as e:  # noqa: BLE001
             print("  ! undocumented query failed:", coll, e, file=sys.stderr)
             continue
+        pages = max(1, (total + 1200 - 1) // 1200)
+        nxt = page + 1 if page < pages else 1
+        cur[k] = {"page": nxt, "total": total, "rows": 1200, "sort": "downloads desc",
+                  "query": q[:160], "last_page": page, "last_docs": len(docs),
+                  "seen_at": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")}
+        save_cursor(cur)
+        print("  undocumented %-20s page %d/%d -> next %d (%d docs, %d total)"
+              % (coll, page, pages, nxt, len(docs), total))
         for d in docs:
             ident = d.get("identifier")
             if not ident or ("ia-" + ident) in have:

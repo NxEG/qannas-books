@@ -324,7 +324,8 @@ def sentences(book, sig, seed):
     vetted = [h for h in (TOC_ALL.get(book["id"]) or []) if h][:3]
     if len(vetted) >= 3:
         bits.append("ومن أبوابه: %s." % "، ".join(vetted))
-    elif sig and sig.get("ok") and sig.get("topics"):
+    elif (sig and sig.get("ok") and sig.get("topics")
+          and not _ocr_bad(book["id"])):
         bits.append("ويكثر في نصّه ذكر %s." % "، ".join(sig["topics"][:4]))
     if pub:
         bits.append("الناشر كما في السجل: %s." % pub)
@@ -454,6 +455,23 @@ def sentences(book, sig, seed):
             sec["title_ar"] = tr
     sec["keywords"] = topics[:4]
     return sec
+
+
+def _load_ocr():
+    try:
+        return json.load(open(os.path.join(DATA, "ocr_quality.json"), encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+OCR_BAD = 0.30
+OCR = _load_ocr()
+
+
+def _ocr_bad(bid):
+    """True when this book's scan is too broken to quote words from."""
+    r = OCR.get(bid)
+    return r is not None and r >= OCR_BAD
 
 
 def _load_toc():

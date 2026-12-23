@@ -189,3 +189,54 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:38px 0 26px;back
 .scan-cover{margin:18px 0 6px;max-width:190px}
 .scan-cover .lbl{font-size:.72rem;opacity:.65;margin-bottom:6px}
 .scan-cover img{width:100%;border-radius:8px;border:1px solid var(--line)}
+
+/* ---------- typography pass: Arabic first, Latin second ---------- */
+:root{
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --radius:14px; --radius-s:10px;
+  --measure:70ch;
+}
+body{font-size:17.5px;line-height:1.95;text-rendering:optimizeLegibility}
+p,li,dd,dt{line-height:1.95}
+.prose p,.prose li{max-width:var(--measure)}
+.prose h2{font-size:1.42rem;margin:var(--s4) 0 var(--s2);line-height:1.4}
+.prose h3{font-size:1.12rem;margin:var(--s3) 0 var(--s1);line-height:1.5;color:var(--brass-2)}
+.detail h1{font-size:clamp(1.45rem,2.3vw,1.95rem);line-height:1.4;letter-spacing:0;margin:0 0 var(--s1)}
+.detail .byline{font-size:.98rem;margin-bottom:var(--s3)}
+/* Latin text never inherits Arabic metrics */
+[lang="en"],.latin,[dir="ltr"]{font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.7;letter-spacing:0}
+/* isolate Latin fragments and numbers inside Arabic sentences */
+.prose :is(b,i,span).lat,.lat{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.num,.date{unicode-bidi:isolate}
+/* detail layout: balanced two columns, no dead space */
+.detail{grid-template-columns:minmax(0,1fr) 320px;gap:var(--s4);padding:var(--s3) 0 var(--s4);align-items:start}
+.detail .coverbox{position:sticky;top:96px}
+.detail .cta{margin:var(--s3) 0 var(--s2)}
+/* facts: a clean grid, only the fields that exist */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:var(--s3) 0;padding:0}
+.facts div{background:transparent;padding:14px 16px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts dt{font-size:.72rem;letter-spacing:.5px;color:var(--muted);margin:0 0 4px}
+.facts dd{margin:0;font-weight:600;font-size:.95rem}
+/* bilingual block for English books */
+.orig-title{direction:ltr;text-align:left;font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.35;margin:0 0 6px}
+.ar-title{font-size:1.05rem;color:var(--muted);margin:0 0 var(--s2)}
+.orig-block{direction:ltr;text-align:left;background:var(--surface2);border:1px solid var(--line);
+  border-radius:var(--radius-s);padding:var(--s2) var(--s3);margin:var(--s3) 0}
+.orig-block h2{font-size:1rem;margin:0 0 var(--s1);direction:rtl;text-align:right}
+.orig-block p{direction:ltr;text-align:left;font-size:16px;line-height:1.7;max-width:74ch}
+/* contents list */
+.toc-list{margin:0;padding-inline-start:22px;columns:2;column-gap:var(--s4)}
+.toc-list li{margin:0 0 6px;break-inside:avoid;line-height:1.6}
+@media (max-width:640px){
+  body{font-size:16.5px;line-height:1.9}
+  .wrap{width:94vw}
+  .detail{grid-template-columns:1fr;gap:var(--s3)}
+  .detail .coverbox{position:static;max-width:220px;margin-inline:auto}
+  .toc-list{columns:1}
+  .facts{grid-template-columns:1fr 1fr}
+  table.table{display:block;overflow-x:auto}
+  .hero{padding:32px 0 20px}
+  .hero h1{font-size:1.9rem}
+}

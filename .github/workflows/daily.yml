@@ -29,6 +29,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         run: python scripts/describe.py --limit 600
+      - name: Extract each book's own table of contents
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python scripts/toc.py --limit 400
       - name: Write descriptions from those signals
         run: python scripts/write_descriptions.py --curated-only
       - name: Build page content from facts

@@ -1,30 +1,5 @@
 {
- "generated": "2026-12-23T19:10:30Z",
- "count": 3,
- "pairs": [
-  {
-   "a": "os-177",
-   "b": "os-178",
-   "score": 0.889,
-   "title_a": "Principles of Economics 2e",
-   "title_b": "Principles of Macroeconomics 2e",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "os-155",
-   "b": "os-177",
-   "score": 0.838,
-   "title_a": "Principles of Microeconomics 2e",
-   "title_b": "Principles of Economics 2e",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "os-155",
-   "b": "os-178",
-   "score": 0.838,
-   "title_a": "Principles of Microeconomics 2e",
-   "title_b": "Principles of Macroeconomics 2e",
-   "reason": "different records (titles differ)"
-  }
- ]
+ "generated": "2026-12-23T19:15:00Z",
+ "count": 0,
+ "pairs": []
 }

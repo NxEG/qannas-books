@@ -115,11 +115,26 @@ def check(items, threshold=THRESHOLD, label=""):
 
 
 def load_items():
+    """Compare the text the page actually shows, not raw source metadata.
+
+    Priority matches build order: a hand-written description wins, then the
+    generated page text in content.json, then the cached source description.
+    """
     books = json.load(open(BOOKS, encoding="utf-8"))
     descs = json.load(open(DESCS, encoding="utf-8")) if os.path.exists(DESCS) else {}
+    content = {}
+    cp = os.path.join(ROOT, "data", "content.json")
+    if os.path.exists(cp):
+        content = json.load(open(cp, encoding="utf-8"))
+    curated = {}
+    cpath = os.path.join(ROOT, "data", "curated_descriptions.json")
+    if os.path.exists(cpath):
+        curated = json.load(open(cpath, encoding="utf-8"))
     items = []
     for b in books:
-        text = (descs.get(b["id"]) or {}).get("text") or b.get("desc") or ""
+        sec = content.get(b["id"]) or {}
+        text = (curated.get(b["id"]) or sec.get("about")
+                or (descs.get(b["id"]) or {}).get("text") or b.get("desc") or "")
         items.append((b["id"], text + " " + (b.get("title") or "")))
     return items
 

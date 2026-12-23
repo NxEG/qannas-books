@@ -65,6 +65,124 @@ CENTURY = [(1800, "ما قبل القرن التاسع عشر"), (1900, "الق�
            (2100, "القرن الحادي والعشرين")]
 
 
+
+EN_AR = {
+ "a":"", "an":"", "the":"", "of":"", "modern physics":"الفيزياء الحديثة", "quantum":"الكم", "and":"و", "or":"أو", "in":"في", "on":"عن", "to":"إلى",
+ "for":"لـ", "with":"مع", "from":"من", "by":"بقلم", "at":"في", "as":"كـ", "its":"",
+ "history":"تاريخ", "historical":"تاريخي", "dictionary":"قاموس", "dictionaries":"قواميس",
+ "grammar":"نحو", "lexicon":"معجم", "vocabulary":"مفردات", "language":"لغة", "languages":"لغات",
+ "war":"حرب", "wars":"حروب", "peace":"سلام", "life":"حياة", "letters":"رسائل", "letter":"رسالة",
+ "poems":"قصائد", "poetry":"شعر", "poet":"شاعر", "novel":"رواية", "stories":"قصص", "story":"قصة",
+ "tales":"حكايات", "church":"كنيسة", "christian":"مسيحي", "religion":"دين", "religious":"ديني",
+ "islam":"الإسلام", "islamic":"إسلامي", "arabic":"عربي", "arab":"عربي", "egypt":"مصر",
+ "egyptian":"مصري", "syria":"سوريا", "india":"الهند", "africa":"أفريقيا", "europe":"أوروبا",
+ "england":"إنجلترا", "english":"إنجليزي", "french":"فرنسي", "german":"ألماني", "latin":"لاتيني",
+ "persian":"فارسي", "turkish":"تركي", "urdu":"أردي", "bengali":"بنغالي", "hindustani":"هندستاني",
+ "law":"قانون", "laws":"قوانين", "legal":"قانوني", "medicine":"طب", "medical":"طبي",
+ "science":"علم", "sciences":"علوم", "scientific":"علمي", "philosophy":"فلسفة", "philosophical":"فلسفي",
+ "travels":"رحلات", "travel":"رحلة", "voyage":"رحلة", "geography":"جغرافيا", "atlas":"أطلس",
+ "memoir":"مذكرات", "memoirs":"مذكرات", "biography":"سيرة", "biographical":"ترجموي",
+ "essays":"مقالات", "essay":"مقال", "lectures":"محاضرات", "lecture":"محاضرة",
+ "report":"تقرير", "reports":"تقارير", "annual":"سنوي", "yearbook":"حولية", "almanac":"تقويم",
+ "directory":"دليل", "guide":"دليل", "handbook":"كتيب", "manual":"دليل عملي",
+ "study":"دراسة", "studies":"دراسات", "research":"بحث", "notes":"ملاحظات", "note":"ملاحظة",
+ "introduction":"مقدمة", "sketch":"لمحة", "sketches":"لمحات", "account":"سرد", "view":"نظرة",
+ "ancient":"قديم", "modern":"حديث", "new":"جديد", "complete":"كامل", "collected":"مجموع",
+ "works":"أعمال", "selected":"مختارة", "miscellaneous":"منوعة", "miscellany":"منوعات",
+ "volume":"مجلد", "vol":"مجلد", "part":"جزء", "series":"سلسلة", "edition":"طبعة",
+ "first":"الأول", "second":"الثاني", "third":"الثالث", "fourth":"الرابع", "fifth":"الخامس",
+ "great":"الكبير", "little":"الصغير", "short":"قصير", "brief":"موجز", "general":"عام",
+ "principles":"مبادئ", "elements":"عناصر", "outlines":"خطوط", "rudiments":"أساسيات",
+ "questions":"مسائل", "answer":"جواب", "answers":"أجوبة", "key":"مفتاح", "text":"نص",
+ "book":"كتاب", "books":"كتب", "treatise":"رسالة", "commentary":"شرح", "translation":"ترجمة",
+ "translated":"مترجم", "selections":"مختارات", "anthology":"مختارات", "reader":"قارئ",
+ "school":"مدرسة", "schools":"مدارس", "children":"أطفال", "juvenile":"للناشئة",
+ "women":"نساء", "woman":"امرأة", "man":"رجل", "men":"رجال", "people":"شعوب", "nation":"أمة",
+ "king":"ملك", "kings":"ملوك", "queen":"ملكة", "emperor":"إمبراطور", "sultan":"سلطان",
+ "caliph":"خليفة", "prophet":"نبي", "saint":"ولي", "saints":"أولياء",
+ "city":"مدينة", "cities":"مدن", "country":"بلد", "countries":"بلدان", "island":"جزيرة",
+ "mountain":"جبل", "river":"نهر", "sea":"بحر", "desert":"صحراء", "map":"خريطة", "maps":"خرائط",
+ "year":"سنة", "years":"سنوات", "century":"قرن", "centuries":"قرون", "period":"فترة",
+ "history of":"تاريخ", "origin":"أصل", "origins":"أصول", "development":"تطور", "progress":"تقدم",
+ "state":"دولة", "empire":"إمبراطورية", "government":"حكومة", "politics":"سياسة", "political":"سياسي",
+ "economy":"اقتصاد", "trade":"تجارة", "commerce":"تجارة", "industry":"صناعة", "agriculture":"زراعة",
+ "education":"تعليم", "schoolbook":"كتاب مدرسي", "primer":"مبادئ", "reading":"قراءة",
+ "sermons":"خطب", "sermon":"خطبة", "prayer":"صلاة", "prayers":"صلوات", "hymns":"تراتيل",
+ "quran":"القرآن", "koran":"القرآن", "hadith":"حديث", "fiqh":"فقه", "sufi":"صوفي", "sufism":"تصوف",
+ "mysticism":"تصوف", "theology":"عقيدة", "ethics":"أخلاق", "logic":"منطق", "rhetoric":"بلاغة",
+ "mathematics":"رياضيات", "astronomy":"فلك", "physics":"فيزياء", "chemistry":"كيمياء",
+ "biology":"أحياء", "botany":"نبات", "zoology":"حيوان", "geology":"جيولوجيا", "anatomy":"تشريح",
+ "surgery":"جراحة", "diseases":"أمراض", "disease":"مرض", "health":"صحة", "hygiene":"صحة",
+ "catalogue":"فهرس", "catalog":"فهرس", "index":"كشاف", "bibliography":"ببليوغرافيا",
+ "encyclopedia":"موسوعة", "cyclopaedia":"موسوعة", "journal":"دورية", "magazine":"مجلة",
+ "review":"مراجعة", "proceedings":"وقائع", "transactions":"وقائع", "bulletin":"نشرة",
+ "society":"جمعية", "institute":"معهد", "museum":"متحف", "library":"مكتبة", "archive":"أرشيف",
+ "catalogue of":"فهرس", "list":"قائمة", "collection":"مجموعة", "miscellanea":"منوعات",
+ "arabian":"عربي", "nights":"ليال", "fables":"خرافات", "fairy":"خرافية",
+ "grammar of":"نحو", "elements of":"عناصر", "principles of":"مبادئ", "history":"تاريخ",
+}
+STOP = set("a an the of and or in on to for with from by at as its".split())
+
+
+def translate_title(title):
+    """A literal Arabic rendering of an English title, only when every content word is known."""
+    words = re.findall(r"[A-Za-z']+", title or "")
+    if not words:
+        return ""
+    out, unknown = [], 0
+    for w in words:
+        lw = w.lower()
+        if lw in STOP:
+            continue
+        ar = EN_AR.get(lw)
+        if ar is None:
+            unknown += 1
+            out.append(w)
+        elif ar:
+            out.append(ar)
+    if unknown:
+        return ""
+    ADJ = {"فلسفي","تاريخي","إسلامي","مصري","عربي","علمي","ديني","سياسي","قانوني","طبي",
+           "إنجليزي","هندستاني","فارسي","تركي","أردي","بنغالي","لاتيني","فرنسي","ألماني",
+           "قديم","حديث","جديد","عام","كامل","كبير","صغير","قصير","سنوي","مختارة","مترجم",
+           "مسيحي","صوفي","ديني","جغرافي","رياضي"}
+    if len(out) == 2 and out[0] in ADJ and out[1] not in ADJ:
+        out = [out[1], out[0] + "ة"]
+    phrase = " ".join(out).strip()
+    if not phrase or len(phrase.split()) > 6:
+        return ""
+    return ("ترجمة العنوان: " + phrase) if phrase else ""
+
+
+
+PHYS = {"mechanics":"الميكانيكا","sound":"الصوت","oscillations":"الاهتزازات","waves":"الأمواج",
+ "thermodynamics":"الديناميكا الحرارية","electricity":"الكهرباء","magnetism":"المغناطيسية",
+ "optics":"البصريات","quantum mechanics":"ميكانيكا الكم","relativity":"النسبية",
+ "modern physics":"الفيزياء الحديثة", "quantum":"الكم", "and":"و","electricity and magnetism":"الكهرباء والمغناطيسية"}
+
+def volume_line(rec):
+    """The record's own source text names what this volume covers; quote that, translated."""
+    d = rec.get("desc") or ""
+    t = rec.get("title") or ""
+    tv = re.search(r"Volume\s+(\d)", t)
+    if not tv:
+        return ""
+    vol = tv.group(1)
+    m = re.search(r"Volume\s+" + vol + r"\s+covers\s+([^.]{3,160})", d)
+    if not m:
+        return ""
+    topics = []
+    for part in re.split(r",\s*and\s+|,\s*|\s+and\s+", m.group(1)):
+        part = part.strip().strip(".")
+        if not part:
+            continue
+        ar = PHYS.get(part.lower())
+        topics.append(ar if ar else "")
+    topics = [x for x in topics if x]
+    if len(topics) < 2:
+        return ""
+    return "والمجلد %s من هذه السلسلة يغطي %s، بحسب وصف الناشر نفسه." % (vol, "، ".join(topics))
+
 def kind_of(title, subjects):
     blob = (title or "").lower()
     for pat, label in KIND_RULES:
@@ -276,7 +394,15 @@ def sentences(book, sig, seed):
                     "النسخة متاحة على %s بصيغة %s، والقراءة من صفحة المصدر مباشرة."
                     % (src, book.get("format") or "PDF")))
     sec["faq"] = faq[:4]
+    vl = volume_line(book)
+    if vl:
+        sec["about"] = (sec.get("about") or "").rstrip() + " " + vl
     sec["kind"] = kind
+    sec["is_latin"] = bool(re.match(r"^[A-Za-z]", t))
+    if sec["is_latin"]:
+        tr = translate_title(t)
+        if tr:
+            sec["title_ar"] = tr
     sec["keywords"] = topics[:4]
     return sec
 

@@ -3,6 +3,11 @@ import json, os, re, html, datetime, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
+TOC = {}
+try:
+    TOC = json.load(open(os.path.join(D, "toc.json"), encoding="utf-8"))
+except Exception:
+    TOC = {}
 CONTENT = {}
 try:
     CONTENT = json.load(open(os.path.join(D, "content.json"), encoding="utf-8"))
@@ -325,21 +330,27 @@ for b in books:
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div></div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
-<h1>{esc(_h1)}</h1>
+{('<h1 class="orig-title" lang="en" dir="ltr">'+esc(b["title"])+'</h1>' + (('<div class="ar-title">'+esc(_c.get("title_ar"))+'</div>') if _c.get("title_ar") else '<div class="ar-title">'+esc(_h1)+'</div>')) if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
-<dl class="facts"><div><dt>المصدر</dt><dd>{esc(b['source_label'])}</dd></div><div><dt>التصنيف</dt><dd>{esc(b['cat_label'])}</dd></div>
-<div><dt>اللغة</dt><dd>{esc(b['language_label'])}</dd></div><div><dt>الصفحات</dt><dd>{b['pages'] or '—'}</dd></div>
-<div><dt>التحميلات</dt><dd>{int(b['downloads'] or 0):,}</dd></div><div><dt>الصيغة</dt><dd>{esc(b['format'])}</dd></div></dl>
+<dl class="facts">{''.join(
+  '<div><dt>'+lbl+'</dt><dd>'+val+'</dd></div>' for lbl,val in [
+    ("المصدر", esc(b['source_label'])), ("التصنيف", esc(b['cat_label'])),
+    ("اللغة", esc(b['language_label'])),
+    ("الصفحات", str(b['pages']) if b.get('pages') else ""),
+    ("التحميلات", ("%s"%format(int(b['downloads'] or 0), ',')) if b.get('downloads') else ""),
+    ("الصيغة", esc(b['format']) if b.get('format') and b['format'] != 'صفحة' else ""),
+  ] if val)}</dl>
 {('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}
 <div class="prose"><h2>عن الكتاب</h2><p>{esc((_c.get('about') or b['desc'] or ''))}</p>
 {('<h2>محتوى الكتاب</h2><p>'+esc(_c['contents'])+'</p>') if _c.get('contents') else ''}
+{('<h2>فهرس الكتاب</h2><ol class="toc-list">'+''.join('<li>'+esc(h)+'</li>' for h in (TOC.get(b['id']) or [])[:40])+'</ol>') if len(TOC.get(b['id']) or []) >= 5 else ''}
 {('<h2>تاريخ الكتاب</h2><p>'+esc(_c['history'])+'</p>') if _c.get('history') else ''}
 {('<h2>لمن هذا الكتاب</h2><p>'+esc(_c['audience'])+'</p>') if _c.get('audience') else ''}
 {('<h2>قراءة وتحميل</h2><p>'+esc(_c['read'])+'</p>') if _c.get('read') else ''}
 <h2>أساس الحقوق</h2><p>{esc(b['rights']['evidence'])}.</p>
 {'<p><a href="'+esc(b["rights"]["url"])+'" target="_blank" rel="noopener nofollow">نص الرخصة</a></p>' if b['rights'].get('url') else ''}
-{('<h2>بيانات المصدر الأصلية</h2><p class="orig" style="direction:ltr;text-align:left">'+esc(b.get('original_description') or '')+'</p>') if b.get('original_description') else ''}
+{('<div class="orig-block"><h2>النص الأصلي</h2><p lang="en" dir="ltr">'+esc((b.get('desc') or b.get('original_description') or '')[:900])+'</p></div>') if _c.get('is_latin') and (b.get('desc') or b.get('original_description')) else ''}
 {('<h2>أسئلة شائعة</h2>'+''.join('<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>' for q,a in _c.get('faq') or [])) if _c.get('faq') else ''}
 <div class="note">الملف مستضاف عند المصدر الأصلي ({esc(b['source_label'])}). الموقع لا يستضيف أو يعيد نشر أي ملف.</div>
 {f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in b["subjects"][:6])}</div>' if b.get('subjects') else ''}</div>

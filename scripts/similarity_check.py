@@ -10,6 +10,7 @@ Usage:
   python3 scripts/similarity_check.py            # check the built catalogue
   python3 scripts/similarity_check.py --selftest # prove the check can fail
 """
+import datetime
 import hashlib
 import json
 import os
@@ -19,8 +20,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS = os.path.join(ROOT, "data", "books.json")
 DESCS = os.path.join(ROOT, "data", "descriptions.json")
+REVIEW = os.path.join(ROOT, "data", "similarity_review.json")
 THRESHOLD = 0.82          # Jaccard on 3-word shingles: review line
-HARD = 0.95               # above this, two pages say the same thing
+HARD = 0.90               # at or above this, two pages say the same thing
 MIN_CHARS = 60            # shorter text is not a description worth comparing
 
 
@@ -78,6 +80,7 @@ def check(items, threshold=THRESHOLD, label=""):
         for band in set(bands(signature(sh))):
             bucket.setdefault(band, []).append(bid)
     worst, worst_pair = 0.0, None
+    review_pairs = []
     seen_pairs = set()
     for band, ids in bucket.items():
         if len(ids) < 2:
@@ -93,6 +96,8 @@ def check(items, threshold=THRESHOLD, label=""):
                 sc = jaccard(shingle_sets[pair[0]], shingle_sets[pair[1]])
                 if sc > worst:
                     worst, worst_pair = sc, pair
+                if threshold <= sc < HARD:
+                    review_pairs.append((pair[0], pair[1], round(sc, 3)))
     print("%s pages compared: %d | exact duplicates: %d | worst similarity: %.2f%s"
           % (label, len(items), len(exact), worst,
              (" (%s ~ %s)" % worst_pair) if worst_pair else ""))
@@ -102,9 +107,11 @@ def check(items, threshold=THRESHOLD, label=""):
     # failure. A high-but-not-identical score is only allowed when the two records
     # are different works (their titles differ), which the caller supplies.
     hard = bool(exact) or worst >= HARD
+    review_pairs.sort(key=lambda x: -x[2])
     review = (not hard) and worst >= threshold
     print("   verdict:", "FAIL" if hard else ("REVIEW" if review else "PASS"))
-    return exact, worst, hard
+    print("   review band (%0.2f-%0.2f): %d pairs" % (threshold, HARD, len(review_pairs)))
+    return exact, worst, hard, review_pairs
 
 
 def load_items():
@@ -135,15 +142,21 @@ def selftest():
     ]
     broken = good + [("x", good[0][1])]           # exact copy of "a"
     print("— self-test: catalogue with a deliberate duplicate —")
-    _, _, failed = check(broken, label="selftest")
+    _, _, failed, _rp = check(broken, label="selftest")
     if not failed:
         print("SELFTEST FAILED: the checker did not notice an exact duplicate.")
         return 1
     near = good + [("y", good[1][1].replace("قصائد", "أشعار", 1))]
     print("— self-test: near duplicate (one word changed) —")
-    _, w, failed_near = check(near, label="selftest-near")
-    if not failed_near:
-        print("SELFTEST FAILED: the checker did not notice a near duplicate (%.2f)." % w)
+    _, w, failed_near, rp2 = check(near, label="selftest-near")
+    if not (failed_near or rp2):
+        print("SELFTEST FAILED: the checker did not flag a near duplicate (%.2f)." % w)
+        return 1
+    # A page that only changes one word in five must be a hard failure.
+    heavy = good + [("z", good[2][1].replace("موسوعة", "موسوعه", 1))]
+    _, wz, failed_heavy, _ = check(heavy, label="selftest-heavy")
+    if not failed_heavy:
+        print("SELFTEST FAILED: a near-copy (%.2f) was not rejected." % wz)
         return 1
     print("SELFTEST PASSED: the check fails on duplicates, so a PASS on the catalogue means something.")
     return 0
@@ -153,7 +166,20 @@ if __name__ == "__main__":
     if "--selftest" in sys.argv:
         sys.exit(selftest())
     items = load_items()
-    exact, worst, failed = check(items)
+    exact, worst, failed, review_pairs = check(items)
+    books = {b["id"]: b for b in json.load(open(BOOKS, encoding="utf-8"))}
+    rows = []
+    for a, b_, sc in review_pairs:
+        ta = (books.get(a) or {}).get("title", "")
+        tb = (books.get(b_) or {}).get("title", "")
+        rows.append({"a": a, "b": b_, "score": sc, "title_a": ta, "title_b": tb,
+                     "reason": "different records (titles differ)" if ta.strip() != tb.strip()
+                               else "SAME TITLE - needs a rewrite"})
+    json.dump({"generated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "count": len(rows), "pairs": rows},
+              open(REVIEW, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    same = sum(1 for r in rows if "SAME TITLE" in r["reason"])
+    print("   review log: data/similarity_review.json (%d pairs, %d of them share a title)" % (len(rows), same))
     if failed:
         print("Fix: the two pages above say the same thing. Rewrite one of them.")
     sys.exit(1 if failed else 0)

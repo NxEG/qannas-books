@@ -348,7 +348,21 @@ open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
 for b in books:
     rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]
-           and not x.get("off_front")][:4]
+           and not x.get("off_front")][:8]
+    same_author = []
+    _au = (b.get("author") or "").strip()
+    if len(_au) >= 4 and _au not in ("غير محدد", "مؤلف غير محدد"):
+        same_author = [x for x in books if x["id"] != b["id"] and not x.get("off_front")
+                       and (x.get("author") or "").strip() == _au][:6]
+    same_era = []
+    try:
+        _y = int(b.get("year") or 0)
+    except Exception:
+        _y = 0
+    if _y:
+        same_era = [x for x in books if x["id"] != b["id"] and not x.get("off_front")
+                    and x.get("year") and abs(int(x["year"]) - _y) <= 10
+                    and x["category"] == b["category"]][:6]
     detail_img = ('<img referrerpolicy="no-referrer" src="' + esc(b["cover"]) + '" alt="' + esc(b["title"]) +
                   '" style="position:relative;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">') if b.get("cover") else ""
     _c = CONTENT.get(b["id"]) or {}
@@ -376,6 +390,9 @@ for b in books:
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(
   '<div><dt>'+lbl+'</dt><dd>'+val+'</dd></div>' for lbl,val in [
+    ("المؤلف", esc(b['author']) if b.get('author') else ""),
+    ("السنة", str(b['year']) if b.get('year') else ""),
+    ("الناشر", esc((b.get('publisher') or '')[:60])),
     ("المصدر", esc(b['source_label'])), ("التصنيف", esc(b['cat_label'])),
     ("اللغة", esc(b['language_label'])),
     ("الصفحات", str(b['pages']) if b.get('pages') else ""),
@@ -396,7 +413,9 @@ for b in books:
 <div class="note">الملف مستضاف عند المصدر الأصلي ({esc(b['source_label'])}). الموقع لا يستضيف أو يعيد نشر أي ملف.</div>
 {f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in b["subjects"][:6])}</div>' if b.get('subjects') else ''}</div>
 </div></div>
-{f'<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2></div></div><div class="grid">{"".join(card(x) for x in rel)}</div></div>' if rel else ''}
+{f'<div class="section"><div class="section-head"><div><h2>كتب أخرى لنفس المؤلف</h2><p>من نفس الفهرس، للمؤلف نفسه.</p></div></div><div class="grid">{"".join(card(x) for x in same_author)}</div></div>' if same_author else ''}
+{f'<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2><p>من التصنيف نفسه.</p></div></div><div class="grid">{"".join(card(x) for x in rel)}</div></div>' if rel else ''}
+{f'<div class="section"><div class="section-head"><div><h2>كتب من نفس الحقبة</h2><p>صدرت في غضون عشر سنوات من هذا الكتاب.</p></div></div><div class="grid">{"".join(card(x) for x in same_era)}</div></div>' if same_era else ''}
 </div>''' + foot() + '</body></html>'
     open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(fix(page))
 

@@ -209,7 +209,7 @@ p,li,dd,dt{line-height:1.95}
 .prose :is(b,i,span).lat,.lat{unicode-bidi:isolate;direction:ltr;display:inline-block}
 .num,.date{unicode-bidi:isolate}
 /* detail layout: balanced two columns, no dead space */
-.detail{grid-template-columns:minmax(0,1fr) 320px;gap:var(--s4);padding:var(--s3) 0 var(--s4);align-items:start}
+.detail{grid-template-columns:320px minmax(0,1fr);gap:var(--s4);padding:var(--s3) 0 var(--s4);align-items:start}
 .detail .coverbox{position:sticky;top:96px}
 .detail .cta{margin:var(--s3) 0 var(--s2)}
 /* facts: a clean grid, only the fields that exist */

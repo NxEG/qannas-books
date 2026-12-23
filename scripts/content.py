@@ -322,10 +322,19 @@ def sentences(book, sig, seed):
     if sig and sig.get("ok") and (sig.get("headings") or sig.get("topics")):
         parts = []
         if sig.get("headings"):
-            parts.append("يظهر في نصّ الكتاب %d عنوانًا داخليًا، منها %s."
-                         % (len(sig["headings"]), "، ".join(sig["headings"][:4])))
-        if sig.get("topics"):
-            parts.append("ومن أكثر ما يتكرر في مادته: %s." % "، ".join(sig["topics"][:5]))
+            hs = []
+            for h in sig["headings"]:
+                h = re.sub(r"\s*[0-9]+\s*$", "", h).strip(" .،-")
+                if not h or re.search(r"[A-Za-z]{2,}", h) or len(h) < 3:
+                    continue
+                hs.append(h)
+            if hs:
+                parts.append("يظهر في نصّ الكتاب %d عنوانًا داخليًا، منها %s."
+                             % (len(hs), "، ".join(hs[:4])))
+        tw = [t for t in (sig.get("topics") or [])
+              if not re.match(r"^و[\u0600-\u06FF]{2,4}$", t)]
+        if tw:
+            parts.append("ومن أكثر ما يتكرر في مادته: %s." % "، ".join(tw[:5]))
         sec["contents"] = " ".join(parts)
     elif topics:
         sec["contents"] = ("مادة الكتاب تدور — بحسب موضوعاته في سجل المصدر — حول %s%s."

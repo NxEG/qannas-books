@@ -914,6 +914,47 @@ def collect_loc(existing):
     return out
 
 
+def title_key(s):
+    """Arabic-safe normaliser for duplicate detection (norm_key strips Arabic)."""
+    s = (s or "").lower()
+    s = re.sub(r"[\u064B-\u0652\u0640\u0670]", "", s)      # diacritics, tatweel
+    s = re.sub(r"[\u0623\u0625\u0622\u0671]", "\u0627", s)  # alef forms
+    s = s.replace("\u0649", "\u064A").replace("\u0629", "\u0647")  # alef maqsura, ta marbuta
+    s = re.sub(r"[^\w\u0600-\u06FF]+", "", s)
+    return s
+
+
+def dedupe(records):
+    """Collapse one book that arrived from two collections.
+
+    Keeps the better copy: documented rights first, then the one with a cover,
+    then the more downloaded. Distinct volumes differ by title, author or year,
+    and those stay separate.
+    """
+    rank = {"public_domain": 0, "open_license": 1, "open_access": 2, "undocumented": 3}
+    def score(r):
+        return (rank.get(r["rights"]["key"], 9), 0 if r.get("cover") else 1,
+                -int(r.get("downloads") or 0))
+    best, order, merged = {}, [], 0
+    for r in records:
+        k = (title_key(r.get("title")), title_key(r.get("author")),
+             str(r.get("year") or ""))
+        if not k[0] or len(k[0]) < 4:
+            order.append(("solo", id(r)))
+            best[order[-1]] = r
+            continue
+        if k not in best:
+            best[k] = r
+            order.append(k)
+        else:
+            merged += 1
+            if score(r) < score(best[k]):
+                best[k] = r
+    out = [best[k] for k in order]
+    print("  duplicates merged:", merged, "| records:", len(records), "->", len(out))
+    return out
+
+
 # ---------------------------------------------------------------- merge
 
 
@@ -1030,6 +1071,7 @@ def main():
     allrecs = list(by_id.values())
     # drop records whose rights check is missing (defensive)
     allrecs = [r for r in allrecs if r.get("rights") and r.get("file_url")]
+    allrecs = dedupe(allrecs)
     quotas = {"heritage": 300, "literature": 90, "history": 70, "religion": 110,
               "philosophy": 50, "science": 70, "language": 45, "children": 45,
               "reference": 40, "textbooks": 140, "research": 60, "forms": 30}

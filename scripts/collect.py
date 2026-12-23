@@ -141,7 +141,7 @@ RIGHTS_LABEL = {
 # Collections whose material has no rights documentation at all. Items from
 # these are admitted as links to the source record page only, marked
 # "undocumented" — never as public domain.
-UNDOCUMENTED_COLLECTIONS = ["islamic_studies", "aljam3alibrary"]
+UNDOCUMENTED_COLLECTIONS = ["booksbylanguage_arabic", "islamic_studies", "aljam3alibrary"]
 # aljam3alibrary: 13k items whose titles are file slugs — parked until a
 # title can be recovered from the path itself.
 SKIP_UNDOCUMENTED = {"aljam3alibrary"}

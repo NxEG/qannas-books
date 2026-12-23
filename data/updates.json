@@ -74,5 +74,17 @@
    "arxiv": 39,
    "openstax": 124
   }
+ },
+ {
+  "date": "2026-12-23",
+  "total": 4819,
+  "added": 97,
+  "added_arabic": 493,
+  "added_other": 84,
+  "by_source": {
+   "archive": 4656,
+   "arxiv": 39,
+   "openstax": 124
+  }
  }
 ]

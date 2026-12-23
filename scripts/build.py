@@ -98,7 +98,7 @@ def card(b):
         return f'''<article class="card"><a href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow"><div class="cover">
 <div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>{esc(b['title'][:62])}</b><span>PDF</span></div>
 {img_tag(b)}
-<span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}</span></div></a>
+<span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}{(' · متعدد اللغات' if b.get('multi_language') else '')}</span></div></a>
 <div class="body"><a href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow"><h3>{esc(b['title'])}</h3></a>
 <div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span>{'<span>·</span><span class="undoc">بلا ترخيص موثّق</span>' if b.get('no_detail') else ''}</div>
@@ -106,7 +106,7 @@ def card(b):
     return f'''<article class="card"><a href="book/{b['slug']}.html"><div class="cover">
 <div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>{esc(b['title'][:62])}</b><span>PDF</span></div>
 {img_tag(b)}
-<span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}</span></div></a>
+<span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}{(' · متعدد اللغات' if b.get('multi_language') else '')}</span></div></a>
 <div class="body"><a href="book/{b['slug']}.html"><h3>{esc(b['title'])}</h3></a>
 <div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span></div>

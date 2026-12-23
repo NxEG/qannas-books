@@ -754,6 +754,26 @@ PD_RE = re.compile(r"(are|is)\s+in\s+the\s+public\s+domain|public\s+domain\s+mar
 NOT_PD_RE = re.compile(r"fair\s+use|rights\s+assessment\s+is\s+your\s+responsibility", re.I)
 
 
+LOC_LANG = {"ara": "ar", "arabic": "ar", "per": "fa", "fas": "fa", "persian": "fa",
+            "urd": "ur", "urdu": "ur", "ota": "tr", "tur": "tr", "turkish": "tr",
+            "eng": "en", "english": "en", "fre": "fr", "fra": "fr", "ger": "de",
+            "deu": "de", "lat": "la", "heb": "he", "syr": "syr", "cop": "cop"}
+LANG_LABEL_AR = {"ar": "العربية", "fa": "الفارسية", "ur": "الأردية", "tr": "التركية",
+                 "en": "الإنجليزية", "fr": "الفرنسية", "de": "الألمانية",
+                 "la": "اللاتينية", "he": "العبرية", "syr": "السريانية", "cop": "القبطية"}
+
+
+def loc_lang(langs):
+    """Language comes from the source's own field, never from the title's shape."""
+    codes = [LOC_LANG.get(str(l).strip().lower()) for l in (langs or [])]
+    codes = [c for c in codes if c]
+    if not codes:
+        return None
+    # The item's language is the one the source lists first; extra languages are
+    # kept in source_language and shown, but they do not turn a Persian book Arabic.
+    return codes[0]
+
+
 def loc_id(res):
     raw = str(res.get("id") or res.get("url") or "")
     return raw.rstrip("/").rsplit("/", 1)[-1]
@@ -791,7 +811,8 @@ def loc_record(res, rights_text):
     langs = item.get("language") or res.get("language") or []
     if isinstance(langs, str):
         langs = [langs]
-    if not any(str(l).lower() in ("ara", "arabic") for l in langs):
+    code = loc_lang(langs)
+    if not code:
         return None
     title = clean(res.get("title"), 200)
     if not title:
@@ -811,7 +832,8 @@ def loc_record(res, rights_text):
         "title": title,
         "author": clean(", ".join(str(c) for c in contrib[:3]), 140),
         "year": ce_year(res.get("date") or item.get("date")),
-        "language": "ar", "language_label": "العربية",
+        "language": code, "language_label": LANG_LABEL_AR.get(code, code),
+        "source_language": ", ".join(str(l) for l in langs),
         "category": pick_category(subj, ["library of congress"], "ar", "loc"),
         "subjects": subj,
         "pages": None,

@@ -256,6 +256,10 @@ def main():
             stats["reclassified"] += 1
             continue
         if how == "not-romanised":
+            if b.get("source") == "loc":
+                # The source's own language field is authoritative; never infer
+                # a language from the shape of a romanised title.
+                continue
             t = orig_t.lower()
             if re.search(r"[äöüß]|\b(der|die|das|und|über|von|zur)\b", t):
                 b["language"], b["language_label"] = "de", "الألمانية"

@@ -283,7 +283,6 @@ for b in books:
 <div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/?cat={b['category']}">{esc(b['cat_label'])}</a> / {esc(b['title'][:60])}</nav>
 <div class="detail"><div class="coverbox"><div class="cover">
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-{detail_img}
 </div></div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
 <h1>{esc(b['title'])}</h1>
@@ -292,6 +291,7 @@ for b in books:
 <dl class="facts"><div><dt>المصدر</dt><dd>{esc(b['source_label'])}</dd></div><div><dt>التصنيف</dt><dd>{esc(b['cat_label'])}</dd></div>
 <div><dt>اللغة</dt><dd>{esc(b['language_label'])}</dd></div><div><dt>الصفحات</dt><dd>{b['pages'] or '—'}</dd></div>
 <div><dt>التحميلات</dt><dd>{int(b['downloads'] or 0):,}</dd></div><div><dt>الصيغة</dt><dd>{esc(b['format'])}</dd></div></dl>
+{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}
 <div class="prose"><h2>عن الكتاب</h2><p>{esc(b['desc'] or 'لا يوجد وصف من المصدر. العنوان والبيانات مأخوذة من سجل المصدر الرسمي.')}</p>
 <h2>أساس الحقوق</h2><p>{esc(b['rights']['evidence'])}.</p>
 {'<p><a href="'+esc(b["rights"]["url"])+'" target="_blank" rel="noopener nofollow">نص الرخصة</a></p>' if b['rights'].get('url') else ''}

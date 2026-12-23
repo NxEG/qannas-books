@@ -330,7 +330,7 @@ for b in books:
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div></div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
-{('<h1 class="orig-title" lang="en" dir="ltr">'+esc(b["title"])+'</h1>' + (('<div class="ar-title">'+esc(_c.get("title_ar"))+'</div>') if _c.get("title_ar") else '<div class="ar-title">'+esc(_h1)+'</div>')) if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
+{('<h1 class="orig-title" lang="en" dir="ltr">'+esc(b["title"])+'</h1>' + (('<div class="ar-title">'+esc(_c.get("title_ar"))+'</div>') if _c.get("title_ar") else '')) if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(

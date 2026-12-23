@@ -261,7 +261,20 @@ def sentences(book, sig, seed):
     sec = {}
 
     # ---- عن الكتاب -------------------------------------------------------
+    # A Latin record is named by its Arabic title when we have a real translation;
+    # otherwise the source title stays as it is (never a made-up Arabic line).
     ttl = "«%s»" % t
+    if re.match(r"^[A-Za-z]", t):
+        import title_ar as _ta
+        _cur = {}
+        try:
+            _cur = json.load(open(os.path.join(os.path.dirname(os.path.dirname(
+                os.path.abspath(__file__))), "data", "title_ar.json"), encoding="utf-8"))
+        except Exception:
+            _cur = {}
+        _ar = _cur.get(book.get("id")) or _ta.best(t)
+        if _ar:
+            ttl = "«%s»" % _ar
     subj_phrase = (" في %s" % "، ".join(topics[:3])) if topics else ""
     kind_phrase = (" — %s" % kind) if kind else ""
     when = year_phrase(year) if year else ""

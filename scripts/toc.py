@@ -3,12 +3,23 @@
 """Pull a book's table of contents out of its own scanned text.
 
 Only real heading lines are kept — «الباب», «الفصل», «المبحث», «المقدمة»,
-«الخاتمة», «تمهيد», a numbered line, or a short standalone line. Page numbers,
-running heads and OCR noise are dropped. A book whose text does not yield at
-least five clean headings gets no contents section at all.
+«الخاتمة», a numbered contents line, or a short standalone line. Three things
+have to hold before an entry is kept:
+
+  * a numbered line must belong to a run of lines whose page numbers climb —
+    that is what a contents page looks like; body text with stray numbers does
+    not climb and is thrown out;
+  * the entry's own words must be words the rest of the library uses, so scan
+    rubble («المقدمة مَعالِم السلَة التبويّة») never reaches a page;
+  * near-twins of an entry already kept are dropped, so the same heading in
+    three OCR spellings appears once.
+
+The book's own brokenness is stored in data/ocr_quality.json, which decides
+whether a page may quote its text at all.
 """
 import argparse
 import concurrent.futures as cf
+import difflib
 import json
 import os
 import re
@@ -20,12 +31,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 BOOKS = os.path.join(DATA, "books.json")
 OUT = os.path.join(DATA, "toc.json")
+QUALITY = os.path.join(DATA, "ocr_quality.json")
 UA = "QannasBooksBot/1.0 (+https://nxeg.github.io/qannas-books/; catalogue maintenance)"
 AR = re.compile(r"[\u0600-\u06FF]")
 HEAD_START = re.compile(
     r"^\s*(?:الباب|باب|الفصل|فصل|المبحث|مبحث|المطلب|مطلب|القسم|قسم|الفن|فن|"
     r"المقدمة|مقدمة|الخاتمة|خاتمة|تمهيد|التمهيد|المدخل|مدخل|الجزء|كتاب)\b")
-NUMBERED = re.compile(r"^\s*(?:[\(\[]?[\u0660-\u0669\d]{1,3}[\)\].\-–]?\s+)?(\S.*)$")
+AR2EN = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ocr_quality  # noqa: E402
 
 
 def fetch(url, limit, timeout=40):
@@ -35,11 +50,14 @@ def fetch(url, limit, timeout=40):
 
 
 def text_file(src_id):
-    meta = json.loads(fetch("https://archive.org/metadata/" + urllib.parse.quote(src_id, safe=""), 400000))
-    for f in meta.get("files", []):
-        if f.get("name", "").endswith("_djvu.txt"):
-            return f["name"]
-    return None
+    """The item's plain-text file name.
+
+    Read as text rather than parsed: an item's metadata can run past a megabyte,
+    and a truncated JSON document is not worth crashing a whole book over.
+    """
+    raw = fetch("https://archive.org/metadata/" + urllib.parse.quote(src_id, safe=""), 4000000)
+    m = re.search(r'"name"\s*:\s*"([^"]*_djvu\.txt)"', raw)
+    return m.group(1) if m else None
 
 
 def clean(line):
@@ -50,6 +68,17 @@ def clean(line):
         s = s.strip(" .·•-–—|_:،")
         s = re.sub(r"[\u0660-\u0669\u06F0-\u06F9\d]{1,4}$", "", s).strip()
     return s
+
+
+def pageno(raw):
+    """The page number a contents line ends with, or None."""
+    m = re.search(r"([\u0660-\u0669\u06F0-\u06F9\d]{1,4})\s*$", raw)
+    if not m:
+        return None
+    try:
+        return int(m.group(1).translate(AR2EN))
+    except ValueError:
+        return None
 
 
 URDU = set("ھےںپچژگکیٹڈڑۃ")
@@ -79,12 +108,59 @@ def coherent(s):
     return True
 
 
+def norm(s):
+    """Compare spelling, not diacritics: alef/ya/ta-marbuta folded, marks gone."""
+    s = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", s)
+    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ى", "ي"), ("ة", "ه")):
+        s = s.replace(a, b)
+    return re.sub(r"[^\u0621-\u064A0-9 ]", "", s).strip()
+
+
+def similar(a, b, thr=0.82):
+    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= thr
+
+
+def longest_run(pairs):
+    """Longest run of (index, page) whose page numbers climb — a contents page."""
+    best = []
+    n = len(pairs)
+    for i in range(n):
+        run = [pairs[i]]
+        for j in range(i + 1, n):
+            step = pairs[j][1] - run[-1][1]
+            if 0 <= step <= 60:
+                run.append(pairs[j])
+        if len(run) > len(best):
+            best = run
+    return best
+
+
+ORDINAL = (r"(?:ال)?(?:أول|اول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر|"
+           r"حادي|حاد|عشر|عشرون|عشرين|[\u0660-\u0669\d]{1,2})")
+TITLED = re.compile(r"^(?:الباب|باب|الفصل|فصل|المبحث|مبحث|المطلب|مطلب|القسم|قسم|الفن|فن|"
+                    r"المقدمة|مقدمة|الخاتمة|خاتمة|تمهيد|التمهيد|المدخل|مدخل|الجزء|كتاب)\s*"
+                    + ORDINAL)
+COMPOUND = (ORDINAL + r"(?:\s+(?:و|و\s)?(?:عشر|عشرون|عشرين))?")
+BARE = re.compile(r"^(?:الباب|الفصل|المبحث|القسم|الدرس|الجزء|المطلب|الفن|كتاب)\s*"
+                  + COMPOUND + r"$")
+TAIL = {"في", "من", "على", "إلى", "عن", "التي", "الذي", "بصيغة", "وهو", "وهي",
+        "ثم", "أو", "و", "كما", "بين", "عند", "مع", "قد", "ما", "لا"}
+
+
+def titleish(s):
+    """A heading names a chapter: it carries an ordinal, a colon, or both.
+
+    A line that merely starts with «الباب» is usually a sentence from the body
+    («الباب الذي هو موضوعه») or a running head, and never becomes an entry.
+    """
+    if not HEAD_START.match(s):
+        return False
+    return bool(":" in s or "؛" in s or TITLED.match(s))
+
+
 def headings_from(text):
-    """Headings from a book's own text: a structural line or a numbered contents
-    line. Running heads, page numbers and OCR rubble are dropped; a book whose
-    lines are mostly unstructured gets no contents section at all."""
-    import difflib
-    out, seen = [], []
+    """Headings from a book's own text, or [] when the text does not hold any."""
+    out = []
     lines = [l.strip() for l in text.splitlines()]
     counts = {}
     for l in lines:
@@ -99,11 +175,10 @@ def headings_from(text):
         if STOP_AT.search(raw) and len(raw.split()) <= 6 and len(out) >= 5:
             break
         probe = re.sub(r"^[\s\u0660-\u0669\d\.\)\(\-\u2013\u2014\u2022_|]{0,6}", "", raw)
-        head = bool(HEAD_START.match(probe))
         s = clean(probe)
         if not s or len(s) < 6 or len(s) > 80:
             continue
-        if len(s.split()) > (14 if head else 10):
+        if len(s.split()) > 14:
             continue
         if len(AR.findall(s)) / max(1, len(s)) < 0.75:
             continue
@@ -111,70 +186,95 @@ def headings_from(text):
             continue
         if counts.get(s, 0) > 3:
             continue
-        if not head and not re.search(r"[\u0660-\u0669\u06F0-\u06F9\d]{1,3}\s*$", raw):
+        if not titleish(s):
             continue
-        if seen and difflib.SequenceMatcher(None, s[:40], seen[-1][:40]).ratio() > 0.9:
+        if BARE.match(s):
             continue
-        if s in seen:
+        if len(s.split()[-1]) < 3 or s.split()[-1] in TAIL:
             continue
-        seen.append(s)
+        if len(s.split()) > 10 or max(len(w) for w in s.split()) > 16:
+            continue
+        if re.search(r":\s*\S{1,2}\b", s):
+            continue
+        if ocr_quality.bad_ratio(s) > ocr_quality.ENTRY_BAD:
+            continue
+        if s in out or any(similar(s, o) for o in out):
+            continue
         out.append(s)
         if len(out) >= 40:
             break
-    if out:
-        ORD = re.compile(r"(الباب|الفصل|المبحث|القسم|الدرس|الجزء|المطلب|الفن)\s+"
-                         r"(?:ال)?(?:أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر|"
-                         r"حادي|حاد|عشر|عشرون|عشرين)")
-        structural = sum(1 for e in out if HEAD_START.match(e))
-        if structural < 3 and len(out) < 8:
-            return []
+    if len(out) < 5:
+        return []
     return out
 
 
 def work(book):
     src = book.get("src_id")
     if not src or book.get("source") != "archive":
-        return book["id"], []
+        return book["id"], [], None
     try:
         name = text_file(src)
         if not name:
-            return book["id"], []
+            return book["id"], [], None
         raw = fetch("https://archive.org/download/%s/%s"
                     % (urllib.parse.quote(src, safe=""), urllib.parse.quote(name, safe="")), 220000)
     except Exception:
-        return book["id"], []
-    return book["id"], headings_from(raw)
+        return book["id"], [], None
+    return book["id"], headings_from(raw), round(ocr_quality.bad_ratio(raw[:200000]), 3)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=400)
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--force", action="store_true", help="re-read every selected book, cached or not")
+    ap.add_argument("--lang", default="", help="only books in this language, e.g. ar")
+    ap.add_argument("--ids-file", default="", help="only the book ids listed in this JSON array")
     args = ap.parse_args()
     books = json.load(open(BOOKS, encoding="utf-8"))
+    if args.lang:
+        books = [b for b in books if b.get("language") == args.lang]
+    if args.ids_file:
+        ids = set(json.load(open(args.ids_file, encoding="utf-8")))
+        books = [b for b in books if b["id"] in ids]
     done = {}
     if os.path.exists(OUT):
         try:
             done = json.load(open(OUT, encoding="utf-8"))
         except Exception:
             done = {}
-    todo = [b for b in books if b["id"] not in done
-            or (args.refresh and len(done.get(b["id"]) or []) < 5)]
-    todo.sort(key=lambda b: (0 if b["language"] == "ar" else 1, -int(b.get("downloads") or 0)))
+    quality = {}
+    if os.path.exists(QUALITY):
+        try:
+            quality = json.load(open(QUALITY, encoding="utf-8"))
+        except Exception:
+            quality = {}
+    if args.force:
+        todo = [b for b in books if b["id"] not in quality]
+    else:
+        todo = [b for b in books if b["id"] not in done
+                or (args.refresh and len(done.get(b["id"]) or []) < 5)]
+    todo.sort(key=lambda b: (0 if b.get("language") == "ar" else 1, -int(b.get("downloads") or 0)))
     todo = todo[: args.limit]
     print("toc: cached %d, fetching %d" % (len(done), len(todo)))
     got = ok = 0
     with cf.ThreadPoolExecutor(max_workers=6) as ex:
-        for bid, heads in ex.map(work, todo):
+        for bid, heads, q in ex.map(work, todo):
             done[bid] = heads
+            if q is not None:
+                quality[bid] = q
             got += 1
             if len(heads) >= 5:
                 ok += 1
             if got % 50 == 0:
                 print("  %d/%d with-toc=%d" % (got, len(todo), ok), flush=True)
                 json.dump(done, open(OUT, "w", encoding="utf-8"), ensure_ascii=False)
+                json.dump(quality, open(QUALITY, "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(done, open(OUT, "w", encoding="utf-8"), ensure_ascii=False)
-    print("toc stored: %d books | with 5+ headings: %d" % (len(done), sum(1 for v in done.values() if len(v) >= 5)))
+    json.dump(quality, open(QUALITY, "w", encoding="utf-8"), ensure_ascii=False)
+    print("toc stored: %d books | with 5+ headings: %d | ocr verdicts: %d (bad %d)"
+          % (len(done), sum(1 for v in done.values() if len(v) >= 5), len(quality),
+             sum(1 for v in quality.values() if v >= ocr_quality.BAD)))
 
 
 if __name__ == "__main__":

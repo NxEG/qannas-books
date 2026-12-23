@@ -229,29 +229,15 @@ HEAD_RE = re.compile(r"^(الباب|المبحث|الفصل|القسم|الجز�
 
 
 def _clean_toc(items):
-    items = [str(x) for x in items]
-    merged = []
-    i = 0
-    while i < len(items):
-        h = items[i].strip()
-        if HEAD_RE.match(h) and i + 1 < len(items):
-            nxt = items[i + 1].strip()
-            if nxt and not HEAD_RE.match(nxt) and not nxt.startswith(("الباب", "المبحث", "الفصل", "القسم")):
-                h = h + ": " + nxt
-                i += 1
-        merged.append(h)
-        i += 1
+    """The index arrives already vetted by scripts/toc.py: keep it as it is,
+    minus Latin lines, empties and repeats."""
     out = []
-    for h in merged:
-        h = re.sub(r"\s*[0-9]+\s*$", "", str(h)).strip(" .،-:|")
-        h = re.sub(r"\s*:\s*:+\s*", ": ", h).strip(" :")
+    for h in items:
+        h = re.sub(r"\s+", " ", str(h)).strip(" .،-:|")
         if not h or len(h) < 3:
             continue
         if re.search(r"[A-Za-z]", h):
             continue
-        if HEAD_RE.match(h) or re.fullmatch(r"(الباب|المبحث|الفصل|القسم|الجزء|الكتاب|البند)\s*[:.\-]?\s*", h):
-            continue
-        h = re.sub(r"[\u0600-\u06FF]+\s+[ivxIVX]+$", lambda m: m.group(0).rsplit(" ",1)[0], h).strip()
         if h in out:
             continue
         out.append(h)

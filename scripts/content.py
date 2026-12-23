@@ -321,12 +321,11 @@ def sentences(book, sig, seed):
         ]
         lead = bare[seed % len(bare)]
     bits = [lead]
-    if sig and sig.get("ok"):
-        heads = [h for h in (sig.get("headings") or []) if h][:3]
-        if heads:
-            bits.append("ومن أبوابه الظاهرة في نصّه: %s." % "، ".join(heads))
-        elif sig.get("topics"):
-            bits.append("ويكثر في نصّه ذكر %s." % "، ".join(sig["topics"][:4]))
+    vetted = [h for h in (TOC_ALL.get(book["id"]) or []) if h][:3]
+    if len(vetted) >= 3:
+        bits.append("ومن أبوابه: %s." % "، ".join(vetted))
+    elif sig and sig.get("ok") and sig.get("topics"):
+        bits.append("ويكثر في نصّه ذكر %s." % "، ".join(sig["topics"][:4]))
     if pub:
         bits.append("الناشر كما في السجل: %s." % pub)
     sec["about"] = " ".join(bits)
@@ -411,9 +410,9 @@ def sentences(book, sig, seed):
     if rl:
         dl.append("حالة الحقوق: %s." % rl)
     fmt = book.get("format") or ""
-    if fmt and fmt != "صفحة":
-        dl.append("الملف بصيغة %s." % fmt)
-    elif fmt == "صفحة":
+    if fmt in ("PDF", "pdf"):
+        dl.append("الملف بصيغة PDF.")
+    elif fmt:
         dl.append("النسخة معروضة على صفحة المصدر، وليست ملفًا للتحميل المباشر.")
     if pages:
         dl.append("عدد الصفحات: %s." % pages)
@@ -430,15 +429,18 @@ def sentences(book, sig, seed):
     if year:
         faq.append(("في أي سنة صدرت هذه النسخة؟", "صدرت %s." % year_phrase(year)))
     if rl:
-        faq.append(("هل يمكن تحميل الكتاب بصيغة PDF؟",
-                    "النسخة بصيغة %s، وحالة الحقوق: %s، والتحميل من صفحة المصدر."
-                    % (book.get("format") or "PDF", rl)))
+        if fmt in ("PDF", "pdf"):
+            faq.append(("هل يمكن تحميل الكتاب بصيغة PDF؟",
+                        "النسخة ملف PDF، وحالة الحقوق: %s، والتحميل من صفحة المصدر." % rl))
+        else:
+            faq.append(("هل يمكن تحميل الكتاب بصيغة PDF؟",
+                        "النسخة معروضة للقراءة على صفحة المصدر وليست ملف PDF، "
+                        "وحالة الحقوق: %s." % rl))
     if pages:
         faq.append(("كم عدد صفحات الكتاب؟", "%s صفحة." % pages))
     if not faq:
         faq.append(("كيف أقرأ هذا الكتاب؟",
-                    "النسخة متاحة على %s بصيغة %s، والقراءة من صفحة المصدر مباشرة."
-                    % (src, book.get("format") or "PDF")))
+                    "النسخة متاحة على %s، والقراءة من صفحة المصدر مباشرة." % src))
     sec["faq"] = faq[:4]
     vl = volume_line(book)
     if vl:

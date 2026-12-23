@@ -49,36 +49,58 @@ def clean(line):
     return s
 
 
+FUNC = {"في", "من", "على", "إلى", "عن", "أن", "هل", "ثم", "وقد", "كان", "هذا",
+        "هذه", "التي", "الذي", "مع", "بعد", "قبل", "بين", "كما", "لا", "ما",
+        "هو", "هي", "لكن", "حتى", "إذا", "قد", "وكان", "ولا", "وما", "وهو",
+        "وهي", "إن", "أنا", "أنت", "كل", "بعض", "عند", "لدى", "هنا", "هناك"}
+
+
+def coherent(s):
+    """Reject OCR rubble and narrative fragments: they are not headings."""
+    toks = s.split()
+    if len(toks) < 2 or toks[0] in FUNC:
+        return False
+    real = [t for t in toks if len(t) >= 3]
+    if len(real) < 0.7 * len(toks):
+        return False
+    if any(len(t) == 1 for t in toks):
+        return False
+    if re.search(r"[\u00ab\u00bb\"\u201c\u201d()]", s) or re.search(r"[،؛.؟!]$", s):
+        return False
+    return True
+
+
 def headings_from(text):
+    """Headings from a book's own text: a structural line or a numbered contents
+    line. Running heads, page numbers and OCR rubble are dropped; a book whose
+    lines are mostly unstructured gets no contents section at all."""
     import difflib
     out, seen = [], []
     lines = [l.strip() for l in text.splitlines()]
-    for i, raw in enumerate(lines):
-        if not raw or len(raw) < 6 or len(raw) > 110:
+    counts = {}
+    for l in lines:
+        if l:
+            k = clean(l)
+            counts[k] = counts.get(k, 0) + 1
+    for raw in lines:
+        if not raw:
             continue
-        probe = re.sub(r"^[\s\u0660-\u0669\d\.\)\(\-–—•_|]{0,6}", "", raw)
-        if not HEAD_START.match(probe):
+        probe = re.sub(r"^[\s\u0660-\u0669\d\.\)\(\-\u2013\u2014\u2022_|]{0,6}", "", raw)
+        head = bool(HEAD_START.match(probe))
+        s = clean(probe)
+        if not s or len(s) < 6 or len(s) > 80:
             continue
-        raw = probe
-        s = clean(raw)
-        if len(s) < 5:
+        if len(s.split()) > (14 if head else 10):
             continue
-        ar = len(AR.findall(s)) / max(1, len(s))
-        if ar < 0.55:
+        if len(AR.findall(s)) / max(1, len(s)) < 0.75:
             continue
-        if re.fullmatch(r"[\u0600-\u06FF\s]{0,4}", s):
+        if not coherent(s):
             continue
-        # a heading is a short label, not a sentence
-        words = s.split()
-        if len(words) > 12:
+        if counts.get(s, 0) > 3:
             continue
-        if re.search(r"[»«\"\u201c\u201d]", s):
+        if not head and not re.search(r"[\u0660-\u0669\d]{1,3}\s*$", raw):
             continue
-        if len(re.findall(r"[A-Za-z]", s)) > 0.25 * len(s):
-            continue
-        if s.count(":") and len(s.split(":")[-1].split()) > 6:
-            continue
-        if difflib.SequenceMatcher(None, s[:40], (seen[-1] if seen else "")).ratio() > 0.86 and seen:
+        if seen and difflib.SequenceMatcher(None, s[:40], seen[-1][:40]).ratio() > 0.9:
             continue
         if s in seen:
             continue
@@ -86,6 +108,10 @@ def headings_from(text):
         out.append(s)
         if len(out) >= 40:
             break
+    if out:
+        structural = sum(1 for e in out if HEAD_START.match(e))
+        if structural < 3 and len(out) < 8:
+            return []
     return out
 
 
@@ -107,6 +133,7 @@ def work(book):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=400)
+    ap.add_argument("--refresh", action="store_true")
     args = ap.parse_args()
     books = json.load(open(BOOKS, encoding="utf-8"))
     done = {}
@@ -115,7 +142,8 @@ def main():
             done = json.load(open(OUT, encoding="utf-8"))
         except Exception:
             done = {}
-    todo = [b for b in books if b["id"] not in done]
+    todo = [b for b in books if b["id"] not in done
+            or (args.refresh and len(done.get(b["id"]) or []) < 5)]
     todo.sort(key=lambda b: (0 if b["language"] == "ar" else 1, -int(b.get("downloads") or 0)))
     todo = todo[: args.limit]
     print("toc: cached %d, fetching %d" % (len(done), len(todo)))

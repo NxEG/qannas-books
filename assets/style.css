@@ -215,9 +215,9 @@ p,li,dd,dt{line-height:1.95}
 .lede{font-size:1.05rem;line-height:1.95;max-width:var(--measure);margin:var(--s3) 0 var(--s2)}
 .detail .cta{margin:var(--s3) 0 var(--s2)}
 /* facts: a clean grid, only the fields that exist */
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;
+.facts{display:flex;flex-wrap:wrap;gap:0;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:var(--s3) 0;padding:0}
-.facts div{background:transparent;padding:14px 16px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{background:transparent;padding:14px 16px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);flex:1 1 150px;min-width:0}
 .facts dt{font-size:.72rem;letter-spacing:.5px;color:var(--muted);margin:0 0 4px}
 .facts dd{margin:0;font-weight:600;font-size:.95rem}
 /* bilingual block for English books */
@@ -240,7 +240,7 @@ p,li,dd,dt{line-height:1.95}
   .detail .coverbox .cover{width:46%;position:relative;flex:0 0 46%}
   .detail .coverbox .scan-cover{width:46%;margin:0;max-width:none}
   .toc-list{columns:1}
-  .facts{grid-template-columns:1fr 1fr}
+  .facts div{flex:1 1 45%}
   table.table{display:block;overflow-x:auto}
   .hero{padding:32px 0 20px}
   .hero h1{font-size:1.9rem}

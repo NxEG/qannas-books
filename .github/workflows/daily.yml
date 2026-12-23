@@ -31,6 +31,9 @@ jobs:
         run: python scripts/describe.py --limit 600
       - name: Write descriptions from those signals
         run: python scripts/write_descriptions.py --curated-only
+      - name: Reject a single-template generator
+        continue-on-error: true
+        run: python scripts/shape_check.py
       - name: Reject duplicate page text
         run: python scripts/similarity_check.py
       - name: Arabise Arabic-shelf titles and descriptions

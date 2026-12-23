@@ -281,9 +281,10 @@ def describe(book, sig):
             return variants[seed % len(variants)].strip() + "."
 
     # 8) last resort: only what the card says, no filler
-    facts = [x for x in (when(), size(), ("عن %s" % pub) if pub else "", about()) if x]
+    facts = [x for x in (about(), size(), when(), ("عن %s" % pub) if pub else "") if x]
     if facts:
-        return "%s: %s." % (named(), "، ".join(facts))
+        facts = facts[seed % len(facts):] + facts[:seed % len(facts)]
+        return "%s — %s." % (named(), "، ".join(facts))
     return "لا يقدّم سجل المصدر عن هذا الكتاب أكثر من عنوانه، ولم يُقرأ نصّه."
 
 
@@ -305,7 +306,8 @@ def main():
         print("descriptions published (curated only): %d" % len(out))
         return
     todo = [b for b in books if b["id"] not in out]
-    todo.sort(key=lambda b: (0 if b["language"] == "ar" else 1, -int(b.get("downloads") or 0)))
+    todo = [b for b in todo if b.get("language") == "ar"]
+    todo.sort(key=lambda b: -int(b.get("downloads") or 0))
     if args.limit:
         todo = todo[: args.limit]
     made = grounded = 0

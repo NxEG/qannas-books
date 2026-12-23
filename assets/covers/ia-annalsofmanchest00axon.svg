@@ -10,9 +10,9 @@
 <rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
 <text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب</text>
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="32" font-weight="700"><tspan x="50%" dy="0">The annals of</tspan><tspan x="50%" dy="40">Manchester: a</tspan><tspan x="50%" dy="40">chronological record</tspan><tspan x="50%" dy="40">from the earliest</tspan></text>
+<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="25" font-weight="700"><tspan x="50%" dy="0">The annals of</tspan><tspan x="50%" dy="33">Manchester: a</tspan><tspan x="50%" dy="33">chronological record</tspan><tspan x="50%" dy="33">from the earliest</tspan><tspan x="50%" dy="33">times to the end of</tspan></text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">Axon, William E. A. (William Edward Armytage), 1</text>
+<text x="50%" y="682" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20"><tspan x="50%" dy="0">Axon, William E. A. (William</tspan><tspan x="50%" dy="26">Edward Armytage), 1846-1913</tspan></text>
 <text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">تاريخ وجغرافيا · 1886</text>
 <text x="50%" y="836" text-anchor="middle" fill="#ffffff" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="16" letter-spacing="3">QANNAS-BOOKS</text>
 </svg>

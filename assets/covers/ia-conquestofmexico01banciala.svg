@@ -10,7 +10,7 @@
 <rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
 <text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب</text>
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="32" font-weight="700"><tspan x="50%" dy="0">The conquest of</tspan><tspan x="50%" dy="40">Mexico, being that</tspan><tspan x="50%" dy="40">part of the author&#x27;s</tspan><tspan x="50%" dy="40">series on the</tspan></text>
+<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="25" font-weight="700"><tspan x="50%" dy="0">The conquest of</tspan><tspan x="50%" dy="33">Mexico, being that</tspan><tspan x="50%" dy="33">part of the author&#x27;s</tspan><tspan x="50%" dy="33">series on the history</tspan><tspan x="50%" dy="33">of Mexico covering the…</tspan></text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
 <text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">Bancroft, Hubert Howe, 1832-1918</text>
 <text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">تاريخ وجغرافيا · بلا تاريخ</text>

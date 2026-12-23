@@ -10,9 +10,9 @@
 <rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
 <text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب</text>
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="32" font-weight="700"><tspan x="50%" dy="0">المجموعة الكاملة</tspan><tspan x="50%" dy="40">لأعمال الشهيد الصدر</tspan><tspan x="50%" dy="40">The Complete works</tspan><tspan x="50%" dy="40">of The great</tspan></text>
+<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="25" font-weight="700"><tspan x="50%" dy="0">المجموعة الكاملة</tspan><tspan x="50%" dy="33">لأعمال الشهيد الصدر</tspan><tspan x="50%" dy="33">The Complete works of</tspan><tspan x="50%" dy="33">The great Philosopher</tspan><tspan x="50%" dy="33">Baqir As-Sadr (works &amp;</tspan></text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">المفكر الكبير العلامة الشهيد محمد باقر الصدر - G</text>
+<text x="50%" y="682" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20"><tspan x="50%" dy="0">المفكر الكبير العلامة الشهيد محمد</tspan><tspan x="50%" dy="26">باقر الصدر - Great…</tspan></text>
 <text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">مراجع وموسوعات · بلا تاريخ</text>
 <text x="50%" y="836" text-anchor="middle" fill="#ffffff" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="16" letter-spacing="3">QANNAS-BOOKS</text>
 </svg>

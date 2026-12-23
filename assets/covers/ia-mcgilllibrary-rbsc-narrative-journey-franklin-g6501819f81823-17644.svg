@@ -10,7 +10,7 @@
 <rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
 <text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب</text>
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="32" font-weight="700"><tspan x="50%" dy="0">Narrative of a</tspan><tspan x="50%" dy="40">journey to the</tspan><tspan x="50%" dy="40">shores of the Polar</tspan><tspan x="50%" dy="40">Sea, in the years</tspan></text>
+<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="25" font-weight="700"><tspan x="50%" dy="0">Narrative of a journey</tspan><tspan x="50%" dy="33">to the shores of the</tspan><tspan x="50%" dy="33">Polar Sea, in the</tspan><tspan x="50%" dy="33">years 1819, 20, 21,</tspan><tspan x="50%" dy="33">and 22</tspan></text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
 <text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">Franklin, John, 1786-1847</text>
 <text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">علوم وطب · 1823</text>

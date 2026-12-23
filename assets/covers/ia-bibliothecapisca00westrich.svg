@@ -10,9 +10,9 @@
 <rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
 <text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب</text>
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="32" font-weight="700"><tspan x="50%" dy="0">Bibliotheca</tspan><tspan x="50%" dy="40">piscatoria; a</tspan><tspan x="50%" dy="40">catalogue of books</tspan><tspan x="50%" dy="40">on angling, the</tspan></text>
+<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="25" font-weight="700"><tspan x="50%" dy="0">Bibliotheca</tspan><tspan x="50%" dy="33">piscatoria; a</tspan><tspan x="50%" dy="33">catalogue of books on</tspan><tspan x="50%" dy="33">angling, the fisheries</tspan><tspan x="50%" dy="33">and fish-culture, with…</tspan></text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">Westwood, T. (Thomas), 1814?-1888 Satchell, Thom</text>
+<text x="50%" y="682" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20"><tspan x="50%" dy="0">Westwood, T. (Thomas), 1814?-1888</tspan><tspan x="50%" dy="26">Satchell, Thomas, d. 1886…</tspan></text>
 <text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">مراجع وموسوعات · 1883</text>
 <text x="50%" y="836" text-anchor="middle" fill="#ffffff" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="16" letter-spacing="3">QANNAS-BOOKS</text>
 </svg>

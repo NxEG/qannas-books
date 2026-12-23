@@ -10,9 +10,9 @@
 <rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
 <text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب</text>
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="32" font-weight="700"><tspan x="50%" dy="0">Series de los más</tspan><tspan x="50%" dy="40">importantes</tspan><tspan x="50%" dy="40">docvmentos del</tspan><tspan x="50%" dy="40">archivo y biblioteca</tspan></text>
+<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="25" font-weight="700"><tspan x="50%" dy="0">Series de los más</tspan><tspan x="50%" dy="33">importantes docvmentos</tspan><tspan x="50%" dy="33">del archivo y</tspan><tspan x="50%" dy="33">biblioteca del ecmo.</tspan><tspan x="50%" dy="33">señor dvque de…</tspan></text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">Madrid (Spain). Archivo y biblioteca de la Casa </text>
+<text x="50%" y="682" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20"><tspan x="50%" dy="0">Madrid (Spain). Archivo y</tspan><tspan x="50%" dy="26">biblioteca de la Casa de…</tspan></text>
 <text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">تاريخ وجغرافيا · 1915</text>
 <text x="50%" y="836" text-anchor="middle" fill="#ffffff" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="16" letter-spacing="3">QANNAS-BOOKS</text>
 </svg>

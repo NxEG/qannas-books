@@ -97,7 +97,8 @@ def ar_topics(subjects, limit=4, title=""):
         if re.search(r"\.(com|net|org|info)\b|www\.|https?://", s, re.I):
             continue
         s = re.split(r"[;,/]", s)[0].strip()
-        if len(s) > 3 and s not in out and s not in (title or ""):
+        tt = re.sub(r"[^\u0600-\u06FF ]", "", (title or "")).strip()
+        if len(s) > 3 and s not in out and s not in tt and tt not in s:
             out.append(s)
     return out[:limit]
 
@@ -186,6 +187,8 @@ def describe(book, sig):
 
     def named():
         return ("«%s»" % t) if c["latin"] else t
+
+    title_is_junk = bool(t) and len(re.findall(r"[\u0600-\u06FF]", t)) < 0.4 * len(t)
 
     def who():
         return ("لـ%s" % author) if arabic_author else ""
@@ -280,7 +283,13 @@ def describe(book, sig):
         if variants:
             return variants[seed % len(variants)].strip() + "."
 
-    # 8) last resort: only what the card says, no filler
+    # 8) last resort: the source record's own description, if it has one
+    src_desc = (book.get("desc") or "").strip()
+    if len(src_desc) > 60 and not src_desc.startswith("وصف من بيانات المصدر"):
+        first = re.split(r"(?<=[.؟!])\s", src_desc)[0][:180]
+        tail = [x for x in (size(), when()) if x]
+        return first + ((" — " + "، ".join(tail)) if tail else "")
+
     facts = [x for x in (about(), size(), when(), ("عن %s" % pub) if pub else "") if x]
     if facts:
         facts = facts[seed % len(facts):] + facts[:seed % len(facts)]

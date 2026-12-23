@@ -46,21 +46,50 @@ LATIN = re.compile(r"[A-Za-z]")
 COVERS = os.path.join(ROOT, "assets", "covers")
 
 
-def _wrap(text, limit):
-    words, lines, cur = text.split(), [], ""
-    for w in words:
+def _wrap(text, limit, max_lines=4):
+    words, lines, cur = (text or "").split(), [], ""
+    cut = False
+    for i, w in enumerate(words):
         if len(cur) + len(w) + 1 <= limit:
             cur = (cur + " " + w).strip()
         else:
             if cur:
                 lines.append(cur)
             cur = w
-        if len(lines) == 4:
+        if len(lines) == max_lines:
+            cut = i < len(words) - 1
             break
-    if cur and len(lines) < 4:
+    if cur and len(lines) < max_lines:
         lines.append(cur)
-    return lines or [text[:limit]]
+    if not lines:
+        lines = [(text or "")[:limit]]
+    if cut:
+        lines[-1] = lines[-1].rstrip("،,;:.") + "…"
+    return lines
 
+
+def _short(text, n):
+    """Cut at a word boundary, never mid-word."""
+    text = (text or "").strip()
+    if len(text) <= n:
+        return text
+    cut = text[:n].rsplit(" ", 1)[0]
+    return (cut or text[:n]).rstrip("،,;:.") + "…"
+
+
+
+def _author_svg(author):
+    """Author line: two centred lines at a smaller size when it is long."""
+    name = _short(author, 70) or "مؤلف غير محدد"
+    if len(name) <= 34:
+        return ('<text x="50%%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" '
+                'font-family="Amiri, \'Noto Naskh Arabic\', serif" font-size="24">%s</text>'
+                % html.escape(name))
+    parts = _wrap(name, 34, max_lines=2)
+    tspans = "".join('<tspan x="50%%" dy="%s">%s</tspan>' % ("0" if i == 0 else 26, html.escape(part))
+                     for i, part in enumerate(parts))
+    return ('<text x="50%%" y="682" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" '
+            'font-family="Amiri, \'Noto Naskh Arabic\', serif" font-size="20">%s</text>' % tspans)
 
 def svg_cover(b):
     """A designed cover, unique per book: category palette, seeded geometry,
@@ -72,13 +101,13 @@ def svg_cover(b):
     cy = 90 + (seed // 7) % 300
     r = 120 + seed % 160
     title = b["title"] or ""
-    lines = _wrap(title, 20 if len(title) > 42 else 24)
-    size = 46 if len(lines) <= 2 else (38 if len(lines) == 3 else 32)
+    lines = _wrap(title, 22 if len(title) > 42 else 26, max_lines=5)
+    size = {1: 46, 2: 44, 3: 36, 4: 30, 5: 25}.get(len(lines), 25)
     tspans = "".join(
         '<tspan x="50%%" dy="%s">%s</tspan>' % ("0" if i == 0 else size + 8, html.escape(l))
         for i, l in enumerate(lines))
     author = (b.get("author") or "").strip()
-    author = author[:60] if not LATIN.search(author[:12]) else author[:60]
+    author = _short(author, 60)
     year = str(b.get("year") or "")
     cat = CAT.get(b["category"], "")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="{html.escape(title[:80])}">
@@ -95,7 +124,7 @@ def svg_cover(b):
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
 <text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="{size}" font-weight="700">{tspans}</text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">{html.escape(author[:48]) or "مؤلف غير محدد"}</text>
+{_author_svg(author)}
 <text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">{html.escape(cat)} · {year or "بلا تاريخ"}</text>
 <text x="50%" y="836" text-anchor="middle" fill="#ffffff" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="16" letter-spacing="3">QANNAS-BOOKS</text>
 </svg>"""

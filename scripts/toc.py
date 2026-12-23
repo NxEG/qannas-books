@@ -52,6 +52,8 @@ def clean(line):
     return s
 
 
+URDU = set("ھےںپچژگکیٹڈڑۃ")
+
 FUNC = {"في", "من", "على", "إلى", "عن", "أن", "هل", "ثم", "وقد", "كان", "هذا",
         "هذه", "التي", "الذي", "مع", "بعد", "قبل", "بين", "كما", "لا", "ما",
         "هو", "هي", "لكن", "حتى", "إذا", "قد", "وكان", "ولا", "وما", "وهو",
@@ -69,6 +71,10 @@ def coherent(s):
     if any(len(t) == 1 for t in toks):
         return False
     if re.search(r"[\u00ab\u00bb\"\u201c\u201d()]", s) or re.search(r"[،؛.؟!]$", s):
+        return False
+    if any(c in URDU for c in s):
+        return False
+    if re.search(r"([\u0600-\u06FF])\1", s):
         return False
     return True
 
@@ -116,6 +122,9 @@ def headings_from(text):
         if len(out) >= 40:
             break
     if out:
+        ORD = re.compile(r"(الباب|الفصل|المبحث|القسم|الدرس|الجزء|المطلب|الفن)\s+"
+                         r"(?:ال)?(?:أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر|"
+                         r"حادي|حاد|عشر|عشرون|عشرين)")
         structural = sum(1 for e in out if HEAD_START.match(e))
         if structural < 3 and len(out) < 8:
             return []

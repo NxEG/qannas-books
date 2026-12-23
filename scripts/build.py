@@ -258,9 +258,18 @@ def _clean_toc(items):
     return out
 
 
+ORD_RE = re.compile(r"(الباب|الفصل|المبحث|القسم|الدرس|الجزء|المطلب|الفن)\s+"
+                    r"(?:ال)?(?:أول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر|"
+                    r"حادي|حاد|عشر|عشرون|عشرين)")
+
+
 def _toc_html(b):
     items = _clean_toc(TOC.get(b["id"]) or [])
     if len(items) < 5:
+        return ""
+    strong = sum(1 for e in items if ORD_RE.search(e) or
+                 (":" in e and len(e.split(":")[1].split()) >= 2))
+    if strong < 0.35 * len(items):
         return ""
     return ('<h2>فهرس الكتاب</h2><ol class="toc-list">'
             + "".join("<li>" + esc(h) + "</li>" for h in items[:40]) + "</ol>")

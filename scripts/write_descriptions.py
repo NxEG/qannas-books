@@ -264,10 +264,12 @@ def describe(book, sig):
         bits.append(lead)
         if c["open"]:
             bits.append("يبدأ بـ«%s»" % c["open"][:120])
-        if c["book_topics"]:
-            bits.append("ومن موضوعاته %s" % "، ".join(c["book_topics"][:5]))
-        if c["heads"]:
-            bits.append("ومن عناوينه %s" % "، ".join(c["heads"][:3]))
+        good_topics = [t for t in c["book_topics"] if not _rubble(t)][:5]
+        if good_topics:
+            bits.append("ومن موضوعاته %s" % "، ".join(good_topics))
+        good_heads = [h for h in c["heads"] if not _rubble(h)][:3]
+        if good_heads:
+            bits.append("ومن عناوينه %s" % "، ".join(good_heads))
         return ". ".join(bits) + "."
 
     # 7) typed works (tafsir, poetry, fiction, history...) — vary by seed
@@ -291,10 +293,43 @@ def describe(book, sig):
         return first + ((" — " + "، ".join(tail)) if tail else "")
 
     facts = [x for x in (about(), size(), when(), ("عن %s" % pub) if pub else "") if x]
+    uniq = []
+    for f in facts:
+        if f not in uniq:
+            uniq.append(f)
+    facts = uniq
     if facts:
         facts = facts[seed % len(facts):] + facts[:seed % len(facts)]
         return "%s — %s." % (named(), "، ".join(facts))
     return "لا يقدّم سجل المصدر عن هذا الكتاب أكثر من عنوانه، ولم يُقرأ نصّه."
+
+
+OCR_BAD = 0.30
+
+
+def _rubble(s):
+    """A word the rest of the library never uses means the scan failed there."""
+    try:
+        import ocr_quality
+        return ocr_quality.bad_ratio(s) > 0.34
+    except Exception:
+        return False
+
+
+def _load_ocr():
+    try:
+        return json.load(open(os.path.join(DATA, "ocr_quality.json"), encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+OCR = _load_ocr()
+
+
+def _ocr_dead(bid):
+    """True when the stored verdict says this book's scan is too broken to quote."""
+    r = OCR.get(bid)
+    return r is not None and r >= OCR_BAD
 
 
 def main():
@@ -327,6 +362,8 @@ def main():
             grounded += 1
             continue
         sig = sigs.get(b["id"])
+        if sig and _ocr_dead(b["id"]):
+            sig = None          # the scan is rubble: say only what the record says
         if sig and sig.get("ok"):
             sig = dict(sig)
             sig["open"] = (sig.get("head") or "")[:120]

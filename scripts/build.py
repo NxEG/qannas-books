@@ -106,7 +106,7 @@ def write_cover(b):
     path = os.path.join(COVERS, b["slug"] + ".svg")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(svg_cover(b))
-    return "%s/assets/covers/%s.svg" % (BASE, b["slug"])
+    return "/assets/covers/%s.svg" % b["slug"]   # fix() adds the base path once
 
 
 CAT_SYN = {
@@ -190,7 +190,7 @@ def card(b):
 <div class="body"><a href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow"><h3>{esc(b['title'])}</h3></a>
 <div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span>{'<span>·</span><span class="undoc">بلا ترخيص موثّق</span>' if b.get('no_detail') else ''}</div>
-<div class="actions">{'<a class="btn sm" href="' + esc(b['source_url']) + '" target="_blank" rel="noopener nofollow">صفحة الكتاب</a>' if b.get('no_detail') else '<a class="btn sm" href="' + esc(b['file_url']) + '" target="_blank" rel="noopener nofollow">تحميل ' + esc(b['format']) + '</a><a class="btn sm ghost" href="book/' + b['slug'] + '.html">التفاصيل</a>'}</div></div></article>'''
+<div class="actions">{'<a class="btn sm" href="' + esc(b['source_url']) + '" target="_blank" rel="noopener nofollow">صفحة المصدر</a>' if b.get('no_detail') else '<a class="btn sm" href="' + esc(b['file_url']) + '" target="_blank" rel="noopener nofollow">تحميل ' + esc(b['format']) + '</a><a class="btn sm ghost" href="book/' + b['slug'] + '.html">التفاصيل</a>'}</div></div></article>'''
     return f'''<article class="card"><a href="book/{b['slug']}.html"><div class="cover">
 <div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>{esc(b['title'][:62])}</b><span>PDF</span></div>
 {img_tag(b)}

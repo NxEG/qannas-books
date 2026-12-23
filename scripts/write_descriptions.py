@@ -30,6 +30,77 @@ BOOKS = os.path.join(DATA, "books.json")
 SIGNALS = os.path.join(DATA, "desc_signals.json")
 OUT = os.path.join(DATA, "descriptions.json")
 
+# -*- coding: utf-8 -*-
+import re
+
+LANGS = {"english":"الإنجليزية","arabic":"العربية","urdu":"الأردية","bengali":"البنغالية",
+ "hindustani":"الهندستانية","hindi":"الهندية","persian":"الفارسية","turkish":"التركية",
+ "french":"الفرنسية","german":"الألمانية","latin":"اللاتينية","spanish":"الإسبانية",
+ "italian":"الإيطالية","hebrew":"العبرية","syriac":"السريانية","ottoman":"التركية العثمانية",
+ "malay":"الملايوية","dutch":"الهولندية","greek":"اليونانية","russian":"الروسية"}
+
+KINDS = [
+ ("dictionar", "قاموس"), ("lexic", "معجم"), ("glossar", "معجم مصطلحات"),
+ ("encycloped", "موسوعة"), ("موسوعة", "موسوعة"), ("قاموس", "قاموس"), ("معجم", "معجم"),
+ ("ديوان", "ديوان شعر"), ("divan", "ديوان شعر"),
+ ("novel", "رواية"), ("رواية", "رواية"), ("قصص", "مجموعة قصص"),
+ ("تفسير", "تفسير"), ("tafsir", "تفسير"), ("صحيح", "كتاب حديث"), ("سنن", "كتاب حديث"),
+ ("مسند", "مسند حديثي"), ("موطأ", "كتاب حديث"), ("سيرة", "كتاب سيرة"),
+ ("تاريخ", "كتاب تاريخ"), ("atlas", "أطلس"), ("أطلس", "أطلس"),
+ ("مجلة", "دورية"), ("periodical", "دورية"), ("magazine", "دورية"),
+ ("امتحانات", "نماذج امتحانات"), ("مذكرة", "مذكرة دراسية"),
+ ("رسالة", "رسالة"), ("متن", "متن"), ("شرح", "شرح"),
+ ("مجموع", "مجموع"), ("مكتبة", "مجموعة كتب"), ("سلسلة", "سلسلة"),
+]
+
+def kind_of(title, subjects):
+    """Kind comes from the title. Subjects are only trusted for dictionaries,
+    because a subject list mentioning «تاريخ» does not make a book a history."""
+    t = (title or "").lower()
+    for key, label in KINDS:
+        if key in t:
+            return label
+    subj = " ".join(subjects or []).lower()
+    if re.search(r"dictionar|lexic|glossar|قاموس|معجم", subj):
+        return "قاموس"
+    return ""
+
+def langs_of(subjects, title):
+    blob = " ".join(subjects or []).lower() + " " + (title or "").lower()
+    found = []
+    for en, ar in LANGS.items():
+        if en in blob and ar not in found:
+            found.append(ar)
+    return found
+
+def era_of(year):
+    if not year:
+        return ""
+    try:
+        y = int(year)
+    except Exception:
+        return ""
+    if y < 1800: return "من مطبوعات ما قبل القرن التاسع عشر"
+    if y < 1900: return "من مطبوعات القرن التاسع عشر"
+    if y < 1950: return "من مطبوعات النصف الأول من القرن العشرين"
+    if y < 2000: return "من مطبوعات القرن العشرين"
+    return "من إصدارات ما بعد سنة ٢٠٠٠"
+
+def ar_topics(subjects, limit=4, title=""):
+    """Only Arabic subject terms: an English subject inside an Arabic sentence reads broken."""
+    out = []
+    for s in subjects or []:
+        s = (s or "").strip()
+        if not s or not re.search(r"[\u0600-\u06FF]", s):
+            continue
+        s = re.sub(r"[*|]+", " ", s)
+        if re.search(r"\.(com|net|org|info)\b|www\.|https?://", s, re.I):
+            continue
+        s = re.split(r"[;,/]", s)[0].strip()
+        if len(s) > 3 and s not in out and s not in (title or ""):
+            out.append(s)
+    return out[:limit]
+
 CAT_NOUN = {
     "heritage": "في التراث العربي", "literature": "في الأدب", "history": "في التاريخ والجغرافيا",
     "religion": "في الدراسات الإسلامية", "philosophy": "في الفلسفة", "science": "في العلوم والطب",
@@ -57,120 +128,197 @@ def ar_list(items, max_n=4):
     return "، ".join(items[:-1]) + " و" + items[-1]
 
 
-def describe(book, sig):
-    """Build one paragraph. Every sentence is grounded in `sig` or the source record."""
-    seed = int(hashlib.md5(book["id"].encode()).hexdigest()[:6], 16)
-    cat = CAT_NOUN.get(book["category"], "كتاب")
+def _clauses(book, sig):
+    """Everything a description may say, each item a fact from the record or the book's text."""
+    title = (book.get("title") or "").strip()
+    subjects = book.get("subjects") or []
+    kind = kind_of(title, subjects)
+    langs = langs_of(subjects, title)
+    era = era_of(book.get("year"))
+    topics = ar_topics(subjects, 4, title)
+    pages = book.get("pages")
     author = (book.get("author") or "").strip()
     year = book.get("year")
-    src = book.get("source_label") or "المصدر"
+    publisher = (book.get("publisher") or "").strip()
+    if re.search(r"\.(com|net|org|info)\b|www\.|https?://", publisher, re.I):
+        publisher = ""
+    latin_title = bool(re.match(r"^[A-Za-z]", title))
+    return dict(title=title, kind=kind, langs=langs, era=era, topics=topics, pages=pages,
+                author=author, year=year, publisher=publisher, latin=latin_title,
+                heads=[h for h in (sig or {}).get("headings") or [] if h],
+                open=(sig or {}).get("open") or "",
+                book_topics=[t for t in (sig or {}).get("topics") or [] if t][:6])
 
-    NOTES = [
-        "البيانات مأخوذة من سجل %s، ولم يُقرأ نصّ الكتاب لبناء هذا الوصف%s.",
-        "هذا الوصف مبني على بطاقة الكتاب عند %s فقط؛ النصّ الممسوح لم يكن صالحًا للقراءة%s.",
-        "لم يتيسّر قراءة نصّ الكتاب، فالوصف هنا من بيانات %s وحدها%s.",
-        "المعلومات أعلاه من سجل %s؛ لا يضيف هذا الوصف شيئًا عن المحتوى لأنه لم يُقرأ%s.",
-        "اعتمد الوصف على بيانات %s، لا على قراءة الكتاب%s.",
-        "بطاقة %s هي مصدر هذا الوصف؛ النصّ لم يُقرأ%s.",
-    ]
-    weak = bool(sig and sig.get("ok")
-                and not (sig.get("headings") or sig.get("topics")))
-    if weak:
-        sig = {"ok": False, "why": "OCR too weak for a description"}
-    if not sig or not sig.get("ok"):
-        # Honest fallback: everything below comes from the source record, and the
-        # text says so. Nothing here claims the book was read or judged.
+
+def _profile(book, c):
+    """What kind of record is this? The profile picks the opening sentence."""
+    t = (c["title"] or "")
+    tl = t.lower()
+    if c["kind"] in ("قاموس", "معجم", "معجم مصطلحات") or re.search(r"dictionar|lexic|glossar", " ".join(book.get("subjects") or []).lower()):
+        return "dictionary"
+    if re.search(r"مجلة|دورية|عدد|issue|vol\.|volume|journal", tl):
+        return "periodical"
+    if re.search(r"أجزاء|جزء|volumes|complete set|مجلدات", tl) or (book.get("volume") or ""):
+        return "multivolume"
+    if re.search(r"امتحانات|الصف|المرحلة|وزاري|منهج|ملخص|مذكرة", tl):
+        return "school"
+    if re.search(r"مجموع|مكتبة|سلسلة|مجموعة|collection|library", tl):
+        return "compilation"
+    if re.search(r"تفسير|tafsir", tl):
+        return "tafsir"
+    if re.search(r"ديوان|شعر|poetry|divan", tl):
+        return "poetry"
+    if re.search(r"رواية|novel|روايات", tl):
+        return "fiction"
+    if c["kind"]:
+        return "typed"
+    return "plain"
+
+
+def describe(book, sig):
+    """One paragraph, built only from facts the record or the book's text gives."""
+    seed = int(hashlib.md5(book["id"].encode()).hexdigest()[:6], 16)
+    c = _clauses(book, sig)
+    t, kind, langs, era = c["title"], c["kind"], c["langs"], c["era"]
+    topics, pages, author, year, pub = c["topics"], c["pages"], c["author"], c["year"], c["publisher"]
+    arabic_author = bool(author and re.search(r"[\u0600-\u06FF]", author))
+    prof = _profile(book, c)
+
+    def named():
+        return ("«%s»" % t) if c["latin"] else t
+
+    def who():
+        return ("لـ%s" % author) if arabic_author else ""
+
+    def when():
+        return ("سنة %s" % year) if year else (era or "")
+
+    def size():
+        return ("في %s صفحة" % pages) if pages else ""
+
+    def about():
+        return ("في %s" % "، ".join(topics[:3])) if topics else ""
+
+    # 1) dictionaries: lead with the languages
+    if prof == "dictionary":
+        head = "قاموس" if len(langs) <= 1 else "قاموس متعدد اللغات"
+        if langs:
+            head += " (%s)" % " و".join(langs[:4])
+        elif topics:
+            head += " %s" % about()
+        bits = [head + ((": " + named()) if named() else "")]
+        tail = [x for x in (who(), when(), size()) if x]
+        if tail:
+            bits[0] += "، " + "، ".join(tail)
+        if topics and langs:
+            bits.append("مادته %s." % about().replace("في ", "", 1))
+        return ". ".join(bits).strip() + "."
+
+    # 2) periodicals: lead with the serial nature
+    if prof == "periodical":
+        bits = ["عدد من %s" % named()]
+        tail = [x for x in (when(), size(), ("عن %s" % pub) if pub else "") if x]
+        if tail:
+            bits[0] += "، " + "، ".join(tail)
+        if topics:
+            bits.append("موضوع العدد في السجل: %s." % "، ".join(topics[:3]))
+        return ". ".join(bits) + "."
+
+    # 3) multi-volume sets: lead with the volumes
+    if prof == "multivolume":
+        bits = ["%s في عدة مجلدات" % named()]
+        tail = [x for x in (who(), when()) if x]
+        if tail:
+            bits[0] += "، " + "، ".join(tail)
+        if topics:
+            bits.append("يتناول %s." % "، ".join(topics[:3]))
+        return ". ".join(bits) + "."
+
+    # 4) school material: lead with the stage/subject
+    if prof == "school":
+        bits = ["مادة دراسية: %s" % named()]
+        tail = [x for x in (about(), when(), size()) if x]
+        if tail:
+            bits[0] += "، " + "، ".join(tail)
+        return bits[0] + "."
+
+    # 5) compilations: say what is gathered
+    if prof == "compilation":
+        bits = ["ملف يجمع عددًا من الكتب والرسائل تحت عنوان %s" % named()]
+        tail = [x for x in (about(), who(), when()) if x]
+        if tail:
+            bits[0] += "، " + "، ".join(tail)
+        return bits[0] + "."
+
+    # 6) books whose own text we could read
+    if c["open"] or c["heads"] or c["book_topics"]:
         bits = []
-        title = book.get("title") or ""
-        vol = str(book.get("volume") or "").strip()
-        pages = book.get("pages")
-        bits.append("%s %s" % (title, cat))
-        if vol:
-            bits.append("المجلد %s" % vol)
-        if author:
-            bits.append("للمؤلف %s" % author)
-        if year:
-            bits.append("طبع سنة %s" % year)
-        if pages:
-            bits.append("%s صفحة" % pages)
-        if book.get("subjects"):
-            bits.append("موضوعاته في السجل: %s" % ar_list(book["subjects"], 3))
-        if book.get("publisher"):
-            bits.append("الناشر: %s" % book["publisher"])
-        why = ""
-        if sig and sig.get("why"):
-            why = sig["why"]
-        head = "وصف من بيانات المصدر: " if seed % 3 else ""
-        body = "، ".join(bits)
-        notes = [
-            "الوصف مبني على بطاقة الكتاب عند %s فقط؛ النصّ الممسوح لم يُقرأ (%s).",
-            "كل ما سبق من سجل %s، ولم يتيسّر قراءة نصّ الكتاب (%s).",
-            "لم يُقرأ نصّ الكتاب لبناء هذا الوصف؛ البيانات من %s (%s).",
-            "المصدر %s هو أساس هذه البيانات، والنصّ الممسوح غير صالح للقراءة (%s).",
-            "هذه بطاقة الكتاب عند %s كما هي، دون قراءة النصّ (%s).",
-        ]
-        tail = pick(notes, seed // 11) % (src, why or "لا نصّ متاح")
-        return head + body + ". " + tail
+        lead = named() + ((" — %s" % kind) if kind else "")
+        if arabic_author:
+            lead += "، لـ%s" % author
+        if era:
+            lead += "، %s" % era
+        bits.append(lead)
+        if c["open"]:
+            bits.append("يبدأ بـ«%s»" % c["open"][:120])
+        if c["book_topics"]:
+            bits.append("ومن موضوعاته %s" % "، ".join(c["book_topics"][:5]))
+        if c["heads"]:
+            bits.append("ومن عناوينه %s" % "، ".join(c["heads"][:3]))
+        return ". ".join(bits) + "."
 
-    heads = [h for h in (sig.get("headings") or []) if h]
-    JUNK = {"الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد", "الاثنين",
-            "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس",
-            "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر", "صفحة", "الطبعة", "المطبعة"}
-    topics = [t for t in (sig.get("topics") or [])
-              if t and t not in JUNK and len(t) > 3 and not re.search(r"\d", t)][:6]
-    head_txt = (sig.get("head") or "").strip()
-    opening = ""
-    if head_txt:
-        clean_bits = []
-        for tok in head_txt.split():
-            ar = len(re.findall(r"[\u0600-\u06FF]", tok))
-            other = len(re.findall(r"[A-Za-z0-9\u0660-\u0669]", tok))
-            if ar >= max(2, other) and "٭" not in tok and "\u202f" not in tok:
-                clean_bits.append(tok)
-        frag = " ".join(clean_bits)[:110].strip()
-        words = frag.split()
-        ar_ratio = len(re.findall(r"[\u0600-\u06FF]", frag)) / max(1, len(frag))
-        odd = re.search(r"[\u0691\u06ad\u06ba\u06d2\u06d0\u06be]", frag)   # OCR noise letters
-        repeat = max([frag.count(w) for w in set(words)] or [0])
-        opening = frag if (len(words) >= 6 and ar_ratio >= 0.8 and not odd and repeat <= 2) else ""
+    # 7) typed works (tafsir, poetry, fiction, history...) — vary by seed
+    if prof in ("tafsir", "poetry", "fiction", "typed"):
+        variants = []
+        if kind:
+            variants.append("%s: %s%s%s" % (kind, named(),
+                            ("، " + who()) if who() else "", ("، " + when()) if when() else ""))
+            variants.append("%s%s%s" % (named(), ("، " + who()) if who() else "",
+                            ((" — %s" % kind) if True else "")))
+        if topics:
+            variants.append("%s %s" % (named(), about()))
+        if variants:
+            return variants[seed % len(variants)].strip() + "."
 
-    if not opening and not topics and not heads:
-        # The OCR gave nothing usable: say it is from the source record instead.
-        return describe(book, None)
-
-    parts = []
-    parts.append("%s %s" % (book.get("title") or "", cat) +
-                 ((" للمؤلف %s" % author) if author else "") + ".")
-    if opening:
-        parts.append("%s «%s»." % (pick(OPENERS, seed), opening))
-    if topics:
-        if opening:
-            parts.append("%s %s." % (pick(MIDDLES, seed // 3), ar_list(topics)))
-        else:
-            parts.append("ويعرض الكتاب موضوعات منها %s." % ar_list(topics))
-    if heads:
-        parts.append("ومن عناوينه: %s." % ar_list(heads, 3))
-    if heads:
-        parts.append(pick(CLOSERS, seed // 7).format(n=len(heads)))
-    parts.append("النصّ الممسوح متاح عند %s%s." % (src, (" (طبع %s)" % year) if year else ""))
-    return " ".join(parts)
+    # 8) last resort: only what the card says, no filler
+    facts = [x for x in (when(), size(), ("عن %s" % pub) if pub else "", about()) if x]
+    if facts:
+        return "%s: %s." % (named(), "، ".join(facts))
+    return "لا يقدّم سجل المصدر عن هذا الكتاب أكثر من عنوانه، ولم يُقرأ نصّه."
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--curated-only", action="store_true",
+                    help="publish only the hand-written descriptions; the generated ones stay off the site")
     args = ap.parse_args()
 
     books = json.load(open(BOOKS, encoding="utf-8"))
+    CUR = os.path.join(DATA, "curated_descriptions.json")
+    curated = json.load(open(CUR, encoding="utf-8")) if os.path.exists(CUR) else {}
     sigs = json.load(open(SIGNALS, encoding="utf-8")) if os.path.exists(SIGNALS) else {}
     out = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
+    if args.curated_only:
+        out = {k: {"text": v, "grounded": True, "source": "curated"} for k, v in curated.items()}
+        json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False)
+        print("descriptions published (curated only): %d" % len(out))
+        return
     todo = [b for b in books if b["id"] not in out]
     todo.sort(key=lambda b: (0 if b["language"] == "ar" else 1, -int(b.get("downloads") or 0)))
     if args.limit:
         todo = todo[: args.limit]
     made = grounded = 0
     for b in todo:
+        if b["id"] in curated:
+            out[b["id"]] = {"text": curated[b["id"]], "grounded": True, "source": "curated"}
+            made += 1
+            grounded += 1
+            continue
         sig = sigs.get(b["id"])
+        if sig and sig.get("ok"):
+            sig = dict(sig)
+            sig["open"] = (sig.get("head") or "")[:120]
         text = describe(b, sig)
         out[b["id"]] = {"text": text, "grounded": bool(sig and sig.get("ok")),
                         "source": "book text" if (sig and sig.get("ok")) else "source record"}

@@ -183,7 +183,7 @@ CAT_LABEL = dict(CATEGORIES)
 SUBJECT_RULES = [
     ("children", ["juvenile", "children", "nursery", "fairy tale", "picture book",
                   "أطفال", "الاطفال", "حكايات"]),
-    ("language", ["dictionary", "grammar", "lexicograph", "philolog", "arabic language",
+    ("language", ["dictionar", "lexic", "vocabular", "grammar", "philolog", "arabic language",
                   "قاموس", "معجم", "نحو", "لغة", "صرف", "بلاغة"]),
     ("religion", ["islam", "quran", "koran", "hadith", "fiqh", "theology", "sufi",
                   "شرعية", "إسلام", "اسلام", "فقه", "حديث", "تفسير", "قرآن", "قران",
@@ -206,12 +206,13 @@ SUBJECT_RULES = [
 ]
 
 
-def pick_category(subjects, collections, lang_code, source):
+def pick_category(subjects, collections, lang_code, source, title=""):
     if source == "openstax":
         return "textbooks"
     if source == "arxiv":
         return "research"
-    blob = " ".join([clean(subjects).lower(), " ".join(collections).lower()])
+    blob = " ".join([clean(subjects).lower(), " ".join(collections).lower(),
+                     clean(title).lower()])
     for cat, keys in SUBJECT_RULES:
         for k in keys:
             if k in blob:

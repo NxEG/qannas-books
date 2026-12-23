@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="أطلس دول العالم الكبير (ملون) - مغامرات مشوقة في الجغرافيا">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#3b2a1e"/><stop offset="1" stop-color="#8a5a2b"/></linearGradient>
+<stop offset="0" stop-color="#232733"/><stop offset="1" stop-color="#4a5a7a"/></linearGradient>
 <pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
 <path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.4"/>
 <circle cx="30" cy="30" r="3" fill="#ffffff" fill-opacity="0.06"/></pattern></defs>
@@ -13,6 +13,6 @@
 <text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="32" font-weight="700"><tspan x="50%" dy="0">أطلس دول العالم</tspan><tspan x="50%" dy="40">الكبير (ملون) -</tspan><tspan x="50%" dy="40">مغامرات مشوقة في</tspan><tspan x="50%" dy="40">الجغرافيا</tspan></text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
 <text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">مؤلف غير محدد</text>
-<text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">تراث عربي وإسلامي · بلا تاريخ</text>
+<text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">مراجع وموسوعات · بلا تاريخ</text>
 <text x="50%" y="836" text-anchor="middle" fill="#ffffff" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="16" letter-spacing="3">QANNAS-BOOKS</text>
 </svg>

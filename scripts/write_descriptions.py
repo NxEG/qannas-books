@@ -145,6 +145,7 @@ def _clauses(book, sig):
         publisher = ""
     latin_title = bool(re.match(r"^[A-Za-z]", title))
     return dict(title=title, kind=kind, langs=langs, era=era, topics=topics, pages=pages,
+                cat=(book.get("cat_label") or ""),
                 author=author, year=year, publisher=publisher, latin=latin_title,
                 heads=[h for h in (sig or {}).get("headings") or [] if h],
                 open=(sig or {}).get("open") or "",
@@ -182,6 +183,10 @@ def describe(book, sig):
     c = _clauses(book, sig)
     t, kind, langs, era = c["title"], c["kind"], c["langs"], c["era"]
     topics, pages, author, year, pub = c["topics"], c["pages"], c["author"], c["year"], c["publisher"]
+    if author and (re.search(r"\bPDF\b", author, re.I)
+                   or author.strip() == t.strip()
+                   or (t and author.strip()[:18] == t.strip()[:18])):
+        author = ""
     arabic_author = bool(author and re.search(r"[\u0600-\u06FF]", author))
     prof = _profile(book, c)
 
@@ -254,7 +259,7 @@ def describe(book, sig):
         return bits[0] + "."
 
     # 6) books whose own text we could read
-    if c["open"] or c["heads"] or c["book_topics"]:
+    if c["heads"] or c["book_topics"]:
         bits = []
         lead = named() + ((" — %s" % kind) if kind else "")
         if arabic_author:
@@ -262,9 +267,9 @@ def describe(book, sig):
         if era:
             lead += "، %s" % era
         bits.append(lead)
-        if c["open"]:
-            bits.append("يبدأ بـ«%s»" % c["open"][:120])
-        good_topics = [t for t in c["book_topics"] if not _rubble(t)][:5]
+
+        good_topics = [t for t in c["book_topics"]
+                       if not _rubble(t) and t not in TOPIC_STOP][:5]
         if good_topics:
             bits.append("ومن موضوعاته %s" % "، ".join(good_topics))
         good_heads = [h for h in c["heads"] if not _rubble(h)][:3]
@@ -289,7 +294,7 @@ def describe(book, sig):
     src_desc = (book.get("desc") or "").strip()
     if len(src_desc) > 60 and not src_desc.startswith("وصف من بيانات المصدر"):
         first = re.split(r"(?<=[.؟!])\s", src_desc)[0][:180]
-        tail = [x for x in (size(), when()) if x]
+        tail = [x for x in (size(), when()) if x and x not in first]
         return first + ((" — " + "، ".join(tail)) if tail else "")
 
     facts = [x for x in (about(), size(), when(), ("عن %s" % pub) if pub else "") if x]
@@ -301,10 +306,24 @@ def describe(book, sig):
     if facts:
         facts = facts[seed % len(facts):] + facts[:seed % len(facts)]
         return "%s — %s." % (named(), "، ".join(facts))
-    return "لا يقدّم سجل المصدر عن هذا الكتاب أكثر من عنوانه، ولم يُقرأ نصّه."
+    # Nothing beyond the title? Say where the book sits, in one short line.
+    cat = c.get("cat") or ""
+    if cat:
+        lines = [
+            "%s — من كتب %s." % (named(), cat),
+            "كتاب في %s: %s." % (cat, named()),
+            "%s، ويأتي في قسم %s." % (named(), cat),
+            "من قسم %s: %s." % (cat, named()),
+            "%s ضمن كتب %s." % (named(), cat),
+        ]
+        return lines[seed % len(lines)]
+    return "%s." % named()
 
 
 OCR_BAD = 0.30
+TOPIC_STOP = {"الله", "ومن", "من", "عن", "عنهم", "الى", "إلى", "ولا", "ايه", "أنا",
+              "هو", "هي", "ما", "لا", "في", "على", "قد", "كل", "قال", "تعالى",
+              "رضي", "عليه", "وسلم", "الذي", "التي", "هذا", "هذه", "بين", "بعد"}
 
 
 def _rubble(s):

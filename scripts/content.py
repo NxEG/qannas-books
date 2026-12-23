@@ -409,7 +409,8 @@ def sentences(book, sig, seed):
     sec["kind"] = kind
     sec["is_latin"] = bool(re.match(r"^[A-Za-z]", t))
     if sec["is_latin"]:
-        tr = translate_title(t)
+        import title_ar as _ta
+        tr = _ta.best(t)
         if tr:
             sec["title_ar"] = tr
     sec["keywords"] = topics[:4]

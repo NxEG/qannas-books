@@ -3,6 +3,11 @@ import json, os, re, html, datetime, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
+TITLE_AR = {}
+try:
+    TITLE_AR = json.load(open(os.path.join(D, "title_ar.json"), encoding="utf-8"))
+except Exception:
+    TITLE_AR = {}
 TOC = {}
 try:
     TOC = json.load(open(os.path.join(D, "toc.json"), encoding="utf-8"))
@@ -220,13 +225,31 @@ def img_tag(b, lazy=True):
             '" alt="' + esc(b["title"]) + '" onerror="this.style.display=\'none\'">')
 
 
+HEAD_RE = re.compile(r"^(الباب|المبحث|الفصل|القسم|الجزء|الكتاب|البند)\s+[^:]{1,25}$")
+
+
 def _clean_toc(items):
+    items = [str(x) for x in items]
+    merged = []
+    i = 0
+    while i < len(items):
+        h = items[i].strip()
+        if HEAD_RE.match(h) and i + 1 < len(items):
+            nxt = items[i + 1].strip()
+            if nxt and not HEAD_RE.match(nxt) and not nxt.startswith(("الباب", "المبحث", "الفصل", "القسم")):
+                h = h + ": " + nxt
+                i += 1
+        merged.append(h)
+        i += 1
     out = []
-    for h in items:
+    for h in merged:
         h = re.sub(r"\s*[0-9]+\s*$", "", str(h)).strip(" .،-:|")
+        h = re.sub(r"\s*:\s*:+\s*", ": ", h).strip(" :")
         if not h or len(h) < 3:
             continue
         if re.search(r"[A-Za-z]", h):
+            continue
+        if HEAD_RE.match(h) or re.fullmatch(r"(الباب|المبحث|الفصل|القسم|الجزء|الكتاب|البند)\s*[:.\-]?\s*", h):
             continue
         h = re.sub(r"[\u0600-\u06FF]+\s+[ivxIVX]+$", lambda m: m.group(0).rsplit(" ",1)[0], h).strip()
         if h in out:
@@ -277,7 +300,7 @@ def head(title, desc, canonical, extra=""):
 
 NAV = '''<header class="topbar"><div class="wrap"><a class="brand" href="/"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="#a97a2f" stroke-width="1.6"/><circle cx="24" cy="24" r="8" stroke="#a97a2f" stroke-width="1.2" opacity=".7"/><path d="M24 2v9M24 37v9M2 24h9M37 24h9" stroke="#a97a2f" stroke-width="1.6"/><path d="M18 20h12v11a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#7a2d2d"/><path d="M18 20h12" stroke="#7a2d2d" stroke-width="2"/></svg><span>قناص الكتب<small>KITAB SNIPER</small></span></a>
 <nav class="nav"><a href="/">الرئيسية</a><a href="/#workspace">المكتبة</a><a href="/methodology.html">المنهجية والحقوق</a><a href="/log.html">سجل التحديثات</a></nav>
-<button class="icon-btn" id="theme-toggle" aria-label="تبديل الوضع الليلي">◐</button></div></header>'''
+<button class="icon-btn" id="theme-toggle" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg></button></div></header>'''
 
 def foot():
     return f'''<footer><div class="wrap"><div class="foot">
@@ -353,7 +376,7 @@ for b in books:
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
-{('<h1 class="orig-title" lang="en" dir="ltr">'+esc(b["title"])+'</h1>' + ('<div class="ar-title">'+esc(_c.get("title_ar") or ("كتاب باللغة الإنجليزية · " + str(_c.get("kind") or b["cat_label"] or "")))+'</div>')) if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
+{('<h1 class="orig-title" lang="en" dir="ltr">'+esc(b["title"])+'</h1>' + (('<div class="ar-title">'+esc(TITLE_AR.get(b["id"]) or _c.get("title_ar"))+'</div>') if (TITLE_AR.get(b["id"]) or _c.get("title_ar")) else '')) if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(

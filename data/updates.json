@@ -77,12 +77,12 @@
  },
  {
   "date": "2026-12-23",
-  "total": 4588,
-  "added": 14,
+  "total": 4605,
+  "added": 17,
   "added_arabic": 0,
-  "added_other": 14,
+  "added_other": 31,
   "by_source": {
-   "archive": 4425,
+   "archive": 4442,
    "arxiv": 39,
    "openstax": 124
   }

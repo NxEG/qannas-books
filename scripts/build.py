@@ -228,6 +228,20 @@ def img_tag(b, lazy=True):
 HEAD_RE = re.compile(r"^(الباب|المبحث|الفصل|القسم|الجزء|الكتاب|البند)\s+[^:]{1,25}$")
 
 
+OTHER_FAITH = re.compile(
+    r"(العهد القديم|العهد الجديد|الكتاب المقدس|التوراة|الإنجيل|الانجيل|التلمود|"
+    r"أسفار|الأسفار|bible|biblia|testament|torah|talmud|gospel|"
+    r"البوذية|البوذيه|الهندوسية|السيخية|bhagavad|upanishad|tripitaka)", re.I)
+
+
+def _other_faith(b):
+    blob = " ".join([b.get("title") or "", " ".join(b.get("subjects") or [])])
+    return bool(OTHER_FAITH.search(blob))
+
+
+OTHER_FAITH_IDS = set()
+
+
 def _clean_toc(items):
     """The index arrives already vetted by scripts/toc.py: keep it as it is,
     minus Latin lines, empties and repeats."""
@@ -345,14 +359,16 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 ''' + foot() + '<script src="/assets/app.js?v=' + ASSET_V + '" defer></script></body></html>'
 open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 
+OTHER_FAITH_IDS.update(x["id"] for x in books if _other_faith(x))
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
 for b in books:
     rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]
-           and not x.get("off_front")][:8]
+           and not x.get("off_front") and x["id"] not in OTHER_FAITH_IDS][:8]
     same_author = []
     _au = (b.get("author") or "").strip()
     if len(_au) >= 4 and _au not in ("غير محدد", "مؤلف غير محدد"):
         same_author = [x for x in books if x["id"] != b["id"] and not x.get("off_front")
+                       and x["id"] not in OTHER_FAITH_IDS
                        and (x.get("author") or "").strip() == _au][:6]
     same_era = []
     try:
@@ -361,6 +377,7 @@ for b in books:
         _y = 0
     if _y:
         same_era = [x for x in books if x["id"] != b["id"] and not x.get("off_front")
+                    and x["id"] not in OTHER_FAITH_IDS
                     and x.get("year") and abs(int(x["year"]) - _y) <= 10
                     and x["category"] == b["category"]][:6]
     detail_img = ('<img referrerpolicy="no-referrer" src="' + esc(b["cover"]) + '" alt="' + esc(b["title"]) +
@@ -385,7 +402,7 @@ for b in books:
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
-{('<h1 class="orig-title" lang="en" dir="ltr">'+esc(b["title"])+'</h1>' + (('<div class="ar-title">'+esc(TITLE_AR.get(b["id"]) or _c.get("title_ar"))+'</div>') if (TITLE_AR.get(b["id"]) or _c.get("title_ar")) else '')) if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
+{('<h1>كتاب <span lang="en" dir="ltr">'+esc(b["title"])+'</span>' + ((' — '+esc(TITLE_AR.get(b["id"]) or _c.get("title_ar"))) if (TITLE_AR.get(b["id"]) or _c.get("title_ar")) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(
@@ -399,7 +416,7 @@ for b in books:
     ("التحميلات", ("%s"%format(int(b['downloads'] or 0), ',')) if b.get('downloads') else ""),
     ("الصيغة", esc(b['format']) if b.get('format') and b['format'] != 'صفحة' else ""),
   ] if val)}</dl>
-{('<p class="lede">'+esc(_c.get('about') or b.get('desc') or '')+'</p>') if (_c.get('about') or b.get('desc')) else ''}
+{('<h2 class="about-h">عن الكتاب</h2><p class="lede">'+esc(_c.get('about') or b.get('desc') or '')+'</p>') if (_c.get('about') or b.get('desc')) else ''}
 <div class="prose">
 {('<h2>محتوى الكتاب</h2><p>'+esc(_c['contents'])+'</p>') if _c.get('contents') else ''}
 {_toc_html(b)}

@@ -351,9 +351,9 @@ for b in books:
 <div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/?cat={b['category']}">{esc(b['cat_label'])}</a> / {esc(b['title'][:60])}</nav>
 <div class="detail"><div class="coverbox"><div class="cover">
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div></div><div>
+</div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
-{('<h1 class="orig-title" lang="en" dir="ltr">'+esc(b["title"])+'</h1>' + (('<div class="ar-title">'+esc(_c.get("title_ar"))+'</div>') if _c.get("title_ar") else '')) if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
+{('<h1 class="orig-title" lang="en" dir="ltr">'+esc(b["title"])+'</h1>' + ('<div class="ar-title">'+esc(_c.get("title_ar") or ("كتاب باللغة الإنجليزية · " + str(_c.get("kind") or b["cat_label"] or "")))+'</div>')) if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(
@@ -364,8 +364,8 @@ for b in books:
     ("التحميلات", ("%s"%format(int(b['downloads'] or 0), ',')) if b.get('downloads') else ""),
     ("الصيغة", esc(b['format']) if b.get('format') and b['format'] != 'صفحة' else ""),
   ] if val)}</dl>
-{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}
-<div class="prose"><h2>عن الكتاب</h2><p>{esc((_c.get('about') or b['desc'] or ''))}</p>
+{('<p class="lede">'+esc(_c.get('about') or b.get('desc') or '')+'</p>') if (_c.get('about') or b.get('desc')) else ''}
+<div class="prose">
 {('<h2>محتوى الكتاب</h2><p>'+esc(_c['contents'])+'</p>') if _c.get('contents') else ''}
 {_toc_html(b)}
 {('<h2>تاريخ الكتاب</h2><p>'+esc(_c['history'])+'</p>') if _c.get('history') else ''}

@@ -211,7 +211,7 @@ p,li,dd,dt{line-height:1.95}
 /* detail layout: balanced two columns, no dead space */
 .detail{grid-template-columns:320px minmax(0,1fr);gap:var(--s4);padding:var(--s3) 0 var(--s4);align-items:start}
 .detail .coverbox{position:sticky;top:96px;width:320px;max-width:100%}
-.detail .coverbox .cover{width:100%}
+.detail .coverbox .cover{width:100%;position:relative}
 .lede{font-size:1.05rem;line-height:1.95;max-width:var(--measure);margin:var(--s3) 0 var(--s2)}
 .detail .cta{margin:var(--s3) 0 var(--s2)}
 /* facts: a clean grid, only the fields that exist */
@@ -236,7 +236,7 @@ p,li,dd,dt{line-height:1.95}
   .wrap{width:94vw}
   .detail{grid-template-columns:1fr;gap:var(--s3)}
   .detail .coverbox{position:static;width:min(220px,58vw);max-width:none;margin:0 auto var(--s3)}
-  .detail .coverbox .cover{width:100%}
+  .detail .coverbox .cover{width:100%;position:relative}
   .toc-list{columns:1}
   .facts{grid-template-columns:1fr 1fr}
   table.table{display:block;overflow-x:auto}

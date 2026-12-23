@@ -160,6 +160,23 @@ PHYS = {"mechanics":"الميكانيكا","sound":"الصوت","oscillations":"
  "optics":"البصريات","quantum mechanics":"ميكانيكا الكم","relativity":"النسبية",
  "modern physics":"الفيزياء الحديثة", "quantum":"الكم", "and":"و","electricity and magnetism":"الكهرباء والمغناطيسية"}
 
+def _volume_marker(rec):
+    """Which volume is this? Taken from the title or the source identifier, never guessed.
+
+    Two volumes of one work share every other fact, so the page has to say which
+    volume it is or the two pages read as one.
+    """
+    t = (rec.get("title") or "") + " " + (rec.get("src_id") or "")
+    m = re.search(r"(?:المجلد|الجزء)\s*(الأول|الثاني|الثالث|الرابع|الخامس|السادس|"
+                  r"السابع|الثامن|التاسع|العاشر|١|٢|٣|٤|٥|٦|٧|٨|٩|\d{1,2})", t)
+    if m:
+        return m.group(1)
+    m = re.search(r"(?:^|[^A-Za-z])(?:v|vol\.?|volume)\s*(\d{1,2})(?![0-9])", t, re.I)
+    if m:
+        return m.group(1)
+    return ""
+
+
 def volume_line(rec):
     """The record's own source text names what this volume covers; quote that, translated."""
     d = rec.get("desc") or ""
@@ -320,6 +337,9 @@ def sentences(book, sig, seed):
             "يُعرف هذا الكتاب بعنوان «%s»، ويأتي في قسم %s، ونسخته على %s." % (t, area, src),
         ]
         lead = bare[seed % len(bare)]
+    _vol = _volume_marker(book)
+    if _vol:
+        lead = "المجلد %s — %s" % (_vol, lead)
     bits = [lead]
     vetted = [h for h in (TOC_ALL.get(book["id"]) or []) if h][:3]
     if len(vetted) >= 3:

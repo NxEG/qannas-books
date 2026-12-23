@@ -220,6 +220,28 @@ def img_tag(b, lazy=True):
             '" alt="' + esc(b["title"]) + '" onerror="this.style.display=\'none\'">')
 
 
+def _clean_toc(items):
+    out = []
+    for h in items:
+        h = re.sub(r"\s*[0-9]+\s*$", "", str(h)).strip(" .،-:|")
+        if not h or len(h) < 3:
+            continue
+        if re.search(r"[A-Za-z]{2,}", h):
+            continue
+        if h in out:
+            continue
+        out.append(h)
+    return out
+
+
+def _toc_html(b):
+    items = _clean_toc(TOC.get(b["id"]) or [])
+    if len(items) < 5:
+        return ""
+    return ('<h2>فهرس الكتاب</h2><ol class="toc-list">'
+            + "".join("<li>" + esc(h) + "</li>" for h in items[:40]) + "</ol>")
+
+
 def card(b):
     if b.get("no_detail"):
         return f'''<article class="card"><a href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow"><div class="cover">
@@ -344,7 +366,7 @@ for b in books:
 {('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}
 <div class="prose"><h2>عن الكتاب</h2><p>{esc((_c.get('about') or b['desc'] or ''))}</p>
 {('<h2>محتوى الكتاب</h2><p>'+esc(_c['contents'])+'</p>') if _c.get('contents') else ''}
-{('<h2>فهرس الكتاب</h2><ol class="toc-list">'+''.join('<li>'+esc(h)+'</li>' for h in (TOC.get(b['id']) or [])[:40])+'</ol>') if len(TOC.get(b['id']) or []) >= 5 else ''}
+{_toc_html(b)}
 {('<h2>تاريخ الكتاب</h2><p>'+esc(_c['history'])+'</p>') if _c.get('history') else ''}
 {('<h2>لمن هذا الكتاب</h2><p>'+esc(_c['audience'])+'</p>') if _c.get('audience') else ''}
 {('<h2>قراءة وتحميل</h2><p>'+esc(_c['read'])+'</p>') if _c.get('read') else ''}

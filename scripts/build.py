@@ -81,7 +81,7 @@ def svg_cover(b):
 <circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" fill-opacity="0.05"/>
 <circle cx="{600-cx}" cy="{900-cy}" r="{int(r*0.7)}" fill="#ffffff" fill-opacity="0.04"/>
 <rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
-<text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب والـPDF</text>
+<text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب</text>
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
 <text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="{size}" font-weight="700">{tspans}</text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>

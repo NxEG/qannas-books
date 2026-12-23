@@ -23,6 +23,82 @@ def esc(s): return html.escape(str(s or ""), quote=True)
 def slugify(s):
     s = re.sub(r"[^a-z0-9\-]+", "-", (s or "").lower())
     return re.sub(r"-{2,}", "-", s).strip("-")[:90] or "book"
+# ---------------------------------------------------------------- designed covers
+CAT_COLORS = {
+ "heritage": ("#3b2a1e", "#8a5a2b"), "literature": ("#2a1f33", "#6b3f7a"),
+ "history": ("#1f2f33", "#2f6b63"), "religion": ("#122b22", "#2f6b4a"),
+ "philosophy": ("#1d2433", "#3f5a7a"), "science": ("#132430", "#2f6f8a"),
+ "language": ("#2b2317", "#7a6a2b"), "children": ("#33231f", "#a05a3a"),
+ "reference": ("#232733", "#4a5a7a"), "textbooks": ("#1f2a33", "#3a6a8a"),
+ "research": ("#241f33", "#5a3f8a"), "forms": ("#2a2a2a", "#5a5a5a"),
+}
+LATIN = re.compile(r"[A-Za-z]")
+COVERS = os.path.join(ROOT, "assets", "covers")
+
+
+def _wrap(text, limit):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 <= limit:
+            cur = (cur + " " + w).strip()
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w
+        if len(lines) == 4:
+            break
+    if cur and len(lines) < 4:
+        lines.append(cur)
+    return lines or [text[:limit]]
+
+
+def svg_cover(b):
+    """A designed cover, unique per book: category palette, seeded geometry,
+    the title set in Arabic, author/year, and the site wordmark."""
+    c1, c2 = CAT_COLORS.get(b["category"], ("#1f2b36", "#3d566e"))
+    seed = abs(hash(b["id"])) % 10000
+    rot = seed % 60
+    cx = 40 + seed % 220
+    cy = 90 + (seed // 7) % 300
+    r = 120 + seed % 160
+    title = b["title"] or ""
+    lines = _wrap(title, 20 if len(title) > 42 else 24)
+    size = 46 if len(lines) <= 2 else (38 if len(lines) == 3 else 32)
+    tspans = "".join(
+        '<tspan x="50%%" dy="%s">%s</tspan>' % ("0" if i == 0 else size + 8, html.escape(l))
+        for i, l in enumerate(lines))
+    author = (b.get("author") or "").strip()
+    author = author[:60] if not LATIN.search(author[:12]) else author[:60]
+    year = str(b.get("year") or "")
+    cat = CAT.get(b["category"], "")
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="{html.escape(title[:80])}">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/></linearGradient>
+<pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate({rot})">
+<path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.4"/>
+<circle cx="30" cy="30" r="3" fill="#ffffff" fill-opacity="0.06"/></pattern></defs>
+<rect width="600" height="900" fill="url(#g)"/><rect width="600" height="900" fill="url(#p)"/>
+<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" fill-opacity="0.05"/>
+<circle cx="{600-cx}" cy="{900-cy}" r="{int(r*0.7)}" fill="#ffffff" fill-opacity="0.04"/>
+<rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+<text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب والـPDF</text>
+<line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
+<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="{size}" font-weight="700">{tspans}</text>
+<line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
+<text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">{html.escape(author[:48]) or "مؤلف غير محدد"}</text>
+<text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">{html.escape(cat)} · {year or "بلا تاريخ"}</text>
+<text x="50%" y="836" text-anchor="middle" fill="#ffffff" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="16" letter-spacing="3">QANNAS-BOOKS</text>
+</svg>"""
+
+
+def write_cover(b):
+    os.makedirs(COVERS, exist_ok=True)
+    path = os.path.join(COVERS, b["slug"] + ".svg")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(svg_cover(b))
+    return "%s/assets/covers/%s.svg" % (BASE, b["slug"])
+
+
 CAT_SYN = {
  "textbooks": ["مناهج", "منهج", "كتاب مدرسي", "كتب دراسية", "مدرسة", "تعليم", "جامعي"],
  "research": ["بحث", "أبحاث", "ورقة علمية", "دراسة", "دراسات"],
@@ -53,6 +129,8 @@ for b in books:
         b["slug"] += "-x"
     seen.add(b["slug"])
 books.sort(key=lambda x: (-int(x.get("downloads") or 0), x["title"]))
+for _b in books:
+    _b["design_cover"] = write_cover(_b)
 today = datetime.date.today().isoformat()
 try:
     _runs = json.load(open(os.path.join(D, "run_log.json"), encoding="utf-8"))
@@ -177,24 +255,28 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
-for b in [x for x in books if not x.get("no_detail")]:
+for b in books:
     rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]][:4]
     detail_img = ('<img referrerpolicy="no-referrer" src="' + esc(b["cover"]) + '" alt="' + esc(b["title"]) +
                   '" style="position:relative;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">') if b.get("cover") else ""
     page = head(f'{b["title"]} — قناص الكتب', (b["desc"] or b["title"])[:180], f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html',
       '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Book","name":b["title"],
       "author":{"@type":"Person","name":b["author"] or "غير محدد"},"datePublished":str(b["year"] or ""),
-      "inLanguage":b["language"],"numberOfPages":b["pages"] or None,"url":b["source_url"]},ensure_ascii=False)+'</script>') + NAV + f'''
+      "inLanguage":b["language"],"numberOfPages":b["pages"] or None,"url":b["source_url"],
+      "description":(b.get("desc") or "")[:300]},ensure_ascii=False)+'</script>'
+      '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://nxeg.github.io/qannas-books/"},
+      {"@type":"ListItem","position":2,"name":CAT.get(b["category"],""),"item":"https://nxeg.github.io/qannas-books/?cat="+b["category"]},
+      {"@type":"ListItem","position":3,"name":b["title"][:60],"item":"https://nxeg.github.io/qannas-books/book/"+b["slug"]+".html"}]},ensure_ascii=False)+'</script>') + NAV + f'''
 <div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/?cat={b['category']}">{esc(b['cat_label'])}</a> / {esc(b['title'][:60])}</nav>
 <div class="detail"><div class="coverbox"><div class="cover">
-<div class="fallback" style="--c1:#2f4858;--c2:#1d2b36;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff"><b>{esc(b['title'][:80])}</b><span style="font-size:.7rem;letter-spacing:2px">PDF</span></div>
+<img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 {detail_img}
 </div></div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
 <h1>{esc(b['title'])}</h1>
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
-<div class="cta"><a class="btn" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">تحميل {esc(b['format'])} مباشرة</a>
-<a class="btn ghost" href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow">صفحة المصدر</a></div>
+<div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts"><div><dt>المصدر</dt><dd>{esc(b['source_label'])}</dd></div><div><dt>التصنيف</dt><dd>{esc(b['cat_label'])}</dd></div>
 <div><dt>اللغة</dt><dd>{esc(b['language_label'])}</dd></div><div><dt>الصفحات</dt><dd>{b['pages'] or '—'}</dd></div>
 <div><dt>التحميلات</dt><dd>{int(b['downloads'] or 0):,}</dd></div><div><dt>الصيغة</dt><dd>{esc(b['format'])}</dd></div></dl>
@@ -242,7 +324,7 @@ open(os.path.join(ROOT,"report.html"),"w",encoding="utf-8").write(fix(head("إب
 <h2>سياستنا</h2><p>العناصر المكتوب عليها «موثّق ملكية عامة» لها توثيق فعلي في السجل. والعناصر المكتوب عليها «بلا ترخيص موثّق» بتظهر كروابط لصفحة المصدر فقط، وما بنستضيفش ملفاتها ولا بنقدّم تحميل مباشر منها، وما بنقولش عليها ملكية عامة.</p></div>'''+foot()+'</body></html>'))
 open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8").write(fix(head("غير موجود — قناص الكتب","الصفحة غير موجودة.","https://nxeg.github.io/qannas-books/")+NAV+'<div class="wrap section"><h1>الصفحة غير موجودة</h1><p class="lead">الرابط قديم أو خاطئ. <a href="/">ارجع للمكتبة</a>.</p></div>'+foot()+'</body></html>'))
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
-urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books if not b.get("no_detail")]
+urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
 open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
 json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)

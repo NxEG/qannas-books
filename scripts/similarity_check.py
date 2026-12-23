@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Reject near-duplicate page text.
+
+Every book page must carry its own text (the owner's rule, 8 December). This
+script measures how close the pages actually are and exits non-zero when two
+pages are identical or too similar.
+
+Usage:
+  python3 scripts/similarity_check.py            # check the built catalogue
+  python3 scripts/similarity_check.py --selftest # prove the check can fail
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BOOKS = os.path.join(ROOT, "data", "books.json")
+THRESHOLD = 0.82          # Jaccard on 3-word shingles
+MIN_CHARS = 60            # shorter text is not a description worth comparing
+
+
+def norm(t):
+    t = (t or "").lower()
+    t = re.sub(r"[\u064B-\u0652\u0640]", "", t)
+    t = re.sub(r"[^\w\u0600-\u06FF]+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def shingles(t, n=3):
+    w = norm(t).split()
+    if len(w) < n:
+        return {norm(t)} if t else set()
+    return {" ".join(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def signature(sh, k=64):
+    """Min-hash signature (k values) used for banded LSH."""
+    if not sh:
+        return ()
+    vals = sorted(int(hashlib.md5(s.encode()).hexdigest()[:8], 16) for s in sh)[:k]
+    return tuple(vals)
+
+
+def bands(sig, b=8):
+    """Split the signature into b bands: pairs sharing a band become candidates."""
+    if not sig:
+        return []
+    r = max(1, len(sig) // b)
+    return [tuple(sig[i * r:(i + 1) * r]) for i in range(b)]
+
+
+def jaccard(a, b):
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def check(items, threshold=THRESHOLD, label=""):
+    """items: list of (id, text). Returns (exact_dupes, worst_pair, worst_score)."""
+    seen, exact = {}, []
+    shingle_sets = {}
+    bucket = {}
+    for bid, text in items:
+        if len(norm(text)) < MIN_CHARS:
+            continue
+        sh = shingles(text)
+        h = hashlib.md5(" ".join(sorted(sh)).encode()).hexdigest()
+        if h in seen:
+            exact.append((seen[h], bid))
+        else:
+            seen[h] = bid
+        shingle_sets[bid] = sh
+        for band in set(bands(signature(sh))):
+            bucket.setdefault(band, []).append(bid)
+    worst, worst_pair = 0.0, None
+    seen_pairs = set()
+    for band, ids in bucket.items():
+        if len(ids) < 2:
+            continue
+        for i in range(len(ids)):
+            for j in range(i + 1, len(ids)):
+                if ids[i] == ids[j]:
+                    continue
+                pair = (ids[i], ids[j]) if ids[i] < ids[j] else (ids[j], ids[i])
+                if pair in seen_pairs:
+                    continue
+                seen_pairs.add(pair)
+                sc = jaccard(shingle_sets[pair[0]], shingle_sets[pair[1]])
+                if sc > worst:
+                    worst, worst_pair = sc, pair
+    print("%s pages compared: %d | exact duplicates: %d | worst similarity: %.2f%s"
+          % (label, len(items), len(exact), worst,
+             (" (%s ~ %s)" % worst_pair) if worst_pair else ""))
+    if exact:
+        print("   first exact duplicates:", exact[:3])
+    failed = bool(exact) or worst >= threshold
+    print("   verdict:", "FAIL" if failed else "PASS")
+    return exact, worst, failed
+
+
+def load_items():
+    books = json.load(open(BOOKS, encoding="utf-8"))
+    return [(b["id"], (b.get("desc") or "") + " " + (b.get("title") or "")) for b in books]
+
+
+def selftest():
+    """The check must reject a deliberately duplicated pair. If this passes,
+    the checker is broken, not the catalogue."""
+    good = [
+        ("a", "كتاب في النحو العربي يشرح أبواب الإعراب والبناء بمثال لكل باب، ويعرض خلاف البصريين والكوفيين "
+              "في المسائل الخلافية، ثم يختم بفصل في إعراب القرآن الكريم. نسخة مطبوعة حجرية سنة 1882، "
+              "مرتبة على أبواب الفعل والاسم والحرف، ومخاطبة لطلاب المدارس الدينية."),
+        ("b", "ديوان شعر يجمع قصائد المدح والرثاء والغزل، مرتب على حروف المعجم، ويضم مقدمات نثرية قصيرة "
+              "لكل قسم، مع شرح لغوي للغريب في الهامش. طبعة قديمة مصورة، والقصائد تعود إلى القرن التاسع عشر "
+              "وتعكس أسلوب الشعراء في بلاد الشام. يبدأ الديوان بمقدمة في نقد الشعر وأوزانه، ثم ينتقل إلى "
+              "قصائد المدح مرتبة على أسماء الممدوحين، ويليها باب الرثاء ثم الغزل، ويختم بملحق في المقطعات "
+              "القصيرة والألغاز الشعرية، مع فهرس للأعلام والقبائل المذكورة في القصائد."),
+        ("c", "موسوعة طبية تتناول الأمراض وأعراضها وطرق علاجها، مرتبة على أعضاء الجسم، وتضم وصفات مركبة "
+              "من مفردات العقاقير المعروفة، مع إشارات إلى أقوال الأطباء القدماء. مرجع للطلاب والأطباء "
+              "في الطب التقليدي."),
+    ]
+    broken = good + [("x", good[0][1])]           # exact copy of "a"
+    print("— self-test: catalogue with a deliberate duplicate —")
+    _, _, failed = check(broken, label="selftest")
+    if not failed:
+        print("SELFTEST FAILED: the checker did not notice an exact duplicate.")
+        return 1
+    near = good + [("y", good[1][1].replace("قصائد", "أشعار", 1))]
+    print("— self-test: near duplicate (one word changed) —")
+    _, w, failed_near = check(near, label="selftest-near")
+    if not failed_near:
+        print("SELFTEST FAILED: the checker did not notice a near duplicate (%.2f)." % w)
+        return 1
+    print("SELFTEST PASSED: the check fails on duplicates, so a PASS on the catalogue means something.")
+    return 0
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(selftest())
+    items = load_items()
+    exact, worst, failed = check(items)
+    sys.exit(1 if failed else 0)

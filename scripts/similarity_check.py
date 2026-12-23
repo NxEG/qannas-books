@@ -162,7 +162,59 @@ def selftest():
     return 0
 
 
+
+
+def first50_check(n=200, threshold=0.80):
+    """The opening 50 words of two pages must not read the same."""
+    import random
+    content = os.path.join(ROOT, "data", "content.json")
+    if not os.path.exists(content):
+        print("first-50-words: no content.json")
+        return True
+    c = json.load(open(content, encoding="utf-8"))
+    ids = [k for k, v in c.items() if (v.get("about") or "").strip()]
+    random.seed(23)
+    sample = random.sample(ids, min(n, len(ids)))
+    heads = {i: set(norm(c[i]["about"]).split()[:50]) for i in sample}
+    worst, pair, over = 0.0, None, 0
+    for a in range(len(sample)):
+        for b in range(a + 1, len(sample)):
+            A, B = heads[sample[a]], heads[sample[b]]
+            if not A or not B:
+                continue
+            j = len(A & B) / len(A | B)
+            if j > worst:
+                worst, pair = j, (sample[a], sample[b])
+            if j >= threshold:
+                over += 1
+    band = []
+    for a in range(len(sample)):
+        for b in range(a + 1, len(sample)):
+            A, B = heads[sample[a]], heads[sample[b]]
+            if not A or not B:
+                continue
+            j = len(A & B) / len(A | B)
+            if 0.65 <= j < threshold:
+                band.append({"a": sample[a], "b": sample[b], "score": round(j, 3)})
+    band.sort(key=lambda r: -r["score"])
+    try:
+        json.dump({"generated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "count": len(band), "pairs": band[:200]},
+                  open(os.path.join(ROOT, "data", "first50_review.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    ok = over == 0
+    print("first-50-words: %d pages | worst pair %.2f%s | pairs over %.2f: %d -> %s"
+          % (len(sample), worst, (" (%s ~ %s)" % pair) if pair else "", threshold, over,
+             "PASS" if ok else "FAIL"))
+    print("   review band 0.65-%.2f: %d pairs logged" % (threshold, len(band)))
+    return ok
+
+
 if __name__ == "__main__":
+    if "--first50" in sys.argv:
+        sys.exit(0 if first50_check() else 1)
     if "--selftest" in sys.argv:
         sys.exit(selftest())
     items = load_items()

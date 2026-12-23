@@ -3,6 +3,11 @@ import json, os, re, html, datetime, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
+CONTENT = {}
+try:
+    CONTENT = json.load(open(os.path.join(D, "content.json"), encoding="utf-8"))
+except Exception:
+    CONTENT = {}
 DESCS = {}
 try:
     DESCS = json.load(open(os.path.join(D, "descriptions.json"), encoding="utf-8"))
@@ -300,7 +305,13 @@ for b in books:
            and not x.get("off_front")][:4]
     detail_img = ('<img referrerpolicy="no-referrer" src="' + esc(b["cover"]) + '" alt="' + esc(b["title"]) +
                   '" style="position:relative;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">') if b.get("cover") else ""
-    page = head(f'{b["title"]} — قناص الكتب', (b["desc"] or b["title"])[:180], f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html',
+    _c = CONTENT.get(b["id"]) or {}
+    _kind = (_c.get("kind") or "").strip()
+    _h1 = "كتاب %s%s PDF" % (b["title"], (" — " + _kind) if _kind else "")
+    _meta = "%s%s. %s تحميل وقراءة نسخة PDF من %s، مع بيانات المؤلف والمصدر وأساس الحقوق." % (
+        _h1, (" — " + "، ".join(_c.get("keywords") or [])[:80]) if _c.get("keywords") else "",
+        (b["desc"] or "")[:90], b["source_label"])
+    page = head(_h1[:120], _meta[:200], f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html',
       '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Book","name":b["title"],
       "author":{"@type":"Person","name":b["author"] or "غير محدد"},"datePublished":str(b["year"] or ""),
       "inLanguage":b["language"],"numberOfPages":b["pages"] or None,"url":b["source_url"],
@@ -314,17 +325,22 @@ for b in books:
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div></div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
-<h1>{esc(b['title'])}</h1>
+<h1>{esc(_h1)}</h1>
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts"><div><dt>المصدر</dt><dd>{esc(b['source_label'])}</dd></div><div><dt>التصنيف</dt><dd>{esc(b['cat_label'])}</dd></div>
 <div><dt>اللغة</dt><dd>{esc(b['language_label'])}</dd></div><div><dt>الصفحات</dt><dd>{b['pages'] or '—'}</dd></div>
 <div><dt>التحميلات</dt><dd>{int(b['downloads'] or 0):,}</dd></div><div><dt>الصيغة</dt><dd>{esc(b['format'])}</dd></div></dl>
 {('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}
-<div class="prose"><h2>عن الكتاب</h2><p>{esc(b['desc'] or 'لا يوجد وصف من المصدر. العنوان والبيانات مأخوذة من سجل المصدر الرسمي.')}</p>
+<div class="prose"><h2>عن الكتاب</h2><p>{esc((_c.get('about') or b['desc'] or ''))}</p>
+{('<h2>محتوى الكتاب</h2><p>'+esc(_c['contents'])+'</p>') if _c.get('contents') else ''}
+{('<h2>تاريخ الكتاب</h2><p>'+esc(_c['history'])+'</p>') if _c.get('history') else ''}
+{('<h2>لمن هذا الكتاب</h2><p>'+esc(_c['audience'])+'</p>') if _c.get('audience') else ''}
+{('<h2>قراءة وتحميل</h2><p>'+esc(_c['read'])+'</p>') if _c.get('read') else ''}
 <h2>أساس الحقوق</h2><p>{esc(b['rights']['evidence'])}.</p>
 {'<p><a href="'+esc(b["rights"]["url"])+'" target="_blank" rel="noopener nofollow">نص الرخصة</a></p>' if b['rights'].get('url') else ''}
 {('<h2>بيانات المصدر الأصلية</h2><p class="orig" style="direction:ltr;text-align:left">'+esc(b.get('original_description') or '')+'</p>') if b.get('original_description') else ''}
+{('<h2>أسئلة شائعة</h2>'+''.join('<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>' for q,a in _c.get('faq') or [])) if _c.get('faq') else ''}
 <div class="note">الملف مستضاف عند المصدر الأصلي ({esc(b['source_label'])}). الموقع لا يستضيف أو يعيد نشر أي ملف.</div>
 {f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in b["subjects"][:6])}</div>' if b.get('subjects') else ''}</div>
 </div></div>

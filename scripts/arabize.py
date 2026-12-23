@@ -224,7 +224,9 @@ def desc_ar(rec):
         parts.append("نسخة تعود إلى سنة %s" % rec["year"])
     if rec.get("pages"):
         parts.append("%s صفحة" % rec["pages"])
-    parts.append("محفوظة رقمياً في أرشيف الإنترنت")
+    SRC_AR = {"archive": "أرشيف الإنترنت", "loc": "مكتبة الكونغرس الأمريكية",
+              "openstax": "OpenStax", "arxiv": "arXiv"}
+    parts.append("محفوظة رقمياً في %s" % SRC_AR.get(rec.get("source"), "مصدرها الأصلي"))
     return "%s؛ %s. الملف كامل ومتاح للتحميل بصيغة PDF." % (cat, "، ".join(parts))
 
 
@@ -264,8 +266,14 @@ def main():
             stats["reclassified"] += 1
             continue
         if new_t is None:
-            new_t = "%s — بلا بيانات عنوان في السجل" % CAT_PHRASE.get(b["category"], "كتاب عربي")
-            stats["fallback"] += 1
+            # An English catalogue description ("Commentary on ... Volume 2") is not a
+            # transliteration; keeping it says more than a placeholder would.
+            if b.get("source") == "loc" or re.search(r"\b(the|of|and|on|in|volume|part|commentary|history|book|letters)\b", orig_t.lower()):
+                new_t = orig_t
+                stats["kept_english"] = stats.get("kept_english", 0) + 1
+            else:
+                new_t = "%s — بلا بيانات عنوان في السجل" % CAT_PHRASE.get(b["category"], "كتاب عربي")
+                stats["fallback"] += 1
         elif how == "known":
             stats.setdefault("known", 0)
             stats["known"] += 1

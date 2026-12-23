@@ -332,7 +332,31 @@ def sentences(book, sig, seed):
     sec["about"] = " ".join(bits)
 
     # ---- محتوى الكتاب ----------------------------------------------------
-    if sig and sig.get("ok") and (sig.get("headings") or sig.get("topics")):
+    toc_heads = TOC_ALL.get(book["id"]) or []
+    if len(toc_heads) >= 5:
+        kinds = {}
+        for h in toc_heads:
+            for k, lab in (("الباب", "بابًا"), ("المبحث", "مبحثًا"), ("الفصل", "فصلًا"),
+                           ("القسم", "قسمًا"), ("الدرس", "درسًا")):
+                if h.startswith(k):
+                    kinds[lab] = kinds.get(lab, 0) + 1
+                    break
+        PL = {"بابًا": "أبواب", "مبحثًا": "مباحث", "فصلًا": "فصول",
+              "قسمًا": "أقسام", "درسًا": "دروس"}
+        def _lab(n, lab):
+            if 3 <= n <= 10:
+                return "%d %s" % (n, PL.get(lab, lab))
+            return "%d %s" % (n, lab)
+        shape = "، و".join(_lab(n, lab) for lab, n in kinds.items())
+        first = toc_heads[0][:60].strip(" :،.-")
+        last = toc_heads[-1][:60].strip(" :،.-")
+        if shape:
+            sec["contents"] = ("الكتاب مقسّم إلى %s، يبدأ بـ«%s» وينتهي بـ«%s»."
+                               % (shape, first, last))
+        else:
+            sec["contents"] = ("الكتاب مرتّب على %d عنوانًا، يبدأ بـ«%s» وينتهي بـ«%s»."
+                               % (len(toc_heads), first, last))
+    elif sig and sig.get("ok") and (sig.get("headings") or sig.get("topics")):
         parts = []
         if sig.get("headings"):
             hs = []
@@ -353,7 +377,7 @@ def sentences(book, sig, seed):
         sec["contents"] = ("مادة الكتاب تدور — بحسب موضوعاته في سجل المصدر — حول %s%s."
                            % ("، ".join(topics), ("، ويقع في %s صفحة" % pages) if pages else ""))
     elif pages:
-        sec["contents"] = "النسخة المتاحة تقع في %s صفحة." % pages
+        sec["contents"] = ""
 
     # ---- تاريخ الكتاب ----------------------------------------------------
     hist = []
@@ -428,6 +452,17 @@ def sentences(book, sig, seed):
             sec["title_ar"] = tr
     sec["keywords"] = topics[:4]
     return sec
+
+
+def _load_toc():
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "toc.json")
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+TOC_ALL = _load_toc()
 
 
 def main():

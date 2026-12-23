@@ -43,9 +43,12 @@ def text_file(src_id):
 
 
 def clean(line):
-    s = re.sub(r"\s+", " ", line).strip(" .·•-–—|_")
-    s = re.sub(r"[\.\u0660-\u0669\d]{1,3}\s*$", "", s).strip()      # trailing page numbers
-    s = re.sub(r"^[\u0660-\u0669\d\W]{1,4}", "", s).strip()
+    """Drop bidi marks, page numbers and the punctuation that trails a contents line."""
+    line = re.sub(r"[\u200e\u200f\u061c\u202a-\u202e]", "", line)
+    s = re.sub(r"\s+", " ", line).strip()
+    for _ in range(3):
+        s = s.strip(" .·•-–—|_:،")
+        s = re.sub(r"[\u0660-\u0669\u06F0-\u06F9\d]{1,4}$", "", s).strip()
     return s
 
 
@@ -82,9 +85,13 @@ def headings_from(text):
         if l:
             k = clean(l)
             counts[k] = counts.get(k, 0) + 1
+    STOP_AT = re.compile(r"(المراجع|المصادر|قائمة المصادر|قائمة المراجع|ثبت|"
+                         r"فهرس الأعلام|الفهرس العام|المخطوطات|المطبوعات)")
     for raw in lines:
         if not raw:
             continue
+        if STOP_AT.search(raw) and len(raw.split()) <= 6 and len(out) >= 5:
+            break
         probe = re.sub(r"^[\s\u0660-\u0669\d\.\)\(\-\u2013\u2014\u2022_|]{0,6}", "", raw)
         head = bool(HEAD_START.match(probe))
         s = clean(probe)
@@ -98,7 +105,7 @@ def headings_from(text):
             continue
         if counts.get(s, 0) > 3:
             continue
-        if not head and not re.search(r"[\u0660-\u0669\d]{1,3}\s*$", raw):
+        if not head and not re.search(r"[\u0660-\u0669\u06F0-\u06F9\d]{1,3}\s*$", raw):
             continue
         if seen and difflib.SequenceMatcher(None, s[:40], seen[-1][:40]).ratio() > 0.9:
             continue

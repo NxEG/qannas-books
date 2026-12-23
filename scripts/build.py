@@ -226,10 +226,11 @@ def foot():
 </div><div class="copy"><span>آخر تحديث تلقائي: {stamp(last_auto)} · آخر تحديث يدوي: {stamp(last_manual)} · {n:,} عنصر</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
 
 chips = "".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{cats.get(k,0)}</b></button>' for k,v in CAT.items() if cats.get(k))
-top = books[:8]
-textbooks = [b for b in books if b["category"]=="textbooks"][:4]
-research = [b for b in books if b["category"]=="research"][:4]
-ar = [b for b in books if b["language"]=="ar"][:4]
+front = [b for b in books if not b.get("off_front")]
+top = front[:8]
+textbooks = [b for b in front if b["category"]=="textbooks"][:4]
+research = [b for b in front if b["category"]=="research"][:4]
+ar = [b for b in front if b["language"]=="ar"][:4]
 def rail(items, title):
     if not items: return ""
     return f'<div class="grid">{"".join(card(b) for b in items)}</div>'
@@ -253,7 +254,7 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 <button class="btn ghost sm mobile-only" id="filters-toggle">الفلاتر</button>
 <select id="sort" aria-label="الترتيب"><option value="downloads">الأكثر تحميلاً</option><option value="title">أبجدياً</option><option value="year">الأحدث</option><option value="pages">الأطول</option></select>
 <button class="btn ghost sm" id="clear">مسح الفلاتر</button></div>
-<div class="grid" id="results">{"".join(card(b) for b in books[:24])}</div>
+<div class="grid" id="results">{"".join(card(b) for b in front[:24])}</div>
 <div id="empty" class="empty" style="display:none">لا نتائج مطابقة. جرّب كلمة أقصر أو امسح الفلاتر.</div>
 <div style="text-align:center;margin:26px 0"><button class="btn" id="more">عرض المزيد</button></div></div></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>الأكثر تحميلاً</h2><p>ترتيب مبني على عدّاد التحميل الفعلي في المصدر، وليس على رأي.</p></div></div>
@@ -266,7 +267,8 @@ open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
 for b in books:
-    rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]][:4]
+    rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]
+           and not x.get("off_front")][:4]
     detail_img = ('<img referrerpolicy="no-referrer" src="' + esc(b["cover"]) + '" alt="' + esc(b["title"]) +
                   '" style="position:relative;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">') if b.get("cover") else ""
     page = head(f'{b["title"]} — قناص الكتب', (b["desc"] or b["title"])[:180], f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html',

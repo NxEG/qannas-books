@@ -226,8 +226,9 @@ def _clean_toc(items):
         h = re.sub(r"\s*[0-9]+\s*$", "", str(h)).strip(" .،-:|")
         if not h or len(h) < 3:
             continue
-        if re.search(r"[A-Za-z]{2,}", h):
+        if re.search(r"[A-Za-z]", h):
             continue
+        h = re.sub(r"[\u0600-\u06FF]+\s+[ivxIVX]+$", lambda m: m.group(0).rsplit(" ",1)[0], h).strip()
         if h in out:
             continue
         out.append(h)

@@ -935,10 +935,23 @@ def dedupe(records):
     def score(r):
         return (rank.get(r["rights"]["key"], 9), 0 if r.get("cover") else 1,
                 -int(r.get("downloads") or 0))
+    import difflib
     best, order, merged = {}, [], 0
+    by_title = {}
     for r in records:
         k = (title_key(r.get("title")), title_key(r.get("author")),
              str(r.get("year") or ""))
+        # The same scan uploaded twice with a slightly different title
+        # ("...pdf----mushaf" vs "...pdf---mushaf") is one book, not two.
+        tk = k[0]
+        if tk and tk in by_title:
+            k = by_title[tk]
+        elif tk:
+            for known, key in by_title.items():
+                if abs(len(known) - len(tk)) <= 3 and difflib.SequenceMatcher(None, known, tk).ratio() >= 0.97:
+                    k = key
+                    break
+            by_title[tk] = k
         if not k[0] or len(k[0]) < 4:
             order.append(("solo", id(r)))
             best[order[-1]] = r

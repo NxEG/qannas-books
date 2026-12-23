@@ -25,6 +25,14 @@ jobs:
         env:
           REFRESH: "1"
         run: python scripts/collect.py
+      - name: Read each book's own text (description signals)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python scripts/describe.py --limit 600
+      - name: Write descriptions from those signals
+        run: python scripts/write_descriptions.py
+      - name: Reject duplicate page text
+        run: python scripts/similarity_check.py
       - name: Arabise Arabic-shelf titles and descriptions
         run: python scripts/arabize.py
       - name: Verify download links (drop dead ones, fall back to source page)

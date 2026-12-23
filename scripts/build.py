@@ -3,6 +3,16 @@ import json, os, re, html, datetime, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
+DESCS = {}
+try:
+    DESCS = json.load(open(os.path.join(D, "descriptions.json"), encoding="utf-8"))
+except Exception:
+    DESCS = {}
+for _b in books:
+    _d = (DESCS.get(_b["id"]) or {}).get("text")
+    if _d:
+        _b["desc"] = _d
+        _b["desc_source"] = (DESCS.get(_b["id"]) or {}).get("source")
 log = json.load(open(os.path.join(D, "updates.json"), encoding="utf-8"))
 CAT = {"heritage":"تراث عربي وإسلامي","literature":"أدب وشعر","history":"تاريخ وجغرافيا",
  "religion":"دين ودراسات إسلامية","philosophy":"فلسفة وعلم نفس","science":"علوم وطب",

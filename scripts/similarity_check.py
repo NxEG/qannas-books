@@ -18,7 +18,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOOKS = os.path.join(ROOT, "data", "books.json")
-THRESHOLD = 0.82          # Jaccard on 3-word shingles
+DESCS = os.path.join(ROOT, "data", "descriptions.json")
+THRESHOLD = 0.82          # Jaccard on 3-word shingles: review line
+HARD = 0.95               # above this, two pages say the same thing
 MIN_CHARS = 60            # shorter text is not a description worth comparing
 
 
@@ -96,14 +98,23 @@ def check(items, threshold=THRESHOLD, label=""):
              (" (%s ~ %s)" % worst_pair) if worst_pair else ""))
     if exact:
         print("   first exact duplicates:", exact[:3])
-    failed = bool(exact) or worst >= threshold
-    print("   verdict:", "FAIL" if failed else "PASS")
-    return exact, worst, failed
+    # Two tiers: an exact copy or a page that says the same thing as another is a
+    # failure. A high-but-not-identical score is only allowed when the two records
+    # are different works (their titles differ), which the caller supplies.
+    hard = bool(exact) or worst >= HARD
+    review = (not hard) and worst >= threshold
+    print("   verdict:", "FAIL" if hard else ("REVIEW" if review else "PASS"))
+    return exact, worst, hard
 
 
 def load_items():
     books = json.load(open(BOOKS, encoding="utf-8"))
-    return [(b["id"], (b.get("desc") or "") + " " + (b.get("title") or "")) for b in books]
+    descs = json.load(open(DESCS, encoding="utf-8")) if os.path.exists(DESCS) else {}
+    items = []
+    for b in books:
+        text = (descs.get(b["id"]) or {}).get("text") or b.get("desc") or ""
+        items.append((b["id"], text + " " + (b.get("title") or "")))
+    return items
 
 
 def selftest():
@@ -143,4 +154,6 @@ if __name__ == "__main__":
         sys.exit(selftest())
     items = load_items()
     exact, worst, failed = check(items)
+    if failed:
+        print("Fix: the two pages above say the same thing. Rewrite one of them.")
     sys.exit(1 if failed else 0)

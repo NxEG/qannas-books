@@ -736,6 +736,162 @@ def collect_arxiv(per_cat=4):
     return out
 
 
+
+# ---------------------------------------------------------------- library of congress
+# Arabic books digitised by the Library of Congress. A record is admitted only
+# when the item's own rights statement on loc.gov says "public domain"; the
+# statement text is stored as the evidence, with the country of the source.
+
+LOC_CACHE = os.path.join(DATA, "loc_rights.json")
+LOC_BATCH = 90          # item-rights lookups per run
+LOC_PAGES = 3           # search pages examined per run
+LOC_SEARCH = ("https://www.loc.gov/books/?fa=language:arabic&fa=access-condition:online"
+              "&fo=json&c=50&sp=%d&at=results,pagination")
+LOC_ITEM = "https://www.loc.gov/item/%s/?fo=json&at=item"
+PD_RE = re.compile(r"(are|is)\s+in\s+the\s+public\s+domain|public\s+domain\s+mark|no\s+known\s+copyright\s+restrictions", re.I)
+# Fair-use wording or "rights assessment is your responsibility" is NOT
+# public-domain evidence, even when the boilerplate later says "public domain".
+NOT_PD_RE = re.compile(r"fair\s+use|rights\s+assessment\s+is\s+your\s+responsibility", re.I)
+
+
+def loc_id(res):
+    raw = str(res.get("id") or res.get("url") or "")
+    return raw.rstrip("/").rsplit("/", 1)[-1]
+
+
+def loc_rights(iid, cache):
+    if iid in cache:
+        return cache[iid]
+    try:
+        d = fetch_json(LOC_ITEM % iid)
+    except Exception as e:  # noqa: BLE001
+        print("    ! loc rights failed:", iid, e, file=sys.stderr)
+        return None
+    it = d.get("item", {}) or {}
+    raw = it.get("rights") or []
+    if isinstance(raw, str):
+        raw = [raw]
+    txt = clean(" ".join(str(x) for x in raw), 700)
+    cache[iid] = txt
+    return txt
+
+
+def loc_record(res, rights_text):
+    iid = loc_id(res)
+    if not iid:
+        return None
+    pdf = ""
+    for rr in (res.get("resources") or []):
+        if isinstance(rr, dict) and rr.get("pdf"):
+            pdf = rr["pdf"]
+            break
+    if not pdf:
+        return None
+    item = res.get("item") or {}
+    langs = item.get("language") or res.get("language") or []
+    if isinstance(langs, str):
+        langs = [langs]
+    if not any(str(l).lower() in ("ara", "arabic") for l in langs):
+        return None
+    title = clean(res.get("title"), 200)
+    if not title:
+        return None
+    contrib = item.get("contributors") or res.get("contributor") or []
+    if isinstance(contrib, str):
+        contrib = [contrib]
+    subj = res.get("subject") or []
+    if isinstance(subj, str):
+        subj = [subj]
+    subj = [clean(x, 60) for x in subj if clean(x)][:5]
+    cover = res.get("image_url") or ""
+    if isinstance(cover, list):
+        cover = cover[0] if cover else ""
+    return {
+        "id": "loc-" + iid, "source": "loc", "src_id": iid,
+        "title": title,
+        "author": clean(", ".join(str(c) for c in contrib[:3]), 140),
+        "year": ce_year(res.get("date") or item.get("date")),
+        "language": "ar", "language_label": "العربية",
+        "category": pick_category(subj, ["library of congress"], "ar", "loc"),
+        "subjects": subj,
+        "pages": None,
+        "downloads": 0,
+        "publisher": clean(item.get("created_published"), 120) or "Library of Congress",
+        "cover": cover,
+        "file_url": pdf,
+        "format": "PDF",
+        "source_url": str(res.get("id") or ""),
+        "source_label": "مكتبة الكونغرس الأمريكية",
+        "rights": {"key": "public_domain", "label": RIGHTS_LABEL["public_domain"],
+                   "evidence": rights_text,
+                   "url": str(res.get("id") or "")},
+        "country": "الولايات المتحدة",
+        "license_declaration": rights_text,
+        "desc": clean(res.get("description"), 500),
+        "added": TODAY,
+    }
+
+
+def collect_loc(existing):
+    out = []
+    have = {b["id"] for b in existing}
+    cache = load(LOC_CACHE, {})
+    cur = load_cursor()
+    key = "loc:arabic"
+    sp = int((cur.get(key) or {}).get("sp") or 1)
+    total = None
+    cands = []
+    for page in range(LOC_PAGES):
+        try:
+            d = fetch_json(LOC_SEARCH % sp)
+        except Exception as e:  # noqa: BLE001
+            print("  ! loc search failed:", e, file=sys.stderr)
+            break
+        results = d.get("results") or []
+        total = (d.get("pagination") or {}).get("of")
+        print("  loc page sp=%d: %d results (of %s)" % (sp, len(results), total))
+        if not results:
+            sp = 1
+            break
+        for res in results:
+            iid = loc_id(res)
+            if not iid or ("loc-" + iid) in have:
+                continue
+            if not any(isinstance(r, dict) and r.get("pdf") for r in (res.get("resources") or [])):
+                continue
+            cands.append(res)
+        sp += 1
+        time.sleep(0.3)
+
+    todo = [r for r in cands if loc_id(r) not in cache][:LOC_BATCH]
+    lookups = 0
+    if todo:
+        with cf.ThreadPoolExecutor(max_workers=8) as ex:
+            for iid, txt in zip([loc_id(r) for r in todo],
+                                ex.map(lambda r: loc_rights(loc_id(r), cache), todo)):
+                lookups += 1
+                print("   rights %d/%d %s -> %s" % (lookups, len(todo), iid,
+                      "PD" if txt and PD_RE.search(txt) and not NOT_PD_RE.search(txt) else ("none" if not txt else "other")), flush=True)
+    for res in cands:
+        iid = loc_id(res)
+        txt = cache.get(iid)
+        if not txt or not PD_RE.search(txt) or NOT_PD_RE.search(txt):
+            continue
+        rec = loc_record(res, txt)
+        if rec and rec["id"] not in have:
+            have.add(rec["id"])
+            out.append(rec)
+
+    cur[key] = {"sp": sp if sp else 1, "total": total,
+                "seen_at": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "lookups": lookups}
+    save_cursor(cur)
+    with open(LOC_CACHE, "w", encoding="utf-8") as fh:
+        json.dump(cache, fh, ensure_ascii=False)
+    print("  loc admitted:", len(out), "| new rights lookups:", lookups, "| candidates:", len(cands))
+    return out
+
+
 # ---------------------------------------------------------------- merge
 
 
@@ -829,6 +985,12 @@ def main():
             by_id[rec["id"]] = rec
             undoc += 1
     print("  undocumented added:", undoc)
+
+    print("• library of congress (Arabic, public domain)")
+    for rec in collect_loc(list(by_id.values())):
+        if rec["id"] not in by_id:
+            by_id[rec["id"]] = rec
+            added += 1
 
     print("• openstax")
     for rec in collect_openstax():

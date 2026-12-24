@@ -3,6 +3,13 @@ import json, os, re, html, datetime, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
+_AR = re.compile(r"[\u0600-\u06FF]")
+_LAT = re.compile(r"[A-Za-z]")
+BACKLOG = set()
+try:
+    BACKLOG = set(json.load(open(os.path.join(D, "title_ar_backlog.json"), encoding="utf-8")))
+except Exception:
+    BACKLOG = set()
 TITLE_AR = {}
 try:
     TITLE_AR = json.load(open(os.path.join(D, "title_ar.json"), encoding="utf-8"))
@@ -23,6 +30,28 @@ try:
     DESCS = json.load(open(os.path.join(D, "descriptions.json"), encoding="utf-8"))
 except Exception:
     DESCS = {}
+# A title that is Latin only and has no hand-written Arabic title may stay on
+# the site only while it is on the backlog. Anything newer waits here until its
+# title is written: a page never publishes with the source title standing in
+# for an Arabic one.
+def _needs_title(b):
+    t = (b.get("title") or "").strip()
+    return bool(t) and bool(_LAT.search(t)) and not _AR.search(t)
+
+
+_all_books = books          # every collected record, published or held back
+_held = [b["id"] for b in books
+         if _needs_title(b) and not (TITLE_AR.get(b["id"]) or "").strip()
+         and b["id"] not in BACKLOG]
+if _held:
+    print("held back: %d new title(s) waiting for a hand-written Arabic title" % len(_held))
+    books = [b for b in books if b["id"] not in set(_held)]
+try:
+    json.dump(sorted(_held), open(os.path.join(D, "held_titles.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=0)
+except Exception:
+    pass
+
 for _b in books:
     _d = (DESCS.get(_b["id"]) or {}).get("text")
     if _d:
@@ -499,5 +528,5 @@ open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSi
 urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books if b["id"] not in QUARANTINE_IDS]
 open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
-json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)
+json.dump(_all_books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)
 print("built", n, "books;", len(urls), "urls")

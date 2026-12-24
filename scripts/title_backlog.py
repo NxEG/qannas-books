@@ -75,7 +75,14 @@ def main():
               % (len(kept), dropped, len(waiting)))
         return 0
 
-    new = [i for i in waiting if i not in listed_set]
+    held = set()
+    try:
+        held = set(json.load(open(os.path.join(DATA, "held_titles.json"), encoding="utf-8")))
+    except Exception:
+        held = set()
+    new = [i for i in waiting if i not in listed_set and i not in held]
+    if held:
+        print("held back by the build (not published): %d" % len(held))
     print("Latin-only titles with no hand-written Arabic title: %d "
           "(backlog lists %d)" % (len(waiting), len(listed)))
     if new:

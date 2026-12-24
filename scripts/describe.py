@@ -63,6 +63,15 @@ def signals_for(book):
                     limit=20000)
     except Exception as e:  # noqa: BLE001
         return book["id"], {"ok": False, "why": "fetch failed: %s" % str(e)[:60]}
+    # A long text is not a readable one: measure it before calling it ok.
+    try:
+        import text_quality
+        _ok, _m = text_quality.usable(raw[:20000])
+        if not _ok:
+            return book["id"], {"ok": False, "why": "text not readable %s" % _m,
+                                "chars": len(raw)}
+    except Exception:
+        pass
     lines = [re.sub(r"\s+", " ", l).strip() for l in raw.splitlines()]
     lines = [l for l in lines if len(l) > 3]
     good = [l for l in lines if len(AR.findall(l)) + len(re.findall(r"[A-Za-z]", l)) > 0.5 * len(l)]

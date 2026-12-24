@@ -67,13 +67,14 @@ jobs:
           # day's work. Generated pages are never merged: take the incoming data,
           # rebuild from it, and commit that.
           for i in 1 2 3; do
-            if git pull --rebase --autostash && git push; then exit 0; fi
-            echo "push attempt $i failed; merging and rebuilding"
+            if git push; then exit 0; fi
+            echo "push attempt $i failed; rebasing onto the remote head and rebuilding"
             git rebase --abort || true
-            git pull --no-rebase --no-edit -X theirs || true
+            git fetch origin main
+            git reset --mixed FETCH_HEAD
             python scripts/content.py && python scripts/build.py
             git add -A
-            git commit -m "rebuild after merge $(date -u +%Y-%m-%dT%H:%M)" || true
+            git commit -m "rebuild after push race $(date -u +%Y-%m-%dT%H:%M)" || true
           done
           echo "could not push after 3 attempts"; exit 1
       # After publishing, not before: a new book's page does not exist on the

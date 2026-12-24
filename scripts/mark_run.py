@@ -19,3 +19,18 @@ log.append({"ts": datetime.datetime.utcnow().replace(microsecond=0).isoformat() 
             "type": kind, "items": items})
 json.dump(log[-40:], open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("run recorded:", kind, items)
+
+# The day's report has to say what is held back and why: a quarantined page is
+# invisible to search engines until a person releases it.
+try:
+    q = json.load(open(os.path.join(ROOT, "data", "quarantine.json"), encoding="utf-8"))
+    recs = q.get("records") or []
+    print("quarantine: %d pages held" % len(recs))
+    for r in recs[:10]:
+        print("  - %s | %s | score %.2f | volume differs: %s | since %s"
+              % (r.get("id"), (r.get("title") or "")[:40], r.get("score") or 0,
+                 r.get("volume_differs"), r.get("since")))
+    if q.get("stale"):
+        print("  ALERT: held 48h without review:", ", ".join(q["stale"][:10]))
+except Exception:
+    pass

@@ -274,9 +274,33 @@ def first50_check(n=200, threshold=0.80, strict=False):
                   ensure_ascii=False, indent=1)
     except Exception:
         pass
-    q = {"generated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-         "ids": sorted({i for o in offenders for i in o[:2]}),
-         "pairs": [{"a": a, "b": b, "score": s} for a, b, s in offenders[:200]]}
+    # Each held page carries why it is held, who it matched, and since when:
+    # a page nobody can review is a page lost from the site.
+    now = datetime.datetime.utcnow()
+    try:
+        prev = json.load(open(QUARANTINE, encoding="utf-8"))
+        first_seen = {r["id"]: r.get("since") for r in prev.get("records") or []}
+    except Exception:
+        first_seen = {}
+    records = []
+    for a, b, sc in offenders[:200]:
+        for me, other in ((a, b), (b, a)):
+            records.append({
+                "id": me, "matched": other, "score": sc,
+                "title": (books_by_id.get(me) or {}).get("title", "")[:80],
+                "matched_title": (books_by_id.get(other) or {}).get("title", "")[:80],
+                "volume": vol.get(me, ""), "matched_volume": vol.get(other, ""),
+                "volume_differs": bool(vol.get(me)) and bool(vol.get(other)) and vol.get(me) != vol.get(other),
+                "since": first_seen.get(me) or now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            })
+    stale = [r for r in records
+             if r.get("since") and
+             (now - datetime.datetime.strptime(r["since"], "%Y-%m-%dT%H:%M:%SZ")).days >= 2]
+    q = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+         "ids": sorted({r["id"] for r in records}),
+         "pairs": [{"a": a, "b": b, "score": s} for a, b, s in offenders[:200]],
+         "records": records,
+         "stale": [r["id"] for r in stale]}
     try:
         json.dump(q, open(QUARANTINE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception:
@@ -288,6 +312,12 @@ def first50_check(n=200, threshold=0.80, strict=False):
     print("   review band 0.65-%.2f: %d pairs logged" % (threshold, len(band)))
     if not ok:
         print("   held back (noindex, out of the sitemap): %d pages" % len(q["ids"]))
+        for r in records[:10]:
+            print("     %s (%s) ~ %s (%s) score %.2f volume_differs=%s since %s"
+                  % (r["id"], r["volume"] or "-", r["matched"], r["matched_volume"] or "-",
+                     r["score"], r["volume_differs"], r["since"]))
+        if stale:
+            print("   ALERT: held for 48h without review: %s" % ", ".join(q["stale"][:10]))
     return ok or not strict
 
 

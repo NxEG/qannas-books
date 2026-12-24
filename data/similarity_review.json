@@ -1,23 +1,7 @@
 {
- "generated": "2026-12-24T10:05:19Z",
- "count": 4,
+ "generated": "2026-12-24T11:27:02Z",
+ "count": 1,
  "pairs": [
-  {
-   "a": "ia-McGillLibrary-isl_kitab-minhaj-al-sunnah_BP166I437791903_v1-20568",
-   "b": "ia-McGillLibrary-isl_kitab-minhaj-al-sunnah_BP166I437791903_v3-20570",
-   "score": 0.879,
-   "title_a": "كتاب منهاج السنة النبوية في نقض كلام الشيعة والقدريية",
-   "title_b": "كتاب منهاج السنة النبوية في نقض كلام الشيعة والقدريية",
-   "reason": "SAME TITLE - needs a rewrite"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_isl_arabian-nights_kitab-alf-laylah-wa-laylah_PJ7711A521885_v1-2-15548",
-   "b": "ia-McGillLibrary-rbsc_isl_arabian-nights_kitab-alf-laylah-wa-laylah_PJ7711A521885_v3-4-15549",
-   "score": 0.875,
-   "title_a": "كتاب في الدراسات الإسلامية — بلا بيانات عنوان في السجل",
-   "title_b": "كتاب في الدراسات الإسلامية — بلا بيانات عنوان في السجل",
-   "reason": "SAME TITLE - needs a rewrite"
-  },
   {
    "a": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by---Translat_76",
    "b": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by--Translati_176",
@@ -25,14 +9,6 @@
    "title_a": "مصحف مكتوب مقروء صيغة بي دي اف مترجم ترجمة كتابية الى اللغة البرتغالية برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
    "title_b": "مصحف مكتوب مقروء صيغة بي دي اف مترجم ترجمة كتابية الى اللغة الايرانونية الفلبينية برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
    "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_isl_sharh-al-jami_BP135A2S8331861_v1-18839",
-   "b": "ia-McGillLibrary-rbsc_isl_sharh-al-jami_BP135A2S8331861_v2-18840",
-   "score": 0.857,
-   "title_a": "شرح الجامع الصغير في حديث البشير النذير",
-   "title_b": "شرح الجامع الصغير في حديث البشير النذير",
-   "reason": "SAME TITLE - needs a rewrite"
   }
  ]
 }

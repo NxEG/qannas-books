@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24T10:09:13Z",
- "count": 7,
+ "generated": "2026-12-24T11:27:01Z",
+ "count": 4,
  "pairs": [
   {
    "a": "ia-Tarikh_Tabari",
@@ -8,33 +8,18 @@
    "score": 0.762
   },
   {
-   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
-   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v12-22688",
-   "score": 0.739
+   "a": "ia-eyeopener_vol52_issue4_Sept26-2018",
+   "b": "ia-eyeopener_vol52_issue6_Oct17-2018",
+   "score": 0.714
   },
   {
-   "a": "ia-Tarikh_Tabari",
-   "b": "ia-a9dFarid",
-   "score": 0.696
+   "a": "ia-books4arab.com_20170218",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.682
   },
   {
-   "a": "os-550",
-   "b": "os-720",
-   "score": 0.667
-  },
-  {
-   "a": "ia-Tarikh_Tabari",
-   "b": "ia-assala_attat",
-   "score": 0.667
-  },
-  {
-   "a": "ia-mohammeddaw1982_gmail_201508",
-   "b": "ia-a9dFarid",
-   "score": 0.667
-  },
-  {
-   "a": "ia-tabiratalquhwaa00idgoog",
-   "b": "ia-derdiwandesumar00rabgoog",
+   "a": "ia-sayedtaufek_gmail_20170816",
+   "b": "ia-books4arab.com_20170218",
    "score": 0.652
   }
  ]

@@ -1,11 +1,16 @@
 {
- "generated": "2026-12-24T10:05:18Z",
- "count": 6,
+ "generated": "2026-12-24T10:07:53Z",
+ "count": 7,
  "pairs": [
   {
    "a": "ia-Tarikh_Tabari",
    "b": "ia-mohammeddaw1982_gmail_201508",
    "score": 0.762
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v12-22688",
+   "score": 0.739
   },
   {
    "a": "ia-Tarikh_Tabari",

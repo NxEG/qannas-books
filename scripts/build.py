@@ -360,6 +360,11 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 
 OTHER_FAITH_IDS.update(x["id"] for x in books if _other_faith(x))
+# Pages held back by the similarity gate: still reachable, never indexed.
+try:
+    QUARANTINE_IDS = set(json.load(open(os.path.join(D, "quarantine.json"), encoding="utf-8")).get("ids") or [])
+except Exception:
+    QUARANTINE_IDS = set()
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
 for b in books:
     rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]
@@ -446,6 +451,8 @@ for b in books:
 {f'<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2><p>من التصنيف نفسه.</p></div></div><div class="grid">{"".join(card(x) for x in rel)}</div></div>' if rel else ''}
 {f'<div class="section"><div class="section-head"><div><h2>كتب من نفس الحقبة</h2><p>صدرت في غضون عشر سنوات من هذا الكتاب.</p></div></div><div class="grid">{"".join(card(x) for x in same_era)}</div></div>' if same_era else ''}
 </div>''' + foot() + '</body></html>'
+    if b["id"] in QUARANTINE_IDS:
+        page = page.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
     open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(fix(page))
 
 # log + methodology + misc
@@ -489,7 +496,7 @@ for _f in os.listdir(os.path.join(ROOT, "book")):
         os.remove(os.path.join(ROOT, "book", _f))
 
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
-urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
+urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books if b["id"] not in QUARANTINE_IDS]
 open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
 json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)

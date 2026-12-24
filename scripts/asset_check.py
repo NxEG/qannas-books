@@ -78,13 +78,15 @@ def run(paths):
         pages = list(ex.map(check_page, paths))
     srcs, seen = [], set()
     for path, bad in pages:
-        for kind, why in bad:
-            if why is None and kind not in seen:
-                seen.add(kind)
-                srcs.append(kind)
-            elif why is not None:
+        for item in bad:
+            if len(item) == 3:            # the page itself did not load
                 problems += 1
-                print("  %s %s -> %s" % (kind, why if kind == "PAGE" else "", why))
+                print("  %s %s -> %s" % item)
+                continue
+            src = item[0]
+            if src not in seen:
+                seen.add(src)
+                srcs.append(src)
     with cf.ThreadPoolExecutor(max_workers=16) as ex:
         for res in ex.map(_probe, srcs):
             if res:

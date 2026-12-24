@@ -56,15 +56,6 @@ jobs:
         run: python scripts/mark_run.py auto
       - name: Rebuild site
         run: python scripts/build.py
-      - name: Verify images load on the live site
-        if: always()
-        timeout-minutes: 8
-        run: |
-          for i in 1 2 3; do
-            if python scripts/asset_check.py; then exit 0; fi
-            echo "retrying in 30s ($i/3)"; sleep 30
-          done
-          echo "broken images on the live site"; exit 1
       - name: Commit
         run: |
           git config user.name "qannas-books-bot"
@@ -75,3 +66,15 @@ jobs:
             git pull --rebase --autostash || true
             git push
           fi
+      # After publishing, not before: a new book's page does not exist on the
+      # live site until Pages deploys it, and the check samples new books too.
+      - name: Verify images load on the live site
+        if: always()
+        timeout-minutes: 8
+        run: |
+          sleep 60
+          for i in 1 2 3 4; do
+            if python scripts/asset_check.py; then exit 0; fi
+            echo "retrying in 45s ($i/4)"; sleep 45
+          done
+          echo "broken images on the live site"; exit 1

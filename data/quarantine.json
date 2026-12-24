@@ -1,206 +1,455 @@
 {
- "generated": "2026-12-24T15:59:57Z",
+ "generated": "2026-12-24T18:58:13Z",
  "ids": [
-  "ia-Bookjuicepublishing_gmail_20171010_2107",
-  "ia-Tarikh_Tabari",
-  "ia-books4arab.com_20170218",
-  "ia-eyeopener_vol52_issue4_Sept26-2018",
-  "ia-eyeopener_vol52_issue6_Oct17-2018",
-  "ia-mohammeddaw1982_gmail_201508",
-  "os-304",
-  "os-40"
+  "ia-1-1_20200718_202007",
+  "ia-2-1-3_202011",
+  "ia-20210131_20210131_2353",
+  "ia-3-1_20201124",
+  "ia-A-tadaouliah",
+  "ia-Ghornata.Triology",
+  "ia-Jasimsmarthdd_gmail_2",
+  "ia-KitabTawhid_319",
+  "ia-adel-Figh-1-3000",
+  "ia-adel-arbic-1-300",
+  "ia-ghiloufik_gmail_20161212_1304",
+  "ia-khasaeskobra",
+  "ia-mahmoudarahim_yahoo_20190325",
+  "ia-newbooks123456"
  ],
  "pairs": [
   {
-   "a": "ia-eyeopener_vol52_issue4_Sept26-2018",
-   "b": "ia-eyeopener_vol52_issue6_Oct17-2018",
-   "score": 0.931
-  },
-  {
-   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
-   "b": "ia-Tarikh_Tabari",
+   "a": "ia-newbooks123456",
+   "b": "ia-mahmoudarahim_yahoo_20190325",
    "score": 0.84
   },
   {
-   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
-   "b": "ia-mohammeddaw1982_gmail_201508",
-   "score": 0.808
+   "a": "ia-newbooks123456",
+   "b": "ia-Ghornata.Triology",
+   "score": 0.84
   },
   {
-   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
-   "b": "ia-books4arab.com_20170218",
-   "score": 0.808
+   "a": "ia-newbooks123456",
+   "b": "ia-ghiloufik_gmail_20161212_1304",
+   "score": 0.84
   },
   {
-   "a": "os-40",
-   "b": "os-304",
-   "score": 0.871
+   "a": "ia-1-1_20200718_202007",
+   "b": "ia-20210131_20210131_2353",
+   "score": 0.8
   },
   {
-   "a": "ia-Tarikh_Tabari",
-   "b": "ia-mohammeddaw1982_gmail_201508",
-   "score": 0.808
+   "a": "ia-1-1_20200718_202007",
+   "b": "ia-3-1_20201124",
+   "score": 0.964
   },
   {
-   "a": "ia-Tarikh_Tabari",
-   "b": "ia-books4arab.com_20170218",
-   "score": 0.808
+   "a": "ia-1-1_20200718_202007",
+   "b": "ia-2-1-3_202011",
+   "score": 0.833
+  },
+  {
+   "a": "ia-20210131_20210131_2353",
+   "b": "ia-2-1-3_202011",
+   "score": 0.833
+  },
+  {
+   "a": "ia-khasaeskobra",
+   "b": "ia-Jasimsmarthdd_gmail_2",
+   "score": 0.8
+  },
+  {
+   "a": "ia-khasaeskobra",
+   "b": "ia-KitabTawhid_319",
+   "score": 0.87
+  },
+  {
+   "a": "ia-adel-Figh-1-3000",
+   "b": "ia-adel-arbic-1-300",
+   "score": 0.889
+  },
+  {
+   "a": "ia-3-1_20201124",
+   "b": "ia-2-1-3_202011",
+   "score": 0.867
+  },
+  {
+   "a": "ia-mahmoudarahim_yahoo_20190325",
+   "b": "ia-Ghornata.Triology",
+   "score": 0.84
+  },
+  {
+   "a": "ia-mahmoudarahim_yahoo_20190325",
+   "b": "ia-ghiloufik_gmail_20161212_1304",
+   "score": 0.84
+  },
+  {
+   "a": "ia-Jasimsmarthdd_gmail_2",
+   "b": "ia-KitabTawhid_319",
+   "score": 0.833
+  },
+  {
+   "a": "ia-A-tadaouliah",
+   "b": "ia-KitabTawhid_319",
+   "score": 0.8
+  },
+  {
+   "a": "ia-Ghornata.Triology",
+   "b": "ia-ghiloufik_gmail_20161212_1304",
+   "score": 0.84
   }
  ],
  "records": [
   {
-   "id": "ia-eyeopener_vol52_issue4_Sept26-2018",
-   "matched": "ia-eyeopener_vol52_issue6_Oct17-2018",
-   "score": 0.931,
-   "title": "The Eyeopener, Vol. 52, No. 4",
-   "matched_title": "The Eyeopener, Vol. 52, No. 6",
-   "volume": "المجلد 52، العدد 4",
-   "matched_volume": "المجلد 52، العدد 6",
-   "volume_differs": true,
-   "since": "2026-12-24T15:40:55Z"
-  },
-  {
-   "id": "ia-eyeopener_vol52_issue6_Oct17-2018",
-   "matched": "ia-eyeopener_vol52_issue4_Sept26-2018",
-   "score": 0.931,
-   "title": "The Eyeopener, Vol. 52, No. 6",
-   "matched_title": "The Eyeopener, Vol. 52, No. 4",
-   "volume": "المجلد 52، العدد 6",
-   "matched_volume": "المجلد 52، العدد 4",
-   "volume_differs": true,
-   "since": "2026-12-24T15:40:55Z"
-  },
-  {
-   "id": "ia-Bookjuicepublishing_gmail_20171010_2107",
-   "matched": "ia-Tarikh_Tabari",
+   "id": "ia-newbooks123456",
+   "matched": "ia-mahmoudarahim_yahoo_20190325",
    "score": 0.84,
-   "title": "استدعاء شيطاني",
-   "matched_title": "تاريخ الطبري",
+   "title": "كتب متفرفة",
+   "matched_title": "اعمال الكهرباء",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-Tarikh_Tabari",
-   "matched": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "id": "ia-mahmoudarahim_yahoo_20190325",
+   "matched": "ia-newbooks123456",
    "score": 0.84,
-   "title": "تاريخ الطبري",
-   "matched_title": "استدعاء شيطاني",
+   "title": "اعمال الكهرباء",
+   "matched_title": "كتب متفرفة",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-Bookjuicepublishing_gmail_20171010_2107",
-   "matched": "ia-mohammeddaw1982_gmail_201508",
-   "score": 0.808,
-   "title": "استدعاء شيطاني",
-   "matched_title": "العلامات والفواصل والخلفيات",
+   "id": "ia-newbooks123456",
+   "matched": "ia-Ghornata.Triology",
+   "score": 0.84,
+   "title": "كتب متفرفة",
+   "matched_title": "ثلاثية غرناطة",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-mohammeddaw1982_gmail_201508",
-   "matched": "ia-Bookjuicepublishing_gmail_20171010_2107",
-   "score": 0.808,
-   "title": "العلامات والفواصل والخلفيات",
-   "matched_title": "استدعاء شيطاني",
+   "id": "ia-Ghornata.Triology",
+   "matched": "ia-newbooks123456",
+   "score": 0.84,
+   "title": "ثلاثية غرناطة",
+   "matched_title": "كتب متفرفة",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-Bookjuicepublishing_gmail_20171010_2107",
-   "matched": "ia-books4arab.com_20170218",
-   "score": 0.808,
-   "title": "استدعاء شيطاني",
-   "matched_title": "رحلتي إلى كشمير",
+   "id": "ia-newbooks123456",
+   "matched": "ia-ghiloufik_gmail_20161212_1304",
+   "score": 0.84,
+   "title": "كتب متفرفة",
+   "matched_title": "رولان بارت",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-books4arab.com_20170218",
-   "matched": "ia-Bookjuicepublishing_gmail_20171010_2107",
-   "score": 0.808,
-   "title": "رحلتي إلى كشمير",
-   "matched_title": "استدعاء شيطاني",
+   "id": "ia-ghiloufik_gmail_20161212_1304",
+   "matched": "ia-newbooks123456",
+   "score": 0.84,
+   "title": "رولان بارت",
+   "matched_title": "كتب متفرفة",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "os-40",
-   "matched": "os-304",
-   "score": 0.871,
-   "title": "Principles of Economics",
-   "matched_title": "Principles of Management",
+   "id": "ia-1-1_20200718_202007",
+   "matched": "ia-20210131_20210131_2353",
+   "score": 0.8,
+   "title": "كونكت بلس 1 ابتدائي ترم 1 الباهر",
+   "matched_title": "مذكرة تالتة ابتدائي كونكت ترم تاني",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "os-304",
-   "matched": "os-40",
-   "score": 0.871,
-   "title": "Principles of Management",
-   "matched_title": "Principles of Economics",
+   "id": "ia-20210131_20210131_2353",
+   "matched": "ia-1-1_20200718_202007",
+   "score": 0.8,
+   "title": "مذكرة تالتة ابتدائي كونكت ترم تاني",
+   "matched_title": "كونكت بلس 1 ابتدائي ترم 1 الباهر",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-Tarikh_Tabari",
-   "matched": "ia-mohammeddaw1982_gmail_201508",
-   "score": 0.808,
-   "title": "تاريخ الطبري",
-   "matched_title": "العلامات والفواصل والخلفيات",
+   "id": "ia-1-1_20200718_202007",
+   "matched": "ia-3-1_20201124",
+   "score": 0.964,
+   "title": "كونكت بلس 1 ابتدائي ترم 1 الباهر",
+   "matched_title": "كونكت بلس 3 ابتدائي ترم 1 الباهر",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-mohammeddaw1982_gmail_201508",
-   "matched": "ia-Tarikh_Tabari",
-   "score": 0.808,
-   "title": "العلامات والفواصل والخلفيات",
-   "matched_title": "تاريخ الطبري",
+   "id": "ia-3-1_20201124",
+   "matched": "ia-1-1_20200718_202007",
+   "score": 0.964,
+   "title": "كونكت بلس 3 ابتدائي ترم 1 الباهر",
+   "matched_title": "كونكت بلس 1 ابتدائي ترم 1 الباهر",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-Tarikh_Tabari",
-   "matched": "ia-books4arab.com_20170218",
-   "score": 0.808,
-   "title": "تاريخ الطبري",
-   "matched_title": "رحلتي إلى كشمير",
+   "id": "ia-1-1_20200718_202007",
+   "matched": "ia-2-1-3_202011",
+   "score": 0.833,
+   "title": "كونكت بلس 1 ابتدائي ترم 1 الباهر",
+   "matched_title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-books4arab.com_20170218",
-   "matched": "ia-Tarikh_Tabari",
-   "score": 0.808,
-   "title": "رحلتي إلى كشمير",
-   "matched_title": "تاريخ الطبري",
+   "id": "ia-2-1-3_202011",
+   "matched": "ia-1-1_20200718_202007",
+   "score": 0.833,
+   "title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "matched_title": "كونكت بلس 1 ابتدائي ترم 1 الباهر",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-24T15:39:09Z"
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-20210131_20210131_2353",
+   "matched": "ia-2-1-3_202011",
+   "score": 0.833,
+   "title": "مذكرة تالتة ابتدائي كونكت ترم تاني",
+   "matched_title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-2-1-3_202011",
+   "matched": "ia-20210131_20210131_2353",
+   "score": 0.833,
+   "title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "matched_title": "مذكرة تالتة ابتدائي كونكت ترم تاني",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-khasaeskobra",
+   "matched": "ia-Jasimsmarthdd_gmail_2",
+   "score": 0.8,
+   "title": "الخصائص الكبرى",
+   "matched_title": "المصحف الجوامعي 2",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-Jasimsmarthdd_gmail_2",
+   "matched": "ia-khasaeskobra",
+   "score": 0.8,
+   "title": "المصحف الجوامعي 2",
+   "matched_title": "الخصائص الكبرى",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-khasaeskobra",
+   "matched": "ia-KitabTawhid_319",
+   "score": 0.87,
+   "title": "الخصائص الكبرى",
+   "matched_title": "كتاب التوحيد",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-KitabTawhid_319",
+   "matched": "ia-khasaeskobra",
+   "score": 0.87,
+   "title": "كتاب التوحيد",
+   "matched_title": "الخصائص الكبرى",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-adel-Figh-1-3000",
+   "matched": "ia-adel-arbic-1-300",
+   "score": 0.889,
+   "title": "الفقه 1",
+   "matched_title": "كتب اللغة العربية 1",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-adel-arbic-1-300",
+   "matched": "ia-adel-Figh-1-3000",
+   "score": 0.889,
+   "title": "كتب اللغة العربية 1",
+   "matched_title": "الفقه 1",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-3-1_20201124",
+   "matched": "ia-2-1-3_202011",
+   "score": 0.867,
+   "title": "كونكت بلس 3 ابتدائي ترم 1 الباهر",
+   "matched_title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-2-1-3_202011",
+   "matched": "ia-3-1_20201124",
+   "score": 0.867,
+   "title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "matched_title": "كونكت بلس 3 ابتدائي ترم 1 الباهر",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-mahmoudarahim_yahoo_20190325",
+   "matched": "ia-Ghornata.Triology",
+   "score": 0.84,
+   "title": "اعمال الكهرباء",
+   "matched_title": "ثلاثية غرناطة",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-Ghornata.Triology",
+   "matched": "ia-mahmoudarahim_yahoo_20190325",
+   "score": 0.84,
+   "title": "ثلاثية غرناطة",
+   "matched_title": "اعمال الكهرباء",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-mahmoudarahim_yahoo_20190325",
+   "matched": "ia-ghiloufik_gmail_20161212_1304",
+   "score": 0.84,
+   "title": "اعمال الكهرباء",
+   "matched_title": "رولان بارت",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-ghiloufik_gmail_20161212_1304",
+   "matched": "ia-mahmoudarahim_yahoo_20190325",
+   "score": 0.84,
+   "title": "رولان بارت",
+   "matched_title": "اعمال الكهرباء",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-Jasimsmarthdd_gmail_2",
+   "matched": "ia-KitabTawhid_319",
+   "score": 0.833,
+   "title": "المصحف الجوامعي 2",
+   "matched_title": "كتاب التوحيد",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-KitabTawhid_319",
+   "matched": "ia-Jasimsmarthdd_gmail_2",
+   "score": 0.833,
+   "title": "كتاب التوحيد",
+   "matched_title": "المصحف الجوامعي 2",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-A-tadaouliah",
+   "matched": "ia-KitabTawhid_319",
+   "score": 0.8,
+   "title": "كتاب التداولية عند العلماء العرب",
+   "matched_title": "كتاب التوحيد",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-KitabTawhid_319",
+   "matched": "ia-A-tadaouliah",
+   "score": 0.8,
+   "title": "كتاب التوحيد",
+   "matched_title": "كتاب التداولية عند العلماء العرب",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-Ghornata.Triology",
+   "matched": "ia-ghiloufik_gmail_20161212_1304",
+   "score": 0.84,
+   "title": "ثلاثية غرناطة",
+   "matched_title": "رولان بارت",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-ghiloufik_gmail_20161212_1304",
+   "matched": "ia-Ghornata.Triology",
+   "score": 0.84,
+   "title": "رولان بارت",
+   "matched_title": "ثلاثية غرناطة",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
   }
  ],
  "stale": []

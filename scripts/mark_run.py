@@ -20,6 +20,15 @@ log.append({"ts": datetime.datetime.utcnow().replace(microsecond=0).isoformat() 
 json.dump(log[-40:], open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("run recorded:", kind, items)
 
+# One number that has to fall every day: pages whose title is Latin only and
+# still has no hand-written Arabic title.
+try:
+    bp = os.path.join(ROOT, "data", "title_ar_backlog.json")
+    waiting = len(json.load(open(bp, encoding="utf-8"))) if os.path.exists(bp) else 0
+    print("latin titles waiting for a hand-written Arabic title: %d" % waiting)
+except Exception:
+    pass
+
 # The day's report has to say what is held back and why: a quarantined page is
 # invisible to search engines until a person releases it.
 try:

@@ -389,7 +389,7 @@ for b in books:
                   '" style="position:relative;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">') if b.get("cover") else ""
     _c = CONTENT.get(b["id"]) or {}
     _kind = (_c.get("kind") or "").strip()
-    _ar_title = (TITLE_AR.get(b["id"]) or _c.get("title_ar") or "").strip()
+    _ar_title = (TITLE_AR.get(b["id"]) or "").strip()
     _h1 = "كتاب %s%s%s PDF" % (b["title"],
                                (" — " + _ar_title) if _ar_title else "",
                                (" — " + _kind) if _kind else "")
@@ -419,7 +419,7 @@ for b in books:
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
-{('<h1>كتاب <span lang="en" dir="ltr">'+esc(b["title"])+'</span>' + ((' — '+esc(TITLE_AR.get(b["id"]) or _c.get("title_ar"))) if (TITLE_AR.get(b["id"]) or _c.get("title_ar")) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
+{('<h1>كتاب <span lang="en" dir="ltr">'+esc(b["title"])+'</span>' + ((' — '+esc(TITLE_AR[b["id"]])) if TITLE_AR.get(b["id"]) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(

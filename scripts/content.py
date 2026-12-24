@@ -265,6 +265,20 @@ def arabic_name(author):
     return a[:70]
 
 
+_TITLES = None
+
+
+def _hand_titles():
+    """The hand-written Arabic titles, loaded once."""
+    global _TITLES
+    if _TITLES is None:
+        try:
+            _TITLES = json.load(open(os.path.join(DATA, "title_ar.json"), encoding="utf-8"))
+        except Exception:
+            _TITLES = {}
+    return _TITLES
+
+
 def sentences(book, sig, seed):
     """Return the page sections for one book."""
     t = (book.get("title") or "").strip()
@@ -286,15 +300,10 @@ def sentences(book, sig, seed):
     # A Latin record is named by its Arabic title when we have a real translation;
     # otherwise the source title stays as it is (never a made-up Arabic line).
     ttl = "«%s»" % t
-    if re.match(r"^[A-Za-z]", t):
-        import title_ar as _ta
-        _cur = {}
-        try:
-            _cur = json.load(open(os.path.join(os.path.dirname(os.path.dirname(
-                os.path.abspath(__file__))), "data", "title_ar.json"), encoding="utf-8"))
-        except Exception:
-            _cur = {}
-        _ar = _cur.get(book.get("id")) or _ta.best(t)
+    if re.search(r"[A-Za-z]", t):
+        # Hand-written titles only. A machine transliteration is Arabic letters
+        # with no meaning behind them, and a reader takes it for the book's name.
+        _ar = _hand_titles().get(book.get("id"))
         if _ar:
             ttl = "«%s»" % _ar
     subj_phrase = (" في %s" % "، ".join(topics[:3])) if topics else ""
@@ -469,12 +478,11 @@ def sentences(book, sig, seed):
     if vl:
         sec["about"] = (sec.get("about") or "").rstrip() + " " + vl
     sec["kind"] = kind
-    sec["is_latin"] = bool(re.match(r"^[A-Za-z]", t))
+    sec["is_latin"] = bool(re.search(r"[A-Za-z]", t)) and not re.search(r"[\u0600-\u06FF]", t)
     if sec["is_latin"]:
-        import title_ar as _ta
-        tr = _ta.best(t)
-        if tr:
-            sec["title_ar"] = tr
+        _h = _hand_titles().get(book.get("id"))
+        if _h:
+            sec["title_ar"] = _h
     _vol = _volume_marker(book)
     if _vol and sec.get("about") and not sec["about"].startswith(_vol):
         sec["about"] = _vol + " — " + sec["about"]

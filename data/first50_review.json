@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24T04:12:02Z",
- "count": 5,
+ "generated": "2026-12-24T10:05:18Z",
+ "count": 6,
  "pairs": [
   {
    "a": "ia-Tarikh_Tabari",
@@ -8,14 +8,14 @@
    "score": 0.762
   },
   {
-   "a": "os-47",
-   "b": "os-46",
-   "score": 0.75
-  },
-  {
    "a": "ia-Tarikh_Tabari",
    "b": "ia-a9dFarid",
    "score": 0.696
+  },
+  {
+   "a": "os-550",
+   "b": "os-720",
+   "score": 0.667
   },
   {
    "a": "ia-Tarikh_Tabari",
@@ -26,6 +26,11 @@
    "a": "ia-mohammeddaw1982_gmail_201508",
    "b": "ia-a9dFarid",
    "score": 0.667
+  },
+  {
+   "a": "ia-tabiratalquhwaa00idgoog",
+   "b": "ia-derdiwandesumar00rabgoog",
+   "score": 0.652
   }
  ]
 }

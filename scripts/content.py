@@ -161,20 +161,25 @@ PHYS = {"mechanics":"الميكانيكا","sound":"الصوت","oscillations":"
  "modern physics":"الفيزياء الحديثة", "quantum":"الكم", "and":"و","electricity and magnetism":"الكهرباء والمغناطيسية"}
 
 def _volume_marker(rec):
-    """Which volume is this? Taken from the title or the source identifier, never guessed.
+    """Which volume and issue is this? Read from the title or the source id.
 
-    Two volumes of one work share every other fact, so the page has to say which
-    volume it is or the two pages read as one.
+    Two issues of one periodical share every other fact, so the page has to say
+    which issue it is or the two pages read as one.
     """
     t = (rec.get("title") or "") + " " + (rec.get("src_id") or "")
+    parts = []
     m = re.search(r"(?:المجلد|الجزء)\s*(الأول|الثاني|الثالث|الرابع|الخامس|السادس|"
                   r"السابع|الثامن|التاسع|العاشر|١|٢|٣|٤|٥|٦|٧|٨|٩|\d{1,2})", t)
     if m:
-        return m.group(1)
-    m = re.search(r"(?:^|[^A-Za-z])(?:v|vol\.?|volume)\s*(\d{1,2})(?![0-9])", t, re.I)
+        parts.append("المجلد %s" % m.group(1))
+    else:
+        m = re.search(r"(?:^|[^A-Za-z])(?:vol\.?|volume|v)\s*[_ ]?(\d{1,3})(?![0-9])", t, re.I)
+        if m:
+            parts.append("المجلد %s" % m.group(1))
+    m = re.search(r"(?:^|[^A-Za-z])(?:issue|no\.?|number)\s*[_ ]?(\d{1,3})(?![0-9])", t, re.I)
     if m:
-        return m.group(1)
-    return ""
+        parts.append("العدد %s" % m.group(1))
+    return "، ".join(parts)
 
 
 def volume_line(rec):
@@ -337,9 +342,6 @@ def sentences(book, sig, seed):
             "يُعرف هذا الكتاب بعنوان «%s»، ويأتي في قسم %s، ونسخته على %s." % (t, area, src),
         ]
         lead = bare[seed % len(bare)]
-    _vol = _volume_marker(book)
-    if _vol:
-        lead = "المجلد %s — %s" % (_vol, lead)
     bits = [lead]
     vetted = [h for h in (TOC_ALL.get(book["id"]) or []) if h][:3]
     if len(vetted) >= 3:
@@ -473,6 +475,9 @@ def sentences(book, sig, seed):
         tr = _ta.best(t)
         if tr:
             sec["title_ar"] = tr
+    _vol = _volume_marker(book)
+    if _vol and sec.get("about") and not sec["about"].startswith(_vol):
+        sec["about"] = _vol + " — " + sec["about"]
     sec["keywords"] = topics[:4]
     return sec
 

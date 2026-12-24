@@ -187,6 +187,18 @@ def first50_check(n=200, threshold=0.80):
         print("first-50-words: no content.json")
         return True
     c = json.load(open(content, encoding="utf-8"))
+    import content as _content
+    books_by_id = {b["id"]: b for b in json.load(open(BOOKS, encoding="utf-8"))}
+    vol = {}
+    for bid in c:
+        b = books_by_id.get(bid)
+        vol[bid] = _content._volume_marker(b) if b else ""
+
+    def siblings(a, b):
+        """Two volumes or issues of one work are not duplicates: each page says
+        which volume it is, and no rewrite can make ٨ and ١٠ read differently."""
+        return bool(vol.get(a)) and bool(vol.get(b)) and vol.get(a) != vol.get(b)
+
     ids = [k for k, v in c.items() if (v.get("about") or "").strip()]
     random.seed(23)
     sample = random.sample(ids, min(n, len(ids)))
@@ -195,7 +207,7 @@ def first50_check(n=200, threshold=0.80):
     for a in range(len(sample)):
         for b in range(a + 1, len(sample)):
             A, B = heads[sample[a]], heads[sample[b]]
-            if not A or not B:
+            if not A or not B or siblings(sample[a], sample[b]):
                 continue
             j = len(A & B) / len(A | B)
             if j > worst:
@@ -206,7 +218,7 @@ def first50_check(n=200, threshold=0.80):
     for a in range(len(sample)):
         for b in range(a + 1, len(sample)):
             A, B = heads[sample[a]], heads[sample[b]]
-            if not A or not B:
+            if not A or not B or siblings(sample[a], sample[b]):
                 continue
             j = len(A & B) / len(A | B)
             if 0.65 <= j < threshold:

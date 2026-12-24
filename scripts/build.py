@@ -384,7 +384,10 @@ for b in books:
                   '" style="position:relative;width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'">') if b.get("cover") else ""
     _c = CONTENT.get(b["id"]) or {}
     _kind = (_c.get("kind") or "").strip()
-    _h1 = "كتاب %s%s PDF" % (b["title"], (" — " + _kind) if _kind else "")
+    _ar_title = (TITLE_AR.get(b["id"]) or _c.get("title_ar") or "").strip()
+    _h1 = "كتاب %s%s%s PDF" % (b["title"],
+                               (" — " + _ar_title) if _ar_title else "",
+                               (" — " + _kind) if _kind else "")
     _meta = "%s%s. %s تحميل وقراءة نسخة PDF من %s، مع بيانات المؤلف والمصدر وأساس الحقوق." % (
         _h1, (" — " + "، ".join(_c.get("keywords") or [])[:80]) if _c.get("keywords") else "",
         (b["desc"] or "")[:90], b["source_label"])

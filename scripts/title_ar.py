@@ -153,6 +153,115 @@ EN_AR = {
 ENGLISH_HINT = set(EN_AR) | set(STOP)
 
 
+
+# Second pass (24 December): the words that actually recur across the Latin
+# titles in the catalogue, and the romanised Arabic terms that appear in them.
+EN_AR.update({
+ "fairy": "خرافية", "tales": "حكايات", "tale": "حكاية", "text": "نص",
+ "texts": "نصوص", "during": "خلال", "earliest": "الأقدم", "one": "واحد",
+ "two": "اثنان", "three": "ثلاثة", "four": "أربعة", "five": "خمسة",
+ "six": "ستة", "seven": "سبعة", "eight": "ثمانية", "nine": "تسعة",
+ "ten": "عشرة", "eleven": "أحد عشر", "twelve": "اثنا عشر", "twenty": "عشرون",
+ "thirty": "ثلاثون", "forty": "أربعون", "fifty": "خمسون", "hundred": "مئة",
+ "thousand": "ألف", "first": "الأول", "second": "الثاني", "third": "الثالث",
+ "fourth": "الرابع", "fifth": "الخامس", "sixth": "السادس", "seventh": "السابع",
+ "eighth": "الثامن", "ninth": "التاسع", "tenth": "العاشر",
+ "mathematical": "رياضي", "mathematics": "رياضيات", "most": "أكثر",
+ "papers": "أوراق", "paper": "ورقة", "home": "الوطن", "under": "تحت",
+ "work": "عمل", "works": "أعمال", "many": "كثير", "also": "أيضًا",
+ "high": "عالي", "time": "الزمن", "reference": "مرجع", "relating": "متعلق بـ",
+ "diagnosis": "تشخيص", "critical": "نقدي", "upon": "على", "county": "مقاطعة",
+ "useful": "مفيد", "north": "الشمال", "songs": "أغانٍ", "song": "أغنية",
+ "special": "خاص", "comprising": "يشمل", "every": "كل", "surgical": "جراحي",
+ "nature": "الطبيعة", "lessons": "دروس", "lesson": "درس",
+ "practitioners": "الممارسون", "clinical": "سريري", "poets": "شعراء",
+ "poet": "شاعر", "farm": "مزرعة", "hand": "اليد", "introductory": "تمهيدي",
+ "explanatory": "توضيحي", "version": "نسخة", "before": "قبل", "eye": "العين",
+ "eyes": "العيون", "observations": "مشاهدات", "terms": "مصطلحات",
+ "term": "مصطلح", "act": "قانون", "acts": "قوانين", "county": "مقاطعة",
+ "record": "سجل", "records": "سجلات", "register": "سجل", "rolls": "كشوف",
+ "parish": "أبرشية", "church": "كنيسة", "school": "مدرسة", "schools": "مدارس",
+ "college": "كلية", "university": "جامعة", "society": "جمعية", "club": "نادٍ",
+ "museum": "متحف", "library": "مكتبة", "press": "مطبعة", "printed": "مطبوع",
+ "published": "منشور", "publisher": "ناشر", "author": "مؤلف", "editor": "محرر",
+ "edited": "محرر", "compiled": "مجموع", "translated": "مترجم",
+ "abridged": "مختصر", "enlarged": "موسع", "revised": "منقح", "new": "جديد",
+ "second": "الثاني", "series": "سلسلة", "nos": "أعداد", "number": "العدد",
+ "numbers": "أعداد", "no": "العدد", "monthly": "شهري", "weekly": "أسبوعي",
+ "quarterly": "ربع سنوي", "daily": "يومي", "volumes": "مجلدات",
+ "volume": "المجلد", "vol": "المجلد", "part": "الجزء", "parts": "أجزاء",
+ "complete": "كامل", "collected": "مجموع", "selected": "مختار",
+ "miscellaneous": "متنوعة", "miscellany": "مختارات", "miscellaneous": "متنوعة",
+ "supplement": "ملحق", "appendix": "ملحق", "additions": "إضافات",
+ "corrections": "تصحيحات", "errata": "تصحيحات", "preface": "تصدير",
+ "contents": "محتويات", "illustrations": "رسوم", "photographs": "صور",
+ "engravings": "نقوش", "woodcuts": "نقوش خشبية", "plates": "لوحات",
+ "portrait": "صورة", "portraits": "صور", "frontispiece": "صورة العنوان",
+ "map": "خريطة", "maps": "خرائط", "plans": "مخططات", "plan": "مخطط",
+ "tables": "جداول", "table": "جدول", "figures": "أشكال", "figure": "شكل",
+ "diagrams": "مخططات", "diagram": "مخطط", "notes": "ملاحظات",
+ "appendix": "ملحق", "glossary": "معجم", "vocabulary": "مفردات",
+ "grammar": "نحو", "reader": "قارئ", "spelling": "إملاء", "pronunciation": "نطق",
+ "composition": "إنشاء", "translation": "ترجمة", "dictionary": "قاموس",
+ "lexicon": "معجم", "phrase": "عبارة", "phrases": "عبارات", "idioms": "تعبيرات",
+ "conversation": "محادثة", "dialogues": "حوارات", "letters": "رسائل",
+ "sermons": "خطب", "sermon": "خطبة", "prayers": "أدعية", "prayer": "صلاة",
+ "hymns": "أناشيد", "psalms": "مزامير", "poems": "قصائد", "poem": "قصيدة",
+ "poetry": "شعر", "verse": "شعر", "ballads": "أغانٍ شعبية", "legends": "أساطير",
+ "myths": "أساطير", "fables": "خرافات", "stories": "قصص", "story": "قصة",
+ "novel": "رواية", "romance": "قصة رومانسية", "drama": "مسرح", "plays": "مسرحيات",
+ "comedy": "كوميديا", "tragedy": "تراجيديا", "opera": "أوبرا",
+ # romanised Arabic and Urdu terms that appear in the titles themselves
+ "sharah": "شرح", "sharh": "شرح", "salat": "الصلاة", "salaat": "الصلاة",
+ "nabi": "النبي", "rasool": "الرسول", "rasul": "الرسول", "imam": "الإمام",
+ "ameer": "أمير", "amir": "أمير", "tafseer": "تفسير", "tafsir": "تفسير",
+ "hadith": "حديث", "fiqh": "فقه", "sunnah": "السنة", "quran": "القرآن",
+ "koran": "القرآن", "islam": "الإسلام", "islamic": "إسلامي",
+ "masjid": "مسجد", "dua": "دعاء", "zikr": "ذكر", "tawheed": "توحيد",
+ "shareef": "شريف", "sharif": "شريف", "kitab": "كتاب", "risala": "رسالة",
+ "majmua": "مجموعة", "mukhtasar": "مختصر", "hashiya": "حاشية",
+ "principal": "الرئيسية", "spoken": "المنطوقة", "arabs": "العرب",
+ "musicians": "الموسيقيون", "musician": "موسيقي", "marvellous": "العجيبة",
+ "marvelous": "العجيبة", "wonder": "عجائب", "clock": "الساعة",
+ "and": "و", "of": "ال", "in": "في", "on": "في", "for": "لـ",
+ "bengal": "البنغال", "presidency": "رئاسة", "india": "الهند",
+ "london": "لندن", "york": "يورك", "paris": "باريس", "cairo": "القاهرة",
+ "english": "الإنجليزية", "arabic": "العربية", "urdu": "الأردية",
+ "hindustani": "الهندستانية", "persian": "الفارسية", "french": "الفرنسية",
+ "german": "الألمانية", "latin": "اللاتينية", "greek": "اليونانية",
+ "hebrew": "العبرية", "turkish": "التركية", "bengali": "البنغالية",
+ "hindi": "الهندية", "sanskrit": "السنسكريتية",
+})
+
+EN_AR.update({
+ "etymological": "تأثيلي", "etymology": "تأثيل", "literature": "الأدب",
+ "literary": "أدبي", "morocco": "المغرب", "malaya": "مالايا", "british": "البريطاني",
+ "account": "سرد", "origin": "الأصل", "progress": "التقدم", "influence": "النفوذ",
+ "was": "كان", "were": "كانت", "that": "الذي", "this": "هذا", "these": "هذه",
+ "his": "له", "her": "لها", "their": "لهم", "its": "له",
+ "song": "أغنية", "songs": "أغانٍ", "hiawatha": "هيواثا",
+ "ancient": "القديم", "modern": "الحديث", "medieval": "الوسيط",
+ "early": "المبكر", "later": "المتأخر", "original": "الأصلي",
+ "complete": "الكامل", "general": "العام", "private": "الخاص",
+ "public": "العام", "national": "الوطني", "international": "الدولي",
+ "royal": "الملكي", "imperial": "الإمبراطوري", "official": "الرسمي",
+ "military": "العسكري", "naval": "البحري", "civil": "المدني",
+ "commercial": "التجاري", "industrial": "الصناعي", "agricultural": "الزراعي",
+ "political": "السياسي", "social": "الاجتماعي", "economic": "الاقتصادي",
+ "religious": "الديني", "moral": "الأخلاقي", "educational": "التربوي",
+ "elementary": "الابتدائي", "advanced": "المتقدم", "practical": "العملي",
+ "theoretical": "النظري", "experimental": "التجريبي", "applied": "التطبيقي",
+ "descriptive": "الوصفي", "comparative": "المقارن", "historical": "التاريخي",
+ "geographical": "الجغرافي", "statistical": "الإحصائي", "medical": "الطبي",
+})
+
+AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+DROP = {"e", "i", "r", "n", "s", "o", "b", "f", "y", "t", "c", "d", "m", "h",
+        "l", "u", "v", "k", "g", "p", "w", "x", "z", "j", "q", "a", "ii",
+        "iii", "iv", "vi", "vii", "viii", "ix", "xi", "xii", "th", "st",
+        "etc", "ed", "dr", "mr", "mrs", "jr", "sr", "pdf", "doc", "djvu",
+        "ebook", "epub", "scan", "copy", "new", "final"}
+
 def _content_words(title):
     return [w for w in re.findall(r"[A-Za-z']+", title or "") if w.lower() not in STOP]
 
@@ -277,10 +386,74 @@ def translate_phrase(title):
     return ""
 
 
+
+TR = [("sch", "ش"), ("tch", "تش"), ("ch", "تش"), ("sh", "ش"), ("th", "ث"),
+      ("kh", "خ"), ("gh", "غ"), ("ph", "ف"), ("ck", "ك"), ("qu", "كو"),
+      ("oo", "و"), ("ee", "ي"), ("ou", "و"), ("ow", "و"), ("ai", "اي"),
+      ("ay", "اي"), ("ei", "ي"), ("ea", "ي"), ("ie", "ي"), ("oa", "و"),
+      ("au", "و"), ("aw", "و"), ("ya", "يا"), ("yo", "يو")]
+TR1 = {"a": "ا", "b": "ب", "c": "ك", "d": "د", "e": "ي", "f": "ف", "g": "غ",
+       "h": "ه", "i": "ي", "j": "ج", "k": "ك", "l": "ل", "m": "م", "n": "ن",
+       "o": "و", "p": "ب", "q": "ق", "r": "ر", "s": "س", "t": "ت", "u": "و",
+       "v": "ف", "w": "و", "x": "كس", "y": "ي", "z": "ز"}
+
+
+def translit(word):
+    """A name carried into Arabic letters: proper nouns are transliterated, not translated."""
+    w = re.sub(r"[^A-Za-z]", "", word or "").lower()
+    if not w:
+        return ""
+    out = []
+    i = 0
+    while i < len(w):
+        for pair, ar in TR:
+            if w.startswith(pair, i):
+                out.append(ar)
+                i += len(pair)
+                break
+        else:
+            out.append(TR1.get(w[i], ""))
+            i += 1
+    s = "".join(out)
+    s = re.sub(r"اا+", "ا", s)
+    return s
+
+
+
+def _reorder(out):
+    """English puts the adjective first; Arabic puts it after the noun it describes."""
+    res = []
+    i = 0
+    while i < len(out):
+        _bare = out[i][2:] if out[i].startswith("ال") else out[i]
+        _next_bare = out[i + 1][2:] if i + 1 < len(out) and out[i + 1].startswith("ال") else (out[i + 1] if i + 1 < len(out) else "")
+        def _is_adj(w):
+            if w in ADJ:
+                return True
+            if w.endswith("ية") and w[:-2] + "ي" in ADJ:
+                return True
+            return w.endswith("ة") and w[:-1] in ADJ
+        if i + 1 < len(out) and _is_adj(_bare) and not _is_adj(_next_bare):
+            adj, noun = out[i], out[i + 1]
+            if adj.endswith("ية"):
+                adj = adj[:-2] + "ي"
+            elif adj.endswith("ة"):
+                adj = adj[:-1]
+            res.extend([noun, adj])
+            i += 2
+        else:
+            res.append(out[i])
+            i += 1
+    return res
+
+
 def translate(title):
-    """Arabic title, or "" when the title is not English or has an unknown word."""
+    """Arabic title for a Latin title; "" when the title already carries Arabic."""
     t = (title or "").strip()
-    if not t or not is_english(t):
+    if not t or not re.search(r"[A-Za-z]{2,}", t):
+        return ""
+    # A title that already says its name in Arabic needs no second Arabic line.
+    if len(re.findall(r"[\u0600-\u06FF]", t)) >= 4:
         return ""
     out = []
     tokens = re.findall(r"[A-Za-z']+|\d+", t)
@@ -298,25 +471,35 @@ def translate(title):
             out.append(str(n))
             i += 1
             continue
-        if lw in STOP:
+        if lw in STOP or lw in DROP:
             i += 1
             continue
         ar = EN_AR.get(lw)
         if ar is None:
-            return ""
+            ar = translit(w)
+            if not ar:
+                i += 1
+                continue
         if ar:
             out.append(ar)
         i += 1
     if not out:
         return ""
+    out = _reorder(out)
     if len(out) == 2 and out[0] in ADJ and out[1] not in ADJ:
         out = [out[1], out[0] + ("" if out[0].endswith("ة") else "ة")]
     phrase = re.sub(r"\s+", " ", " ".join(out)).strip()
-    if not phrase or len(phrase.split()) > 8:
+    phrase = phrase.translate(AR_DIGITS)
+    phrase = re.sub(r"\s+—?\s*(المجلد|الجزء|العدد|الكتاب|الفصل|القسم)\s",
+                   r" — \1 ", phrase)
+    if not phrase or len(phrase.split()) > 14:
         return ""
     return phrase
 
 
 def best(title):
     """Phrase translation first (reads as Arabic), word-by-word as a fallback."""
-    return translate_phrase(title) or translate(title)
+    p = translate_phrase(title) or translate(title)
+    if not p:
+        return ""
+    return re.sub(r"\s+", " ", " ".join(_reorder(p.split())))

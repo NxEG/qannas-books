@@ -85,11 +85,16 @@ jobs:
       # live site until Pages deploys it, and the check samples new books too.
       - name: Verify images load on the live site
         if: always()
-        timeout-minutes: 8
+        timeout-minutes: 14
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.sha }}
         run: |
-          sleep 60
-          for i in 1 2 3 4; do
+          # Pages publishes a few minutes after the push. Calling an image
+          # broken while the deploy is still running is a false alarm.
+          WAIT_SECONDS=420 python scripts/wait_pages.py || true
+          for i in 1 2 3; do
             if python scripts/asset_check.py; then exit 0; fi
-            echo "retrying in 45s ($i/4)"; sleep 45
+            echo "retrying in 30s ($i/3)"; sleep 30
           done
           echo "broken images on the live site"; exit 1

@@ -92,10 +92,12 @@ jobs:
         timeout-minutes: 14
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SHA: ${{ github.sha }}
         run: |
           # Pages publishes a few minutes after the push. Calling an image
-          # broken while the deploy is still running is a false alarm.
+          # broken while the deploy is still running is a false alarm. Wait for
+          # the commit this run actually created, not the one it started from.
+          export SHA=$(git rev-parse HEAD)
+          echo "waiting for Pages to serve $SHA"
           WAIT_SECONDS=420 python scripts/wait_pages.py || true
           for i in 1 2 3; do
             if python scripts/asset_check.py; then exit 0; fi

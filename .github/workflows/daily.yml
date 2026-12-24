@@ -61,11 +61,16 @@ jobs:
           git config user.name "qannas-books-bot"
           git config user.email "books@nxeg.local"
           git add -A
-          if git diff --cached --quiet; then echo "no changes"; else
-            git commit -m "daily: refresh catalogue $(date -u +%Y-%m-%d)"
-            git pull --rebase --autostash || true
-            git push
-          fi
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "daily: refresh catalogue $(date -u +%Y-%m-%d)"
+          # A person pushing to main while the run is working must not lose the
+          # day's work: rebase and retry before giving up.
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "push attempt $i failed, retrying in 20s"
+            sleep 20
+          done
+          echo "could not push after 3 attempts"; exit 1
       # After publishing, not before: a new book's page does not exist on the
       # live site until Pages deploys it, and the check samples new books too.
       - name: Verify images load on the live site

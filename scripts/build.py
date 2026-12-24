@@ -389,11 +389,51 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 open(os.path.join(ROOT,"index.html"),"w",encoding="utf-8").write(fix(index))
 
 OTHER_FAITH_IDS.update(x["id"] for x in books if _other_faith(x))
-# Pages held back by the similarity gate: still reachable, never indexed.
+# A pair the similarity gate holds is a duplicate of the same record. Hiding it
+# would drop a URL that is already public, and noindex on a duplicate can take
+# the whole group out of the index. So it stays published and in the sitemap,
+# and points its rel=canonical at the record it duplicates.
 try:
-    QUARANTINE_IDS = set(json.load(open(os.path.join(D, "quarantine.json"), encoding="utf-8")).get("ids") or [])
+    _q = json.load(open(os.path.join(D, "quarantine.json"), encoding="utf-8"))
 except Exception:
-    QUARANTINE_IDS = set()
+    _q = {}
+Q_RECORDS = _q.get("records") or []
+CANON = {}
+try:
+    CANON.update(json.load(open(os.path.join(D, "canonical_map.json"), encoding="utf-8")))
+except Exception:
+    pass
+_DL = {b["id"]: (b.get("downloads") or 0) for b in books}
+_SLUG = {b["id"]: b["slug"] for b in books}
+_VOL = {r.get("id"): (r.get("volume") or "") for r in Q_RECORDS}
+
+
+def _volnum(s):
+    t = (s or "").translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+    m = re.search(r"(\d+)", t)
+    return int(m.group(1)) if m else None
+
+
+_pairs = {}
+for _r in Q_RECORDS:
+    _a, _b = _r.get("id"), _r.get("matched")
+    if _a and _b:
+        _pairs.setdefault(tuple(sorted((_a, _b))), _r.get("score") or 0)
+for (_a, _b), _sc in _pairs.items():
+    _va, _vb = _volnum(_VOL.get(_a)), _volnum(_VOL.get(_b))
+    if _va is not None and _vb is not None and _va != _vb:
+        _orig, _other = (_a, _b) if _va < _vb else (_b, _a)
+    elif _DL.get(_a, 0) != _DL.get(_b, 0):
+        _orig, _other = (_a, _b) if _DL.get(_a, 0) > _DL.get(_b, 0) else (_b, _a)
+    else:
+        _orig, _other = (_a, _b) if _a < _b else (_b, _a)
+    CANON[_other] = _orig
+for _k in list(CANON):
+    _seen = set()
+    while CANON.get(CANON.get(_k)) and CANON[_k] not in _seen:
+        _seen.add(CANON[_k])
+        CANON[_k] = CANON[CANON[_k]]
+QUARANTINE_IDS = set(CANON)
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
 for b in books:
     rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]
@@ -434,7 +474,7 @@ for b in books:
                             "acceptedAnswer": {"@type": "Answer", "text": a}}
                            for q, a in _c["faq"][:6] if q and a]},
             ensure_ascii=False) + '</script>'
-    page = head(_h1[:120], _meta[:200], f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html',
+    page = head(_h1[:120], _meta[:200], f'https://nxeg.github.io/qannas-books/book/{_SLUG.get(CANON.get(b["id"]), b["slug"])}.html',
       '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Book","name":b["title"],
       "author":{"@type":"Person","name":b["author"] or "غير محدد"},"datePublished":str(b["year"] or ""),
       "inLanguage":b["language"],"numberOfPages":b["pages"] or None,"url":b["source_url"],
@@ -480,8 +520,6 @@ for b in books:
 {f'<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2><p>من التصنيف نفسه.</p></div></div><div class="grid">{"".join(card(x) for x in rel)}</div></div>' if rel else ''}
 {f'<div class="section"><div class="section-head"><div><h2>كتب من نفس الحقبة</h2><p>صدرت في غضون عشر سنوات من هذا الكتاب.</p></div></div><div class="grid">{"".join(card(x) for x in same_era)}</div></div>' if same_era else ''}
 </div>''' + foot() + '</body></html>'
-    if b["id"] in QUARANTINE_IDS:
-        page = page.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
     open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(fix(page))
 
 # log + methodology + misc
@@ -525,7 +563,7 @@ for _f in os.listdir(os.path.join(ROOT, "book")):
         os.remove(os.path.join(ROOT, "book", _f))
 
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
-urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books if b["id"] not in QUARANTINE_IDS]
+urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
 open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
 json.dump(_all_books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)

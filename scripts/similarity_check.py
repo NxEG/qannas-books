@@ -329,6 +329,34 @@ if __name__ == "__main__":
     items = load_items()
     exact, worst, failed, review_pairs = check(items)
     books = {b["id"]: b for b in json.load(open(BOOKS, encoding="utf-8"))}
+    # A page that is an exact copy of another keeps its own URL and points its
+    # rel=canonical at the record it copies: the duplicate is consolidated, not
+    # hidden. Hiding an indexed URL is not ours to do.
+    try:
+        cm = {}
+
+        def _vnum(i):
+            m = re.search(r"_v(\d+)-", i or "")
+            return int(m.group(1)) if m else None
+
+        for a, b_ in exact:
+            da = (books.get(a) or {}).get("downloads") or 0
+            db = (books.get(b_) or {}).get("downloads") or 0
+            va, vb = _vnum(a), _vnum(b_)
+            if va is not None and vb is not None and va != vb:
+                # a later volume points at the first one
+                orig, other = (a, b_) if va < vb else (b_, a)
+            elif da != db:
+                orig, other = (a, b_) if da > db else (b_, a)
+            else:
+                orig, other = (a, b_) if a < b_ else (b_, a)
+            cm[other] = orig
+        json.dump(cm, open(os.path.join(ROOT, "data", "canonical_map.json"), "w",
+                           encoding="utf-8"), ensure_ascii=False, indent=1)
+        if cm:
+            print("   canonical: %d page(s) point at the record they copy" % len(cm))
+    except Exception as _e:
+        print("   canonical map not written: %s" % _e)
     rows = []
     for a, b_, sc in review_pairs:
         ta = (books.get(a) or {}).get("title", "")

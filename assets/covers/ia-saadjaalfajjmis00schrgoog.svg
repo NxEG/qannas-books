@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="مخطوط أو مطبوع عربي قديم — عنوانه الأصلي بالتركية العثمانية">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#3b2a1e"/><stop offset="1" stop-color="#8a5a2b"/></linearGradient>
-<pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+<pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(3)">
 <path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.4"/>
 <circle cx="30" cy="30" r="3" fill="#ffffff" fill-opacity="0.06"/></pattern></defs>
 <rect width="600" height="900" fill="url(#g)"/><rect width="600" height="900" fill="url(#p)"/>
-<circle cx="94" cy="186" r="234" fill="#ffffff" fill-opacity="0.05"/>
-<circle cx="506" cy="714" r="163" fill="#ffffff" fill-opacity="0.04"/>
+<circle cx="43" cy="356" r="243" fill="#ffffff" fill-opacity="0.05"/>
+<circle cx="557" cy="544" r="170" fill="#ffffff" fill-opacity="0.04"/>
 <rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
 <text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب</text>
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="38" font-weight="700"><tspan x="50%" dy="0">مخطوط أو مطبوع عربي</tspan><tspan x="50%" dy="46">قديم — عنوانه الأصلي</tspan><tspan x="50%" dy="46">بالتركية العثمانية</tspan></text>
+<text x="50%" y="430" text-anchor="middle" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="36" font-weight="700"><tspan x="50%" dy="0">مخطوط أو مطبوع عربي</tspan><tspan x="50%" dy="44">قديم — عنوانه الأصلي</tspan><tspan x="50%" dy="44">بالتركية العثمانية</tspan></text>
 <line x1="180" y1="640" x2="420" y2="640" stroke="#ffffff" stroke-opacity="0.35"/>
-<text x="50%" y="700" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="24">סעדיה בן יוסף, דוב בער שרייער, Saʻadia ben Josep</text>
+<text x="50%" y="682" text-anchor="middle" fill="#ffffff" fill-opacity="0.9" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20"><tspan x="50%" dy="0">סעדיה בן יוסף, דוב בער שרייער,</tspan><tspan x="50%" dy="26">Saʻadia ben Joseph, Bernhard…</tspan></text>
 <text x="50%" y="742" text-anchor="middle" fill="#ffffff" fill-opacity="0.7" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="20">تراث عربي وإسلامي · 1904</text>
 <text x="50%" y="836" text-anchor="middle" fill="#ffffff" fill-opacity="0.55" font-family="system-ui, sans-serif" font-size="16" letter-spacing="3">QANNAS-BOOKS</text>
 </svg>

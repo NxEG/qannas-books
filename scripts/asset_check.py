@@ -46,38 +46,53 @@ def images_in(html, page_url):
 
 
 def check_page(path):
+    """Every image src on one page, fetched in parallel with the rest of the site."""
     url = SITE + path
     try:
         status, ctype, body = get(url)
+    except urllib.error.HTTPError as e:
+        return path, [("PAGE", url, "status %s" % e.code)]
     except Exception as e:  # noqa: BLE001
-        return path, [("PAGE", url, "fetch failed: %s" % str(e)[:50])]
+        return path, [("PAGE", url, "fetch failed: %s" % str(e)[:40])]
     if status != 200:
         return path, [("PAGE", url, "status %s" % status)]
-    bad = []
-    for src in images_in(body.decode("utf-8", "replace"), url):
-        try:
-            st, ct, _ = get(src)
-        except urllib.error.HTTPError as e:
-            bad.append(("IMG", src, "HTTP %s" % e.code))
-            continue
-        except Exception as e:  # noqa: BLE001
-            bad.append(("IMG", src, "fetch failed: %s" % str(e)[:40]))
-            continue
-        if st != 200 or not ct.startswith("image/"):
-            bad.append(("IMG", src, "status %s type %s" % (st, ct[:30])))
-    return path, bad
+    return path, [(src, None) for src in images_in(body.decode("utf-8", "replace"), url)]
+
+
+def _probe(item):
+    src = item
+    try:
+        st, ct, _ = get(src, timeout=12)
+    except urllib.error.HTTPError as e:
+        return ("IMG", src, "HTTP %s" % e.code)
+    except Exception as e:  # noqa: BLE001
+        return ("IMG", src, "fetch failed: %s" % str(e)[:40])
+    if st != 200 or not ct.startswith("image/"):
+        return ("IMG", src, "status %s type %s" % (st, ct[:30]))
+    return None
 
 
 def run(paths):
     problems = 0
-    with cf.ThreadPoolExecutor(max_workers=6) as ex:
-        for path, bad in ex.map(check_page, paths):
-            if bad:
-                problems += len(bad)
-                for kind, url, why in bad[:3]:
-                    print("  %s %s -> %s" % (kind, url[:110], why))
-    print("pages checked: %d | broken assets: %d -> %s"
-          % (len(paths), problems, "FAIL" if problems else "PASS"))
+    with cf.ThreadPoolExecutor(max_workers=8) as ex:
+        pages = list(ex.map(check_page, paths))
+    srcs, seen = [], set()
+    for path, bad in pages:
+        for kind, why in bad:
+            if why is None and kind not in seen:
+                seen.add(kind)
+                srcs.append(kind)
+            elif why is not None:
+                problems += 1
+                print("  %s %s -> %s" % (kind, why if kind == "PAGE" else "", why))
+    with cf.ThreadPoolExecutor(max_workers=16) as ex:
+        for res in ex.map(_probe, srcs):
+            if res:
+                problems += 1
+                if problems <= 12:
+                    print("  %s %s -> %s" % res)
+    print("pages checked: %d | images checked: %d | broken assets: %d -> %s"
+          % (len(paths), len(srcs), problems, "FAIL" if problems else "PASS"))
     return problems == 0
 
 

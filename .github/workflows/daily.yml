@@ -58,10 +58,11 @@ jobs:
         run: python scripts/build.py
       - name: Verify images load on the live site
         if: always()
+        timeout-minutes: 8
         run: |
-          for i in 1 2 3 4 5; do
+          for i in 1 2 3; do
             if python scripts/asset_check.py; then exit 0; fi
-            echo "retrying in 60s ($i/5)"; sleep 60
+            echo "retrying in 30s ($i/3)"; sleep 30
           done
           echo "broken images on the live site"; exit 1
       - name: Commit

@@ -945,10 +945,15 @@ def dedupe(records):
         # The same scan uploaded twice with a slightly different title
         # ("...pdf----mushaf" vs "...pdf---mushaf") is one book, not two.
         tk = k[0]
+        # A title alone is not an identity: volumes, parts and editions share one.
+        # Merge only when the author and the year agree too, and then only on a
+        # near-identical title.
         if tk and tk in by_title:
             k = by_title[tk]
         elif tk:
             for known, key in by_title.items():
+                if key[1] != k[1] or key[2] != k[2]:
+                    continue
                 if abs(len(known) - len(tk)) <= 3 and difflib.SequenceMatcher(None, known, tk).ratio() >= 0.97:
                     k = key
                     break

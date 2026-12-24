@@ -388,6 +388,15 @@ for b in books:
     _meta = "%s%s. %s تحميل وقراءة نسخة PDF من %s، مع بيانات المؤلف والمصدر وأساس الحقوق." % (
         _h1, (" — " + "، ".join(_c.get("keywords") or [])[:80]) if _c.get("keywords") else "",
         (b["desc"] or "")[:90], b["source_label"])
+    _faq_ld = ""
+    if (_c.get("faq") or []):
+        _faq_ld = '<script type="application/ld+json">' + json.dumps({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}}
+                           for q, a in _c["faq"][:6] if q and a]},
+            ensure_ascii=False) + '</script>'
     page = head(_h1[:120], _meta[:200], f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html',
       '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Book","name":b["title"],
       "author":{"@type":"Person","name":b["author"] or "غير محدد"},"datePublished":str(b["year"] or ""),
@@ -396,7 +405,7 @@ for b in books:
       '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://nxeg.github.io/qannas-books/"},
       {"@type":"ListItem","position":2,"name":CAT.get(b["category"],""),"item":"https://nxeg.github.io/qannas-books/?cat="+b["category"]},
-      {"@type":"ListItem","position":3,"name":b["title"][:60],"item":"https://nxeg.github.io/qannas-books/book/"+b["slug"]+".html"}]},ensure_ascii=False)+'</script>') + NAV + f'''
+      {"@type":"ListItem","position":3,"name":b["title"][:60],"item":"https://nxeg.github.io/qannas-books/book/"+b["slug"]+".html"}]},ensure_ascii=False)+'</script>'+_faq_ld) + NAV + f'''
 <div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/?cat={b['category']}">{esc(b['cat_label'])}</a> / {esc(b['title'][:60])}</nav>
 <div class="detail"><div class="coverbox"><div class="cover">
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
@@ -468,6 +477,14 @@ open(os.path.join(ROOT,"report.html"),"w",encoding="utf-8").write(fix(head("إب
 <h2>وسيلة التواصل</h2><p>افتح Issue في مستودع الموقع: <a href="https://github.com/NxEG/qannas-books/issues" target="_blank" rel="noopener">github.com/NxEG/qannas-books/issues</a> واكتب في العنوان «حذف رابط». ولو مفيش حساب، اكتب الاعتراض على صفحة العنصر نفسها عند المصدر الأصلي، وأرشيف الإنترنت بيستجيب لطلبات إزالة الحقوق.</p>
 <h2>سياستنا</h2><p>العناصر المكتوب عليها «موثّق ملكية عامة» لها توثيق فعلي في السجل. والعناصر المكتوب عليها «بلا ترخيص موثّق» بتظهر كروابط لصفحة المصدر فقط، وما بنستضيفش ملفاتها ولا بنقدّم تحميل مباشر منها، وما بنقولش عليها ملكية عامة.</p></div>'''+foot()+'</body></html>'))
 open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8").write(fix(head("غير موجود — قناص الكتب","الصفحة غير موجودة.","https://nxeg.github.io/qannas-books/")+NAV+'<div class="wrap section"><h1>الصفحة غير موجودة</h1><p class="lead">الرابط قديم أو خاطئ. <a href="/">ارجع للمكتبة</a>.</p></div>'+foot()+'</body></html>'))
+# A record that left the catalogue must not leave a live page behind: a page
+# nobody links to, that the sitemap does not list and that carries no noindex,
+# is worse than no page at all.
+_written = {b["slug"] + ".html" for b in books}
+for _f in os.listdir(os.path.join(ROOT, "book")):
+    if _f.endswith(".html") and _f not in _written:
+        os.remove(os.path.join(ROOT, "book", _f))
+
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
 urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
 open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))

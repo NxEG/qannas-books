@@ -64,11 +64,16 @@ jobs:
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "daily: refresh catalogue $(date -u +%Y-%m-%d)"
           # A person pushing to main while the run is working must not lose the
-          # day's work: rebase and retry before giving up.
+          # day's work. Generated pages are never merged: take the incoming data,
+          # rebuild from it, and commit that.
           for i in 1 2 3; do
-            git pull --rebase --autostash && git push && exit 0
-            echo "push attempt $i failed, retrying in 20s"
-            sleep 20
+            if git pull --rebase --autostash && git push; then exit 0; fi
+            echo "push attempt $i failed; merging and rebuilding"
+            git rebase --abort || true
+            git pull --no-rebase --no-edit -X theirs || true
+            python scripts/content.py && python scripts/build.py
+            git add -A
+            git commit -m "rebuild after merge $(date -u +%Y-%m-%dT%H:%M)" || true
           done
           echo "could not push after 3 attempts"; exit 1
       # After publishing, not before: a new book's page does not exist on the

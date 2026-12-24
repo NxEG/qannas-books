@@ -265,6 +265,27 @@ def arabic_name(author):
     return a[:70]
 
 
+SIGS = {}
+try:
+    SIGS = json.load(open(os.path.join(DATA, "desc_signals.json"), encoding="utf-8"))
+except Exception:
+    SIGS = {}
+
+TEXT_FLOOR = 2000      # characters of real book text needed to describe the book itself
+DISCLOSURE = ("نصّ الكتاب مش متاح للقراءة الآلية — البيانات هنا من سجل المصدر، "
+              "والتحميل من صفحته.")
+
+
+def text_class(book):
+    """What the page can honestly say: real text, thin text, a broken scan, or none."""
+    sig = SIGS.get(book.get("id"))
+    if not sig:
+        return "none"
+    if not sig.get("ok"):
+        return "bad"
+    return "text" if (sig.get("chars") or 0) >= TEXT_FLOOR else "thin"
+
+
 _TITLES = None
 
 
@@ -487,6 +508,30 @@ def sentences(book, sig, seed):
     if _vol and sec.get("about") and not sec["about"].startswith(_vol):
         sec["about"] = _vol + " — " + sec["about"]
     sec["keywords"] = topics[:4]
+    _cls = text_class(book)
+    if _cls != "text":
+        # No readable text: the page says what the record holds and says plainly
+        # that the book's own text was not read. Every clause comes from a field
+        # of the record, so nothing is invented and no two pages read alike.
+        head = "«%s»" % ttl.strip("«»")
+        rec = ["%s كتاب في %s" % (head, ("، ".join(topics[:3]) if topics else area))]
+        if auth:
+            rec.append("للمؤلف %s" % auth)
+        if when:
+            rec.append(when)
+        if pub and re.search(r"[^\W\d_]{3,}", pub):
+            rec.append("عن %s" % pub)
+        if pages:
+            rec.append("في %s صفحة" % pages)
+        if book.get("language_label"):
+            rec.append("باللغة %s" % book["language_label"])
+        sec["about"] = ("، ".join(rec) + ". نصّ الكتاب مش متاح للقراءة الآلية — "
+                        "البيانات هنا من سجل %s، والتحميل من صفحته." % src)
+        sec["history"] = ""
+        sec["audience"] = ""
+        if not (len(TOC_ALL.get(book["id"]) or []) >= 5):
+            sec["contents"] = ""
+        sec["text_class"] = _cls
     return sec
 
 

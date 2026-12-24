@@ -1,26 +1,656 @@
 {
- "generated": "2026-12-24T11:27:01Z",
- "count": 4,
+ "generated": "2026-12-24T15:40:55Z",
+ "count": 130,
  "pairs": [
   {
-   "a": "ia-Tarikh_Tabari",
-   "b": "ia-mohammeddaw1982_gmail_201508",
-   "score": 0.762
+   "a": "os-40",
+   "b": "os-207",
+   "score": 0.781
   },
   {
-   "a": "ia-eyeopener_vol52_issue4_Sept26-2018",
-   "b": "ia-eyeopener_vol52_issue6_Oct17-2018",
-   "score": 0.714
+   "a": "os-207",
+   "b": "os-304",
+   "score": 0.781
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_isl_prayer-calligram-MSRBDArabic0037-18531",
+   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_029-19453",
+   "score": 0.778
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.778
+  },
+  {
+   "a": "ia-Tarikh_Tabari",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.778
+  },
+  {
+   "a": "ia-mohammeddaw1982_gmail_201508",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.778
+  },
+  {
+   "a": "os-186",
+   "b": "os-40",
+   "score": 0.771
+  },
+  {
+   "a": "os-186",
+   "b": "os-304",
+   "score": 0.771
+  },
+  {
+   "a": "os-245",
+   "b": "os-207",
+   "score": 0.765
+  },
+  {
+   "a": "ia-1-2_20240109_202401",
+   "b": "ia-6-2_20210309",
+   "score": 0.758
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-meoaa",
+   "score": 0.75
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-hanafi-books",
+   "score": 0.75
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-sayedtaufek_gmail_20170816",
+   "score": 0.75
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-swbldr",
+   "score": 0.75
+  },
+  {
+   "a": "ia-meoaa",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.75
+  },
+  {
+   "a": "ia-hanafi-books",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.75
+  },
+  {
+   "a": "ia-Tarikh_Tabari",
+   "b": "ia-sayedtaufek_gmail_20170816",
+   "score": 0.75
+  },
+  {
+   "a": "ia-Tarikh_Tabari",
+   "b": "ia-swbldr",
+   "score": 0.75
+  },
+  {
+   "a": "ia-mohammeddaw1982_gmail_201508",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.75
   },
   {
    "a": "ia-books4arab.com_20170218",
    "b": "ia-Tahthib_Al_Kamal_Mazi",
-   "score": 0.682
+   "score": 0.75
+  },
+  {
+   "a": "os-186",
+   "b": "os-207",
+   "score": 0.743
+  },
+  {
+   "a": "ia-ilattrkhalabar00agoog",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.742
+  },
+  {
+   "a": "ia-1-2_20240109_202401",
+   "b": "ia-2023-2-1_20220924_0900",
+   "score": 0.727
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0078-18551",
+   "b": "ia-McGillLibrary-rbsc_isl_prayer-calligram-MSRBDArabic0037-18531",
+   "score": 0.724
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0078-18551",
+   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_029-19453",
+   "score": 0.724
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_201-19653",
+   "b": "ia-McGillLibrary-rbsc_isl_prayer-calligram-MSRBDArabic0037-18531",
+   "score": 0.724
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_201-19653",
+   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_029-19453",
+   "score": 0.724
+  },
+  {
+   "a": "ia-10d56",
+   "b": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "score": 0.724
+  },
+  {
+   "a": "ia-10d56",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.724
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-awsat_tabarani",
+   "score": 0.724
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-INTERNETLINKED_201803",
+   "score": 0.724
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-osol_nazer",
+   "score": 0.724
+  },
+  {
+   "a": "ia-awsat_tabarani",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.724
+  },
+  {
+   "a": "ia-INTERNETLINKED_201803",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.724
+  },
+  {
+   "a": "ia-osol_nazer",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.724
+  },
+  {
+   "a": "ia-meoaa",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.724
+  },
+  {
+   "a": "ia-meoaa",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.724
+  },
+  {
+   "a": "ia-hanafi-books",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.724
+  },
+  {
+   "a": "ia-hanafi-books",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.724
+  },
+  {
+   "a": "ia-sayedtaufek_gmail_20170816",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.724
   },
   {
    "a": "ia-sayedtaufek_gmail_20170816",
    "b": "ia-books4arab.com_20170218",
-   "score": 0.652
+   "score": 0.724
+  },
+  {
+   "a": "ia-mohammeddaw1982_gmail_201508",
+   "b": "ia-swbldr",
+   "score": 0.724
+  },
+  {
+   "a": "ia-swbldr",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.724
+  },
+  {
+   "a": "ia-sharh_wrqat",
+   "b": "ia-nfais_osoul_sharh_mahsoul",
+   "score": 0.719
+  },
+  {
+   "a": "ia-osol_nazer",
+   "b": "ia-swbldr",
+   "score": 0.71
+  },
+  {
+   "a": "ia-ldpd_in00034220175_000",
+   "b": "ia-englishassheissp00applrich",
+   "score": 0.71
+  },
+  {
+   "a": "ia-sharh_montha_eradat",
+   "b": "ia-nfais_osoul_sharh_mahsoul",
+   "score": 0.7
+  },
+  {
+   "a": "ia-10d56",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.7
+  },
+  {
+   "a": "ia-10d56",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.7
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-2023-2-1_20220924_0900",
+   "score": 0.7
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-2021_20210125",
+   "score": 0.7
+  },
+  {
+   "a": "ia-awsat_tabarani",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.7
+  },
+  {
+   "a": "ia-awsat_tabarani",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.7
+  },
+  {
+   "a": "ia-INTERNETLINKED_201803",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.7
+  },
+  {
+   "a": "ia-INTERNETLINKED_201803",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.7
+  },
+  {
+   "a": "ia-osol_nazer",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.7
+  },
+  {
+   "a": "ia-osol_nazer",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.7
+  },
+  {
+   "a": "ia-2023-2-1_20220924_0900",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.7
+  },
+  {
+   "a": "ia-ldpd_in00034220175_000",
+   "b": "ia-tenyearsinmelane00alfrrich",
+   "score": 0.7
+  },
+  {
+   "a": "ia-meoaa",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.7
+  },
+  {
+   "a": "ia-hanafi-books",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.7
+  },
+  {
+   "a": "ia-Tarikh_Tabari",
+   "b": "ia-2021_20210125",
+   "score": 0.7
+  },
+  {
+   "a": "ia-sayedtaufek_gmail_20170816",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.7
+  },
+  {
+   "a": "ia-swbldr",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.7
+  },
+  {
+   "a": "os-245",
+   "b": "os-40",
+   "score": 0.694
+  },
+  {
+   "a": "os-245",
+   "b": "os-304",
+   "score": 0.694
+  },
+  {
+   "a": "ia-arab_othmanyoun",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.688
+  },
+  {
+   "a": "ia-1-2_20240109_202401",
+   "b": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "score": 0.677
+  },
+  {
+   "a": "ia-1-2_20240109_202401",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.677
+  },
+  {
+   "a": "ia-manahil-assafa_885",
+   "b": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "score": 0.677
+  },
+  {
+   "a": "ia-manahil-assafa_885",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.677
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0078-18551",
+   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_201-19653",
+   "score": 0.677
+  },
+  {
+   "a": "ia-10d56",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.677
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-6-2_20210309",
+   "score": 0.677
+  },
+  {
+   "a": "ia-facotsstoryoffie00raymrich",
+   "b": "ia-ldpd_in00034220175_000",
+   "score": 0.677
+  },
+  {
+   "a": "ia-awsat_tabarani",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.677
+  },
+  {
+   "a": "ia-6-2_20210309",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.677
+  },
+  {
+   "a": "ia-INTERNETLINKED_201803",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.677
+  },
+  {
+   "a": "ia-osol_nazer",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.677
+  },
+  {
+   "a": "ia-2023-2-1_20220924_0900",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.677
+  },
+  {
+   "a": "ia-2023-2-1_20220924_0900",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.677
+  },
+  {
+   "a": "ia-meoaa",
+   "b": "ia-hanafi-books",
+   "score": 0.677
+  },
+  {
+   "a": "ia-meoaa",
+   "b": "ia-sayedtaufek_gmail_20170816",
+   "score": 0.677
+  },
+  {
+   "a": "ia-meoaa",
+   "b": "ia-swbldr",
+   "score": 0.677
+  },
+  {
+   "a": "ia-hanafi-books",
+   "b": "ia-sayedtaufek_gmail_20170816",
+   "score": 0.677
+  },
+  {
+   "a": "ia-hanafi-books",
+   "b": "ia-swbldr",
+   "score": 0.677
+  },
+  {
+   "a": "ia-sayedtaufek_gmail_20170816",
+   "b": "ia-swbldr",
+   "score": 0.677
+  },
+  {
+   "a": "ia-mohammeddaw1982_gmail_201508",
+   "b": "ia-2021_20210125",
+   "score": 0.677
+  },
+  {
+   "a": "ia-books4arab.com_20170218",
+   "b": "ia-2021_20210125",
+   "score": 0.677
+  },
+  {
+   "a": "ia-6-2_20210309",
+   "b": "ia-2023-2-1_20220924_0900",
+   "score": 0.676
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0098-18082",
+   "b": "ia-McGillLibrary-rbsc_ms-isl_0145-19713",
+   "score": 0.676
+  },
+  {
+   "a": "ia-williammorris00vida",
+   "b": "ia-ldpd_in00034220175_000",
+   "score": 0.667
+  },
+  {
+   "a": "ia-newenglish01kingiala",
+   "b": "ia-essaysofjosephad00addi",
+   "score": 0.667
+  },
+  {
+   "a": "ia-awsat_tabarani",
+   "b": "ia-2021_20210125",
+   "score": 0.667
+  },
+  {
+   "a": "ia-osol_nazer",
+   "b": "ia-2021_20210125",
+   "score": 0.667
+  },
+  {
+   "a": "ia-ldpd_in00034220175_000",
+   "b": "ia-compositionforel00jamerich",
+   "score": 0.667
+  },
+  {
+   "a": "ia-ldpd_in00034220175_000",
+   "b": "ia-porcelains00watt",
+   "score": 0.667
+  },
+  {
+   "a": "ia-madkhalkalam",
+   "b": "ia-7sad_11_sinai",
+   "score": 0.667
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_blackerwood_folioMSBWIvanow0222-16920",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0085-18135",
+   "score": 0.658
+  },
+  {
+   "a": "ia-williammorris00vida",
+   "b": "ia-englishassheissp00applrich",
+   "score": 0.657
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0085-18135",
+   "b": "ia-McGillLibrary-rbsc_ms-isl_0145-19713",
+   "score": 0.657
+  },
+  {
+   "a": "ia-Zahru_Aladab",
+   "b": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "score": 0.656
+  },
+  {
+   "a": "ia-Zahru_Aladab",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.656
+  },
+  {
+   "a": "ia-1-2_20240109_202401",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.656
+  },
+  {
+   "a": "ia-1-2_20240109_202401",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.656
+  },
+  {
+   "a": "ia-manahil-assafa_885",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.656
+  },
+  {
+   "a": "ia-manahil-assafa_885",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.656
+  },
+  {
+   "a": "ia-10d56",
+   "b": "ia-meoaa",
+   "score": 0.656
+  },
+  {
+   "a": "ia-10d56",
+   "b": "ia-hanafi-books",
+   "score": 0.656
+  },
+  {
+   "a": "ia-10d56",
+   "b": "ia-sayedtaufek_gmail_20170816",
+   "score": 0.656
+  },
+  {
+   "a": "ia-10d56",
+   "b": "ia-swbldr",
+   "score": 0.656
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-arab_othmanyoun",
+   "score": 0.656
+  },
+  {
+   "a": "ia-facotsstoryoffie00raymrich",
+   "b": "ia-tenyearsinmelane00alfrrich",
+   "score": 0.656
+  },
+  {
+   "a": "ia-awsat_tabarani",
+   "b": "ia-meoaa",
+   "score": 0.656
+  },
+  {
+   "a": "ia-awsat_tabarani",
+   "b": "ia-hanafi-books",
+   "score": 0.656
+  },
+  {
+   "a": "ia-awsat_tabarani",
+   "b": "ia-sayedtaufek_gmail_20170816",
+   "score": 0.656
+  },
+  {
+   "a": "ia-awsat_tabarani",
+   "b": "ia-swbldr",
+   "score": 0.656
+  },
+  {
+   "a": "ia-6-2_20210309",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.656
+  },
+  {
+   "a": "ia-6-2_20210309",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.656
+  },
+  {
+   "a": "ia-INTERNETLINKED_201803",
+   "b": "ia-meoaa",
+   "score": 0.656
+  },
+  {
+   "a": "ia-INTERNETLINKED_201803",
+   "b": "ia-hanafi-books",
+   "score": 0.656
+  },
+  {
+   "a": "ia-INTERNETLINKED_201803",
+   "b": "ia-sayedtaufek_gmail_20170816",
+   "score": 0.656
+  },
+  {
+   "a": "ia-INTERNETLINKED_201803",
+   "b": "ia-swbldr",
+   "score": 0.656
+  },
+  {
+   "a": "ia-osol_nazer",
+   "b": "ia-meoaa",
+   "score": 0.656
+  },
+  {
+   "a": "ia-osol_nazer",
+   "b": "ia-hanafi-books",
+   "score": 0.656
+  },
+  {
+   "a": "ia-osol_nazer",
+   "b": "ia-sayedtaufek_gmail_20170816",
+   "score": 0.656
+  },
+  {
+   "a": "ia-2023-2-1_20220924_0900",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.656
+  },
+  {
+   "a": "ia-arab_othmanyoun",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.656
+  },
+  {
+   "a": "ia-2021_20210125",
+   "b": "ia-Tahthib_Al_Kamal_Mazi",
+   "score": 0.656
+  },
+  {
+   "a": "ia-20211224_20211224_1058",
+   "b": "ia-ldpd_in00034220175_000",
+   "score": 0.655
   }
  ]
 }

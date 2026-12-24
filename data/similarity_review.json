@@ -1,13 +1,653 @@
 {
- "generated": "2026-12-24T11:27:02Z",
- "count": 1,
+ "generated": "2026-12-24T15:40:55Z",
+ "count": 81,
  "pairs": [
   {
-   "a": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by---Translat_76",
-   "b": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by--Translati_176",
-   "score": 0.873,
-   "title_a": "مصحف مكتوب مقروء صيغة بي دي اف مترجم ترجمة كتابية الى اللغة البرتغالية برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
-   "title_b": "مصحف مكتوب مقروء صيغة بي دي اف مترجم ترجمة كتابية الى اللغة الايرانونية الفلبينية برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
+   "a": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by--almad",
+   "b": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by-altagw",
+   "score": 0.886,
+   "title_a": "مصحف مكتوب مقروء صيغة الفلاش طبعة المدينة النسخة العادية رواية حفص عن عاصم برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
+   "title_b": "مصحف مكتوب مقروء صيغة الفلاش طبعة المدينة نسخة التجويد رواية حفص عن عاصم برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by--almad",
+   "b": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by--shama_778",
+   "score": 0.884,
+   "title_a": "مصحف مكتوب مقروء صيغة الفلاش طبعة المدينة النسخة العادية رواية حفص عن عاصم برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
+   "title_b": "مصحف مكتوب مقروء صيغة الفلاش طبعة الشمرلي رواية حفص عن عاصم برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-bn-j3483568586maz-an-ja3fr",
+   "b": "ia-bn94694-wrdan-an-ja3fr",
+   "score": 0.864,
+   "title_a": "مصحف القران مكتوب تشكيل رواية ابن جماز عن ابو جعفر نسخة مصورة من موقع اسلام ويب حمل و اقرا اونلاين",
+   "title_b": "مصحف القران مكتوب تشكيل رواية ابن وردان عن ابو جعفر نسخة مصورة من موقع اسلام ويب حمل و اقرا اونلاين",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v1-53426",
+   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v5-53438",
+   "score": 0.864,
+   "title_a": "The wanderer ; or, Female difficulties v.1",
+   "title_b": "The wanderer ; or, Female difficulties v.5",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v1-53426",
+   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v2-53432",
+   "score": 0.864,
+   "title_a": "The wanderer ; or, Female difficulties v.1",
+   "title_b": "The wanderer ; or, Female difficulties v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v2-53432",
+   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v4-53435",
+   "score": 0.864,
+   "title_a": "The wanderer ; or, Female difficulties v.2",
+   "title_b": "The wanderer ; or, Female difficulties v.4",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v2-53432",
+   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v5-53438",
+   "score": 0.864,
+   "title_a": "The wanderer ; or, Female difficulties v.2",
+   "title_b": "The wanderer ; or, Female difficulties v.5",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v4-53435",
+   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v5-53438",
+   "score": 0.864,
+   "title_a": "The wanderer ; or, Female difficulties v.4",
+   "title_b": "The wanderer ; or, Female difficulties v.5",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-46",
+   "b": "os-83",
+   "score": 0.862,
+   "title_a": "Prealgebra",
+   "title_b": "Microbiology",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-37",
+   "b": "os-83",
+   "score": 0.862,
+   "title_a": "Precalculus",
+   "title_b": "Microbiology",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-37",
+   "b": "os-46",
+   "score": 0.862,
+   "title_a": "Precalculus",
+   "title_b": "Prealgebra",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-121",
+   "b": "os-43",
+   "score": 0.862,
+   "title_a": "Biology",
+   "title_b": "Chemistry",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-121",
+   "b": "os-46",
+   "score": 0.862,
+   "title_a": "Biology",
+   "title_b": "Prealgebra",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-121",
+   "b": "os-45",
+   "score": 0.862,
+   "title_a": "Biology",
+   "title_b": "Psychology",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-43",
+   "b": "os-46",
+   "score": 0.862,
+   "title_a": "Chemistry",
+   "title_b": "Prealgebra",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-43",
+   "b": "os-45",
+   "score": 0.862,
+   "title_a": "Chemistry",
+   "title_b": "Psychology",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-45",
+   "b": "os-46",
+   "score": 0.862,
+   "title_a": "Psychology",
+   "title_b": "Prealgebra",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-413",
+   "b": "os-415",
+   "score": 0.862,
+   "title_a": "Statistics",
+   "title_b": "Physics",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-121",
+   "b": "os-83",
+   "score": 0.862,
+   "title_a": "Biology",
+   "title_b": "Microbiology",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-121",
+   "b": "os-37",
+   "score": 0.862,
+   "title_a": "Biology",
+   "title_b": "Precalculus",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-43",
+   "b": "os-83",
+   "score": 0.862,
+   "title_a": "Chemistry",
+   "title_b": "Microbiology",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-37",
+   "b": "os-43",
+   "score": 0.862,
+   "title_a": "Precalculus",
+   "title_b": "Chemistry",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-45",
+   "b": "os-83",
+   "score": 0.862,
+   "title_a": "Psychology",
+   "title_b": "Microbiology",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-37",
+   "b": "os-45",
+   "score": 0.862,
+   "title_a": "Precalculus",
+   "title_b": "Psychology",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by-------reed_425",
+   "b": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by-------reed_636",
+   "score": 0.859,
+   "title_a": "مصحف مكتوب مقروء صيغة بي دي اف طبعة المدينة رواية قالون عن نافع برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
+   "title_b": "مصحف مكتوب مقروء صيغة بي دي اف طبعة المدينة رواية حفص عن عاصم برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-Quran4u.net",
+   "b": "ia-Quran4u.net.site2",
+   "score": 0.857,
+   "title_a": "Quran4u.net موقع القرآن الكريم والتفسير والحديث",
+   "title_b": "Quran4u.net.site2 موقع القرآن الكريم والتفسير والحديث",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-685888888888888888555555",
+   "b": "ia-7878666666666666666665",
+   "score": 0.857,
+   "title_a": "مصحف القران مكتوب المصحف رواية قنبل عن ابن كثير حمل و اقرا اونلاين من موقع اسلام ويب pdf",
+   "title_b": "مصحف القران مكتوب المصحف رواية البزي عن ابن كثير حمل و اقرا اونلاين من موقع اسلام ويب pdf",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-osl_intercolonial-medical-journal-of-australasia_v1-n4-apr20-1896-53447",
+   "b": "ia-McGillLibrary-osl_intercolonial-medical-journal-of-australasia_v1-n5-may20-1896-53450",
+   "score": 0.854,
+   "title_a": "Intercolonial medical journal of Australasia. Vol.01 No. 004: April 20, 1896",
+   "title_b": "Intercolonial medical journal of Australasia. Vol.01 No. 004: May 20, 1896",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-3333333333333333567890-",
+   "b": "ia-575766666666666555555555555555",
+   "score": 0.854,
+   "title_a": "مصحف القران مكتوب المصحف رواية حفص عن عاصم حمل و اقرا اونلاين من موقع اسلام ويب pdf",
+   "title_b": "مصحف القران مكتوب المصحف رواية شعبة عن عاصم حمل و اقرا اونلاين من موقع اسلام ويب pdf",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-001_20250313",
+   "b": "ia-20250129_20250129_0737",
+   "score": 0.852,
+   "title_a": "كتاب",
+   "title_b": "الفرقان",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-1-1_20200717_202007",
+   "b": "ia-2022-1-1",
+   "score": 0.848,
+   "title_a": "قطر الندى لغة عربية 1 ابتدائي ترم 1",
+   "title_b": "قطر الندى 2022 لغة عربية 1 ابتدائي ترم 1",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-750",
+   "b": "os-751",
+   "score": 0.848,
+   "title_a": "Introductory Statistics 2e",
+   "title_b": "Introductory Business Statistics 2e",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-43",
+   "b": "os-93",
+   "score": 0.839,
+   "title_a": "Chemistry",
+   "title_b": "Chemistry: Atoms First",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-121",
+   "b": "os-34",
+   "score": 0.839,
+   "title_a": "Biology",
+   "title_b": "Concepts of Biology",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-adel-Arabi1-3500",
+   "b": "ia-adel-arbic-1-300",
+   "score": 0.833,
+   "title_a": "كتب اللغة 1",
+   "title_b": "كتب اللغة العربية 1",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-99_20200504",
+   "b": "ia-foroq_resalah",
+   "score": 0.833,
+   "title_a": "أعلام",
+   "title_b": "الفروق",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-fikrhor01_gmail_20170515",
+   "b": "ia-foroq_resalah",
+   "score": 0.833,
+   "title_a": "نيتشه",
+   "title_b": "الفروق",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-99_20200504",
+   "b": "ia-fikrhor01_gmail_20170515",
+   "score": 0.833,
+   "title_a": "أعلام",
+   "title_b": "نيتشه",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-9_20201220",
+   "b": "ia-WAQ57676",
+   "score": 0.833,
+   "title_a": "ماجد",
+   "title_b": "ًWAQ57676",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-9_20201220",
+   "b": "ia-ghiloufik_gmail_20161127",
+   "score": 0.833,
+   "title_a": "ماجد",
+   "title_b": "دوستويفسكي",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-9_20201220",
+   "b": "ia-aqidah22",
+   "score": 0.833,
+   "title_a": "ماجد",
+   "title_b": "السرهندى",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-2-1969_202204",
+   "b": "ia-9_20201220",
+   "score": 0.833,
+   "title_a": "الأهرام",
+   "title_b": "ماجد",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-246-1938",
+   "b": "ia-9_20201220",
+   "score": 0.833,
+   "title_a": "الرسالة",
+   "title_b": "ماجد",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-WAQ57676",
+   "b": "ia-ghiloufik_gmail_20161127",
+   "score": 0.833,
+   "title_a": "ًWAQ57676",
+   "title_b": "دوستويفسكي",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-WAQ57676",
+   "b": "ia-aqidah22",
+   "score": 0.833,
+   "title_a": "ًWAQ57676",
+   "title_b": "السرهندى",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-2-1969_202204",
+   "b": "ia-WAQ57676",
+   "score": 0.833,
+   "title_a": "الأهرام",
+   "title_b": "ًWAQ57676",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-246-1938",
+   "b": "ia-WAQ57676",
+   "score": 0.833,
+   "title_a": "الرسالة",
+   "title_b": "ًWAQ57676",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-aqidah22",
+   "b": "ia-ghiloufik_gmail_20161127",
+   "score": 0.833,
+   "title_a": "السرهندى",
+   "title_b": "دوستويفسكي",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-2-1969_202204",
+   "b": "ia-ghiloufik_gmail_20161127",
+   "score": 0.833,
+   "title_a": "الأهرام",
+   "title_b": "دوستويفسكي",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-246-1938",
+   "b": "ia-ghiloufik_gmail_20161127",
+   "score": 0.833,
+   "title_a": "الرسالة",
+   "title_b": "دوستويفسكي",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-2-1969_202204",
+   "b": "ia-aqidah22",
+   "score": 0.833,
+   "title_a": "الأهرام",
+   "title_b": "السرهندى",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-246-1938",
+   "b": "ia-aqidah22",
+   "score": 0.833,
+   "title_a": "الرسالة",
+   "title_b": "السرهندى",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-2-1969_202204",
+   "b": "ia-246-1938",
+   "score": 0.833,
+   "title_a": "الأهرام",
+   "title_b": "الرسالة",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-9_20201220",
+   "b": "ia-foroq_resalah",
+   "score": 0.833,
+   "title_a": "ماجد",
+   "title_b": "الفروق",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-9_20201220",
+   "b": "ia-fikrhor01_gmail_20170515",
+   "score": 0.833,
+   "title_a": "ماجد",
+   "title_b": "نيتشه",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-WAQ57676",
+   "b": "ia-foroq_resalah",
+   "score": 0.833,
+   "title_a": "ًWAQ57676",
+   "title_b": "الفروق",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-WAQ57676",
+   "b": "ia-fikrhor01_gmail_20170515",
+   "score": 0.833,
+   "title_a": "ًWAQ57676",
+   "title_b": "نيتشه",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-aqidah22",
+   "b": "ia-foroq_resalah",
+   "score": 0.833,
+   "title_a": "السرهندى",
+   "title_b": "الفروق",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-aqidah22",
+   "b": "ia-fikrhor01_gmail_20170515",
+   "score": 0.833,
+   "title_a": "السرهندى",
+   "title_b": "نيتشه",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-2-1969_202204",
+   "b": "ia-foroq_resalah",
+   "score": 0.833,
+   "title_a": "الأهرام",
+   "title_b": "الفروق",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-246-1938",
+   "b": "ia-foroq_resalah",
+   "score": 0.833,
+   "title_a": "الرسالة",
+   "title_b": "الفروق",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-2-1969_202204",
+   "b": "ia-fikrhor01_gmail_20170515",
+   "score": 0.833,
+   "title_a": "الأهرام",
+   "title_b": "نيتشه",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-246-1938",
+   "b": "ia-fikrhor01_gmail_20170515",
+   "score": 0.833,
+   "title_a": "الرسالة",
+   "title_b": "نيتشه",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-foroq_resalah",
+   "b": "ia-ghiloufik_gmail_20161127",
+   "score": 0.833,
+   "title_a": "الفروق",
+   "title_b": "دوستويفسكي",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-99_20200504",
+   "b": "ia-ghiloufik_gmail_20161127",
+   "score": 0.833,
+   "title_a": "أعلام",
+   "title_b": "دوستويفسكي",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-246-1938",
+   "b": "ia-99_20200504",
+   "score": 0.833,
+   "title_a": "الرسالة",
+   "title_b": "أعلام",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-99_20200504",
+   "b": "ia-aqidah22",
+   "score": 0.833,
+   "title_a": "أعلام",
+   "title_b": "السرهندى",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-678989------------0",
+   "b": "ia-aldoory___alkesaey___pdf",
+   "score": 0.833,
+   "title_a": "مصحف القران مكتوب المصحف رواية ابي الحارث عن الكسائي حمل و اقرا اونلاين من موقع اسلام ويب pdf",
+   "title_b": "مصحف القران مكتوب المصحف رواية الدوري عن الكسائي حمل و اقرا اونلاين من موقع اسلام ويب pdf",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-219",
+   "b": "os-245",
+   "score": 0.833,
+   "title_a": "Fizyka dla szkół wyższych. Tom 2",
+   "title_b": "Fizyka dla szkół wyższych. Tom 3",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-620",
+   "b": "os-622",
+   "score": 0.824,
+   "title_a": "Principles of Economics 3e",
+   "title_b": "Principles of Macroeconomics 3e",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-osl_robe_7785-43-20033",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0084-18552",
+   "score": 0.824,
+   "title_a": "كتاب في الدراسات الإسلامية — بلا بيانات عنوان في السجل",
+   "title_b": "كتاب في الدراسات الإسلامية — بلا بيانات عنوان في السجل",
+   "reason": "SAME TITLE - needs a rewrite"
+  },
+  {
+   "a": "ia-McGillLibrary-osl_robe_7785-43-20033",
+   "b": "ia-McGillLibrary-rbsc_bw-ms-bw-ivanow_0110-18765",
+   "score": 0.824,
+   "title_a": "كتاب في الدراسات الإسلامية — بلا بيانات عنوان في السجل",
+   "title_b": "كتاب في الدراسات الإسلامية — بلا بيانات عنوان في السجل",
+   "reason": "SAME TITLE - needs a rewrite"
+  },
+  {
+   "a": "ia-McGillLibrary-osl_robe_7785-43-20033",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0053-17990",
+   "score": 0.824,
+   "title_a": "كتاب في الدراسات الإسلامية — بلا بيانات عنوان في السجل",
+   "title_b": "كتاب في الدراسات الإسلامية — بلا بيانات عنوان في السجل",
+   "reason": "SAME TITLE - needs a rewrite"
+  },
+  {
+   "a": "os-534",
+   "b": "os-547",
+   "score": 0.824,
+   "title_a": "Física universitaria volumen 1",
+   "title_b": "Física universitaria volumen 2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-534",
+   "b": "os-548",
+   "score": 0.824,
+   "title_a": "Física universitaria volumen 1",
+   "title_b": "Física universitaria volumen 3",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-547",
+   "b": "os-548",
+   "score": 0.824,
+   "title_a": "Física universitaria volumen 2",
+   "title_b": "Física universitaria volumen 3",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-620",
+   "b": "os-621",
+   "score": 0.824,
+   "title_a": "Principles of Economics 3e",
+   "title_b": "Principles of Microeconomics 3e",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-621",
+   "b": "os-622",
+   "score": 0.824,
+   "title_a": "Principles of Microeconomics 3e",
+   "title_b": "Principles of Macroeconomics 3e",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-155",
+   "b": "os-177",
+   "score": 0.824,
+   "title_a": "Principles of Microeconomics 2e",
+   "title_b": "Principles of Economics 2e",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-177",
+   "b": "os-178",
+   "score": 0.824,
+   "title_a": "Principles of Economics 2e",
+   "title_b": "Principles of Macroeconomics 2e",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "os-155",
+   "b": "os-178",
+   "score": 0.824,
+   "title_a": "Principles of Microeconomics 2e",
+   "title_b": "Principles of Macroeconomics 2e",
    "reason": "different records (titles differ)"
   }
  ]

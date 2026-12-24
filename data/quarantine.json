@@ -1,7 +1,207 @@
 {
- "generated": "2026-12-24T11:27:01Z",
- "ids": [],
- "pairs": [],
- "records": [],
+ "generated": "2026-12-24T15:40:55Z",
+ "ids": [
+  "ia-Bookjuicepublishing_gmail_20171010_2107",
+  "ia-Tarikh_Tabari",
+  "ia-books4arab.com_20170218",
+  "ia-eyeopener_vol52_issue4_Sept26-2018",
+  "ia-eyeopener_vol52_issue6_Oct17-2018",
+  "ia-mohammeddaw1982_gmail_201508",
+  "os-304",
+  "os-40"
+ ],
+ "pairs": [
+  {
+   "a": "ia-eyeopener_vol52_issue4_Sept26-2018",
+   "b": "ia-eyeopener_vol52_issue6_Oct17-2018",
+   "score": 0.931
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-Tarikh_Tabari",
+   "score": 0.84
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.808
+  },
+  {
+   "a": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.808
+  },
+  {
+   "a": "os-40",
+   "b": "os-304",
+   "score": 0.871
+  },
+  {
+   "a": "ia-Tarikh_Tabari",
+   "b": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.808
+  },
+  {
+   "a": "ia-Tarikh_Tabari",
+   "b": "ia-books4arab.com_20170218",
+   "score": 0.808
+  }
+ ],
+ "records": [
+  {
+   "id": "ia-eyeopener_vol52_issue4_Sept26-2018",
+   "matched": "ia-eyeopener_vol52_issue6_Oct17-2018",
+   "score": 0.931,
+   "title": "The Eyeopener, Vol. 52, No. 4",
+   "matched_title": "The Eyeopener, Vol. 52, No. 6",
+   "volume": "المجلد 52، العدد 4",
+   "matched_volume": "المجلد 52، العدد 6",
+   "volume_differs": true,
+   "since": "2026-12-24T15:40:55Z"
+  },
+  {
+   "id": "ia-eyeopener_vol52_issue6_Oct17-2018",
+   "matched": "ia-eyeopener_vol52_issue4_Sept26-2018",
+   "score": 0.931,
+   "title": "The Eyeopener, Vol. 52, No. 6",
+   "matched_title": "The Eyeopener, Vol. 52, No. 4",
+   "volume": "المجلد 52، العدد 6",
+   "matched_volume": "المجلد 52، العدد 4",
+   "volume_differs": true,
+   "since": "2026-12-24T15:40:55Z"
+  },
+  {
+   "id": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "matched": "ia-Tarikh_Tabari",
+   "score": 0.84,
+   "title": "استدعاء شيطاني",
+   "matched_title": "تاريخ الطبري",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "ia-Tarikh_Tabari",
+   "matched": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "score": 0.84,
+   "title": "تاريخ الطبري",
+   "matched_title": "استدعاء شيطاني",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "matched": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.808,
+   "title": "استدعاء شيطاني",
+   "matched_title": "العلامات والفواصل والخلفيات",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "ia-mohammeddaw1982_gmail_201508",
+   "matched": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "score": 0.808,
+   "title": "العلامات والفواصل والخلفيات",
+   "matched_title": "استدعاء شيطاني",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "matched": "ia-books4arab.com_20170218",
+   "score": 0.808,
+   "title": "استدعاء شيطاني",
+   "matched_title": "رحلتي إلى كشمير",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "ia-books4arab.com_20170218",
+   "matched": "ia-Bookjuicepublishing_gmail_20171010_2107",
+   "score": 0.808,
+   "title": "رحلتي إلى كشمير",
+   "matched_title": "استدعاء شيطاني",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "os-40",
+   "matched": "os-304",
+   "score": 0.871,
+   "title": "Principles of Economics",
+   "matched_title": "Principles of Management",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "os-304",
+   "matched": "os-40",
+   "score": 0.871,
+   "title": "Principles of Management",
+   "matched_title": "Principles of Economics",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "ia-Tarikh_Tabari",
+   "matched": "ia-mohammeddaw1982_gmail_201508",
+   "score": 0.808,
+   "title": "تاريخ الطبري",
+   "matched_title": "العلامات والفواصل والخلفيات",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "ia-mohammeddaw1982_gmail_201508",
+   "matched": "ia-Tarikh_Tabari",
+   "score": 0.808,
+   "title": "العلامات والفواصل والخلفيات",
+   "matched_title": "تاريخ الطبري",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "ia-Tarikh_Tabari",
+   "matched": "ia-books4arab.com_20170218",
+   "score": 0.808,
+   "title": "تاريخ الطبري",
+   "matched_title": "رحلتي إلى كشمير",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  },
+  {
+   "id": "ia-books4arab.com_20170218",
+   "matched": "ia-Tarikh_Tabari",
+   "score": 0.808,
+   "title": "رحلتي إلى كشمير",
+   "matched_title": "تاريخ الطبري",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T15:39:09Z"
+  }
+ ],
  "stale": []
 }

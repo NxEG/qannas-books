@@ -471,7 +471,7 @@ for b in books:
 {('<h2>قراءة وتحميل</h2><p>'+esc(_c['read'])+'</p>') if _c.get('read') else ''}
 <h2>أساس الحقوق</h2><p>{esc(b['rights']['evidence'])}.</p>
 {'<p><a href="'+esc(b["rights"]["url"])+'" target="_blank" rel="noopener nofollow">نص الرخصة</a></p>' if b['rights'].get('url') else ''}
-{('<div class="orig-block"><h2>النص الأصلي</h2><p lang="en" dir="ltr">'+esc((b.get('desc') or b.get('original_description') or '')[:900])+'</p></div>') if _c.get('is_latin') and (b.get('desc') or b.get('original_description')) else ''}
+{('<div class="orig-block"><h2>النص الأصلي</h2><p lang="en" dir="ltr">'+esc((b.get('desc') or b.get('original_description') or '')[:900])+'</p></div>') if (_c.get('is_latin') and re.search(r'[A-Za-z]{3,}', (b.get('desc') or b.get('original_description') or ''))) else ''}
 {('<h2>أسئلة شائعة</h2>'+''.join('<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>' for q,a in _c.get('faq') or [])) if _c.get('faq') else ''}
 <div class="note">الملف مستضاف عند المصدر الأصلي ({esc(b['source_label'])}). الموقع لا يستضيف أو يعيد نشر أي ملف.</div>
 {f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in b["subjects"][:6])}</div>' if b.get('subjects') else ''}</div>

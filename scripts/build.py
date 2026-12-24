@@ -306,11 +306,11 @@ def _toc_html(b):
 
 def card(b):
     if b.get("no_detail"):
-        return f'''<article class="card"><a href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow"><div class="cover">
+        return f'''<article class="card"><a href="book/{esc(b['slug'])}.html"><div class="cover">
 <div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>{esc(b['title'][:62])}</b><span>PDF</span></div>
 {img_tag(b)}
 <span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}{(' · متعدد اللغات' if b.get('multi_language') else '')}</span></div></a>
-<div class="body"><a href="{esc(b['source_url'])}" target="_blank" rel="noopener nofollow"><h3>{esc(b['title'])}</h3></a>
+<div class="body"><a href="book/{esc(b['slug'])}.html"><h3>{esc(b['title'])}</h3></a>
 <div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span>{'<span>·</span><span class="undoc">بلا ترخيص موثّق</span>' if b.get('no_detail') else ''}</div>
 <div class="actions">{'<a class="btn sm" href="' + esc(b['source_url']) + '" target="_blank" rel="noopener nofollow">صفحة المصدر</a>' if b.get('no_detail') else '<a class="btn sm" href="' + esc(b['file_url']) + '" target="_blank" rel="noopener nofollow">تحميل ' + esc(b['format']) + '</a><a class="btn sm ghost" href="book/' + b['slug'] + '.html">التفاصيل</a>'}</div></div></article>'''
@@ -358,6 +358,32 @@ def rail(items, title):
     if not items: return ""
     return f'<div class="grid">{"".join(card(b) for b in items)}</div>'
 
+# A crawlable path to every book: one page per shelf, paginated, linked from the
+# homepage and from every book's breadcrumb. Buttons a crawler cannot follow are
+# not navigation.
+os.makedirs(os.path.join(ROOT, "cat"), exist_ok=True)
+CAT_URLS = []
+PER_PAGE = 500
+for _k, _lab in CAT.items():
+    _sel = [b for b in books if b["category"] == _k]
+    if not _sel:
+        continue
+    _chunks = [_sel[i:i + PER_PAGE] for i in range(0, len(_sel), PER_PAGE)]
+    for _i, _chunk in enumerate(_chunks):
+        _slug = _k if _i == 0 else "%s-%d" % (_k, _i + 1)
+        _u = "https://nxeg.github.io/qannas-books/cat/%s.html" % _slug
+        CAT_URLS.append(_u)
+        _prev = ('<a class="btn ghost sm" href="/cat/%s.html">الصفحة السابقة</a>' % (_k if _i == 1 else "%s-%d" % (_k, _i))) if _i else ""
+        _next = ('<a class="btn ghost sm" href="/cat/%s.html">الصفحة التالية</a>' % ("%s-%d" % (_k, _i + 2))) if _i + 1 < len(_chunks) else ""
+        _p = head("%s — قناص الكتب وال PDF" % _lab,
+                  "%s: %d كتاباً في رفّ %s، كل عنصر بمصدره وحالة حقوقه ورابط تحميله." % (_lab, len(_sel), _lab),
+                  _u) + NAV + f'''<div class="wrap section"><nav class="breadcrumb"><a href="/">الرئيسية</a> / {esc(_lab)}</nav>
+<h1>{esc(_lab)}</h1><p class="lead">{len(_sel):,} كتاباً في هذا الرف{(" — الصفحة %d" % (_i + 1)) if _i else ""}. كل عنصر بمصدره وأساس حقوقه ورابط تحميله.</p>
+<div class="grid">{"".join(card(b) for b in _chunk)}</div>
+<div style="text-align:center;margin:26px 0">{_prev} {_next}</div></div>''' + foot()
+        open(os.path.join(ROOT, "cat", _slug + ".html"), "w", encoding="utf-8").write(fix(_p))
+print("category pages:", len(CAT_URLS))
+
 index = head("قناص الكتب وال PDF — فهرس يومي للكتب المتاحة قانونياً",
   "فهرس عربي يومي يقتنص أفضل الكتب والـPDF المتاحة قانونياً: ملكية عامة، مناهج مفتوحة، أبحاث بوصول مفتوح. فلاتر وبحث وتحميل مباشر.",
   "https://nxeg.github.io/qannas-books/") + NAV + f'''
@@ -370,7 +396,7 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 <div class="stat"><b>{n_tb:,}</b><span>كتب دراسية مفتوحة</span></div><div class="stat"><b>{n_res:,}</b><span>أبحاث مفتوحة</span></div><div class="stat"><b>{n_forms:,}</b><span>نماذج وعقود</span></div></div>
 </div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>أرفف القناص</h2><p>اختر رفاً لعرض كتبه، أو استخدم الفلاتر الكاملة بالأسفل.</p></div></div>
-<div class="chips">{"".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{cats.get(k,0)}</b></button>' for k,v in CAT.items() if cats.get(k))}</div></div></section>
+<div class="chips">{"".join(f'<a class="chip" href="/cat/{k}.html">{esc(v)} <b>{cats.get(k,0)}</b></a>' for k,v in CAT.items() if cats.get(k))}</div></div></section>
 <section class="section" id="workspace"><div class="wrap"><div class="section-head"><div><h2>المكتبة</h2><p>بحث فوري داخل {n:,} عنصر، مع فلاتر التصنيف واللغة والمصدر والحقوق والحقبة.</p></div><a class="more" href="/methodology.html">كيف نختار؟</a></div>
 <div class="workspace"><aside class="filters" id="facets" aria-label="الفلاتر"></aside>
 <div><div class="toolbar"><span class="found" id="found">…</span><span class="grow"></span>
@@ -436,12 +462,28 @@ for _k in list(CANON):
 QUARANTINE_IDS = set(CANON)
 os.makedirs(os.path.join(ROOT,"book"),exist_ok=True)
 for b in books:
+    # Only books with a page of their own belong on a shelf: a card that leaves
+    # the site is not an internal link.
     rel = [x for x in books if x["category"]==b["category"] and x["id"]!=b["id"]
-           and not x.get("off_front") and x["id"] not in OTHER_FAITH_IDS][:8]
+           and not x.get("off_front") and not x.get("no_detail")
+           and x["id"] not in OTHER_FAITH_IDS][:8]
+    if len(rel) < 6:
+        # A page with one link out is a dead end: top the shelf up so every book
+        # page reaches at least six other books.
+        _seen = {b["id"]} | {x["id"] for x in rel}
+        for _x in books:
+            if len(rel) >= 8:
+                break
+            if (_x["id"] in _seen or _x.get("off_front") or _x.get("no_detail")
+                    or _x["id"] in OTHER_FAITH_IDS):
+                continue
+            rel.append(_x)
+            _seen.add(_x["id"])
     same_author = []
     _au = (b.get("author") or "").strip()
     if len(_au) >= 4 and _au not in ("غير محدد", "مؤلف غير محدد"):
         same_author = [x for x in books if x["id"] != b["id"] and not x.get("off_front")
+                       and not x.get("no_detail")
                        and x["id"] not in OTHER_FAITH_IDS
                        and (x.get("author") or "").strip() == _au][:6]
     same_era = []
@@ -451,6 +493,7 @@ for b in books:
         _y = 0
     if _y:
         same_era = [x for x in books if x["id"] != b["id"] and not x.get("off_front")
+                    and not x.get("no_detail")
                     and x["id"] not in OTHER_FAITH_IDS
                     and x.get("year") and abs(int(x["year"]) - _y) <= 10
                     and x["category"] == b["category"]][:6]
@@ -483,7 +526,7 @@ for b in books:
       {"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://nxeg.github.io/qannas-books/"},
       {"@type":"ListItem","position":2,"name":CAT.get(b["category"],""),"item":"https://nxeg.github.io/qannas-books/?cat="+b["category"]},
       {"@type":"ListItem","position":3,"name":b["title"][:60],"item":"https://nxeg.github.io/qannas-books/book/"+b["slug"]+".html"}]},ensure_ascii=False)+'</script>'+_faq_ld) + NAV + f'''
-<div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/?cat={b['category']}">{esc(b['cat_label'])}</a> / {esc(b['title'][:60])}</nav>
+<div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/cat/{b['category']}.html">{esc(b['cat_label'])}</a> / {esc(b['title'][:60])}</nav>
 <div class="detail"><div class="coverbox"><div class="cover">
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
@@ -563,7 +606,7 @@ for _f in os.listdir(os.path.join(ROOT, "book")):
         os.remove(os.path.join(ROOT, "book", _f))
 
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
-urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
+urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+CAT_URLS+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
 # A small sitemap beside the full one: if Google fetches the 1000-URL file and
 # not the full one, the problem is size, not the site.
 _test = ["https://nxeg.github.io/qannas-books/"] + [f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books[:999]]

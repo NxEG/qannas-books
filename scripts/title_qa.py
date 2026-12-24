@@ -55,6 +55,17 @@ def main():
         if LATIN.search(ar or ""):
             bad.append((bid, ar, "a Latin word is still inside"))
             continue
+        # A line that repeats the source title, or that is mostly not Arabic, is
+        # not a translation: it looks like one, which is worse than none.
+        src_title = (b.get("title") or "").strip()
+        if src_title and ar.strip() == src_title:
+            bad.append((bid, ar, "the Arabic line is the source title"))
+            continue
+        letters = len(AR.findall(ar or ""))
+        all_letters = letters + len(re.findall(r"[A-Za-z]", ar or ""))
+        if all_letters and letters / all_letters < 0.70:
+            bad.append((bid, ar, "under 70% Arabic letters"))
+            continue
         toks = ar.split()
         for i in range(len(toks) - 1):
             head = toks[i][2:] if toks[i].startswith("ال") else toks[i]

@@ -513,8 +513,14 @@ def sentences(book, sig, seed):
         # No readable text: the page says what the record holds and says plainly
         # that the book's own text was not read. Every clause comes from a field
         # of the record, so nothing is invented and no two pages read alike.
-        head = "«%s»" % ttl.strip("«»")
-        rec = ["%s كتاب في %s" % (head, ("، ".join(topics[:3]) if topics else area))]
+        _hand_ar = (_hand_titles().get(book.get("id")) or "").strip()
+        if _hand_ar:
+            rec = ["«%s» كتاب في %s" % (_hand_ar, ("، ".join(topics[:3]) if topics else area))]
+        else:
+            # No Arabic title: say so plainly instead of putting the foreign
+            # title where an Arabic one would sit, which reads as a translation.
+            rec = ["كتاب بعنوانه الأصلي «%s» في %s"
+                   % (ttl.strip("«»"), ("، ".join(topics[:3]) if topics else area))]
         if auth:
             rec.append("للمؤلف %s" % auth)
         if when:

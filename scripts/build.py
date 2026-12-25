@@ -707,6 +707,28 @@ json.dump(_pub, open(os.path.join(D, "published_ids.json"), "w", encoding="utf-8
 # nobody links to, that the sitemap does not list and that carries no noindex,
 # is worse than no page at all.
 _written = {b["slug"] + ".html" for b in books}
+# A moved page must stay reachable. 404.html redirects with JavaScript, which a
+# crawler does not run: at the HTTP level the old address is a 404. Write a real
+# page there instead, so the old link answers 200 and points at the new one.
+_redir_pages = 0
+for _old, _new in (REDIR or {}).items():
+    _f = _old + ".html"
+    if _f in _written or not _new or _new == _old:
+        continue
+    if (_new + ".html") not in _written:
+        continue
+    _url = "https://nxeg.github.io/qannas-books/book/%s.html" % _new
+    open(os.path.join(ROOT, "book", _f), "w", encoding="utf-8").write(
+        '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+        '<title>انتقلت الصفحة — قناص الكتب</title>'
+        '<link rel="canonical" href="%s">'
+        '<meta http-equiv="refresh" content="0; url=%s">'
+        '<meta name="robots" content="noindex,follow">'
+        '</head><body><p>هذه الصفحة انتقلت إلى <a href="%s">%s</a>.</p></body></html>'
+        % (_url, _url, _url, _url))
+    _written.add(_f)
+    _redir_pages += 1
+print("redirect pages written:", _redir_pages)
 for _f in os.listdir(os.path.join(ROOT, "book")):
     if _f.endswith(".html") and _f not in _written:
         os.remove(os.path.join(ROOT, "book", _f))

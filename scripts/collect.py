@@ -936,6 +936,14 @@ def title_key(s):
     return s
 
 
+_MERGED_REDIRECTS = {}
+
+
+def _slug(s):
+    s = re.sub(r"[^a-z0-9\-]+", "-", (s or "").lower())
+    return re.sub(r"-{2,}", "-", s).strip("-")[:90] or "book"
+
+
 def dedupe(records, known=None):
     """Collapse one book that arrived from two collections.
 
@@ -986,7 +994,13 @@ def dedupe(records, known=None):
             order.append(k)
         else:
             merged += 1
-            if score(r) < score(best[k]):
+            winner = r if score(r) < score(best[k]) else best[k]
+            loser = best[k] if winner is r else r
+            # A merge that swallows an already-published book would move a live
+            # URL. Keep the winner and leave a redirect behind from the loser.
+            if loser.get("id") in known and loser.get("id") != winner.get("id"):
+                _MERGED_REDIRECTS[_slug(loser["id"])] = _slug(winner["id"])
+            if winner is r:
                 best[k] = r
     out = [best[k] for k in order]
     print("  duplicates merged:", merged, "| records:", len(records), "->", len(out))
@@ -1022,6 +1036,10 @@ def main():
     os.makedirs(DATA, exist_ok=True)
     books = load(BOOKS, [])
     by_id = {b["id"]: b for b in books}
+    # The ids that were already published BEFORE this run adds anything. Passing
+    # set(by_id) instead made every record "known", so a live book could lose a
+    # merge to a fresher copy and its page would disappear.
+    _published_ids = set(by_id)
     _CANON.clear()
     _CANON.update({b["id"].lower(): b["id"] for b in books})
     cache = {k: prune_meta(v) for k, v in load(CACHE, {}).items()}
@@ -1111,7 +1129,18 @@ def main():
     allrecs = list(by_id.values())
     # drop records whose rights check is missing (defensive)
     allrecs = [r for r in allrecs if r.get("rights") and r.get("file_url")]
-    allrecs = dedupe(allrecs, known=set(by_id))
+    allrecs = dedupe(allrecs, known=_published_ids)
+    if _MERGED_REDIRECTS:
+        REDIR = os.path.join(ROOT, "data", "url_redirects.json")
+        red = load(REDIR, {})
+        added_red = 0
+        for old, new in _MERGED_REDIRECTS.items():
+            if old and new and old != new and old not in red:
+                red[old] = new
+                added_red += 1
+        if added_red:
+            json.dump(red, open(REDIR, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+            print("  redirects written for merged pages:", added_red)
     quotas = {"heritage": 300, "literature": 90, "history": 70, "religion": 110,
               "philosophy": 50, "science": 70, "language": 45, "children": 45,
               "reference": 40, "textbooks": 140, "research": 60, "forms": 30}

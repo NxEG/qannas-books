@@ -402,12 +402,12 @@ def sentences(book, sig, seed):
         shape = "، و".join(_lab(n, lab) for lab, n in kinds.items())
         first = toc_heads[0][:60].strip(" :،.-")
         last = toc_heads[-1][:60].strip(" :،.-")
+        # Do not quote the first and last headings: for a scanned book they are
+        # where the OCR rubble shows up, and it lands in front of the reader.
         if shape:
-            sec["contents"] = ("الكتاب مقسّم إلى %s، يبدأ بـ«%s» وينتهي بـ«%s»."
-                               % (shape, first, last))
+            sec["contents"] = "الكتاب مقسّم إلى %s." % shape
         else:
-            sec["contents"] = ("الكتاب مرتّب على %d عنوانًا، يبدأ بـ«%s» وينتهي بـ«%s»."
-                               % (len(toc_heads), first, last))
+            sec["contents"] = "الكتاب مرتّب على %d عنوانًا." % len(toc_heads)
     elif sig and sig.get("ok") and (sig.get("headings") or sig.get("topics")):
         parts = []
         if sig.get("headings"):

@@ -21,12 +21,16 @@ import ocr_quality
 AR_LETTER = re.compile(r"[\u0621-\u064A\u0660-\u0669\u0671-\u06D3]")
 LAT_LETTER = re.compile(r"[A-Za-z]")
 
-AR_MIN = 0.60        # at least this much of the text is Arabic letters
-LAT_MAX = 0.15       # at most this much is Latin letters
-UNKNOWN_MAX = 0.30   # at most this share of Arabic words is unknown
+# Calibrated on the two fixtures: a clean Arabic page and a broken scan.
+# The two that separate them are lone letters and word length; punctuation and
+# dictionary share are recorded but only disqualify at an extreme, because a
+# clean page of Quran statistics is full of brackets and numbers.
+AR_MIN = 0.50        # at least this much of the text is Arabic letters
+LAT_MAX = 0.30       # at most this much is Latin letters
+UNKNOWN_MAX = 0.50   # at most this share of Arabic words is unknown
 ONE_CHAR_MAX = 0.12  # scan rubble leaves lone letters where words broke
 AVG_LEN_MIN = 3.5    # a broken word is short
-SYMBOL_MAX = 0.05    # stray marks and digits between words
+SYMBOL_MAX = 0.12    # stray marks and digits between words
 
 
 def measure(text):

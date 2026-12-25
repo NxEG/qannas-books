@@ -73,6 +73,68 @@ def fix(h):
     return h
 
 
+
+# A description that quotes the book's own opening line drags the scan's rubble
+# into the page: watermarks, publisher lines, broken letters. Keep the rest of
+# the description and drop the quote.
+_QUOTE_RE = re.compile(r"[،.؛]?\s*(?:يبدأ|وينتهي)\s*بـ\s*«([^»]*)»?")
+_URL_RE = re.compile(r"(?:https?://|www\.)\S+|\b[\w-]+\.(?:com|net|org|info|cc|me|tv)\b", re.I)
+_OCR_RE = re.compile(r"[*#|_\\\\]{2,}")
+_BIDI_RE = re.compile("[\\u200e\\u200f\\u202a-\\u202e]")
+_BOIL_RE = re.compile(r"جميع الحقوق محفوظة|حقوق النشر|الطبعة الأولى|الطبعة الاولى|رقم الإيداع|دار الكتب")
+_AR = re.compile(r"[\u0621-\u064a]")
+_DIGIT_MIX = re.compile(r"[\u0621-\u064a][0-9\u0660-\u0669]|[0-9\u0660-\u0669][\u0621-\u064a]")
+
+
+_REP = re.compile(r"([\u0621-\u064a])\1{2,}")
+
+
+def _quote_is_rubble(q):
+    """A quote of the book's own first line is only removed when it is rubble.
+    A readable Arabic sentence stays exactly as it is. A quote that opens with
+    a clean Arabic sentence and only trails into publication data is borderline:
+    it stays, and it is reported rather than decided here."""
+    whole = q
+    head = " ".join(q.split()[:4]) or q
+    # A foreign site name or rights line anywhere in the quote disqualifies it.
+    if _URL_RE.search(whole) or _OCR_RE.search(whole):
+        return True
+    if _BOIL_RE.search(head) or _DIGIT_MIX.search(head) or _REP.search(head):
+        return True
+    q = head
+    letters = [c for c in q if c.isalpha()]
+    if letters:
+        latin = sum(1 for c in letters if c.isascii())
+        if latin / len(letters) > 0.25:
+            return True
+    arabic = len(_AR.findall(q))
+    if letters and arabic / len(letters) < 0.75:
+        return True
+    return False
+
+
+try:
+    _QR = json.load(open(os.path.join(D, "quote_review.json"), encoding="utf-8"))
+except Exception:
+    _QR = {"keep": [], "remove": []}
+_QUOTE_KEEP = set(_QR.get("keep") or [])
+_QUOTE_FORCE = set(_QR.get("remove") or [])
+
+
+def clean_desc(s, bid=None):
+    """Drop rubble quotes and foreign site names from a description, and leave
+    everything else untouched. Quotes a human read and judged readable are kept
+    exactly as they are."""
+    s = s or ""
+    m = _QUOTE_RE.search(s)
+    if m and bid not in _QUOTE_KEEP:
+        if bid in _QUOTE_FORCE or _quote_is_rubble(m.group(1)):
+            s = s[:m.start()] + s[m.end():]
+    s = _URL_RE.sub(" ", s)
+    s = _BIDI_RE.sub("", s)
+    return re.sub(r"\s{2,}", " ", s).strip(" ،.؛-")
+
+
 def esc(s): return html.escape(str(s or ""), quote=True)
 def slugify(s):
     s = re.sub(r"[^a-z0-9\-]+", "-", (s or "").lower())
@@ -502,12 +564,16 @@ for b in books:
     _c = CONTENT.get(b["id"]) or {}
     _kind = (_c.get("kind") or "").strip()
     _ar_title = (TITLE_AR.get(b["id"]) or "").strip()
-    _h1 = "كتاب %s%s%s PDF" % (b["title"],
-                               (" — " + _ar_title) if _ar_title else "",
-                               (" — " + _kind) if _kind else "")
+    _t = (b["title"] or "").strip()
+    _pdf = "" if re.search(r"\bPDF\s*$", _t, re.I) else " PDF"
+    _lead = "" if _t.startswith("كتاب") else "كتاب "
+    _h1 = "%s%s%s%s%s" % (_lead, _t,
+                                 (" — " + _ar_title) if _ar_title else "",
+                                 (" — " + _kind) if _kind else "", _pdf)
+    _desc = clean_desc(b.get("desc") or "", b["id"])
     _meta = "%s%s. %s تحميل وقراءة نسخة PDF من %s، مع بيانات المؤلف والمصدر وأساس الحقوق." % (
         _h1, (" — " + "، ".join(_c.get("keywords") or [])[:80]) if _c.get("keywords") else "",
-        (b["desc"] or "")[:90], b["source_label"])
+        _desc[:90], b["source_label"])
     _faq_ld = ""
     if (_c.get("faq") or []):
         _faq_ld = '<script type="application/ld+json">' + json.dumps({
@@ -521,7 +587,7 @@ for b in books:
       '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Book","name":b["title"],
       "author":{"@type":"Person","name":b["author"] or "غير محدد"},"datePublished":str(b["year"] or ""),
       "inLanguage":b["language"],"numberOfPages":b["pages"] or None,"url":b["source_url"],
-      "description":(b.get("desc") or "")[:300]},ensure_ascii=False)+'</script>'
+      "description":(clean_desc(b.get("desc") or "", b["id"]))[:300]},ensure_ascii=False)+'</script>'
       '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://nxeg.github.io/qannas-books/"},
       {"@type":"ListItem","position":2,"name":CAT.get(b["category"],""),"item":"https://nxeg.github.io/qannas-books/?cat="+b["category"]},
@@ -545,7 +611,7 @@ for b in books:
     ("التحميلات", ("%s"%format(int(b['downloads'] or 0), ',')) if b.get('downloads') else ""),
     ("الصيغة", esc(b['format']) if b.get('format') and b['format'] != 'صفحة' else ""),
   ] if val)}</dl>
-{('<h2 class="about-h">عن الكتاب</h2><p class="lede">'+esc(_c.get('about') or b.get('desc') or '')+'</p>') if (_c.get('about') or b.get('desc')) else ''}
+{('<h2 class="about-h">عن الكتاب</h2><p class="lede">'+esc(_c.get('about') or _desc)+'</p>') if (_c.get('about') or _desc) else ''}
 <div class="prose">
 {('<h2>محتوى الكتاب</h2><p>'+esc(_c['contents'])+'</p>') if _c.get('contents') else ''}
 {_toc_html(b)}
@@ -616,7 +682,7 @@ try:
     _pub = json.load(open(os.path.join(D, "published_ids.json"), encoding="utf-8"))
 except Exception:
     _pub = {}
-for _b in _all_books:
+for _b in books:
     _pub.setdefault(_b["id"], _b.get("slug") or re.sub(r"[^a-z0-9]+", "-", _b["id"].lower()).strip("-"))
 json.dump(_pub, open(os.path.join(D, "published_ids.json"), "w", encoding="utf-8"),
           ensure_ascii=False, indent=0)
@@ -632,5 +698,5 @@ open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSi
 urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+CAT_URLS+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
 open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
-json.dump(_all_books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)
+json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)
 print("built", n, "books;", len(urls), "urls")

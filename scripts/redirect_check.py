@@ -77,6 +77,24 @@ def main():
             ensure_ascii=False, indent=0)
     except Exception as e:
         print("could not write redirect_diag.json:", e)
+    # A redirect line is a promise, not a page. Check that the old address is
+    # actually served and that it points at something that exists.
+    bookdir = os.path.join(ROOT, "book")
+    pages = {f[:-5] for f in os.listdir(bookdir) if f.endswith(".html")} if os.path.isdir(bookdir) else set()
+    dead_old = [o for o in redir if o not in pages and o not in live_slugs]
+    dead_new = [o for o, t in redir.items() if t not in pages]
+    print("redirects: %d lines | old address served: %d | target missing: %d"
+          % (len(redir), len(redir) - len(dead_old), len(dead_new)))
+    if dead_old:
+        print("FAIL: %d redirect line(s) have no page at the old address:" % len(dead_old))
+        for o in dead_old[:20]:
+            print("  %s -> %s" % (o, redir[o]))
+    if dead_new:
+        print("FAIL: %d redirect(s) point at a page that does not exist:" % len(dead_new))
+        for o in dead_new[:20]:
+            print("  %s -> %s" % (o, redir[o]))
+    if dead_old or dead_new:
+        return 1
     if missing:
         print("FAIL: %d page(s) left the catalogue with no redirect:" % len(missing))
         for i, s in list(missing.items())[:20]:

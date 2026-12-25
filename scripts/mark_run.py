@@ -15,8 +15,28 @@ try:
     items = len(json.load(open(os.path.join(ROOT, "data", "books.json"), encoding="utf-8")))
 except Exception:
     pass
+# The day's numbers belong with the run, not in a separate file nobody joins:
+# how many records were added in Arabic and how many in any other language.
+today = datetime.date.today().isoformat()
+added_ar = added_other = None
+try:
+    upd = json.load(open(os.path.join(ROOT, "data", "updates.json"), encoding="utf-8"))
+    for e in reversed(upd):
+        if e.get("date") == today:
+            added_ar = e.get("added_arabic")
+            added_other = e.get("added_other")
+            break
+except Exception:
+    pass
+backlog_waiting = None
+try:
+    backlog_waiting = len(json.load(open(os.path.join(ROOT, "data", "title_ar_backlog.json"), encoding="utf-8")))
+except Exception:
+    pass
 log.append({"ts": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
-            "type": kind, "items": items})
+            "type": kind, "items": items,
+            "added_arabic": added_ar, "added_other": added_other,
+            "backlog_waiting": backlog_waiting})
 json.dump(log[-40:], open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("run recorded:", kind, items)
 

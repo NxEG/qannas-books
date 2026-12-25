@@ -630,10 +630,6 @@ for _f in os.listdir(os.path.join(ROOT, "book")):
 
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
 urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+CAT_URLS+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
-# A small sitemap beside the full one: if Google fetches the 1000-URL file and
-# not the full one, the problem is size, not the site.
-_test = ["https://nxeg.github.io/qannas-books/"] + [f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books[:999]]
-open(os.path.join(ROOT,"sitemap-test-1000.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in _test)+"</urlset>"))
 open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
 json.dump(_all_books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)

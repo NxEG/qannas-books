@@ -22,10 +22,16 @@ if os.path.exists(STATE):
         state = {}
 
 def age(b):
-    return state.get(b["id"], "")
+    v = state.get(b["id"], "")
+    return v.get("at", "") if isinstance(v, dict) else v
 
-todo = sorted(books, key=lambda b: age(b))[:SLICE]
-print("verifying", len(todo), "of", len(books))
+# A book whose link is its source record page has no file link to check: a HEAD
+# on an HTML page always "fails", which made every slice look broken and told us
+# nothing. Only real file links are checked.
+file_books = [b for b in books if (b.get("file_url") or "") != (b.get("source_url") or "")]
+todo = sorted(file_books, key=lambda b: age(b))[:SLICE]
+print("verifying", len(todo), "of", len(file_books), "books with a file link",
+      "(%d link to their source page and are not checked)" % (len(books) - len(file_books)))
 
 def check(b):
     url = b["file_url"]
@@ -43,14 +49,23 @@ def check(b):
 ok = bad = 0
 with cf.ThreadPoolExecutor(max_workers=24) as ex:
     for b, fine in ex.map(check, todo):
-        state[b["id"]] = TODAY
         if fine:
+            state[b["id"]] = {"at": TODAY, "why": "ok"}
             ok += 1
         else:
+            # Keep the link. An unverified link is worth more than a page that
+            # quietly stops offering the file; the reason is recorded instead.
+            state[b["id"]] = {"at": TODAY, "why": "unreachable"}
             bad += 1
-            b["file_url"] = b["source_url"]
-            b["format"] = "عرض"
 
 json.dump(books, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(state, open(STATE, "w", encoding="utf-8"))
-print("ok", ok, "fell back", bad)
+checked = ok + bad
+share = (bad / checked) if checked else 0.0
+print("ok", ok, "unreachable", bad, "of", checked, "checked (%.0f%%)" % (100 * share))
+# A check that fails on most of its own sample is a broken check, not a broken
+# catalogue: say so loudly and stop the run instead of publishing the result.
+if checked >= 20 and share > 0.30:
+    print("FAIL: %d of %d checked links were unreachable (%.0f%%). "
+          "That is a check failure, not a catalogue failure." % (bad, checked, 100 * share))
+    sys.exit(1)

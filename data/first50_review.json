@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-25T00:29:36Z",
- "count": 368,
+ "generated": "2026-12-25T06:04:50Z",
+ "count": 369,
  "pairs": [
   {
    "a": "ia-newbooks123456",
@@ -30,11 +30,6 @@
   {
    "a": "ia-newbooks123456",
    "b": "ia-elmeladyan",
-   "score": 0.793
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
    "score": 0.793
   },
   {
@@ -118,34 +113,29 @@
    "score": 0.788
   },
   {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "b": "ia-khasaeskobra",
+   "a": "ia-khasaeskobra",
+   "b": "ia-A-tadaouliah",
    "score": 0.786
   },
   {
-   "a": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0186-17036",
+   "a": "ia-khasaeskobra",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
+   "score": 0.786
+  },
+  {
+   "a": "ia-mykerwanos_hotmail",
    "b": "ia-KitabTawhid_319",
    "score": 0.786
   },
   {
-   "a": "ia-khasaeskobra",
-   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
-   "score": 0.786
-  },
-  {
-   "a": "ia-khasaeskobra",
-   "b": "ia-A-tadaouliah",
+   "a": "ia-KitabTawhid_319",
+   "b": "ia-qayyumzamman_gmail_20160904_1259",
    "score": 0.786
   },
   {
    "a": "ia-KitabTawhid_319",
    "b": "ia-TasheelUsSarf",
    "score": 0.786
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_isl_qabusnama_MSISL0228-19285",
-   "b": "ia-KitabTawhid_319",
-   "score": 0.778
   },
   {
    "a": "ia-newbooks123456",
@@ -155,16 +145,6 @@
   {
    "a": "ia-newbooks123456",
    "b": "ia-albaligh_3",
-   "score": 0.767
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "b": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0186-17036",
-   "score": 0.767
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0186-17036",
-   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
    "score": 0.767
   },
   {
@@ -213,6 +193,11 @@
    "score": 0.767
   },
   {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
+   "b": "ia-qayyumzamman_gmail_20160904_1259",
+   "score": 0.767
+  },
+  {
    "a": "ia-elmeladyan",
    "b": "ia-azm101010_gmail_20160718_0744",
    "score": 0.767
@@ -223,13 +208,18 @@
    "score": 0.765
   },
   {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "b": "ia-McGillLibrary-rbsc_isl_qabusnama_MSISL0228-19285",
+   "a": "ia-6-1_20210911",
+   "b": "ia-2-1-3_202011",
+   "score": 0.765
+  },
+  {
+   "a": "ia-khasaeskobra",
+   "b": "ia-mykerwanos_hotmail",
    "score": 0.759
   },
   {
-   "a": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0186-17036",
-   "b": "ia-khasaeskobra",
+   "a": "ia-khasaeskobra",
+   "b": "ia-qayyumzamman_gmail_20160904_1259",
    "score": 0.759
   },
   {
@@ -238,8 +228,8 @@
    "score": 0.759
   },
   {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
-   "b": "ia-McGillLibrary-rbsc_isl_qabusnama_MSISL0228-19285",
+   "a": "ia-KitabTawhid_319",
+   "b": "ia-McGillLibrary-rbsc_ms-isl_0125-18309",
    "score": 0.759
   },
   {
@@ -256,11 +246,6 @@
    "a": "ia-1-1_20210829",
    "b": "ia-1-2_20220208",
    "score": 0.758
-  },
-  {
-   "a": "ia-khasaeskobra",
-   "b": "ia-McGillLibrary-rbsc_isl_qabusnama_MSISL0228-19285",
-   "score": 0.75
   },
   {
    "a": "ia-omeoo",
@@ -295,11 +280,6 @@
   {
    "a": "ia-newbooks123456",
    "b": "ia-1-2_20220208",
-   "score": 0.742
-  },
-  {
-   "a": "ia-newbooks123456",
-   "b": "ia-ajaqd",
    "score": 0.742
   },
   {
@@ -338,11 +318,6 @@
    "score": 0.742
   },
   {
-   "a": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0129-17876",
-   "b": "ia-McGillLibrary-rbsc_isl_qabusnama_MSISL0228-19285",
-   "score": 0.742
-  },
-  {
    "a": "ia-mwsoat_hoqoq_al-ensan_fi_al-islam",
    "b": "ia-20210218_20210218_2321",
    "score": 0.742
@@ -403,6 +378,11 @@
    "score": 0.742
   },
   {
+   "a": "ia-McGillLibrary-rbsc_isl_ms-rbd-arabic-0007-18179",
+   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_103-19538",
+   "score": 0.742
+  },
+  {
    "a": "ia-al-tarwej_al-tejari",
    "b": "ia-English.Broadcast",
    "score": 0.742
@@ -443,23 +423,18 @@
    "score": 0.742
   },
   {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
+   "b": "ia-McGillLibrary-rbsc_ms-isl_0125-18309",
+   "score": 0.742
+  },
+  {
    "a": "ia-Ghornata.Triology",
    "b": "ia-1-2_20220208",
    "score": 0.742
   },
   {
-   "a": "ia-Ghornata.Triology",
-   "b": "ia-ajaqd",
-   "score": 0.742
-  },
-  {
    "a": "ia-1-2_20220208",
    "b": "ia-ghiloufik_gmail_20161212_1304",
-   "score": 0.742
-  },
-  {
-   "a": "ia-ghiloufik_gmail_20161212_1304",
-   "b": "ia-ajaqd",
    "score": 0.742
   },
   {
@@ -473,23 +448,43 @@
    "score": 0.735
   },
   {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "b": "ia-A-tadaouliah",
+   "a": "ia-1-1_20210829",
+   "b": "ia-2-1-3_202011",
+   "score": 0.735
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0014-18500",
+   "b": "ia-KitabTawhid_319",
    "score": 0.733
   },
   {
-   "a": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0186-17036",
-   "b": "ia-McGillLibrary-rbsc_isl_qabusnama_MSISL0228-19285",
+   "a": "ia-khasaeskobra",
+   "b": "ia-McGillLibrary-rbsc_ms-isl_0125-18309",
    "score": 0.733
   },
   {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
-   "b": "ia-A-tadaouliah",
+   "a": "ia-A-tadaouliah",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
    "score": 0.733
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_isl_sharhrisalat_PJ6161A63Q371800z-16496",
+   "b": "ia-McGillLibrary-rbsc_isl_kitab-qamus_PJ6620F531850-19138",
+   "score": 0.73
   },
   {
    "a": "ia-newbooks123456",
    "b": "ia-TarekhAlmghrbAlarbyAbd2ArPTIFF",
+   "score": 0.724
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_isl_ms-rbd-arabic-0007-18179",
+   "b": "ia-KitabTawhid_319",
+   "score": 0.724
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_103-19538",
+   "b": "ia-KitabTawhid_319",
    "score": 0.724
   },
   {
@@ -534,7 +529,12 @@
   },
   {
    "a": "ia-newbooks123456",
-   "b": "ia-fann_kitabat_al-qessa",
+   "b": "ia-nafhat_alqabool",
+   "score": 0.719
+  },
+  {
+   "a": "ia-newbooks123456",
+   "b": "ia-2-1-3_202011",
    "score": 0.719
   },
   {
@@ -545,6 +545,11 @@
   {
    "a": "ia-almorasalat_attejarya",
    "b": "ia-albaligh_3",
+   "score": 0.719
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0014-18500",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
    "score": 0.719
   },
   {
@@ -654,7 +659,17 @@
   },
   {
    "a": "ia-Ghornata.Triology",
-   "b": "ia-fann_kitabat_al-qessa",
+   "b": "ia-nafhat_alqabool",
+   "score": 0.719
+  },
+  {
+   "a": "ia-Ghornata.Triology",
+   "b": "ia-2-1-3_202011",
+   "score": 0.719
+  },
+  {
+   "a": "ia-qayyumzamman_gmail_20160904_1259",
+   "b": "ia-McGillLibrary-rbsc_ms-isl_0125-18309",
    "score": 0.719
   },
   {
@@ -663,13 +678,13 @@
    "score": 0.719
   },
   {
-   "a": "ia-azm101010_gmail_20160718_0744",
-   "b": "ia-ajaqd",
+   "a": "ia-ghiloufik_gmail_20161212_1304",
+   "b": "ia-nafhat_alqabool",
    "score": 0.719
   },
   {
    "a": "ia-ghiloufik_gmail_20161212_1304",
-   "b": "ia-fann_kitabat_al-qessa",
+   "b": "ia-2-1-3_202011",
    "score": 0.719
   },
   {
@@ -703,27 +718,42 @@
    "score": 0.714
   },
   {
-   "a": "ia-themr_tariq_yahoo_20140209",
-   "b": "ia-KitabTawhid_319",
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0014-18500",
+   "b": "ia-khasaeskobra",
    "score": 0.71
   },
   {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "b": "ia-TasheelUsSarf",
+   "a": "ia-McGillLibrary-rbsc_isl_ms-rbd-arabic-0007-18179",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
    "score": 0.71
   },
   {
-   "a": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0186-17036",
+   "a": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_103-19538",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
+   "score": 0.71
+  },
+  {
+   "a": "ia-mykerwanos_hotmail",
    "b": "ia-A-tadaouliah",
    "score": 0.71
   },
   {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
-   "b": "ia-TasheelUsSarf",
+   "a": "ia-mykerwanos_hotmail",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
    "score": 0.71
   },
   {
    "a": "ia-A-tadaouliah",
+   "b": "ia-qayyumzamman_gmail_20160904_1259",
+   "score": 0.71
+  },
+  {
+   "a": "ia-A-tadaouliah",
+   "b": "ia-TasheelUsSarf",
+   "score": 0.71
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
    "b": "ia-TasheelUsSarf",
    "score": 0.71
   },
@@ -733,8 +763,13 @@
    "score": 0.706
   },
   {
-   "a": "ia-McGillLibrary-rbsc_isl_qabusnama_MSISL0228-19285",
-   "b": "ia-A-tadaouliah",
+   "a": "ia-khasaeskobra",
+   "b": "ia-McGillLibrary-rbsc_isl_ms-rbd-arabic-0007-18179",
+   "score": 0.7
+  },
+  {
+   "a": "ia-khasaeskobra",
+   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_103-19538",
    "score": 0.7
   },
   {
@@ -745,16 +780,6 @@
   {
    "a": "ia-tanbih-ghafleen",
    "b": "ia-azm101010_gmail_20160718_0744",
-   "score": 0.697
-  },
-  {
-   "a": "ia-themr_tariq_yahoo_20140209",
-   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "score": 0.697
-  },
-  {
-   "a": "ia-themr_tariq_yahoo_20140209",
-   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
    "score": 0.697
   },
   {
@@ -803,8 +828,8 @@
    "score": 0.697
   },
   {
-   "a": "ia-almorasalat_attejarya",
-   "b": "ia-ajaqd",
+   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0014-18500",
+   "b": "ia-qayyumzamman_gmail_20160904_1259",
    "score": 0.697
   },
   {
@@ -858,11 +883,6 @@
    "score": 0.697
   },
   {
-   "a": "ia-mwsoat_hoqoq_al-ensan_fi_al-islam",
-   "b": "ia-ajaqd",
-   "score": 0.697
-  },
-  {
    "a": "ia-20210131_20210131_2353",
    "b": "ia-20210218_20210218_2321",
    "score": 0.697
@@ -908,11 +928,6 @@
    "score": 0.697
   },
   {
-   "a": "ia-20210218_20210218_2321",
-   "b": "ia-ajaqd",
-   "score": 0.697
-  },
-  {
    "a": "ia-20200518_20200518_1931",
    "b": "ia-al-tarwej_al-tejari",
    "score": 0.697
@@ -943,6 +958,11 @@
    "score": 0.697
   },
   {
+   "a": "ia-McGillLibrary-rbsc-ms-bw-ivanow-0046-17351",
+   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_103-19538",
+   "score": 0.697
+  },
+  {
    "a": "ia-3-1_20201124",
    "b": "ia-azm101010_gmail_20160718_0744",
    "score": 0.697
@@ -963,11 +983,6 @@
    "score": 0.697
   },
   {
-   "a": "ia-al-tarwej_al-tejari",
-   "b": "ia-ajaqd",
-   "score": 0.697
-  },
-  {
    "a": "ia-omeoo",
    "b": "ia-English.Broadcast",
    "score": 0.697
@@ -985,21 +1000,6 @@
   {
    "a": "ia-English.Broadcast",
    "b": "ia-1-1_20210829",
-   "score": 0.697
-  },
-  {
-   "a": "ia-English.Broadcast",
-   "b": "ia-1-2_20220208",
-   "score": 0.697
-  },
-  {
-   "a": "ia-English.Broadcast",
-   "b": "ia-ajaqd",
-   "score": 0.697
-  },
-  {
-   "a": "ia-1-1_20210829",
-   "b": "ia-elmeladyan",
    "score": 0.697
   }
  ]

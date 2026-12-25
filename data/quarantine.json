@@ -1,9 +1,10 @@
 {
- "generated": "2026-12-25T00:29:36Z",
+ "generated": "2026-12-25T06:04:50Z",
  "ids": [
   "ia-1-1_20200718_202007",
   "ia-1-1_20210829",
   "ia-1-2_20220208",
+  "ia-2-1-3_202011",
   "ia-20210131_20210131_2353",
   "ia-20211024_20211024_0830",
   "ia-20220820_20220820_1805",
@@ -12,13 +13,10 @@
   "ia-A-tadaouliah",
   "ia-Ghornata.Triology",
   "ia-KitabTawhid_319",
-  "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
-  "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
+  "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
   "ia-adel-Figh-1-3000",
   "ia-adel-arbic-1-300",
   "ia-azm101010_gmail_20160718_0744",
-  "ia-eyeopener_vol52_issue19_Mar6-2019",
-  "ia-eyeopener_vol52_issue22_Mar27-2019",
   "ia-ghiloufik_gmail_20161212_1304",
   "ia-khasaeskobra",
   "ia-newbooks123456"
@@ -45,11 +43,6 @@
    "score": 0.852
   },
   {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "b": "ia-KitabTawhid_319",
-   "score": 0.815
-  },
-  {
    "a": "ia-1-1_20200718_202007",
    "b": "ia-20210131_20210131_2353",
    "score": 0.812
@@ -65,6 +58,16 @@
    "score": 0.812
   },
   {
+   "a": "ia-1-1_20200718_202007",
+   "b": "ia-2-1-3_202011",
+   "score": 0.844
+  },
+  {
+   "a": "ia-20210131_20210131_2353",
+   "b": "ia-2-1-3_202011",
+   "score": 0.844
+  },
+  {
    "a": "ia-khasaeskobra",
    "b": "ia-KitabTawhid_319",
    "score": 0.88
@@ -75,14 +78,9 @@
    "score": 0.897
   },
   {
-   "a": "ia-eyeopener_vol52_issue19_Mar6-2019",
-   "b": "ia-eyeopener_vol52_issue22_Mar27-2019",
-   "score": 0.935
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
-   "b": "ia-KitabTawhid_319",
-   "score": 0.815
+   "a": "ia-3-1_20201124",
+   "b": "ia-2-1-3_202011",
+   "score": 0.875
   },
   {
    "a": "ia-A-tadaouliah",
@@ -95,6 +93,11 @@
    "score": 0.844
   },
   {
+   "a": "ia-KitabTawhid_319",
+   "b": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
+   "score": 0.815
+  },
+  {
    "a": "ia-Ghornata.Triology",
    "b": "ia-azm101010_gmail_20160718_0744",
    "score": 0.821
@@ -103,6 +106,11 @@
    "a": "ia-Ghornata.Triology",
    "b": "ia-ghiloufik_gmail_20161212_1304",
    "score": 0.852
+  },
+  {
+   "a": "ia-1-2_20220208",
+   "b": "ia-2-1-3_202011",
+   "score": 0.844
   },
   {
    "a": "ia-azm101010_gmail_20160718_0744",
@@ -200,28 +208,6 @@
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "matched": "ia-KitabTawhid_319",
-   "score": 0.815,
-   "title": "القوانين المحكمة",
-   "matched_title": "كتاب التوحيد",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T00:29:36Z"
-  },
-  {
-   "id": "ia-KitabTawhid_319",
-   "matched": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
-   "score": 0.815,
-   "title": "كتاب التوحيد",
-   "matched_title": "القوانين المحكمة",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-24T18:58:13Z"
-  },
-  {
    "id": "ia-1-1_20200718_202007",
    "matched": "ia-20210131_20210131_2353",
    "score": 0.812,
@@ -288,6 +274,50 @@
    "since": "2026-12-24T21:32:21Z"
   },
   {
+   "id": "ia-1-1_20200718_202007",
+   "matched": "ia-2-1-3_202011",
+   "score": 0.844,
+   "title": "كونكت بلس 1 ابتدائي ترم 1 الباهر",
+   "matched_title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-2-1-3_202011",
+   "matched": "ia-1-1_20200718_202007",
+   "score": 0.844,
+   "title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "matched_title": "كونكت بلس 1 ابتدائي ترم 1 الباهر",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-25T06:04:50Z"
+  },
+  {
+   "id": "ia-20210131_20210131_2353",
+   "matched": "ia-2-1-3_202011",
+   "score": 0.844,
+   "title": "مذكرة تالتة ابتدائي كونكت ترم تاني",
+   "matched_title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-2-1-3_202011",
+   "matched": "ia-20210131_20210131_2353",
+   "score": 0.844,
+   "title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "matched_title": "مذكرة تالتة ابتدائي كونكت ترم تاني",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-25T06:04:50Z"
+  },
+  {
    "id": "ia-khasaeskobra",
    "matched": "ia-KitabTawhid_319",
    "score": 0.88,
@@ -332,48 +362,26 @@
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-eyeopener_vol52_issue19_Mar6-2019",
-   "matched": "ia-eyeopener_vol52_issue22_Mar27-2019",
-   "score": 0.935,
-   "title": "The Eyeopener, Vol. 52, No. 19",
-   "matched_title": "The Eyeopener, Vol. 52, No. 22",
-   "volume": "المجلد 52، العدد 19",
-   "matched_volume": "المجلد 52، العدد 22",
-   "volume_differs": true,
-   "since": "2026-12-25T00:29:36Z"
-  },
-  {
-   "id": "ia-eyeopener_vol52_issue22_Mar27-2019",
-   "matched": "ia-eyeopener_vol52_issue19_Mar6-2019",
-   "score": 0.935,
-   "title": "The Eyeopener, Vol. 52, No. 22",
-   "matched_title": "The Eyeopener, Vol. 52, No. 19",
-   "volume": "المجلد 52، العدد 22",
-   "matched_volume": "المجلد 52، العدد 19",
-   "volume_differs": true,
-   "since": "2026-12-25T00:29:36Z"
-  },
-  {
-   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
-   "matched": "ia-KitabTawhid_319",
-   "score": 0.815,
-   "title": "زبدة الأصول",
-   "matched_title": "كتاب التوحيد",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T00:29:36Z"
-  },
-  {
-   "id": "ia-KitabTawhid_319",
-   "matched": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
-   "score": 0.815,
-   "title": "كتاب التوحيد",
-   "matched_title": "زبدة الأصول",
+   "id": "ia-3-1_20201124",
+   "matched": "ia-2-1-3_202011",
+   "score": 0.875,
+   "title": "كونكت بلس 3 ابتدائي ترم 1 الباهر",
+   "matched_title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-2-1-3_202011",
+   "matched": "ia-3-1_20201124",
+   "score": 0.875,
+   "title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "matched_title": "كونكت بلس 3 ابتدائي ترم 1 الباهر",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-25T06:04:50Z"
   },
   {
    "id": "ia-A-tadaouliah",
@@ -420,6 +428,28 @@
    "since": "2026-12-24T21:32:21Z"
   },
   {
+   "id": "ia-KitabTawhid_319",
+   "matched": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
+   "score": 0.815,
+   "title": "كتاب التوحيد",
+   "matched_title": "شرح الوافية",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0134-17948",
+   "matched": "ia-KitabTawhid_319",
+   "score": 0.815,
+   "title": "شرح الوافية",
+   "matched_title": "كتاب التوحيد",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-25T06:04:50Z"
+  },
+  {
    "id": "ia-Ghornata.Triology",
    "matched": "ia-azm101010_gmail_20160718_0744",
    "score": 0.821,
@@ -462,6 +492,28 @@
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-1-2_20220208",
+   "matched": "ia-2-1-3_202011",
+   "score": 0.844,
+   "title": "دين مسيحي 1 ابتدائي ترم 2",
+   "matched_title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T21:32:21Z"
+  },
+  {
+   "id": "ia-2-1-3_202011",
+   "matched": "ia-1-2_20220208",
+   "score": 0.844,
+   "title": "كونكت 2 ابتدائي ترم 1 مذكرة 3",
+   "matched_title": "دين مسيحي 1 ابتدائي ترم 2",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-25T06:04:50Z"
   },
   {
    "id": "ia-azm101010_gmail_20160718_0744",

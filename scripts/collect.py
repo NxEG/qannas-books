@@ -224,6 +224,17 @@ def pick_category(subjects, collections, lang_code, source, title=""):
 
 # ---------------------------------------------------------------- archive.org
 
+# A source that spells an identifier differently (upper case, lower case) must
+# not create a second record for a book we already publish: the id already in
+# the catalogue wins, whatever its spelling. Without this the same book leaves
+# the catalogue under one spelling and comes back under another.
+_CANON = {}
+
+
+def canon_id(new_id):
+    return _CANON.get((new_id or "").lower(), new_id)
+
+
 IA_FIELDS = ["identifier", "title", "creator", "year", "date", "downloads",
              "language", "collection", "subject", "publisher", "imagecount"]
 
@@ -440,7 +451,7 @@ def build_ia_record(doc, meta):
     publisher = clean(m.get("publisher"), 120)
     url = "https://archive.org/download/%s/%s" % (ident, urllib.parse.quote(pdf[1]))
     return {
-        "id": "ia-" + ident,
+        "id": canon_id("ia-" + ident),
         "source": "archive",
         "src_id": ident,
         "title": title,
@@ -594,7 +605,7 @@ def collect_undocumented(existing):
             if code != "ar":
                 code, lbl = "ar", "العربية"
             rec = {
-                "id": "ia-" + ident, "source": "archive", "src_id": ident,
+                "id": canon_id("ia-" + ident), "source": "archive", "src_id": ident,
                 "title": title, "author": clean(d.get("creator"), 120),
                 "year": year, "language": code, "language_label": lbl,
                 "category": pick_category(subj, [coll], code, "archive"),
@@ -1011,13 +1022,15 @@ def main():
     os.makedirs(DATA, exist_ok=True)
     books = load(BOOKS, [])
     by_id = {b["id"]: b for b in books}
+    _CANON.clear()
+    _CANON.update({b["id"].lower(): b["id"] for b in books})
     cache = {k: prune_meta(v) for k, v in load(CACHE, {}).items()}
     first_run = not books
 
     print("• archive.org")
     docs = collect_archive(by_id)
     # fetch metadata only for identifiers we do not have yet
-    todo = [d for d in docs.values() if ("ia-" + d["identifier"]) not in by_id]
+    todo = [d for d in docs.values() if canon_id("ia-" + d["identifier"]) not in by_id]
     todo.sort(key=lambda d: (0 if "arabic" in str(d.get("language", "")).lower() else 1,
                              -int(d.get("downloads") or 0)))
     todo = todo[:1600]

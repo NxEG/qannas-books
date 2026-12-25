@@ -1153,9 +1153,14 @@ def main():
 
     # daily log
     log = load(UPDATES, [])
-    entry = {"date": TODAY, "total": len(allrecs), "added": added,
-             "added_arabic": sum(1 for r in allrecs if r.get("language") == "ar" and r.get("added") == TODAY),
-             "added_other": sum(1 for r in allrecs if r.get("language") != "ar" and r.get("added") == TODAY),
+    # One unit for the three numbers, so they add up: every record that is in
+    # the catalogue with today's date. `added` used to be a per-run counter of
+    # records created, while the other two counted the whole catalogue by date;
+    # with several runs a day they could not be compared or summed.
+    _new_today = [r for r in allrecs if r.get("added") == TODAY]
+    entry = {"date": TODAY, "total": len(allrecs), "added": len(_new_today),
+             "added_arabic": sum(1 for r in _new_today if r.get("language") == "ar"),
+             "added_other": sum(1 for r in _new_today if r.get("language") != "ar"),
              "by_source": {}}
     for r in allrecs:
         entry["by_source"][r["source"]] = entry["by_source"].get(r["source"], 0) + 1

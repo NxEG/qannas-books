@@ -1,0 +1,34 @@
+{
+  "_about": "What this project is measured against. A number belongs here only if it comes from a recorded instruction. Where no target was ever recorded the value stays null and says so, so a review reads 'not set' instead of guessing.",
+  "measured_daily": {
+    "added": "records in the published catalogue whose `added` date is today",
+    "added_arabic": "of those, language == ar",
+    "added_other": "of those, language != ar",
+    "backlog_waiting": "pages whose title carries Latin letters and no Arabic at all, with no hand-written Arabic title in title_ar.json",
+    "note": "added = added_arabic + added_other by construction"
+  },
+  "targets": {
+    "titles_per_cycle": {
+      "value": 300,
+      "status": "set",
+      "source": "standing daily instruction: 300 hand-written Arabic titles per cycle"
+    },
+    "backlog_by_2027_01_01": {
+      "value": null,
+      "status": "not set",
+      "note": "no recorded target. The backlog is 2205 today; a 7-day deadline would need about 315 titles a day, which the current 300-a-cycle pace does not reach."
+    },
+    "latin_incoming_per_day": {
+      "value": null,
+      "status": "not set",
+      "note": "a '6 per day' figure was mentioned once but is not in any log and no day has ever measured 6. Recorded daily intake is 38-927."
+    }
+  },
+  "rules": {
+    "public_domain_marking": "only with the source's own rights text, stored verbatim; never for an undocumented item",
+    "undocumented_link": "the source record page only, with the three-state rights field",
+    "latin_language": "taken from the source's own metadata, never from the shape of a title",
+    "moving_a_url": "an id that leaves the catalogue needs a redirect line, and a moved page must answer 200 with a canonical, not 404 with JavaScript",
+    "numbers_reported_each_cycle": ["added_arabic", "added_other", "undocumented"]
+  }
+}

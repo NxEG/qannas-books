@@ -65,6 +65,9 @@ share = (bad / checked) if checked else 0.0
 print("ok", ok, "unreachable", bad, "of", checked, "checked (%.0f%%)" % (100 * share))
 # A check that fails on most of its own sample is a broken check, not a broken
 # catalogue: say so loudly and stop the run instead of publishing the result.
+if checked < 20:
+    # A guard that cannot fire is not a guard: say so instead of passing quietly.
+    print("guard not active: only %d link(s) checked (needs 20)" % checked)
 if checked >= 20 and share > 0.30:
     print("FAIL: %d of %d checked links were unreachable (%.0f%%). "
           "That is a check failure, not a catalogue failure." % (bad, checked, 100 * share))

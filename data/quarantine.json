@@ -1,206 +1,123 @@
 {
- "generated": "2026-12-25T15:58:07Z",
+ "generated": "2026-12-25T18:57:54Z",
  "ids": [
   "ia-Ghornata.Triology",
-  "ia-Khasais-ragom7",
-  "ia-McGillLibrary-osl_robe_0389-03-19386",
-  "ia-McGillLibrary-rbsc_isl_ms-rbd-arabic-0005-18177",
-  "ia-eyeopener_vol47_issue16_Feb5-2014",
-  "ia-eyeopener_vol47_issue21_Mar19-2014",
-  "ia-ghiloufik_gmail_1_201608",
-  "ia-ghiloufik_gmail_20161020_1218"
+  "ia-Seyar_Alam_Nubala_Thahabi",
+  "ia-acc_865_201605",
+  "ia-iqraaEBook29",
+  "ia-kitbalamntwaali00landgoog",
+  "ia-kitbalmuwashsht00brgoog"
  ],
  "pairs": [
   {
-   "a": "ia-eyeopener_vol47_issue16_Feb5-2014",
-   "b": "ia-eyeopener_vol47_issue21_Mar19-2014",
-   "score": 0.935
-  },
-  {
-   "a": "ia-ghiloufik_gmail_20161020_1218",
+   "a": "ia-iqraaEBook29",
    "b": "ia-Ghornata.Triology",
    "score": 0.821
   },
   {
-   "a": "ia-ghiloufik_gmail_20161020_1218",
-   "b": "ia-ghiloufik_gmail_1_201608",
+   "a": "ia-Seyar_Alam_Nubala_Thahabi",
+   "b": "ia-Ghornata.Triology",
    "score": 0.821
   },
   {
-   "a": "ia-McGillLibrary-osl_robe_0389-03-19386",
-   "b": "ia-McGillLibrary-rbsc_isl_ms-rbd-arabic-0005-18177",
-   "score": 0.8
-  },
-  {
-   "a": "ia-Ghornata.Triology",
-   "b": "ia-ghiloufik_gmail_1_201608",
-   "score": 0.852
-  },
-  {
-   "a": "ia-Ghornata.Triology",
-   "b": "ia-Khasais-ragom7",
+   "a": "ia-acc_865_201605",
+   "b": "ia-Ghornata.Triology",
    "score": 0.821
   },
   {
-   "a": "ia-ghiloufik_gmail_1_201608",
-   "b": "ia-Khasais-ragom7",
-   "score": 0.821
+   "a": "ia-kitbalmuwashsht00brgoog",
+   "b": "ia-kitbalamntwaali00landgoog",
+   "score": 0.806
   }
  ],
  "records": [
   {
-   "id": "ia-eyeopener_vol47_issue16_Feb5-2014",
-   "matched": "ia-eyeopener_vol47_issue21_Mar19-2014",
-   "score": 0.935,
-   "title": "The Eyeopener, Vol. 47, No. 16",
-   "matched_title": "The Eyeopener, Vol. 47, No. 21",
-   "volume": "المجلد 47، العدد 16",
-   "matched_volume": "المجلد 47، العدد 21",
-   "volume_differs": true,
-   "since": "2026-12-25T15:58:07Z"
-  },
-  {
-   "id": "ia-eyeopener_vol47_issue21_Mar19-2014",
-   "matched": "ia-eyeopener_vol47_issue16_Feb5-2014",
-   "score": 0.935,
-   "title": "The Eyeopener, Vol. 47, No. 21",
-   "matched_title": "The Eyeopener, Vol. 47, No. 16",
-   "volume": "المجلد 47، العدد 21",
-   "matched_volume": "المجلد 47، العدد 16",
-   "volume_differs": true,
-   "since": "2026-12-25T15:58:07Z"
-  },
-  {
-   "id": "ia-ghiloufik_gmail_20161020_1218",
+   "id": "ia-iqraaEBook29",
    "matched": "ia-Ghornata.Triology",
    "score": 0.821,
-   "title": "أبو يعرب المرزوقي",
+   "title": "التنوير في إسقاط التدبير",
    "matched_title": "ثلاثية غرناطة",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T15:58:07Z"
+   "since": "2026-12-25T18:57:54Z"
   },
   {
    "id": "ia-Ghornata.Triology",
-   "matched": "ia-ghiloufik_gmail_20161020_1218",
+   "matched": "ia-iqraaEBook29",
    "score": 0.821,
    "title": "ثلاثية غرناطة",
-   "matched_title": "أبو يعرب المرزوقي",
+   "matched_title": "التنوير في إسقاط التدبير",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-ghiloufik_gmail_20161020_1218",
-   "matched": "ia-ghiloufik_gmail_1_201608",
+   "id": "ia-Seyar_Alam_Nubala_Thahabi",
+   "matched": "ia-Ghornata.Triology",
    "score": 0.821,
-   "title": "أبو يعرب المرزوقي",
-   "matched_title": "الفخر الرازي",
+   "title": "سير أعلام النبلاء",
+   "matched_title": "ثلاثية غرناطة",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T15:58:07Z"
-  },
-  {
-   "id": "ia-ghiloufik_gmail_1_201608",
-   "matched": "ia-ghiloufik_gmail_20161020_1218",
-   "score": 0.821,
-   "title": "الفخر الرازي",
-   "matched_title": "أبو يعرب المرزوقي",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T15:58:07Z"
-  },
-  {
-   "id": "ia-McGillLibrary-osl_robe_0389-03-19386",
-   "matched": "ia-McGillLibrary-rbsc_isl_ms-rbd-arabic-0005-18177",
-   "score": 0.8,
-   "title": "الفتوح في علاج القروح",
-   "matched_title": "دلاعل اليمن والبركات",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T15:58:07Z"
-  },
-  {
-   "id": "ia-McGillLibrary-rbsc_isl_ms-rbd-arabic-0005-18177",
-   "matched": "ia-McGillLibrary-osl_robe_0389-03-19386",
-   "score": 0.8,
-   "title": "دلاعل اليمن والبركات",
-   "matched_title": "الفتوح في علاج القروح",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T15:58:07Z"
+   "since": "2026-12-25T18:57:54Z"
   },
   {
    "id": "ia-Ghornata.Triology",
-   "matched": "ia-ghiloufik_gmail_1_201608",
-   "score": 0.852,
+   "matched": "ia-Seyar_Alam_Nubala_Thahabi",
+   "score": 0.821,
    "title": "ثلاثية غرناطة",
-   "matched_title": "الفخر الرازي",
+   "matched_title": "سير أعلام النبلاء",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-ghiloufik_gmail_1_201608",
+   "id": "ia-acc_865_201605",
    "matched": "ia-Ghornata.Triology",
-   "score": 0.852,
-   "title": "الفخر الرازي",
+   "score": 0.821,
+   "title": "الانتاج الحربي 2",
    "matched_title": "ثلاثية غرناطة",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T15:58:07Z"
+   "since": "2026-12-25T18:57:54Z"
   },
   {
    "id": "ia-Ghornata.Triology",
-   "matched": "ia-Khasais-ragom7",
+   "matched": "ia-acc_865_201605",
    "score": 0.821,
    "title": "ثلاثية غرناطة",
-   "matched_title": "خصائص الرقم سبعة",
+   "matched_title": "الانتاج الحربي 2",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-Khasais-ragom7",
-   "matched": "ia-Ghornata.Triology",
-   "score": 0.821,
-   "title": "خصائص الرقم سبعة",
-   "matched_title": "ثلاثية غرناطة",
+   "id": "ia-kitbalmuwashsht00brgoog",
+   "matched": "ia-kitbalamntwaali00landgoog",
+   "score": 0.806,
+   "title": "كتاب الموشاء",
+   "matched_title": "كتاب الأمانات والإعتقادات",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T15:58:07Z"
+   "since": "2026-12-25T18:57:54Z"
   },
   {
-   "id": "ia-ghiloufik_gmail_1_201608",
-   "matched": "ia-Khasais-ragom7",
-   "score": 0.821,
-   "title": "الفخر الرازي",
-   "matched_title": "خصائص الرقم سبعة",
+   "id": "ia-kitbalamntwaali00landgoog",
+   "matched": "ia-kitbalmuwashsht00brgoog",
+   "score": 0.806,
+   "title": "كتاب الأمانات والإعتقادات",
+   "matched_title": "كتاب الموشاء",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T15:58:07Z"
-  },
-  {
-   "id": "ia-Khasais-ragom7",
-   "matched": "ia-ghiloufik_gmail_1_201608",
-   "score": 0.821,
-   "title": "خصائص الرقم سبعة",
-   "matched_title": "الفخر الرازي",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T15:58:07Z"
+   "since": "2026-12-25T18:57:54Z"
   }
  ],
  "stale": []

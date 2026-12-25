@@ -103,12 +103,12 @@
  },
  {
   "date": "2026-12-25",
-  "total": 9356,
-  "added": 349,
-  "added_arabic": 274,
+  "total": 9402,
+  "added": 395,
+  "added_arabic": 320,
   "added_other": 75,
   "by_source": {
-   "archive": 9168,
+   "archive": 9214,
    "arxiv": 39,
    "openstax": 122,
    "loc": 27

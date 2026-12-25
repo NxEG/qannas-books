@@ -101,5 +101,13 @@
   "added_arabic": 274,
   "added_other": 75,
   "backlog_waiting": 2205
+ },
+ {
+  "ts": "2026-12-25T18:59:08Z",
+  "type": "auto",
+  "items": 9402,
+  "added_arabic": 320,
+  "added_other": 75,
+  "backlog_waiting": 2105
  }
 ]

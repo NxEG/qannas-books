@@ -17,6 +17,7 @@ import random
 import re
 import sys
 import urllib.error
+import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -87,12 +88,23 @@ def run(paths):
             if src not in seen:
                 seen.add(src)
                 srcs.append(src)
+    broken = []
     with cf.ThreadPoolExecutor(max_workers=16) as ex:
         for res in ex.map(_probe, srcs):
             if res:
-                problems += 1
-                if problems <= 12:
-                    print("  %s %s -> %s" % res)
+                broken.append(res)
+    if broken:
+        # A fresh deploy reaches the CDN a few minutes after Pages says "built".
+        # Give the stragglers one more chance before calling them broken.
+        print("  %d asset(s) not served yet; re-checking in %ss"
+              % (len(broken), os.environ.get("ASSET_RETRY_WAIT", "90")))
+        time.sleep(int(os.environ.get("ASSET_RETRY_WAIT", "90")))
+        with cf.ThreadPoolExecutor(max_workers=16) as ex:
+            broken = [r for r in ex.map(_probe, [b[0] for b in broken]) if r]
+    for res in broken:
+        problems += 1
+        if problems <= 12:
+            print("  %s %s -> %s" % res)
     print("pages checked: %d | images checked: %d | broken assets: %d -> %s"
           % (len(paths), len(srcs), problems, "FAIL" if problems else "PASS"))
     return problems == 0

@@ -135,6 +135,22 @@ def clean_desc(s, bid=None):
     return re.sub(r"\s{2,}", " ", s).strip(" ،.؛-")
 
 
+# A source's own site name is not ours to show: it sends our reader to someone
+# else's shop and it is not part of the book. Strip it from what we display and
+# leave the id and the slug alone, so no URL moves.
+_SITE = re.compile(r"(?:https?://)?(?:www\.)?[\w-]+(?:\.(?:com|net|org|info|cc|me|tv|ga|ly|io|co|app|xyz|link|online|site|blogspot|blog))\b\S*"
+                   r"|\b(?:jadidpdf|foulabook|bookjuices)\b"
+                   r"|\bwww\.\s*(?:[A-Za-z0-9().]{1,}\s*){0,4}"
+                   r"|@[\w.-]+", re.I)
+_PDFTOK = re.compile(r"^\s*pdf\s*[-–—:]*\s*|\s*[-–—:]*\s*pdf\s*$", re.I)
+
+
+def strip_site(s):
+    s = _PDFTOK.sub("", _SITE.sub(" ", s or ""))
+    s = re.sub(r"\s{2,}", " ", s).strip(" -–—،.:|/")
+    return s
+
+
 def esc(s): return html.escape(str(s or ""), quote=True)
 def slugify(s):
     s = re.sub(r"[^a-z0-9\-]+", "-", (s or "").lower())
@@ -565,9 +581,10 @@ for b in books:
     _kind = (_c.get("kind") or "").strip()
     _ar_title = (TITLE_AR.get(b["id"]) or "").strip()
     _t = (b["title"] or "").strip()
+    _td = strip_site(_t) or _t
     _pdf = "" if re.search(r"\bPDF\s*$", _t, re.I) else " PDF"
-    _lead = "" if _t.startswith("كتاب") else "كتاب "
-    _h1 = "%s%s%s%s%s" % (_lead, _t,
+    _lead = "" if _td.startswith("كتاب") else "كتاب "
+    _h1 = "%s%s%s%s%s" % (_lead, _td,
                                  (" — " + _ar_title) if _ar_title else "",
                                  (" — " + _kind) if _kind else "", _pdf)
     _desc = clean_desc(b.get("desc") or "", b["id"])
@@ -592,12 +609,12 @@ for b in books:
       {"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://nxeg.github.io/qannas-books/"},
       {"@type":"ListItem","position":2,"name":CAT.get(b["category"],""),"item":"https://nxeg.github.io/qannas-books/?cat="+b["category"]},
       {"@type":"ListItem","position":3,"name":b["title"][:60],"item":"https://nxeg.github.io/qannas-books/book/"+b["slug"]+".html"}]},ensure_ascii=False)+'</script>'+_faq_ld) + NAV + f'''
-<div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/cat/{b['category']}.html">{esc(b['cat_label'])}</a> / {esc(b['title'][:60])}</nav>
+<div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/cat/{b['category']}.html">{esc(b['cat_label'])}</a> / {esc(_td[:60])}</nav>
 <div class="detail"><div class="coverbox"><div class="cover">
-<img src="{esc(b['design_cover'])}" alt="غلاف {esc(b['title'][:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<img src="{esc(b['design_cover'])}" alt="غلاف {esc(_td[:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
-{('<h1>كتاب <span lang="en" dir="ltr">'+esc(b["title"])+'</span>' + ((' — '+esc(TITLE_AR[b["id"]])) if TITLE_AR.get(b["id"]) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
+{('<h1>كتاب <span lang="en" dir="ltr">'+esc(_td)+'</span>' + ((' — '+esc(TITLE_AR[b["id"]])) if TITLE_AR.get(b["id"]) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(
@@ -623,7 +640,7 @@ for b in books:
 {('<div class="orig-block"><h2>النص الأصلي</h2><p lang="en" dir="ltr">'+esc((b.get('desc') or b.get('original_description') or '')[:900])+'</p></div>') if (_c.get('is_latin') and re.search(r'[A-Za-z]{3,}', (b.get('desc') or b.get('original_description') or ''))) else ''}
 {('<h2>أسئلة شائعة</h2>'+''.join('<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>' for q,a in _c.get('faq') or [])) if _c.get('faq') else ''}
 <div class="note">الملف مستضاف عند المصدر الأصلي ({esc(b['source_label'])}). الموقع لا يستضيف أو يعيد نشر أي ملف.</div>
-{f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in b["subjects"][:6])}</div>' if b.get('subjects') else ''}</div>
+{f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in [x for x in b["subjects"] if not _SITE.search(x)][:6])}</div>' if [x for x in b["subjects"] if not _SITE.search(x)] else ''}</div>
 </div></div>
 {f'<div class="section"><div class="section-head"><div><h2>كتب أخرى لنفس المؤلف</h2><p>من نفس الفهرس، للمؤلف نفسه.</p></div></div><div class="grid">{"".join(card(x) for x in same_author)}</div></div>' if same_author else ''}
 {f'<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2><p>من التصنيف نفسه.</p></div></div><div class="grid">{"".join(card(x) for x in rel)}</div></div>' if rel else ''}

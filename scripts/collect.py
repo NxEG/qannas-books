@@ -925,7 +925,7 @@ def title_key(s):
     return s
 
 
-def dedupe(records):
+def dedupe(records, known=None):
     """Collapse one book that arrived from two collections.
 
     Keeps the better copy: documented rights first, then the one with a cover,
@@ -933,8 +933,13 @@ def dedupe(records):
     and those stay separate.
     """
     rank = {"public_domain": 0, "open_license": 1, "open_access": 2, "undocumented": 3}
+    known = known or set()
+
     def score(r):
-        return (rank.get(r["rights"]["key"], 9), 0 if r.get("cover") else 1,
+        # A record already in the catalogue keeps its id: merging two copies must
+        # not move a live URL to a new one and leave a 404 behind.
+        return (0 if r.get("id") in known else 1,
+                rank.get(r["rights"]["key"], 9), 0 if r.get("cover") else 1,
                 -int(r.get("downloads") or 0))
     import difflib
     best, order, merged = {}, [], 0
@@ -1090,7 +1095,7 @@ def main():
     allrecs = list(by_id.values())
     # drop records whose rights check is missing (defensive)
     allrecs = [r for r in allrecs if r.get("rights") and r.get("file_url")]
-    allrecs = dedupe(allrecs)
+    allrecs = dedupe(allrecs, known=set(by_id))
     quotas = {"heritage": 300, "literature": 90, "history": 70, "religion": 110,
               "philosophy": 50, "science": 70, "language": 45, "children": 45,
               "reference": 40, "textbooks": 140, "research": 60, "forms": 30}

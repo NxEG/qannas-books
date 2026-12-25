@@ -5,13 +5,23 @@ GitHub Pages cannot answer 301, so 404.html carries a map from an old page to
 the live one. This gate refuses to publish when an id that was once published is
 gone from the catalogue and has no line in that map.
 """
+import datetime
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
+
+
+def _head_sha():
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                              capture_output=True, text=True).stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
 
 
 def slugify(s):
@@ -53,8 +63,8 @@ def main():
           % (len(truly), len(present), len(dupes)))
     try:
         json.dump({
-            "run": os.environ.get("GITHUB_RUN_NUMBER", ""),
-            "sha": os.environ.get("GITHUB_SHA", ""),
+            "run": os.environ.get("GITHUB_RUN_NUMBER") or ("local-" + datetime.datetime.now().strftime("%Y%m%dT%H%M%S")),
+            "sha": os.environ.get("GITHUB_SHA") or _head_sha(),
             "counts": {"remembered": len(pub), "live": len(live_ids), "gone": len(gone),
                        "missing": len(missing), "really_absent": len(truly),
                        "present_anyway": len(present), "duplicate_slugs": len(dupes)},

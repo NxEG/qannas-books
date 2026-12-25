@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="إعانة الناهض إلى علم الفرائض">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="#3b2a1e"/><stop offset="1" stop-color="#8a5a2b"/></linearGradient>
-<pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(54)">
+<pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">
 <path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.4"/>
 <circle cx="30" cy="30" r="3" fill="#ffffff" fill-opacity="0.06"/></pattern></defs>
 <rect width="600" height="900" fill="url(#g)"/><rect width="600" height="900" fill="url(#p)"/>
-<circle cx="254" cy="372" r="174" fill="#ffffff" fill-opacity="0.05"/>
-<circle cx="346" cy="528" r="121" fill="#ffffff" fill-opacity="0.04"/>
+<circle cx="76" cy="126" r="216" fill="#ffffff" fill-opacity="0.05"/>
+<circle cx="524" cy="774" r="151" fill="#ffffff" fill-opacity="0.04"/>
 <rect x="26" y="26" width="548" height="848" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
 <text x="50%" y="96" text-anchor="middle" fill="#ffffff" fill-opacity="0.85" font-family="Amiri, 'Noto Naskh Arabic', serif" font-size="26">قناص الكتب</text>
 <line x1="150" y1="122" x2="450" y2="122" stroke="#ffffff" stroke-opacity="0.35"/>

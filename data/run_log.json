@@ -93,5 +93,13 @@
   "ts": "2026-12-25T13:42:22Z",
   "type": "auto",
   "items": 9381
+ },
+ {
+  "ts": "2026-12-25T15:59:27Z",
+  "type": "auto",
+  "items": 9356,
+  "added_arabic": 274,
+  "added_other": 75,
+  "backlog_waiting": 2205
  }
 ]

@@ -66,24 +66,6 @@ jobs:
         run: python scripts/title_backlog.py --check
       - name: Reject a page that left the catalogue with no redirect
         run: python scripts/redirect_check.py
-      # A failed run must leave its error where a later check can read it:
-      # the job log is unreadable until the run ends.
-      - name: Record the failure
-        if: failure()
-        run: |
-          python scripts/record_failure.py || true
-          git config user.name "qannas-books-bot"
-          git config user.email "books@nxeg.local"
-          git add data/last_failure.json
-          git commit -m "record failure of run ${GITHUB_RUN_NUMBER}" || true
-          # A person pushing while the run was working must not swallow the
-          # record: rebase onto the remote head and try again.
-          for i in 1 2 3; do
-            if git push; then break; fi
-            echo "record push attempt $i failed; rebasing"
-            git fetch origin main && git rebase FETCH_HEAD || true
-            sleep 5
-          done
       - name: Commit
         run: |
           git config user.name "qannas-books-bot"
@@ -126,3 +108,21 @@ jobs:
             echo "retrying in 30s ($i/3)"; sleep 30
           done
           echo "broken images on the live site"; exit 1
+
+      # Last step on purpose: a failure in any step above must be recorded.
+      - name: Record the failure
+        if: failure()
+        run: |
+          python scripts/record_failure.py || true
+          git config user.name "qannas-books-bot"
+          git config user.email "books@nxeg.local"
+          git add data/last_failure.json
+          git commit -m "record failure of run ${GITHUB_RUN_NUMBER}" || true
+          # A person pushing while the run was working must not swallow the
+          # record: rebase onto the remote head and try again.
+          for i in 1 2 3; do
+            if git push; then break; fi
+            echo "record push attempt $i failed; rebasing"
+            git fetch origin main && git rebase FETCH_HEAD || true
+            sleep 5
+          done

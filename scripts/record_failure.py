@@ -37,6 +37,11 @@ def main():
         "run": os.environ.get("GITHUB_RUN_NUMBER", "?"),
         "sha": os.environ.get("GITHUB_SHA", "?"),
         "at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "job": os.environ.get("GITHUB_JOB", "?"),
+        "run_url": "%s/%s/actions/runs/%s" % (
+            os.environ.get("GITHUB_SERVER_URL", "https://github.com"),
+            os.environ.get("GITHUB_REPOSITORY", "NxEG/qannas-books"),
+            os.environ.get("GITHUB_RUN_ID", "")),
         "gates": gates,
     }
     p = os.path.join(ROOT, "data", "last_failure.json")

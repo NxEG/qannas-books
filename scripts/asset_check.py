@@ -73,11 +73,15 @@ def _probe(item):
     return None
 
 
+_origin = {}
+
+
 def run(paths):
     problems = 0
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
         pages = list(ex.map(check_page, paths))
     srcs, seen = [], set()
+    global _origin
     for path, bad in pages:
         for item in bad:
             if len(item) == 3:            # the page itself did not load
@@ -85,6 +89,7 @@ def run(paths):
                 print("  %s %s -> %s" % item)
                 continue
             src = item[0]
+            _origin.setdefault(src, path)
             if src not in seen:
                 seen.add(src)
                 srcs.append(src)
@@ -109,7 +114,8 @@ def run(paths):
     for res in broken:
         problems += 1
         if problems <= 12:
-            print("  %s %s -> %s" % res)
+            _kind, _src, _why = res
+            print("  %s %s -> %s  [page: %s]" % (_kind, _src, _why, _origin.get(_src, "?")))
     print("pages checked: %d | images checked: %d | broken assets: %d -> %s"
           % (len(paths), len(srcs), problems, "FAIL" if problems else "PASS"))
     return problems == 0

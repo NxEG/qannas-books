@@ -66,6 +66,17 @@ jobs:
         run: python scripts/title_backlog.py --check
       - name: Reject a page that left the catalogue with no redirect
         run: python scripts/redirect_check.py
+      # A failed run must leave its error where a later check can read it:
+      # the job log is unreadable until the run ends.
+      - name: Record the failure
+        if: failure()
+        run: |
+          python scripts/record_failure.py || true
+          git config user.name "qannas-books-bot"
+          git config user.email "books@nxeg.local"
+          git add data/last_failure.json
+          git commit -m "record failure of run ${GITHUB_RUN_NUMBER}" || true
+          git push || true
       - name: Commit
         run: |
           git config user.name "qannas-books-bot"
@@ -101,8 +112,10 @@ jobs:
           export SHA=$(git rev-parse HEAD)
           echo "waiting for Pages to serve $SHA"
           WAIT_SECONDS=420 python scripts/wait_pages.py || true
+          # The budget has to fit inside timeout-minutes. 7 min of waiting for
+          # Pages plus three 2.5-minute checks is about 15 minutes, under the 22.
           for i in 1 2 3; do
-            if python scripts/asset_check.py; then exit 0; fi
+            if ASSET_RETRY_SECONDS=150 python scripts/asset_check.py; then exit 0; fi
             echo "retrying in 30s ($i/3)"; sleep 30
           done
           echo "broken images on the live site"; exit 1

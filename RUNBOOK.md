@@ -27,3 +27,15 @@
 ## البوابات
 - التكرار: يحجز ويكمّل، لا يوقف اليوم.
 - البناء الفاشل هو ما يوقف النشر.
+
+## الدفع على `NxEG/*` — الطريقة الوحيدة المستخدمة
+1. **التوكن مش فى git.** مفيش `git remote add`، مفيش `credential.helper`، مفيش `~/.git-credentials`. الريبو المحلى بلا remote خالص.
+2. التوكن يُقرأ وقت الدفع من مخزن الأسرار فى الصندوق:
+   `TOK=$(cat /home/sandbox/.vault/github-deploy-token-ahmedashour3020-c274b9/password)`
+3. الدفع **بالرابط الكامل + هيدر لمرة واحدة**:
+   `git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOK" | base64 -w0)" push https://github.com/NxEG/<repo>.git main`
+4. الـ`fetch` (اللازم قبل rebase) بنفس الهيدر:
+   `git -c http.extraheader="$H" fetch https://github.com/NxEG/<repo>.git main`
+5. التوكن يعيش فى متغير شل لأمر واحد؛ مفيش أى أثر بعده (لا remote، لا ملف اعتماد).
+6. لو الدفع اترفض (non-fast-forward): `fetch` ← `rebase FETCH_HEAD` ← `push` تانى بنفس الهيدر. متعملش `pull` ولا merge.
+7. التوكن له **admin** على ريبوهات `NxEG` — الوكيل التانى لو مش قادر يدفع، الأرجح إنه بيستخدم توكن تانى أو `gh` غير مسجّل، مش إن الصلاحية ناقصة.

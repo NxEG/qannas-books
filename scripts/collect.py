@@ -953,16 +953,19 @@ def dedupe(records, known=None):
         # A title alone is not an identity: volumes, parts and editions share one.
         # Merge only when the author and the year agree too, and then only on a
         # near-identical title.
-        if tk and tk in by_title:
-            k = by_title[tk]
+        # A title alone is not an identity: two manuscripts called «رسالة» are
+        # two books. Keying the map on the title merged them and dropped a live
+        # id, so the author and the year are part of the key.
+        if tk and (tk, k[1], k[2]) in by_title:
+            k = by_title[(tk, k[1], k[2])]
         elif tk:
-            for known, key in by_title.items():
-                if key[1] != k[1] or key[2] != k[2]:
+            for (kt, ka, ky), key in by_title.items():
+                if ka != k[1] or ky != k[2]:
                     continue
-                if abs(len(known) - len(tk)) <= 3 and difflib.SequenceMatcher(None, known, tk).ratio() >= 0.97:
+                if abs(len(kt) - len(tk)) <= 3 and difflib.SequenceMatcher(None, kt, tk).ratio() >= 0.97:
                     k = key
                     break
-            by_title[tk] = k
+            by_title[(tk, k[1], k[2])] = k
         if not k[0] or len(k[0]) < 4:
             order.append(("solo", id(r)))
             best[order[-1]] = r

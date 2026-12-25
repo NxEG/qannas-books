@@ -23,7 +23,11 @@ def main():
     gates = {}
     for name, cmd in GATES:
         try:
-            r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=600)
+            # Recording a failure must be quick: the long retries belong to the
+            # real check, not to this re-run.
+            env = dict(os.environ, ASSET_RETRY_SECONDS="10")
+            r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+                               timeout=180, env=env)
             gates[name] = {"exit": r.returncode,
                            "stdout": (r.stdout or "")[-4000:],
                            "stderr": (r.stderr or "")[-2000:]}

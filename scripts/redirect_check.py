@@ -41,6 +41,32 @@ def main():
     print("published ids remembered: %d | live: %d | gone: %d | with a redirect: %d"
           % (len(pub), len(live_ids), len(gone), len(gone) - len(missing)))
     print("ids renamed but the URL is unchanged: %d" % len(renamed))
+    # Two lists, so a failure can be read instead of guessed: what the gate
+    # thinks is missing, and what the catalogue actually holds right now.
+    counts = {}
+    for sl in live_slugs:
+        counts[sl] = counts.get(sl, 0) + 1
+    dupes = {k: v for k, v in counts.items() if v > 1}
+    truly = [s for s in missing.values() if s not in live_slugs]
+    present = [s for s in missing.values() if s in live_slugs]
+    print("of those: %d really absent from the catalogue | %d present anyway | %d slugs used by more than one book"
+          % (len(truly), len(present), len(dupes)))
+    try:
+        json.dump({
+            "run": os.environ.get("GITHUB_RUN_NUMBER", ""),
+            "sha": os.environ.get("GITHUB_SHA", ""),
+            "counts": {"remembered": len(pub), "live": len(live_ids), "gone": len(gone),
+                       "missing": len(missing), "really_absent": len(truly),
+                       "present_anyway": len(present), "duplicate_slugs": len(dupes)},
+            "missing": sorted(set(missing.values())),
+            "really_absent": sorted(set(truly)),
+            "present_anyway": sorted(set(present)),
+            "duplicate_slugs": dict(sorted(dupes.items())[:200]),
+            "live_slugs": sorted(live_slugs),
+        }, open(os.path.join(DATA, "redirect_diag.json"), "w", encoding="utf-8"),
+            ensure_ascii=False, indent=0)
+    except Exception as e:
+        print("could not write redirect_diag.json:", e)
     if missing:
         print("FAIL: %d page(s) left the catalogue with no redirect:" % len(missing))
         for i, s in list(missing.items())[:20]:

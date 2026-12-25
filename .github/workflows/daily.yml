@@ -64,6 +64,8 @@ jobs:
       # site only while it is on the backlog. A new one fails the run.
       - name: Reject a Latin title with no Arabic title
         run: python scripts/title_backlog.py --check
+      - name: Reject a page that left the catalogue with no redirect
+        run: python scripts/redirect_check.py
       - name: Commit
         run: |
           git config user.name "qannas-books-bot"

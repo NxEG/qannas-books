@@ -596,7 +596,30 @@ open(os.path.join(ROOT,"report.html"),"w",encoding="utf-8").write(fix(head("إب
 <h2>لو عندك اعتراض حقوقي</h2><p>لو كتاب أو ملف بتعتبره تحت حقوقك وموجود في الفهرس، ابعتلنا رابط الصفحة عندنا أو معرّف العنصر على أرشيف الإنترنت، وهنشيل الرابط من الفهرس في التحديث التالي — من غير شروط ومن غير جدال.</p>
 <h2>وسيلة التواصل</h2><p>افتح Issue في مستودع الموقع: <a href="https://github.com/NxEG/qannas-books/issues" target="_blank" rel="noopener">github.com/NxEG/qannas-books/issues</a> واكتب في العنوان «حذف رابط». ولو مفيش حساب، اكتب الاعتراض على صفحة العنصر نفسها عند المصدر الأصلي، وأرشيف الإنترنت بيستجيب لطلبات إزالة الحقوق.</p>
 <h2>سياستنا</h2><p>العناصر المكتوب عليها «موثّق ملكية عامة» لها توثيق فعلي في السجل. والعناصر المكتوب عليها «بلا ترخيص موثّق» بتظهر كروابط لصفحة المصدر فقط، وما بنستضيفش ملفاتها ولا بنقدّم تحميل مباشر منها، وما بنقولش عليها ملكية عامة.</p></div>'''+foot()+'</body></html>'))
-open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8").write(fix(head("غير موجود — قناص الكتب","الصفحة غير موجودة.","https://nxeg.github.io/qannas-books/")+NAV+'<div class="wrap section"><h1>الصفحة غير موجودة</h1><p class="lead">الرابط قديم أو خاطئ. <a href="/">ارجع للمكتبة</a>.</p></div>'+foot()+'</body></html>'))
+# A record that merged into another keeps a way to reach it: GitHub Pages has no
+# 301, so the 404 page carries the map and sends the reader to the live page.
+try:
+    REDIR = json.load(open(os.path.join(D, "url_redirects.json"), encoding="utf-8"))
+except Exception:
+    REDIR = {}
+_rmap = {k: "/qannas-books/book/%s.html" % v for k, v in REDIR.items()}
+open(os.path.join(ROOT,"404.html"),"w",encoding="utf-8").write(fix(
+  head("غير موجود — قناص الكتب","الصفحة غير موجودة.","https://nxeg.github.io/qannas-books/")
+  + '<script>var R=' + json.dumps(_rmap, ensure_ascii=False) + ';'
+    '(function(){var p=location.pathname.split("/book/")[1]||"";p=p.replace(/\.html$/,"");'
+    'if(R[p]){location.replace(R[p]);}})();</script>'
+  + NAV+'<div class="wrap section"><h1>الصفحة غير موجودة</h1><p class="lead">الرابط قديم أو خاطئ. <a href="/">ارجع للمكتبة</a>.</p></div>'+foot()+'</body></html>'))
+
+# Remember every id that has ever been published: an id that disappears must
+# have a redirect, and the build refuses to publish without one.
+try:
+    _pub = json.load(open(os.path.join(D, "published_ids.json"), encoding="utf-8"))
+except Exception:
+    _pub = {}
+for _b in _all_books:
+    _pub.setdefault(_b["id"], _b.get("slug") or re.sub(r"[^a-z0-9]+", "-", _b["id"].lower()).strip("-"))
+json.dump(_pub, open(os.path.join(D, "published_ids.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, indent=0)
 # A record that left the catalogue must not leave a live page behind: a page
 # nobody links to, that the sitemap does not list and that carries no noindex,
 # is worse than no page at all.

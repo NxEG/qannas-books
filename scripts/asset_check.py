@@ -94,13 +94,18 @@ def run(paths):
             if res:
                 broken.append(res)
     if broken:
-        # A fresh deploy reaches the CDN a few minutes after Pages says "built".
-        # Give the stragglers one more chance before calling them broken.
-        print("  %d asset(s) not served yet; re-checking in %ss"
-              % (len(broken), os.environ.get("ASSET_RETRY_WAIT", "90")))
-        time.sleep(int(os.environ.get("ASSET_RETRY_WAIT", "90")))
-        with cf.ThreadPoolExecutor(max_workers=16) as ex:
-            broken = [r for r in ex.map(_probe, [b[0] for b in broken]) if r]
+        # Pages reports "built" before its CDN serves every new file: hundreds of
+        # fresh covers can 404 for several minutes. Keep re-checking the same
+        # files until they appear, and only then call the rest broken.
+        deadline = time.time() + int(os.environ.get("ASSET_RETRY_SECONDS", "540"))
+        gap = 60
+        while broken and time.time() < deadline:
+            print("  %d asset(s) not served yet; re-checking in %ss"
+                  % (len(broken), gap))
+            time.sleep(gap)
+            with cf.ThreadPoolExecutor(max_workers=16) as ex:
+                broken = [r for r in ex.map(_probe, [b[0] for b in broken]) if r]
+            gap = min(gap + 30, 150)
     for res in broken:
         problems += 1
         if problems <= 12:

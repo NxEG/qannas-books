@@ -89,7 +89,7 @@ jobs:
       # live site until Pages deploys it, and the check samples new books too.
       - name: Verify images load on the live site
         if: always()
-        timeout-minutes: 14
+        timeout-minutes: 22
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

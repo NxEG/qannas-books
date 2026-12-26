@@ -29,6 +29,9 @@ AR = re.compile(r"[\u0600-\u06FF]")
 STOP = set("""في من على إلى عن أن إن ما لا هذا هذه ذلك التي الذي هو هي هم كان كانت قد وقد ثم
 مع بين كل بعض غير حيث كما أو أم لكن إذا حتى منذ خلال بعد قبل حول نحو دون سوى عند لدى
 the of and to in a is for on that with as by from his her their this was are be or an at it""".split())
+LATIN_STOP = set("""the and for with from that this these those which their there where when what
+have has had was were are been being not but all any can may its his her they them then than into
+over under about after before more most other some such only also upon whom whose whom""".split())
 HEAD_RE = re.compile(r"^(الباب|الفصل|القسم|المقدمة|الخاتمة|باب|فصل|مقدمة|خاتمة|الجزء|كتاب)\b")
 
 
@@ -64,17 +67,44 @@ def signals_for(book):
     except Exception as e:  # noqa: BLE001
         return book["id"], {"ok": False, "why": "fetch failed: %s" % str(e)[:60]}
     # A long text is not a readable one: measure it before calling it ok.
+    latin = False
     try:
         import text_quality
         _ok, _m = text_quality.usable(raw[:20000])
         if not _ok:
-            return book["id"], {"ok": False, "why": "text not readable %s" % _m,
-                                "chars": len(raw)}
+            # A book in English is not a broken Arabic scan. When the record's
+            # language is not Arabic, ask the question in that script's terms
+            # before calling the text unreadable.
+            if (book.get("language") or "") != "ar":
+                _lok, _lm = text_quality.usable_latin(raw[:20000])
+                if not _lok:
+                    return book["id"], {"ok": False, "why": "text not readable %s" % _lm,
+                                        "chars": len(raw)}
+                latin = True
+            else:
+                return book["id"], {"ok": False, "why": "text not readable %s" % _m,
+                                    "chars": len(raw)}
     except Exception:
         pass
     lines = [re.sub(r"\s+", " ", l).strip() for l in raw.splitlines()]
     lines = [l for l in lines if len(l) > 3]
     good = [l for l in lines if len(AR.findall(l)) + len(re.findall(r"[A-Za-z]", l)) > 0.5 * len(l)]
+    if latin:
+        # Words the book itself repeats, in its own script. Latin words under
+        # four letters are mostly grammar; the frequent longer ones say what the
+        # book is about, the way the Arabic terms do.
+        lw = [w.lower() for w in re.findall(r"[A-Za-z]{4,}", " ".join(good[:400]))]
+        freq = {}
+        for w in lw:
+            if w in LATIN_STOP:
+                continue
+            freq[w] = freq.get(w, 0) + 1
+        ltopics = [w for w, c in sorted(freq.items(), key=lambda x: -x[1])[:14] if c > 1]
+        lhead = " ".join(good[:12])[:700]
+        lheads = [l for l in good if len(l) < 90][:8]
+        return book["id"], {"ok": bool(lhead), "chars": len(raw), "head": lhead,
+                            "headings": lheads, "topics": ltopics,
+                            "script": "latin"}
     head = " ".join(good[:12])[:700]
     heads = [l for l in good if HEAD_RE.match(l)][:8]
     words = re.findall(r"[\u0600-\u06FF]{3,}", " ".join(good[:400]))
@@ -105,7 +135,14 @@ def main():
             done = json.load(open(SIGNALS, encoding="utf-8"))
         except Exception:
             done = {}
-    todo = [b for b in books if b["id"] not in done]
+    # A record stored as unreadable under the Arabic test is asked again in its
+    # own script, once. Without this the 3,000 English books stay filed as
+    # unreadable forever, because their verdict is already on disk.
+    todo = [b for b in books
+            if b["id"] not in done
+            or (not (done[b["id"]] or {}).get("ok")
+                and (done[b["id"]] or {}).get("script") != "latin"
+                and (b.get("language") or "") != "ar")]
     todo.sort(key=lambda b: (0 if b["language"] == "ar" else 1, -int(b.get("downloads") or 0)))
     todo = todo[: args.limit]
     print("signals: have %d, fetching %d of %d remaining" % (len(done), len(todo), len(todo)))

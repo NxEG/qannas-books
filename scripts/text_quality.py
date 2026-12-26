@@ -76,3 +76,48 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# ---- Latin / other scripts ------------------------------------------------
+# The Arabic measures above answer "is this Arabic prose". A book in English is
+# not a broken scan because its letters are not Arabic: it needs its own test,
+# or 3,000 readable books get filed as unreadable. Same shape, different
+# alphabet: letters of the script, word length, and whether the words look like
+# words (a vowel in a Latin word, the way a lone letter is rubble in Arabic).
+LAT_MIN = 0.90        # at least this much of the letters are Latin
+LAT_MAX_FOREIGN = 0.10  # Arabic letters allowed in a Latin text
+LAT_ONE_CHAR_MAX = 0.12
+LAT_WLEN_MIN = 3.0
+LAT_VOWEL_MIN = 0.70  # share of words carrying a vowel
+LAT_SYMBOL_MAX = 0.15
+LAT_CHARS_MIN = 500
+
+
+def measure_latin(text):
+    la = len(LAT_LETTER.findall(text))
+    ar = len(AR_LETTER.findall(text))
+    total = la + ar
+    latin_ratio = (la / total) if total else 0.0
+    arabic_ratio = (ar / total) if total else 0.0
+    words = re.findall(r"[A-Za-z][A-Za-z'\-]*", text)
+    one_char = (sum(1 for w in words if len(w) == 1) / len(words)) if words else 1.0
+    avg_len = (sum(len(w) for w in words) / len(words)) if words else 0.0
+    vowel = (sum(1 for w in words if len(w) >= 3 and re.search(r"[aeiouyAEIOUY]", w)) / len(words)) if words else 0.0
+    symbols = len(re.findall(r"[^\w\s]", text)) / max(len(text), 1)
+    return {"latin_ratio": round(latin_ratio, 3), "arabic_ratio": round(arabic_ratio, 3),
+            "one_char_ratio": round(one_char, 3), "avg_word_len": round(avg_len, 2),
+            "vowel_word_ratio": round(vowel, 3), "symbol_ratio": round(symbols, 3),
+            "chars": len(text)}
+
+
+def usable_latin(text):
+    """True when the passage reads as Latin-script prose, not as scan rubble."""
+    m = measure_latin(text)
+    ok = (m["chars"] >= LAT_CHARS_MIN
+          and m["latin_ratio"] >= LAT_MIN
+          and m["arabic_ratio"] <= LAT_MAX_FOREIGN
+          and m["one_char_ratio"] <= LAT_ONE_CHAR_MAX
+          and m["avg_word_len"] >= LAT_WLEN_MIN
+          and m["vowel_word_ratio"] >= LAT_VOWEL_MIN
+          and m["symbol_ratio"] <= LAT_SYMBOL_MAX)
+    return ok, m

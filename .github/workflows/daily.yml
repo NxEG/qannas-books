@@ -70,6 +70,7 @@ jobs:
         run: python scripts/redirect_check.py
       - name: Commit
         run: |
+          BASE=$(git rev-parse HEAD)   # the code this run built with
           git config user.name "qannas-books-bot"
           git config user.email "books@nxeg.local"
           git add -A
@@ -83,6 +84,15 @@ jobs:
             echo "push attempt $i failed; rebasing onto the remote head and rebuilding"
             git rebase --abort || true
             git fetch origin main
+            # If scripts or the workflow changed on main while this run was
+            # building, the working tree still holds the OLD code: rebuilding
+            # with it and committing would overwrite the newer code with an
+            # older one (26 Dec: a 25-category fix was erased this way). Take
+            # the new code from the remote before rebuilding.
+            if git diff --name-only "$BASE" FETCH_HEAD 2>/dev/null | grep -qE '^(scripts/|\.github/)'; then
+              echo "code changed on main during this run; rebuilding with the new code"
+              git checkout FETCH_HEAD -- scripts .github
+            fi
             git reset --mixed FETCH_HEAD
             python scripts/content.py && python scripts/build.py
             git add -A

@@ -693,6 +693,11 @@ for b in books:
 {f'<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2><p>من التصنيف نفسه.</p></div></div><div class="grid">{"".join(card(x) for x in rel)}</div></div>' if rel else ''}
 {f'<div class="section"><div class="section-head"><div><h2>كتب من نفس الحقبة</h2><p>صدرت في غضون عشر سنوات من هذا الكتاب.</p></div></div><div class="grid">{"".join(card(x) for x in same_era)}</div></div>' if same_era else ''}
 </div>''' + foot() + '</body></html>'
+    # Say on the page itself which kind it is: a page with the book's own text,
+    # or a page that shows the record's fields because the text could not be
+    # read. Search and analytics can then tell the two apart from outside.
+    _kind_cls = "pg-fields" if (_c.get("specs") or []) else "pg-text"
+    page = page.replace("<body>", '<body class="%s">' % _kind_cls, 1)
     open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(fix(page))
 
 # log + methodology + misc

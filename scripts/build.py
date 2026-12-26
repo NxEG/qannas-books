@@ -651,7 +651,8 @@ for b in books:
 # log + methodology + misc
 rows = "".join(f'<tr><td>{e["date"]}</td><td>{e.get("total",0)}</td><td>{e.get("added",0)}</td><td>{e.get("added_arabic","—")} / {e.get("added_other","—")}</td><td>{", ".join(f"{SRC.get(k,k)}: {v}" for k,v in (e.get("by_source") or {}).items())}</td></tr>' for e in reversed(log))
 open(os.path.join(ROOT,"log.html"),"w",encoding="utf-8").write(head("سجل التحديثات — قناص الكتب","سجل يومي لعمليات الفحص والجمع: عدد العناصر وما أُضيف كل يوم.","https://nxeg.github.io/qannas-books/log.html")+NAV+f'''<div class="wrap section"><h1>سجل التحديثات</h1><p class="lead">كل تشغيل يومي يفحص المصادر، يضيف الجديد، ويعيد بناء الصفحة. الأرقام هنا من قاعدة البيانات نفسها.</p>
-<table class="table"><thead><tr><th>التاريخ</th><th>إجمالي العناصر</th><th>المضاف</th><th>عربي / غير عربي</th><th>التوزيع</th></tr></thead><tbody>{rows}</tbody></table></div>'''+foot()+'</body></html>')
+<table class="table"><thead><tr><th>اليوم</th><th>إجمالي العناصر</th><th>المضاف</th><th>عربي / غير عربي</th><th>التوزيع</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="note">اليوم هنا هو يوم الجمع بتوقيت UTC، وهو اليوم الذي تنتمي إليه الأرقام. تشغيل يبدأ قبل منتصف الليل بتوقيت UTC وينتهي بعده تُسجَّل أرقامه على يوم الجمع، لا على يوم كتابة السجل. لذلك قد يظهر رقم أحدث تشغيل تحت يوم سابق له بيوم واحد. الرقم من غير يومه لا يُقرأ.</p></div>'''+foot()+'</body></html>')
 
 try:
     _bl = json.load(open(os.path.join(D, "blocked_sources.json"), encoding="utf-8"))

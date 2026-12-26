@@ -20,7 +20,10 @@ except Exception:
 def _page_fingerprint(html_text):
     import hashlib
     t = re.sub(r"\?v=\d+", "", html_text)          # asset cache-buster
-    t = re.sub(r"<time[^>]*>[^<]*</time>", "", t)   # the date line itself
+    # The date line is an output, not content: strip the whole paragraph, or a
+    # page that has a date hashes differently from the same page without one and
+    # every page keeps inventing a new date (26 Dec: 9,220 pages in one run).
+    t = re.sub(r'<p class="note lastmod">.*?</p>', "", t, flags=re.S)
     return hashlib.sha1(t.encode("utf-8")).hexdigest()
 
 

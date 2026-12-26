@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26T11:22:55Z",
- "count": 16,
+ "generated": "2026-12-26T15:13:15Z",
+ "count": 7,
  "pairs": [
   {
    "a": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by---Translat_483",
@@ -27,84 +27,12 @@
    "reason": "different records (titles differ)"
   },
   {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v1-53426",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v2-53432",
-   "score": 0.875,
-   "title_a": "The wanderer ; or, Female difficulties v.1",
-   "title_b": "The wanderer ; or, Female difficulties v.2",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v1-53426",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v4-53435",
-   "score": 0.875,
-   "title_a": "The wanderer ; or, Female difficulties v.1",
-   "title_b": "The wanderer ; or, Female difficulties v.4",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v1-53426",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v5-53438",
-   "score": 0.875,
-   "title_a": "The wanderer ; or, Female difficulties v.1",
-   "title_b": "The wanderer ; or, Female difficulties v.5",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v2-53432",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v4-53435",
-   "score": 0.875,
-   "title_a": "The wanderer ; or, Female difficulties v.2",
-   "title_b": "The wanderer ; or, Female difficulties v.4",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v2-53432",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v5-53438",
-   "score": 0.875,
-   "title_a": "The wanderer ; or, Female difficulties v.2",
-   "title_b": "The wanderer ; or, Female difficulties v.5",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v4-53435",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v5-53438",
-   "score": 0.875,
-   "title_a": "The wanderer ; or, Female difficulties v.4",
-   "title_b": "The wanderer ; or, Female difficulties v.5",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v1-53426",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v3-53468",
-   "score": 0.867,
-   "title_a": "The wanderer ; or, Female difficulties v.1",
-   "title_b": "The wanderer ; or, Female difficulties",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v2-53432",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v3-53468",
-   "score": 0.867,
-   "title_a": "The wanderer ; or, Female difficulties v.2",
-   "title_b": "The wanderer ; or, Female difficulties",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v3-53468",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v4-53435",
-   "score": 0.867,
-   "title_a": "The wanderer ; or, Female difficulties",
-   "title_b": "The wanderer ; or, Female difficulties v.4",
-   "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v3-53468",
-   "b": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v5-53438",
-   "score": 0.867,
-   "title_a": "The wanderer ; or, Female difficulties",
-   "title_b": "The wanderer ; or, Female difficulties v.5",
-   "reason": "different records (titles differ)"
+   "a": "ia-McGillLibrary-isl_kitab-minhaj-al-sunnah_BP166I437791903_v1-20568",
+   "b": "ia-McGillLibrary-isl_kitab-minhaj-al-sunnah_BP166I437791903_v3-20570",
+   "score": 0.879,
+   "title_a": "كتاب منهاج السنة النبوية في نقض كلام الشيعة والقدريية",
+   "title_b": "كتاب منهاج السنة النبوية في نقض كلام الشيعة والقدريية",
+   "reason": "SAME TITLE - needs a rewrite"
   },
   {
    "a": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by--almad",

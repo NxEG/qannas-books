@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-25T21:32:38Z",
- "count": 1141,
+ "generated": "2026-12-26T00:13:14Z",
+ "count": 1492,
  "pairs": [
   {
    "a": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by--almad",
@@ -139,6 +139,2702 @@
    "reason": "different records (titles differ)"
   },
   {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.8",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.29",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.6",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.34",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.33",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.26",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.14",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.11",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.16",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.17",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.14",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.16",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.17",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.16",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.17",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.29",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.6",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.34",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.33",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.26",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.29",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.29",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.29",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.26",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.34",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.33",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.26",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.33",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.26",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.26",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.17",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.28",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.27",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.31",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.32",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.1",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.15",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.10",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.14",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.15",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.11",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.16",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.10",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.15",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.14",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.15",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.16",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.15",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.28",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.27",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.28",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.28",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.28",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.11",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.27",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.31",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.32",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.27",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.27",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.27",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.31",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.32",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.31",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.18",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.16",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.14",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.11",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.16",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.31",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.26",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.32",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.26",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.1",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.1",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.3",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.17",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.30",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.24",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v24-22920",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.24",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.14",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.11",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.17",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.10",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.30",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.27",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.27",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.27",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.26",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.25",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.29",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.29",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.31",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.32",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.2",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.16",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.17",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.17",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v2-22560",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.2",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v18-22812",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.18",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.10",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.1",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "score": 0.86,
+   "title_a": "al-Manār. v.1",
+   "title_b": "al-Manār. v.23",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.17",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.23",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.30",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.23",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v17-22809",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "score": 0.86,
+   "title_a": "al-Manār. v.17",
+   "title_b": "al-Manār. v.23",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.23",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v29-23826",
+   "score": 0.86,
+   "title_a": "al-Manār. v.23",
+   "title_b": "al-Manār. v.29",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.3",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-journal_Islam-AP-M266-v3-22568",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "score": 0.86,
+   "title_a": "al-Manār. v.3",
+   "title_b": "al-Manār. v.23",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.15",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.23",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "score": 0.86,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.15",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v27-23699",
+   "score": 0.86,
+   "title_a": "al-Manār. v.23",
+   "title_b": "al-Manār. v.27",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.10",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.86,
+   "title_a": "al-Manār. v.23",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v10-43391",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "score": 0.86,
+   "title_a": "al-Manār. v.10",
+   "title_b": "al-Manār. v.23",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.22",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "score": 0.86,
+   "title_a": "al-Manār. v.22",
+   "title_b": "al-Manār. v.23",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v15-22708",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.86,
+   "title_a": "al-Manār. v.15",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "b": "ia-McGillLibrary-isl_al_manar_islam-AP-M266_v9-22671",
+   "score": 0.86,
+   "title_a": "al-Manār. v.23",
+   "title_b": "al-Manār. v.9",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.86,
+   "title_a": "al-Manār. v.23",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v5-22641",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.5",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v23-23319",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.86,
+   "title_a": "al-Manār. v.23",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
    "a": "ia-McGillLibrary-osl_intercolonial-medical-journal-of-australasia_v1-n4-apr20-1896-53447",
    "b": "ia-McGillLibrary-osl_intercolonial-medical-journal-of-australasia_v1-n5-may20-1896-53450",
    "score": 0.86,
@@ -192,6 +2888,118 @@
    "score": 0.841,
    "title_a": "مصحف القران مكتوب المصحف رواية ابي الحارث عن الكسائي حمل و اقرا اونلاين من موقع اسلام ويب pdf",
    "title_b": "مصحف القران مكتوب المصحف رواية الدوري عن الكسائي حمل و اقرا اونلاين من موقع اسلام ويب pdf",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
+   "score": 0.841,
+   "title_a": "al-Manār. v.20-21",
+   "title_b": "al-Manār. v.8",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v14-22715",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "score": 0.841,
+   "title_a": "al-Manār. v.14",
+   "title_b": "al-Manār. v.20-21",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v11-22714",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "score": 0.841,
+   "title_a": "al-Manār. v.11",
+   "title_b": "al-Manār. v.20-21",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar-islam-AP-M266-v4-22588",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "score": 0.841,
+   "title_a": "al-Manār. v.4",
+   "title_b": "al-Manār. v.20-21",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v6-22655",
+   "score": 0.841,
+   "title_a": "al-Manār. v.20-21",
+   "title_b": "al-Manār. v.6",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v31-23714",
+   "score": 0.841,
+   "title_a": "al-Manār. v.20-21",
+   "title_b": "al-Manār. v.31",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v33-22833",
+   "score": 0.841,
+   "title_a": "al-Manār. v.20-21",
+   "title_b": "al-Manār. v.33",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v32-23702",
+   "score": 0.841,
+   "title_a": "al-Manār. v.20-21",
+   "title_b": "al-Manār. v.32",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v16-22779",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "score": 0.841,
+   "title_a": "al-Manār. v.16",
+   "title_b": "al-Manār. v.20-21",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v26-23508",
+   "score": 0.841,
+   "title_a": "al-Manār. v.20-21",
+   "title_b": "al-Manār. v.26",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v25-22818",
+   "score": 0.841,
+   "title_a": "al-Manār. v.20-21",
+   "title_b": "al-Manār. v.25",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v28-24082",
+   "score": 0.841,
+   "title_a": "al-Manār. v.20-21",
+   "title_b": "al-Manār. v.28",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v34-23262",
+   "score": 0.841,
+   "title_a": "al-Manār. v.20-21",
+   "title_b": "al-Manār. v.34",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_AP-M266_v30-23842",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "score": 0.841,
+   "title_a": "al-Manār. v.30",
+   "title_b": "al-Manār. v.20-21",
    "reason": "different records (titles differ)"
   },
   {

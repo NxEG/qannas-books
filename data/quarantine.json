@@ -1,25 +1,26 @@
 {
- "generated": "2026-12-25T21:32:36Z",
+ "generated": "2026-12-26T00:13:12Z",
  "ids": [
-  "ia-3333333333333333567890-",
-  "ia-333333333356----0",
-  "ia-AlbahrAlmuhitZarkashi",
+  "ia-AloumShafiee",
   "ia-Ghornata.Triology",
+  "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+  "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+  "ia-McGillLibrary-osl_robe_7785-39-19822",
+  "ia-McGillLibrary-rbsc_ms-bw_ivanow-0205-17187",
   "ia-Seyar_Alam_Nubala_Thahabi",
-  "ia-alabadiaschool_gmail_20190214_2156",
-  "ia-haama",
+  "ia-alabadiaschool_gmail_20190202_2208",
   "ia-iqraaEBook29",
-  "ia-mohadarat_shankiti",
-  "ia-quran_20150330777777777777777777",
-  "os-131",
-  "os-315",
-  "os-45",
-  "os-867"
+  "ia-talsam"
  ],
  "pairs": [
   {
    "a": "ia-iqraaEBook29",
-   "b": "ia-mohadarat_shankiti",
+   "b": "ia-alabadiaschool_gmail_20190202_2208",
+   "score": 0.821
+  },
+  {
+   "a": "ia-iqraaEBook29",
+   "b": "ia-AloumShafiee",
    "score": 0.821
   },
   {
@@ -28,64 +29,29 @@
    "score": 0.821
   },
   {
-   "a": "ia-iqraaEBook29",
-   "b": "ia-AlbahrAlmuhitZarkashi",
-   "score": 0.821
-  },
-  {
-   "a": "ia-3333333333333333567890-",
-   "b": "ia-333333333356----0",
-   "score": 0.854
-  },
-  {
-   "a": "ia-3333333333333333567890-",
-   "b": "ia-quran_20150330777777777777777777",
-   "score": 0.854
-  },
-  {
-   "a": "os-315",
-   "b": "os-131",
-   "score": 0.818
-  },
-  {
-   "a": "os-315",
-   "b": "os-867",
-   "score": 0.818
-  },
-  {
-   "a": "os-315",
-   "b": "os-45",
-   "score": 0.844
-  },
-  {
-   "a": "os-131",
-   "b": "os-867",
-   "score": 0.875
-  },
-  {
-   "a": "os-131",
-   "b": "os-45",
-   "score": 0.844
-  },
-  {
-   "a": "ia-mohadarat_shankiti",
+   "a": "ia-alabadiaschool_gmail_20190202_2208",
    "b": "ia-Seyar_Alam_Nubala_Thahabi",
    "score": 0.821
   },
   {
-   "a": "ia-mohadarat_shankiti",
-   "b": "ia-alabadiaschool_gmail_20190214_2156",
-   "score": 0.821
+   "a": "ia-alabadiaschool_gmail_20190202_2208",
+   "b": "ia-AloumShafiee",
+   "score": 0.852
   },
   {
-   "a": "ia-mohadarat_shankiti",
+   "a": "ia-alabadiaschool_gmail_20190202_2208",
    "b": "ia-Ghornata.Triology",
    "score": 0.852
   },
   {
-   "a": "ia-mohadarat_shankiti",
-   "b": "ia-AlbahrAlmuhitZarkashi",
-   "score": 0.852
+   "a": "ia-McGillLibrary-osl_robe_7785-39-19822",
+   "b": "ia-McGillLibrary-rbsc_ms-bw_ivanow-0205-17187",
+   "score": 0.828
+  },
+  {
+   "a": "ia-Seyar_Alam_Nubala_Thahabi",
+   "b": "ia-AloumShafiee",
+   "score": 0.821
   },
   {
    "a": "ia-Seyar_Alam_Nubala_Thahabi",
@@ -94,62 +60,64 @@
   },
   {
    "a": "ia-Seyar_Alam_Nubala_Thahabi",
-   "b": "ia-AlbahrAlmuhitZarkashi",
-   "score": 0.821
+   "b": "ia-talsam",
+   "score": 0.828
   },
   {
-   "a": "ia-333333333356----0",
-   "b": "ia-quran_20150330777777777777777777",
-   "score": 0.81
-  },
-  {
-   "a": "os-867",
-   "b": "os-45",
-   "score": 0.844
-  },
-  {
-   "a": "ia-alabadiaschool_gmail_20190214_2156",
+   "a": "ia-AloumShafiee",
    "b": "ia-Ghornata.Triology",
-   "score": 0.821
-  },
-  {
-   "a": "ia-alabadiaschool_gmail_20190214_2156",
-   "b": "ia-haama",
-   "score": 0.8
-  },
-  {
-   "a": "ia-alabadiaschool_gmail_20190214_2156",
-   "b": "ia-AlbahrAlmuhitZarkashi",
-   "score": 0.821
-  },
-  {
-   "a": "ia-Ghornata.Triology",
-   "b": "ia-AlbahrAlmuhitZarkashi",
    "score": 0.852
+  },
+  {
+   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.927
   }
  ],
  "records": [
   {
    "id": "ia-iqraaEBook29",
-   "matched": "ia-mohadarat_shankiti",
+   "matched": "ia-alabadiaschool_gmail_20190202_2208",
    "score": 0.821,
    "title": "التنوير في إسقاط التدبير",
-   "matched_title": "المحاضرات - الشنقيطي",
+   "matched_title": "كتب قواعد البيانات",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-25T18:57:54Z"
   },
   {
-   "id": "ia-mohadarat_shankiti",
+   "id": "ia-alabadiaschool_gmail_20190202_2208",
    "matched": "ia-iqraaEBook29",
    "score": 0.821,
-   "title": "المحاضرات - الشنقيطي",
+   "title": "كتب قواعد البيانات",
    "matched_title": "التنوير في إسقاط التدبير",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "since": "2026-12-26T00:13:12Z"
+  },
+  {
+   "id": "ia-iqraaEBook29",
+   "matched": "ia-AloumShafiee",
+   "score": 0.821,
+   "title": "التنوير في إسقاط التدبير",
+   "matched_title": "الأم - الشافعي",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-25T18:57:54Z"
+  },
+  {
+   "id": "ia-AloumShafiee",
+   "matched": "ia-iqraaEBook29",
+   "score": 0.821,
+   "title": "الأم - الشافعي",
+   "matched_title": "التنوير في إسقاط التدبير",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-26T00:13:12Z"
   },
   {
    "id": "ia-iqraaEBook29",
@@ -174,268 +142,114 @@
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-iqraaEBook29",
-   "matched": "ia-AlbahrAlmuhitZarkashi",
-   "score": 0.821,
-   "title": "التنوير في إسقاط التدبير",
-   "matched_title": "البحر المحيط",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T18:57:54Z"
-  },
-  {
-   "id": "ia-AlbahrAlmuhitZarkashi",
-   "matched": "ia-iqraaEBook29",
-   "score": 0.821,
-   "title": "البحر المحيط",
-   "matched_title": "التنوير في إسقاط التدبير",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-3333333333333333567890-",
-   "matched": "ia-333333333356----0",
-   "score": 0.854,
-   "title": "مصحف القران مكتوب المصحف رواية حفص عن عاصم حمل و اقرا اونلاين من موقع اسلام ويب ",
-   "matched_title": "مصحف القران مكتوب المصحف رواية قالون عن نافع حمل و اقرا اونلاين من موقع اسلام وي",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-333333333356----0",
-   "matched": "ia-3333333333333333567890-",
-   "score": 0.854,
-   "title": "مصحف القران مكتوب المصحف رواية قالون عن نافع حمل و اقرا اونلاين من موقع اسلام وي",
-   "matched_title": "مصحف القران مكتوب المصحف رواية حفص عن عاصم حمل و اقرا اونلاين من موقع اسلام ويب ",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-3333333333333333567890-",
-   "matched": "ia-quran_20150330777777777777777777",
-   "score": 0.854,
-   "title": "مصحف القران مكتوب المصحف رواية حفص عن عاصم حمل و اقرا اونلاين من موقع اسلام ويب ",
-   "matched_title": "مصحف القران مكتوب المصحف رواية هشام عن ابن عامرحمل و اقرا اونلاين من موقع اسلام ",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-quran_20150330777777777777777777",
-   "matched": "ia-3333333333333333567890-",
-   "score": 0.854,
-   "title": "مصحف القران مكتوب المصحف رواية هشام عن ابن عامرحمل و اقرا اونلاين من موقع اسلام ",
-   "matched_title": "مصحف القران مكتوب المصحف رواية حفص عن عاصم حمل و اقرا اونلاين من موقع اسلام ويب ",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-315",
-   "matched": "os-131",
-   "score": 0.818,
-   "title": "Organizational Behavior",
-   "matched_title": "Intermediate Algebra",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-131",
-   "matched": "os-315",
-   "score": 0.818,
-   "title": "Intermediate Algebra",
-   "matched_title": "Organizational Behavior",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-315",
-   "matched": "os-867",
-   "score": 0.818,
-   "title": "Organizational Behavior",
-   "matched_title": "Algebra 1",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-867",
-   "matched": "os-315",
-   "score": 0.818,
-   "title": "Algebra 1",
-   "matched_title": "Organizational Behavior",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-315",
-   "matched": "os-45",
-   "score": 0.844,
-   "title": "Organizational Behavior",
-   "matched_title": "Psychology",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-45",
-   "matched": "os-315",
-   "score": 0.844,
-   "title": "Psychology",
-   "matched_title": "Organizational Behavior",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-131",
-   "matched": "os-867",
-   "score": 0.875,
-   "title": "Intermediate Algebra",
-   "matched_title": "Algebra 1",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-867",
-   "matched": "os-131",
-   "score": 0.875,
-   "title": "Algebra 1",
-   "matched_title": "Intermediate Algebra",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-131",
-   "matched": "os-45",
-   "score": 0.844,
-   "title": "Intermediate Algebra",
-   "matched_title": "Psychology",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-45",
-   "matched": "os-131",
-   "score": 0.844,
-   "title": "Psychology",
-   "matched_title": "Intermediate Algebra",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-mohadarat_shankiti",
+   "id": "ia-alabadiaschool_gmail_20190202_2208",
    "matched": "ia-Seyar_Alam_Nubala_Thahabi",
    "score": 0.821,
-   "title": "المحاضرات - الشنقيطي",
+   "title": "كتب قواعد البيانات",
    "matched_title": "سير أعلام النبلاء",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "since": "2026-12-26T00:13:12Z"
   },
   {
    "id": "ia-Seyar_Alam_Nubala_Thahabi",
-   "matched": "ia-mohadarat_shankiti",
+   "matched": "ia-alabadiaschool_gmail_20190202_2208",
    "score": 0.821,
    "title": "سير أعلام النبلاء",
-   "matched_title": "المحاضرات - الشنقيطي",
+   "matched_title": "كتب قواعد البيانات",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-25T18:57:54Z"
   },
   {
-   "id": "ia-mohadarat_shankiti",
-   "matched": "ia-alabadiaschool_gmail_20190214_2156",
-   "score": 0.821,
-   "title": "المحاضرات - الشنقيطي",
-   "matched_title": "كتب مصطفى محمود",
+   "id": "ia-alabadiaschool_gmail_20190202_2208",
+   "matched": "ia-AloumShafiee",
+   "score": 0.852,
+   "title": "كتب قواعد البيانات",
+   "matched_title": "الأم - الشافعي",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "since": "2026-12-26T00:13:12Z"
   },
   {
-   "id": "ia-alabadiaschool_gmail_20190214_2156",
-   "matched": "ia-mohadarat_shankiti",
-   "score": 0.821,
-   "title": "كتب مصطفى محمود",
-   "matched_title": "المحاضرات - الشنقيطي",
+   "id": "ia-AloumShafiee",
+   "matched": "ia-alabadiaschool_gmail_20190202_2208",
+   "score": 0.852,
+   "title": "الأم - الشافعي",
+   "matched_title": "كتب قواعد البيانات",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "since": "2026-12-26T00:13:12Z"
   },
   {
-   "id": "ia-mohadarat_shankiti",
+   "id": "ia-alabadiaschool_gmail_20190202_2208",
    "matched": "ia-Ghornata.Triology",
    "score": 0.852,
-   "title": "المحاضرات - الشنقيطي",
+   "title": "كتب قواعد البيانات",
    "matched_title": "ثلاثية غرناطة",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "since": "2026-12-26T00:13:12Z"
   },
   {
    "id": "ia-Ghornata.Triology",
-   "matched": "ia-mohadarat_shankiti",
+   "matched": "ia-alabadiaschool_gmail_20190202_2208",
    "score": 0.852,
    "title": "ثلاثية غرناطة",
-   "matched_title": "المحاضرات - الشنقيطي",
+   "matched_title": "كتب قواعد البيانات",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-mohadarat_shankiti",
-   "matched": "ia-AlbahrAlmuhitZarkashi",
-   "score": 0.852,
-   "title": "المحاضرات - الشنقيطي",
-   "matched_title": "البحر المحيط",
+   "id": "ia-McGillLibrary-osl_robe_7785-39-19822",
+   "matched": "ia-McGillLibrary-rbsc_ms-bw_ivanow-0205-17187",
+   "score": 0.828,
+   "title": "المغني في الطب",
+   "matched_title": "رسالة في إثبات التوحيد",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "since": "2026-12-26T00:13:12Z"
   },
   {
-   "id": "ia-AlbahrAlmuhitZarkashi",
-   "matched": "ia-mohadarat_shankiti",
-   "score": 0.852,
-   "title": "البحر المحيط",
-   "matched_title": "المحاضرات - الشنقيطي",
+   "id": "ia-McGillLibrary-rbsc_ms-bw_ivanow-0205-17187",
+   "matched": "ia-McGillLibrary-osl_robe_7785-39-19822",
+   "score": 0.828,
+   "title": "رسالة في إثبات التوحيد",
+   "matched_title": "المغني في الطب",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "since": "2026-12-26T00:13:12Z"
+  },
+  {
+   "id": "ia-Seyar_Alam_Nubala_Thahabi",
+   "matched": "ia-AloumShafiee",
+   "score": 0.821,
+   "title": "سير أعلام النبلاء",
+   "matched_title": "الأم - الشافعي",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-25T18:57:54Z"
+  },
+  {
+   "id": "ia-AloumShafiee",
+   "matched": "ia-Seyar_Alam_Nubala_Thahabi",
+   "score": 0.821,
+   "title": "الأم - الشافعي",
+   "matched_title": "سير أعلام النبلاء",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-26T00:13:12Z"
   },
   {
    "id": "ia-Seyar_Alam_Nubala_Thahabi",
@@ -461,157 +275,69 @@
   },
   {
    "id": "ia-Seyar_Alam_Nubala_Thahabi",
-   "matched": "ia-AlbahrAlmuhitZarkashi",
-   "score": 0.821,
+   "matched": "ia-talsam",
+   "score": 0.828,
    "title": "سير أعلام النبلاء",
-   "matched_title": "البحر المحيط",
+   "matched_title": "الطلسم - سير ولتر سكوت",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-25T18:57:54Z"
   },
   {
-   "id": "ia-AlbahrAlmuhitZarkashi",
+   "id": "ia-talsam",
    "matched": "ia-Seyar_Alam_Nubala_Thahabi",
-   "score": 0.821,
-   "title": "البحر المحيط",
+   "score": 0.828,
+   "title": "الطلسم - سير ولتر سكوت",
    "matched_title": "سير أعلام النبلاء",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "since": "2026-12-26T00:13:12Z"
   },
   {
-   "id": "ia-333333333356----0",
-   "matched": "ia-quran_20150330777777777777777777",
-   "score": 0.81,
-   "title": "مصحف القران مكتوب المصحف رواية قالون عن نافع حمل و اقرا اونلاين من موقع اسلام وي",
-   "matched_title": "مصحف القران مكتوب المصحف رواية هشام عن ابن عامرحمل و اقرا اونلاين من موقع اسلام ",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-quran_20150330777777777777777777",
-   "matched": "ia-333333333356----0",
-   "score": 0.81,
-   "title": "مصحف القران مكتوب المصحف رواية هشام عن ابن عامرحمل و اقرا اونلاين من موقع اسلام ",
-   "matched_title": "مصحف القران مكتوب المصحف رواية قالون عن نافع حمل و اقرا اونلاين من موقع اسلام وي",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-867",
-   "matched": "os-45",
-   "score": 0.844,
-   "title": "Algebra 1",
-   "matched_title": "Psychology",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "os-45",
-   "matched": "os-867",
-   "score": 0.844,
-   "title": "Psychology",
-   "matched_title": "Algebra 1",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-alabadiaschool_gmail_20190214_2156",
+   "id": "ia-AloumShafiee",
    "matched": "ia-Ghornata.Triology",
-   "score": 0.821,
-   "title": "كتب مصطفى محمود",
+   "score": 0.852,
+   "title": "الأم - الشافعي",
    "matched_title": "ثلاثية غرناطة",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "since": "2026-12-26T00:13:12Z"
   },
   {
    "id": "ia-Ghornata.Triology",
-   "matched": "ia-alabadiaschool_gmail_20190214_2156",
-   "score": 0.821,
+   "matched": "ia-AloumShafiee",
+   "score": 0.852,
    "title": "ثلاثية غرناطة",
-   "matched_title": "كتب مصطفى محمود",
+   "matched_title": "الأم - الشافعي",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-alabadiaschool_gmail_20190214_2156",
-   "matched": "ia-haama",
-   "score": 0.8,
-   "title": "كتب مصطفى محمود",
-   "matched_title": "جامع الدروس العربية للشيخ مصطفى الغلاييني",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "id": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "matched": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "score": 0.927,
+   "title": "al-Manār. v.20-21",
+   "matched_title": "al-Manār. v.22",
+   "volume": "المجلد 20",
+   "matched_volume": "المجلد 22",
+   "volume_differs": true,
+   "since": "2026-12-26T00:13:12Z"
   },
   {
-   "id": "ia-haama",
-   "matched": "ia-alabadiaschool_gmail_20190214_2156",
-   "score": 0.8,
-   "title": "جامع الدروس العربية للشيخ مصطفى الغلاييني",
-   "matched_title": "كتب مصطفى محمود",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-alabadiaschool_gmail_20190214_2156",
-   "matched": "ia-AlbahrAlmuhitZarkashi",
-   "score": 0.821,
-   "title": "كتب مصطفى محمود",
-   "matched_title": "البحر المحيط",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-AlbahrAlmuhitZarkashi",
-   "matched": "ia-alabadiaschool_gmail_20190214_2156",
-   "score": 0.821,
-   "title": "البحر المحيط",
-   "matched_title": "كتب مصطفى محمود",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
-  },
-  {
-   "id": "ia-Ghornata.Triology",
-   "matched": "ia-AlbahrAlmuhitZarkashi",
-   "score": 0.852,
-   "title": "ثلاثية غرناطة",
-   "matched_title": "البحر المحيط",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-24T18:58:13Z"
-  },
-  {
-   "id": "ia-AlbahrAlmuhitZarkashi",
-   "matched": "ia-Ghornata.Triology",
-   "score": 0.852,
-   "title": "البحر المحيط",
-   "matched_title": "ثلاثية غرناطة",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T21:32:36Z"
+   "id": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
+   "matched": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
+   "score": 0.927,
+   "title": "al-Manār. v.22",
+   "matched_title": "al-Manār. v.20-21",
+   "volume": "المجلد 22",
+   "matched_volume": "المجلد 20",
+   "volume_differs": true,
+   "since": "2026-12-26T00:13:12Z"
   }
  ],
  "stale": []

@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-26T06:02:41Z",
+ "generated": "2026-12-26T08:42:58Z",
  "ids": [
   "ia-AloumShafiee",
   "ia-Ghornata.Triology",
-  "ia-McGillLibrary-osl_robe_7785-39-19822",
-  "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_165-19620",
+  "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_152-19607",
+  "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_163-19618",
   "ia-Seyar_Alam_Nubala_Thahabi",
   "ia-alabadiaschool_gmail_20190202_2208",
   "ia-iqraaEBook29"
@@ -26,11 +26,6 @@
    "score": 0.821
   },
   {
-   "a": "ia-McGillLibrary-osl_robe_7785-39-19822",
-   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_165-19620",
-   "score": 0.821
-  },
-  {
    "a": "ia-alabadiaschool_gmail_20190202_2208",
    "b": "ia-Seyar_Alam_Nubala_Thahabi",
    "score": 0.821
@@ -44,6 +39,11 @@
    "a": "ia-alabadiaschool_gmail_20190202_2208",
    "b": "ia-Ghornata.Triology",
    "score": 0.852
+  },
+  {
+   "a": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_152-19607",
+   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_163-19618",
+   "score": 0.929
   },
   {
    "a": "ia-Seyar_Alam_Nubala_Thahabi",
@@ -129,28 +129,6 @@
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-McGillLibrary-osl_robe_7785-39-19822",
-   "matched": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_165-19620",
-   "score": 0.821,
-   "title": "المغني في الطب",
-   "matched_title": "[Prayer]",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-26T00:13:12Z"
-  },
-  {
-   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_165-19620",
-   "matched": "ia-McGillLibrary-osl_robe_7785-39-19822",
-   "score": 0.821,
-   "title": "[Prayer]",
-   "matched_title": "المغني في الطب",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-26T06:02:41Z"
-  },
-  {
    "id": "ia-alabadiaschool_gmail_20190202_2208",
    "matched": "ia-Seyar_Alam_Nubala_Thahabi",
    "score": 0.821,
@@ -215,6 +193,28 @@
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-24T18:58:13Z"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_152-19607",
+   "matched": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_163-19618",
+   "score": 0.929,
+   "title": "[Qur'ān]",
+   "matched_title": "[Qur'ān]",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-26T08:42:58Z"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_163-19618",
+   "matched": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_152-19607",
+   "score": 0.929,
+   "title": "[Qur'ān]",
+   "matched_title": "[Qur'ān]",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-26T08:42:58Z"
   },
   {
    "id": "ia-Seyar_Alam_Nubala_Thahabi",

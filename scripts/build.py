@@ -17,19 +17,28 @@ except Exception:
     PAGE_HASHES = {}
 
 
-def _page_fingerprint(html_text):
+def _page_fingerprint(book, content):
+    """A fingerprint of THIS book's own content, not of the whole page.
+
+    Hashing the rendered HTML was wrong twice: the page carries an asset
+    cache-buster and a date line (both change on their own), and it carries
+    rails of other books, so adding one book changes the page of thousands.
+    What lastmod should report is whether this record's content changed.
+    """
     import hashlib
-    t = re.sub(r"\?v=\d+", "", html_text)          # asset cache-buster
-    # The date line is an output, not content: strip the whole paragraph, or a
-    # page that has a date hashes differently from the same page without one and
-    # every page keeps inventing a new date (26 Dec: 9,220 pages in one run).
-    t = re.sub(r'<p class="note lastmod">.*?</p>', "", t, flags=re.S)
-    return hashlib.sha1(t.encode("utf-8")).hexdigest()
+    keys = ("title", "about", "specs", "keywords", "faq", "read", "contents",
+            "history", "audience", "kind", "title_ar")
+    own = {k: (content or {}).get(k) for k in keys}
+    own["_title"] = book.get("title")
+    own["_author"] = book.get("author")
+    own["_year"] = book.get("year")
+    own["_desc"] = book.get("desc")
+    return hashlib.sha1(json.dumps(own, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
-def _lastmod_for(slug, html_text):
+def _lastmod_for(slug, book, content):
     """Return the date to publish for this page, or "" when it never changed."""
-    fp = _page_fingerprint(html_text)
+    fp = _page_fingerprint(book, content)
     rec = PAGE_HASHES.get(slug)
     if not rec:
         PAGE_HASHES[slug] = {"base": fp, "last": fp, "lastmod": ""}
@@ -757,7 +766,7 @@ for b in books:
     _kind_cls = "pg-fields" if (_c.get("specs") or []) else "pg-text"
     page = page.replace("<body>", '<body class="%s">' % _kind_cls, 1)
     page = fix(page)
-    _lm = _lastmod_for(b["slug"], page)
+    _lm = _lastmod_for(b["slug"], b, _c)
     if _lm:
         # The date has to be visible on the page, or it is a claim with nothing
         # behind it: a lastmod nobody can see on the page is not supported.

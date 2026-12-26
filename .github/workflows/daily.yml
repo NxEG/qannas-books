@@ -30,7 +30,7 @@ jobs:
       - name: Read each book's own text (description signals)
         continue-on-error: true
         timeout-minutes: 20
-        run: python scripts/describe.py --limit 600
+        run: python scripts/describe.py --limit 2000
       - name: Extract each book's own table of contents
         continue-on-error: true
         timeout-minutes: 15

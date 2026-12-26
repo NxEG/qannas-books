@@ -1,0 +1,24 @@
+{
+ "run": "52",
+ "sha": "4d1c7827e0c9c21f934eff3396d7f699c8a309cb",
+ "at": "2026-12-26T11:38:05Z",
+ "job": "refresh",
+ "run_url": "https://github.com/NxEG/qannas-books/actions/runs/51937572916",
+ "gates": {
+  "redirect": {
+   "exit": 0,
+   "stdout": "published ids remembered: 9223 | live: 9173 | gone: 50 | with a redirect: 50\nids renamed but the URL is unchanged: 0\nof those: 0 really absent from the catalogue | 0 present anyway | 0 slugs used by more than one book\nredirects: 83 lines | old address served: 83 | target missing: 0\nPASS\n",
+   "stderr": ""
+  },
+  "titles": {
+   "exit": 0,
+   "stdout": "Latin-only titles with no hand-written Arabic title: 2105 (backlog lists 2105)\nPASS\n",
+   "stderr": ""
+  },
+  "assets": {
+   "exit": 1,
+   "stdout": "  2 asset(s) not served yet; re-checking in 60s\n  IMG IMG -> fetch failed: unknown url type: 'IMG'  [page: ?]\n  IMG IMG -> fetch failed: unknown url type: 'IMG'  [page: ?]\npages checked: 20 | images checked: 140 | broken assets: 2 -> FAIL\n",
+   "stderr": ""
+  }
+ }
+}

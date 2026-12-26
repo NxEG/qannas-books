@@ -109,7 +109,11 @@ def run(paths):
                   % (len(broken), gap))
             time.sleep(gap)
             with cf.ThreadPoolExecutor(max_workers=16) as ex:
-                broken = [r for r in ex.map(_probe, [b[0] for b in broken]) if r]
+                # Re-probe the asset's URL, not the tuple's first field: that is
+                # the kind ("IMG"), so the retry asked the network to fetch the
+                # literal string "IMG" and invented a broken asset that was
+                # never on any page.
+                broken = [r for r in ex.map(_probe, [b[1] for b in broken]) if r]
             gap = min(gap + 30, 150)
     for res in broken:
         problems += 1

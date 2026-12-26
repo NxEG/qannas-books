@@ -962,6 +962,23 @@ def _slug(s):
     return re.sub(r"-{2,}", "-", s).strip("-")[:90] or "book"
 
 
+def _volume_key(r):
+    """The volume/part a record is, as a string, or '' when it says nothing.
+
+    Volume markers live in the identifier («..._v3-4-15549», «...-v10-43391»)
+    and in the title («الجزء الثاني»). Two records that name different volumes
+    are different books.
+    """
+    for src in (r.get("id") or "", r.get("title") or "", r.get("volume") or ""):
+        m = re.search(r"[_\-]v(\d+)(?:[_\-]|$)", src)
+        if m:
+            return m.group(1)
+        m = re.search(r"(?:الجزء|جزء|المجلد|مجلد)\s*([0-9٠-٩]+)", src)
+        if m:
+            return m.group(1).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+    return ""
+
+
 def dedupe(records, known=None):
     """Collapse one book that arrived from two collections.
 
@@ -982,8 +999,12 @@ def dedupe(records, known=None):
     best, order, merged = {}, [], 0
     by_title = {}
     for r in records:
+        # The volume is part of the identity: «المنار» part 3 and part 10 are
+        # different books by the same author in the same year. Without this the
+        # key matched them and 49 volumes of one periodical collapsed into one
+        # page, taking their URLs out of the catalogue.
         k = (title_key(r.get("title")), title_key(r.get("author")),
-             str(r.get("year") or ""))
+             str(r.get("year") or ""), _volume_key(r))
         # The same scan uploaded twice with a slightly different title
         # ("...pdf----mushaf" vs "...pdf---mushaf") is one book, not two.
         tk = k[0]
@@ -993,16 +1014,16 @@ def dedupe(records, known=None):
         # A title alone is not an identity: two manuscripts called «رسالة» are
         # two books. Keying the map on the title merged them and dropped a live
         # id, so the author and the year are part of the key.
-        if tk and (tk, k[1], k[2]) in by_title:
-            k = by_title[(tk, k[1], k[2])]
+        if tk and (tk, k[1], k[2], k[3]) in by_title:
+            k = by_title[(tk, k[1], k[2], k[3])]
         elif tk:
-            for (kt, ka, ky), key in by_title.items():
-                if ka != k[1] or ky != k[2]:
+            for (kt, ka, ky, kv), key in by_title.items():
+                if ka != k[1] or ky != k[2] or kv != k[3]:
                     continue
                 if abs(len(kt) - len(tk)) <= 3 and difflib.SequenceMatcher(None, kt, tk).ratio() >= 0.97:
                     k = key
                     break
-            by_title[(tk, k[1], k[2])] = k
+            by_title[(tk, k[1], k[2], k[3])] = k
         # A generated title is not a key. Never merge on one, and never merge a
         # record that has none at all: an empty key pools every thin record.
         if is_generated_title(r) or not k[0] or len(k[0]) < 4:

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26T09:44:01Z",
- "count": 17,
+ "generated": "2026-12-26T11:22:55Z",
+ "count": 16,
  "pairs": [
   {
    "a": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by---Translat_483",
@@ -25,14 +25,6 @@
    "title_a": "مصحف مكتوب مقروء صيغة بي دي اف مترجم ترجمة كتابية الى اللغة الانكو برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
    "title_b": "مصحف مكتوب مقروء صيغة بي دي اف مترجم ترجمة كتابية الى اللغة البرتغالية برابط واحد مباشر و تورنت صاروخي من موقع القران ام بي ثري مع توضيح كيفية كسب الملايين من التورنت",
    "reason": "different records (titles differ)"
-  },
-  {
-   "a": "ia-McGillLibrary-isl_kitab-minhaj-al-sunnah_BP166I437791903_v1-20568",
-   "b": "ia-McGillLibrary-isl_kitab-minhaj-al-sunnah_BP166I437791903_v3-20570",
-   "score": 0.879,
-   "title_a": "كتاب منهاج السنة النبوية في نقض كلام الشيعة والقدريية",
-   "title_b": "كتاب منهاج السنة النبوية في نقض كلام الشيعة والقدريية",
-   "reason": "SAME TITLE - needs a rewrite"
   },
   {
    "a": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v1-53426",

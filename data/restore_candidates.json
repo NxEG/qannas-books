@@ -4549,5 +4549,52 @@
    "design_cover": "/assets/covers/ia-mcgilllibrary-isl-al-manar-ap-m266-v30-23842.svg",
    "generated_title": true
   }
+ },
+ {
+  "old": "ia-mcgilllibrary-rbsc-islam-ms-isl-0102-18143",
+  "new": "ia-mcgilllibrary-rbsc-isl-ms-rbd-arabic-0010-18180",
+  "record": {
+   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0102-18143",
+   "source": "archive",
+   "src_id": "McGillLibrary-rbsc_islam-ms-isl-0102-18143",
+   "title": "لفية بن مالك",
+   "author": "Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274, author",
+   "year": 1850,
+   "language": "ar",
+   "language_label": "العربية",
+   "category": "language",
+   "subjects": [
+    "Arabic language -- Grammar -- Early works to 1800.",
+    "Manuscripts, Arabic -- Québec (Province) -- Montréal.",
+    "McGill University Library Digitized Title",
+    "Arabic language -- Grammar -- Early works to 1800",
+    "Manuscripts, Arabic -- Québec (Province) -- Montréal",
+    "Arabic language -- Grammar"
+   ],
+   "pages": null,
+   "downloads": 283,
+   "publisher": "",
+   "cover": "https://archive.org/services/img/McGillLibrary-rbsc_islam-ms-isl-0102-18143",
+   "file_url": "https://archive.org/download/McGillLibrary-rbsc_islam-ms-isl-0102-18143/rbsc_islam-ms-isl-0102_text.pdf",
+   "format": "PDF",
+   "source_url": "https://archive.org/details/McGillLibrary-rbsc_islam-ms-isl-0102-18143",
+   "source_label": "أرشيف الإنترنت",
+   "rights": {
+    "key": "public_domain",
+    "label": "موثّق ملكية عامة",
+    "evidence": "نسخة مؤسسية (مكتبة جامعية) لطبعة صدرت عام 1850 قبل 1929",
+    "url": ""
+   },
+   "desc": "كتاب في اللغة والنحو؛ كتاب للمؤلف بن مالك، نسخة تعود إلى سنة 1850، محفوظة رقمياً في أرشيف الإنترنت. الملف كامل ومتاح للتحميل بصيغة PDF.",
+   "added": "2026-12-26",
+   "original_title": "Alfīyat Ibn Mālik",
+   "original_description": "180 unnumbered pages ; 16 x 10 cm Laid European paper; 16 leaves to the quire Dimensions of textblock: 11 x 6 cm Persian hand; black ink, rubrics at beginnings only Middle folio marked with al-khamsah al-ghubārīyah Ownership Seal of Muḥammad Ḥ̣usayn (f. 48a) Simple, brown leather binding (without flap), hinges in brown cotton, stab sewn",
+   "cat_label": "لغة وقواميس",
+   "rights_label": "موثّق ملكية عامة",
+   "kw": "لغة قاموس معجم نحو صرف بلاغة لغة وقواميس أرشيف الإنترنت العربية لفية بن مالك Ibn Mālik, Muḥammad ibn ʻAbd Allāh, -1274, author Arabic language -- Grammar -- Early works to 1800. Manuscripts, Arabic -- Québec (Province) -- Montréal. McGill University Library Digitized Title Arabic language -- Grammar -- Early works to 1800 Manuscripts, Arabic -- Québec (Province) -- Montréal Arabic language -- Grammar",
+   "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0102-18143",
+   "design_cover": "/assets/covers/ia-mcgilllibrary-rbsc-islam-ms-isl-0102-18143.svg",
+   "generated_title": true
+  }
  }
 ]

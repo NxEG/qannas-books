@@ -268,4 +268,9 @@ p,li,dd,dt{line-height:1.95}
 /* الـhero بيقعد على radial-gradient فالمشي على الـDOM بيفشل؛ السطح اتقاس من بكسل اللقطة
    = #E1DECE، والـink #6D6553 عليه 4.27 (فشل) — #5F5748 عليه 5.28.
    القاعدة الأصلية `.hero p.lead` (0,2,1)، فـ`.hero .lead` بتخسر. */
-.hero p.lead{color:#5F5748}
+/* القاعدة لازم تفضل لايت-أونلى: #5F5748 على خلفية الدارك (26,30,30) = 2.36 — كانت 8.5 بـvar(--muted) */
+html:not([data-theme="dark"]) .hero p.lead{color:#5F5748}
+[data-theme="dark"] .hero p.lead{color:var(--muted)}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]) .hero p.lead{color:var(--muted)}
+}

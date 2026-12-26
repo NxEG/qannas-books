@@ -937,6 +937,7 @@ def title_key(s):
 
 
 _MERGED_REDIRECTS = {}
+_MERGE_LOG = []
 
 # Titles this project generates when a record carries no title of its own
 # (written by arabize.py, which also sets `generated_title` on the record).
@@ -1048,6 +1049,18 @@ def dedupe(records, known=None):
             # URL. Keep the winner and leave a redirect behind from the loser.
             if loser.get("id") in known and loser.get("id") != winner.get("id"):
                 _MERGED_REDIRECTS[_slug(loser["id"])] = _slug(winner["id"])
+                # Every merge is written down with both sides and the reason.
+                # A count alone hides a wrong merge; a line with the two titles
+                # and the author and year shows it.
+                _MERGE_LOG.append({
+                    "loser_id": loser.get("id"), "loser_title": loser.get("title"),
+                    "loser_author": loser.get("author"), "loser_year": loser.get("year"),
+                    "winner_id": winner.get("id"), "winner_title": winner.get("title"),
+                    "winner_author": winner.get("author"), "winner_year": winner.get("year"),
+                    "same": {"title": title_key(loser.get("title")) == title_key(winner.get("title")),
+                             "author": title_key(loser.get("author")) == title_key(winner.get("author")),
+                             "year": str(loser.get("year")) == str(winner.get("year"))},
+                    "at": TODAY})
             if winner is r:
                 best[k] = r
     out = [best[k] for k in order]
@@ -1195,6 +1208,20 @@ def main():
         if added_red:
             json.dump(red, open(REDIR, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
             print("  redirects written for merged pages:", added_red)
+        if _MERGE_LOG:
+            print("  merges this run: %d" % len(_MERGE_LOG))
+            for _m in _MERGE_LOG:
+                print("    %s | %s (%s, %s)  <=  %s (%s, %s)"
+                      % ("same title+author+year" if all(_m["same"].values()) else "CHECK",
+                         (_m["winner_title"] or "")[:40], (_m["winner_author"] or "")[:18],
+                         _m["winner_year"], (_m["loser_title"] or "")[:40],
+                         (_m["loser_author"] or "")[:18], _m["loser_year"]))
+            _mp = os.path.join(ROOT, "data", "merges.json")
+            _old = load(_mp, [])
+            if isinstance(_old, dict):
+                _old = []
+            _old.extend(_MERGE_LOG)
+            json.dump(_old[-500:], open(_mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     quotas = {"heritage": 300, "literature": 90, "history": 70, "religion": 110,
               "philosophy": 50, "science": 70, "language": 45, "children": 45,
               "reference": 40, "textbooks": 140, "research": 60, "forms": 30}

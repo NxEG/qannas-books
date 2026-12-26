@@ -252,3 +252,20 @@ p,li,dd,dt{line-height:1.95}
 .spec{margin:0;border-inline-start:2px solid var(--line,rgba(0,0,0,.12));padding-inline-start:10px}
 .spec dt{font-size:.78rem;opacity:.62;margin:0 0 2px}
 .spec dd{margin:0;font-size:.98rem;line-height:1.7;font-weight:500}
+
+/* ===== تباين الأزرار والـlead — قياس ٢٦ ديسمبر ٢٠٢٦ (وكيل التصميم) =====
+   .btn كان أبيض على #a97a2f = 3.81 (فشل 1.4.3)، وفى الدارك أبيض على #d8a94e = 2.16.
+   القواعد دى مستثنية .ghost (الزرار الشفاف) عشان ما تتلوّنش بالغلط:
+   :where(.btn):not(.ghost) = 0,1,0 → بيكسب .btn بالترتيب، ويخسر قدام .btn.ghost (0,2,0). */
+:where(.btn):not(.ghost){background:#8A5F1F}
+:where(.btn):not(.ghost):hover{background:#7A5620}
+[data-theme="dark"] .btn:not(.ghost){background:#D8A94E;color:#1B2330}
+[data-theme="dark"] .btn.ghost{background:none;color:#ece5d5}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]) .btn:not(.ghost){background:#D8A94E;color:#1B2330}
+}
+
+/* الـhero بيقعد على radial-gradient فالمشي على الـDOM بيفشل؛ السطح اتقاس من بكسل اللقطة
+   = #E1DECE، والـink #6D6553 عليه 4.27 (فشل) — #5F5748 عليه 5.28.
+   القاعدة الأصلية `.hero p.lead` (0,2,1)، فـ`.hero .lead` بتخسر. */
+.hero p.lead{color:#5F5748}

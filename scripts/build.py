@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import json, os, re, html, datetime, collections
+import difflib, json, os, re, html, datetime, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
@@ -508,6 +508,13 @@ try:
 except Exception:
     pass
 _DL = {b["id"]: (b.get("downloads") or 0) for b in books}
+_BY_ID = {b["id"]: b for b in books}
+
+
+def _norm_title(t):
+    t = (t or "").lower()
+    t = re.sub(r"[\u064B-\u0652\u0640\u0670]", "", t)
+    return re.sub(r"[^\w\u0600-\u06FF]+", "", t)
 _SLUG = {b["id"]: b["slug"] for b in books}
 _VOL = {r.get("id"): (r.get("volume") or "") for r in Q_RECORDS}
 
@@ -531,6 +538,24 @@ for (_a, _b), _sc in _pairs.items():
         _orig, _other = (_a, _b) if _DL.get(_a, 0) > _DL.get(_b, 0) else (_b, _a)
     else:
         _orig, _other = (_a, _b) if _a < _b else (_b, _a)
+    # A pair whose other half is no longer a published record must not point a
+    # live page at a URL that does not exist: the canonical would send a reader
+    # (and Google) to a 404. Only map when both sides are real pages.
+    _ids = {b["id"] for b in books}
+    if not (_orig in _ids and _other in _ids):
+        print("  stale duplicate pair skipped:", _other, "->", _orig)
+        continue
+    # A similarity score is not proof. Two books whose titles are nothing alike
+    # are two books, whatever the score said: pointing one page's canonical at the
+    # other tells Google the page is a copy, and it quietly drops out of the
+    # index while still answering 200. (Dec 2026: «التنوير في إسقاط التدبير»
+    # was mapped to «ثلاثية غرناطة» on a 0.82 score.)
+    _ra, _rb = _BY_ID.get(_other) or {}, _BY_ID.get(_orig) or {}
+    _ta, _tb = _norm_title(_ra.get("title")), _norm_title(_rb.get("title"))
+    _aa, _ab = (_ra.get("author") or "").strip().lower(), (_rb.get("author") or "").strip().lower()
+    if _ta and _tb and difflib.SequenceMatcher(None, _ta, _tb).ratio() < 0.6:
+        print("  different books, not a duplicate:", _other, "->", _orig)
+        continue
     CANON[_other] = _orig
 for _k in list(CANON):
     _seen = set()

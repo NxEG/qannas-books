@@ -17,15 +17,19 @@ except Exception:
     pass
 # The day's numbers belong with the run, not in a separate file nobody joins:
 # how many records were added in Arabic and how many in any other language.
+# These are THIS run's numbers: collect.py rewrites the newest updates.json
+# entry on every run, so the newest entry is the one to read. Matching on
+# today's date lost them whenever a run straddled UTC midnight (collect ran
+# before it, mark_run after it) and the log showed null (run 49, 26 Dec).
 today = datetime.date.today().isoformat()
-added_ar = added_other = None
+added_ar = added_other = numbers_for = None
 try:
     upd = json.load(open(os.path.join(ROOT, "data", "updates.json"), encoding="utf-8"))
-    for e in reversed(upd):
-        if e.get("date") == today:
-            added_ar = e.get("added_arabic")
-            added_other = e.get("added_other")
-            break
+    if upd:
+        e = upd[-1]
+        numbers_for = e.get("date")
+        added_ar = e.get("added_arabic")
+        added_other = e.get("added_other")
 except Exception:
     pass
 backlog_waiting = None
@@ -36,6 +40,7 @@ except Exception:
 log.append({"ts": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
             "type": kind, "items": items,
             "added_arabic": added_ar, "added_other": added_other,
+            "numbers_for": numbers_for,
             "backlog_waiting": backlog_waiting})
 json.dump(log[-40:], open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("run recorded:", kind, items)

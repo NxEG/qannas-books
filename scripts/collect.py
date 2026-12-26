@@ -1062,6 +1062,12 @@ def quota_trim(records, quotas):
 def main():
     os.makedirs(DATA, exist_ok=True)
     books = load(BOOKS, [])
+    # Records the build held back for a missing Arabic title are not published,
+    # so they are not in books.json. They are still ours: carry them in, or the
+    # source has to return them again before anyone can write their title.
+    for _h in load(os.path.join(DATA, "held_records.json"), []) or []:
+        if _h.get("id") and _h["id"] not in {b["id"] for b in books}:
+            books.append(_h)
     by_id = {b["id"]: b for b in books}
     # The ids that were already published BEFORE this run adds anything. Passing
     # set(by_id) instead made every record "known", so a live book could lose a

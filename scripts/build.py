@@ -43,6 +43,17 @@ _all_books = books          # every collected record, published or held back
 _held = [b["id"] for b in books
          if _needs_title(b) and not (TITLE_AR.get(b["id"]) or "").strip()
          and b["id"] not in BACKLOG]
+# A held record is not a rejected one: it is waiting for a hand-written Arabic
+# title. books.json is rewritten without it, so without this file the record is
+# gone from the store and only comes back if the source returns it again.
+try:
+    _held_records = [b for b in _all_books if b["id"] in set(_held)]
+    json.dump(_held_records, open(os.path.join(D, "held_records.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    if _held_records:
+        print("held records kept for the title queue: %d" % len(_held_records))
+except Exception as _e:
+    print("held records not written: %s" % _e)
 if _held:
     print("held back: %d new title(s) waiting for a hand-written Arabic title" % len(_held))
     books = [b for b in books if b["id"] not in set(_held)]

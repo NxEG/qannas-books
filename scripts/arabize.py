@@ -289,6 +289,13 @@ def main():
         if orig_d:
             b["original_description"] = orig_d[:400]
         b["title"] = new_t
+        # Say on the record itself that this title is ours, not the source's.
+        # collect.dedupe must never merge on it: unrelated books share it word
+        # for word, and merging on it pooled 32 different books into one.
+        if "— بلا بيانات عنوان في السجل" in (new_t or ""):
+            b["generated_title"] = True
+        else:
+            b.pop("generated_title", None)
         b["desc"] = desc_ar(b)
         if len(samples) < 14:
             samples.append((orig_t[:58], new_t[:58], b["desc"][:105]))

@@ -938,6 +938,24 @@ def title_key(s):
 
 _MERGED_REDIRECTS = {}
 
+# Titles this project generates when a record carries no title of its own
+# (written by arabize.py, which also sets `generated_title` on the record).
+# Such a title is not an identity: unrelated records can share one word for
+# word, and merging on it swallowed 32 different books into one in December
+# 2026. A record with a generated title is identified by its own id, full stop.
+_GENERATED_MARK = "— بلا بيانات عنوان في السجل"
+
+
+def is_generated_title(r):
+    if r.get("generated_title"):
+        return True
+    t = (r.get("title") or "")
+    return (not t.strip()) or _GENERATED_MARK in t
+
+
+def _author_key(r):
+    return title_key(r.get("author"))
+
 
 def _slug(s):
     s = re.sub(r"[^a-z0-9\-]+", "-", (s or "").lower())
@@ -985,7 +1003,9 @@ def dedupe(records, known=None):
                     k = key
                     break
             by_title[(tk, k[1], k[2])] = k
-        if not k[0] or len(k[0]) < 4:
+        # A generated title is not a key. Never merge on one, and never merge a
+        # record that has none at all: an empty key pools every thin record.
+        if is_generated_title(r) or not k[0] or len(k[0]) < 4:
             order.append(("solo", id(r)))
             best[order[-1]] = r
             continue
@@ -993,6 +1013,13 @@ def dedupe(records, known=None):
             best[k] = r
             order.append(k)
         else:
+            # Two different authors are two different books, whatever the title
+            # says. Only an empty author on one side leaves the question open.
+            ka, kb = _author_key(r), _author_key(best[k])
+            if ka and kb and ka != kb:
+                order.append(("solo", id(r)))
+                best[order[-1]] = r
+                continue
             merged += 1
             winner = r if score(r) < score(best[k]) else best[k]
             loser = best[k] if winner is r else r

@@ -1,16 +1,13 @@
 {
- "generated": "2026-12-26T00:13:12Z",
+ "generated": "2026-12-26T06:02:41Z",
  "ids": [
   "ia-AloumShafiee",
   "ia-Ghornata.Triology",
-  "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
-  "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
   "ia-McGillLibrary-osl_robe_7785-39-19822",
-  "ia-McGillLibrary-rbsc_ms-bw_ivanow-0205-17187",
+  "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_165-19620",
   "ia-Seyar_Alam_Nubala_Thahabi",
   "ia-alabadiaschool_gmail_20190202_2208",
-  "ia-iqraaEBook29",
-  "ia-talsam"
+  "ia-iqraaEBook29"
  ],
  "pairs": [
   {
@@ -29,6 +26,11 @@
    "score": 0.821
   },
   {
+   "a": "ia-McGillLibrary-osl_robe_7785-39-19822",
+   "b": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_165-19620",
+   "score": 0.821
+  },
+  {
    "a": "ia-alabadiaschool_gmail_20190202_2208",
    "b": "ia-Seyar_Alam_Nubala_Thahabi",
    "score": 0.821
@@ -44,11 +46,6 @@
    "score": 0.852
   },
   {
-   "a": "ia-McGillLibrary-osl_robe_7785-39-19822",
-   "b": "ia-McGillLibrary-rbsc_ms-bw_ivanow-0205-17187",
-   "score": 0.828
-  },
-  {
    "a": "ia-Seyar_Alam_Nubala_Thahabi",
    "b": "ia-AloumShafiee",
    "score": 0.821
@@ -59,19 +56,9 @@
    "score": 0.821
   },
   {
-   "a": "ia-Seyar_Alam_Nubala_Thahabi",
-   "b": "ia-talsam",
-   "score": 0.828
-  },
-  {
    "a": "ia-AloumShafiee",
    "b": "ia-Ghornata.Triology",
    "score": 0.852
-  },
-  {
-   "a": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
-   "b": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
-   "score": 0.927
   }
  ],
  "records": [
@@ -142,92 +129,92 @@
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-alabadiaschool_gmail_20190202_2208",
-   "matched": "ia-Seyar_Alam_Nubala_Thahabi",
-   "score": 0.821,
-   "title": "كتب قواعد البيانات",
-   "matched_title": "سير أعلام النبلاء",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-26T00:13:12Z"
-  },
-  {
-   "id": "ia-Seyar_Alam_Nubala_Thahabi",
-   "matched": "ia-alabadiaschool_gmail_20190202_2208",
-   "score": 0.821,
-   "title": "سير أعلام النبلاء",
-   "matched_title": "كتب قواعد البيانات",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T18:57:54Z"
-  },
-  {
-   "id": "ia-alabadiaschool_gmail_20190202_2208",
-   "matched": "ia-AloumShafiee",
-   "score": 0.852,
-   "title": "كتب قواعد البيانات",
-   "matched_title": "الأم - الشافعي",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-26T00:13:12Z"
-  },
-  {
-   "id": "ia-AloumShafiee",
-   "matched": "ia-alabadiaschool_gmail_20190202_2208",
-   "score": 0.852,
-   "title": "الأم - الشافعي",
-   "matched_title": "كتب قواعد البيانات",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-26T00:13:12Z"
-  },
-  {
-   "id": "ia-alabadiaschool_gmail_20190202_2208",
-   "matched": "ia-Ghornata.Triology",
-   "score": 0.852,
-   "title": "كتب قواعد البيانات",
-   "matched_title": "ثلاثية غرناطة",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-26T00:13:12Z"
-  },
-  {
-   "id": "ia-Ghornata.Triology",
-   "matched": "ia-alabadiaschool_gmail_20190202_2208",
-   "score": 0.852,
-   "title": "ثلاثية غرناطة",
-   "matched_title": "كتب قواعد البيانات",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-24T18:58:13Z"
-  },
-  {
    "id": "ia-McGillLibrary-osl_robe_7785-39-19822",
-   "matched": "ia-McGillLibrary-rbsc_ms-bw_ivanow-0205-17187",
-   "score": 0.828,
+   "matched": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_165-19620",
+   "score": 0.821,
    "title": "المغني في الطب",
-   "matched_title": "رسالة في إثبات التوحيد",
+   "matched_title": "[Prayer]",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-26T00:13:12Z"
   },
   {
-   "id": "ia-McGillLibrary-rbsc_ms-bw_ivanow-0205-17187",
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_165-19620",
    "matched": "ia-McGillLibrary-osl_robe_7785-39-19822",
-   "score": 0.828,
-   "title": "رسالة في إثبات التوحيد",
+   "score": 0.821,
+   "title": "[Prayer]",
    "matched_title": "المغني في الطب",
    "volume": "",
    "matched_volume": "",
    "volume_differs": false,
+   "since": "2026-12-26T06:02:41Z"
+  },
+  {
+   "id": "ia-alabadiaschool_gmail_20190202_2208",
+   "matched": "ia-Seyar_Alam_Nubala_Thahabi",
+   "score": 0.821,
+   "title": "كتب قواعد البيانات",
+   "matched_title": "سير أعلام النبلاء",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
    "since": "2026-12-26T00:13:12Z"
+  },
+  {
+   "id": "ia-Seyar_Alam_Nubala_Thahabi",
+   "matched": "ia-alabadiaschool_gmail_20190202_2208",
+   "score": 0.821,
+   "title": "سير أعلام النبلاء",
+   "matched_title": "كتب قواعد البيانات",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-25T18:57:54Z"
+  },
+  {
+   "id": "ia-alabadiaschool_gmail_20190202_2208",
+   "matched": "ia-AloumShafiee",
+   "score": 0.852,
+   "title": "كتب قواعد البيانات",
+   "matched_title": "الأم - الشافعي",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-26T00:13:12Z"
+  },
+  {
+   "id": "ia-AloumShafiee",
+   "matched": "ia-alabadiaschool_gmail_20190202_2208",
+   "score": 0.852,
+   "title": "الأم - الشافعي",
+   "matched_title": "كتب قواعد البيانات",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-26T00:13:12Z"
+  },
+  {
+   "id": "ia-alabadiaschool_gmail_20190202_2208",
+   "matched": "ia-Ghornata.Triology",
+   "score": 0.852,
+   "title": "كتب قواعد البيانات",
+   "matched_title": "ثلاثية غرناطة",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-26T00:13:12Z"
+  },
+  {
+   "id": "ia-Ghornata.Triology",
+   "matched": "ia-alabadiaschool_gmail_20190202_2208",
+   "score": 0.852,
+   "title": "ثلاثية غرناطة",
+   "matched_title": "كتب قواعد البيانات",
+   "volume": "",
+   "matched_volume": "",
+   "volume_differs": false,
+   "since": "2026-12-24T18:58:13Z"
   },
   {
    "id": "ia-Seyar_Alam_Nubala_Thahabi",
@@ -274,28 +261,6 @@
    "since": "2026-12-24T18:58:13Z"
   },
   {
-   "id": "ia-Seyar_Alam_Nubala_Thahabi",
-   "matched": "ia-talsam",
-   "score": 0.828,
-   "title": "سير أعلام النبلاء",
-   "matched_title": "الطلسم - سير ولتر سكوت",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-25T18:57:54Z"
-  },
-  {
-   "id": "ia-talsam",
-   "matched": "ia-Seyar_Alam_Nubala_Thahabi",
-   "score": 0.828,
-   "title": "الطلسم - سير ولتر سكوت",
-   "matched_title": "سير أعلام النبلاء",
-   "volume": "",
-   "matched_volume": "",
-   "volume_differs": false,
-   "since": "2026-12-26T00:13:12Z"
-  },
-  {
    "id": "ia-AloumShafiee",
    "matched": "ia-Ghornata.Triology",
    "score": 0.852,
@@ -316,28 +281,6 @@
    "matched_volume": "",
    "volume_differs": false,
    "since": "2026-12-24T18:58:13Z"
-  },
-  {
-   "id": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
-   "matched": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
-   "score": 0.927,
-   "title": "al-Manār. v.20-21",
-   "matched_title": "al-Manār. v.22",
-   "volume": "المجلد 20",
-   "matched_volume": "المجلد 22",
-   "volume_differs": true,
-   "since": "2026-12-26T00:13:12Z"
-  },
-  {
-   "id": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
-   "matched": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v20-21-23523",
-   "score": 0.927,
-   "title": "al-Manār. v.22",
-   "matched_title": "al-Manār. v.20-21",
-   "volume": "المجلد 22",
-   "matched_volume": "المجلد 20",
-   "volume_differs": true,
-   "since": "2026-12-26T00:13:12Z"
   }
  ],
  "stale": []

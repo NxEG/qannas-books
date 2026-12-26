@@ -3,6 +3,43 @@ import difflib, json, os, re, html, datetime, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
+
+# ---- lastmod: a date only when the page really changed ---------------------
+# A sitemap that says all 9,251 pages changed today says nothing, and Google
+# stops trusting lastmod on the whole site. Each page gets a fingerprint of its
+# content; a date appears only when that fingerprint differs from the one first
+# recorded, and disappears again when the content goes back to it.
+HASHES_P = os.path.join(D, "page_hashes.json")
+BOOK_LASTMOD = {}
+try:
+    PAGE_HASHES = json.load(open(HASHES_P, encoding="utf-8"))
+except Exception:
+    PAGE_HASHES = {}
+
+
+def _page_fingerprint(html_text):
+    import hashlib
+    t = re.sub(r"\?v=\d+", "", html_text)          # asset cache-buster
+    t = re.sub(r"<time[^>]*>[^<]*</time>", "", t)   # the date line itself
+    return hashlib.sha1(t.encode("utf-8")).hexdigest()
+
+
+def _lastmod_for(slug, html_text):
+    """Return the date to publish for this page, or "" when it never changed."""
+    fp = _page_fingerprint(html_text)
+    rec = PAGE_HASHES.get(slug)
+    if not rec:
+        PAGE_HASHES[slug] = {"base": fp, "last": fp, "lastmod": ""}
+        return ""
+    if fp == rec.get("last"):
+        return rec.get("lastmod") or ""
+    rec["last"] = fp
+    if fp == rec.get("base"):
+        rec["lastmod"] = ""            # content came back to where it started
+    else:
+        rec["lastmod"] = datetime.date.today().isoformat()
+    return rec["lastmod"]
+
 _AR = re.compile(r"[\u0600-\u06FF]")
 _LAT = re.compile(r"[A-Za-z]")
 BACKLOG = set()
@@ -716,7 +753,15 @@ for b in books:
     # read. Search and analytics can then tell the two apart from outside.
     _kind_cls = "pg-fields" if (_c.get("specs") or []) else "pg-text"
     page = page.replace("<body>", '<body class="%s">' % _kind_cls, 1)
-    open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(fix(page))
+    page = fix(page)
+    _lm = _lastmod_for(b["slug"], page)
+    if _lm:
+        # The date has to be visible on the page, or it is a claim with nothing
+        # behind it: a lastmod nobody can see on the page is not supported.
+        page = page.replace("</body>",
+            '<p class="note lastmod">آخر تحديث لبيانات الكتاب: <time datetime="%s">%s</time></p></body>' % (_lm, _lm), 1)
+    BOOK_LASTMOD[b["slug"]] = _lm
+    open(os.path.join(ROOT,"book",b["slug"]+".html"),"w",encoding="utf-8").write(page)
 
 # log + methodology + misc
 rows = "".join(f'<tr><td>{e["date"]}</td><td>{e.get("total",0)}</td><td>{e.get("added",0)}</td><td>{e.get("added_arabic","—")} / {e.get("added_other","—")}</td><td>{", ".join(f"{SRC.get(k,k)}: {v}" for k,v in (e.get("by_source") or {}).items())}</td></tr>' for e in reversed(log))
@@ -806,7 +851,14 @@ for _f in os.listdir(os.path.join(ROOT, "book")):
 
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
 urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+CAT_URLS+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
-open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(f"<url><loc>{esc(u)}</loc><lastmod>{today}</lastmod></url>" for u in urls)+"</urlset>"))
+def _sm(u):
+    # No lastmod unless the page carries its own change date. A wrong date is
+    # worse than no date: it teaches the crawler to ignore the field.
+    _s = u.rsplit("/", 1)[-1][:-5]
+    _d = BOOK_LASTMOD.get(_s) if "/book/" in u else ""
+    return "<url><loc>%s</loc>%s</url>" % (esc(u), ("<lastmod>%s</lastmod>" % _d) if _d else "")
+open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(_sm(u) for u in urls)+"</urlset>"))
+json.dump(PAGE_HASHES, open(HASHES_P, "w", encoding="utf-8"), ensure_ascii=False)
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
 json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)
 print("built", n, "books;", len(urls), "urls")

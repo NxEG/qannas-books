@@ -473,12 +473,14 @@ def rail(items, title):
 # not navigation.
 os.makedirs(os.path.join(ROOT, "cat"), exist_ok=True)
 CAT_URLS = []
+CAT_PAGES = {}          # category -> how many pages it is split into
 PER_PAGE = 500
 for _k, _lab in CAT.items():
     _sel = [b for b in books if b["category"] == _k]
     if not _sel:
         continue
     _chunks = [_sel[i:i + PER_PAGE] for i in range(0, len(_sel), PER_PAGE)]
+    CAT_PAGES[_k] = len(_chunks)
     for _i, _chunk in enumerate(_chunks):
         _slug = _k if _i == 0 else "%s-%d" % (_k, _i + 1)
         _u = "https://nxeg.github.io/qannas-books/cat/%s.html" % _slug
@@ -506,7 +508,12 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 <div class="stat"><b>{n_tb:,}</b><span>كتب دراسية مفتوحة</span></div><div class="stat"><b>{n_res:,}</b><span>أبحاث مفتوحة</span></div><div class="stat"><b>{n_forms:,}</b><span>نماذج وعقود</span></div></div>
 </div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>أرفف القناص</h2><p>اختر رفاً لعرض كتبه، أو استخدم الفلاتر الكاملة بالأسفل.</p></div></div>
-<div class="chips">{"".join(f'<a class="chip" href="/cat/{k}.html">{esc(v)} <b>{cats.get(k,0)}</b></a>' for k,v in CAT.items() if cats.get(k))}</div></div></section>
+<div class="chips">{"".join(
+  f'<a class="chip" href="/cat/{k}.html">{esc(v)} <b>{cats.get(k,0)}</b></a>'
+  + ("".join(f'<a class="chip chip-p" href="/cat/{k}-{j}.html">{j}</a>'
+             for j in range(2, CAT_PAGES.get(k, 1) + 1)) if CAT_PAGES.get(k, 1) > 1 else "")
+  for k, v in CAT.items() if cats.get(k))}</div>
+<p class="note">كل رف مقسوم على صفحات؛ الأرقام بجانبه تفتح بقية كتبه مباشرة.</p></div></section>
 <section class="section" id="workspace"><div class="wrap"><div class="section-head"><div><h2>المكتبة</h2><p>بحث فوري داخل {n:,} عنصر، مع فلاتر التصنيف واللغة والمصدر والحقوق والحقبة.</p></div><a class="more" href="/methodology.html">كيف نختار؟</a></div>
 <div class="workspace"><aside class="filters" id="facets" aria-label="الفلاتر"></aside>
 <div><div class="toolbar"><span class="found" id="found">…</span><span class="grow"></span>

@@ -510,29 +510,36 @@ def sentences(book, sig, seed):
     sec["keywords"] = topics[:4]
     _cls = text_class(book)
     if _cls != "text":
-        # No readable text: the page says what the record holds and says plainly
-        # that the book's own text was not read. Every clause comes from a field
-        # of the record, so nothing is invented and no two pages read alike.
+        # No readable text. A paragraph assembled from the record would read the
+        # same on every page that shares those fields — 5,377 pages did, and the
+        # similarity gate rightly called them duplicates. So this page carries no
+        # prose about the book at all: it shows the record's own fields, and an
+        # empty field simply does not appear.
         _hand_ar = (_hand_titles().get(book.get("id")) or "").strip()
+        specs = []
         if _hand_ar:
-            rec = ["«%s» كتاب في %s" % (_hand_ar, ("، ".join(topics[:3]) if topics else area))]
-        else:
-            # No Arabic title: say so plainly instead of putting the foreign
-            # title where an Arabic one would sit, which reads as a translation.
-            rec = ["كتاب بعنوانه الأصلي «%s» في %s"
-                   % (ttl.strip("«»"), ("، ".join(topics[:3]) if topics else area))]
+            specs.append(["العنوان العربي", _hand_ar])
+        # The record title is only worth a row when the page shows a different
+        # one above it; repeating the heading in the list is noise.
+        if _hand_ar and ttl and ttl.strip("«»") and ttl.strip("«»") != _hand_ar:
+            specs.append(["العنوان في السجل", ttl.strip("«»")])
         if auth:
-            rec.append("للمؤلف %s" % auth)
+            specs.append(["المؤلف", auth])
         if when:
-            rec.append(when)
+            specs.append(["سنة النشر", re.sub(r"^سنة\s*", "", str(when))])
         if pub and re.search(r"[^\W\d_]{3,}", pub):
-            rec.append("عن %s" % pub)
+            specs.append(["الناشر", pub])
         if pages:
-            rec.append("في %s صفحة" % pages)
+            specs.append(["عدد الصفحات", pages])
         if book.get("language_label"):
-            rec.append("باللغة %s" % book["language_label"])
-        sec["about"] = ("، ".join(rec) + ". نصّ الكتاب مش متاح للقراءة الآلية — "
-                        "البيانات هنا من سجل %s، والتحميل من صفحته." % src)
+            specs.append(["اللغة", book["language_label"]])
+        if topics:
+            specs.append(["الموضوعات", "، ".join(topics[:4])])
+        if rl:
+            specs.append(["حالة الحقوق", rl])
+        specs.append(["المصدر", src])
+        sec["specs"] = specs
+        sec["about"] = ""
         sec["history"] = ""
         sec["audience"] = ""
         if not (len(TOC_ALL.get(book["id"]) or []) >= 5):

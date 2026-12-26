@@ -1,0 +1,9 @@
+[
+ {
+  "slot": "2026-12-26T08:10:00Z",
+  "checked_at": "2026-12-26T08:26:20Z",
+  "delay_minutes": 16,
+  "action": "workflow_dispatch",
+  "reason": "الكرون اتأخر"
+ }
+]

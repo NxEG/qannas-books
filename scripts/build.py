@@ -402,6 +402,27 @@ def card(b):
 <div class="actions"><a class="btn sm" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">تحميل {esc(b['format'])}</a>
 <a class="btn sm ghost" href="book/{b['slug']}.html">التفاصيل</a></div></div></article>'''
 
+def _specs_block(c):
+    """The record's own fields, when the book's text could not be read.
+
+    Fields, not prose: a paragraph built from the same fields on thousands of
+    pages is the same paragraph, and the similarity gate was right to call it a
+    duplicate. An empty field is left out rather than shown as "غير محدد".
+    """
+    specs = c.get("specs") or []
+    if specs:
+        rows = "".join('<div class="spec"><dt>%s</dt><dd>%s</dd></div>'
+                       % (esc(k), esc(v)) for k, v in specs if str(v or "").strip())
+        return ('<h2 class="about-h">بيانات السجل</h2>'
+                '<dl class="specs">' + rows + '</dl>'
+                '<p class="note">نصّ هذا الكتاب لم يُقرأ آليًا من نسخته الممسوحة، '
+                'فالصفحة تعرض بيانات سجله كما هى، والقراءة والتحميل من صفحة المصدر.</p>')
+    about = c.get("about") or ""
+    if about:
+        return '<h2 class="about-h">عن الكتاب</h2><p class="lede">' + esc(about) + '</p>'
+    return ""
+
+
 def head(title, desc, canonical, extra=""):
     return f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -613,6 +634,7 @@ for b in books:
                                  (" — " + _ar_title) if _ar_title else "",
                                  (" — " + _kind) if _kind else "", _pdf)
     _desc = clean_desc(b.get("desc") or "", b["id"])
+
     _meta = "%s%s. %s تحميل وقراءة نسخة PDF من %s، مع بيانات المؤلف والمصدر وأساس الحقوق." % (
         _h1, (" — " + "، ".join(_c.get("keywords") or [])[:80]) if _c.get("keywords") else "",
         _desc[:90], b["source_label"])
@@ -653,7 +675,7 @@ for b in books:
     ("التحميلات", ("%s"%format(int(b['downloads'] or 0), ',')) if b.get('downloads') else ""),
     ("الصيغة", esc(b['format']) if b.get('format') and b['format'] != 'صفحة' else ""),
   ] if val)}</dl>
-{('<h2 class="about-h">عن الكتاب</h2><p class="lede">'+esc(_c.get('about') or _desc)+'</p>') if (_c.get('about') or _desc) else ''}
+{_specs_block(_c)}
 <div class="prose">
 {('<h2>محتوى الكتاب</h2><p>'+esc(_c['contents'])+'</p>') if _c.get('contents') else ''}
 {_toc_html(b)}

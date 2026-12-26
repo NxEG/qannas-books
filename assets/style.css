@@ -245,3 +245,10 @@ p,li,dd,dt{line-height:1.95}
   .hero{padding:32px 0 20px}
   .hero h1{font-size:1.9rem}
 }
+
+/* A record's own fields, shown when the book's text could not be read.
+   Fields, not prose: a paragraph built from the same fields would repeat. */
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--s2) var(--s3);margin:var(--s3) 0;padding:0}
+.spec{margin:0;border-inline-start:2px solid var(--line,rgba(0,0,0,.12));padding-inline-start:10px}
+.spec dt{font-size:.78rem;opacity:.62;margin:0 0 2px}
+.spec dd{margin:0;font-size:.98rem;line-height:1.7;font-weight:500}

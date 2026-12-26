@@ -133,8 +133,19 @@ def load_items():
     items = []
     for b in books:
         sec = content.get(b["id"]) or {}
-        text = (curated.get(b["id"]) or sec.get("about")
-                or (descs.get(b["id"]) or {}).get("text") or b.get("desc") or "")
+        if sec.get("specs"):
+            # This page carries no prose: it shows the record's fields. Compare
+            # what it shows, or two books that happen to share a long title look
+            # identical when both pages are bare.
+            # Only the fields that identify the book. «العربية» and «أرشيف
+            # الإنترنت» sit on thousands of pages; counting them as shared text
+            # would call every pair a duplicate.
+            _const = ("اللغة", "حالة الحقوق", "المصدر")
+            text = " ".join(str(v) for k, v in sec["specs"]
+                            if str(v or "").strip() and k not in _const)
+        else:
+            text = (curated.get(b["id"]) or sec.get("about")
+                    or (descs.get(b["id"]) or {}).get("text") or b.get("desc") or "")
         items.append((b["id"], text + " " + (b.get("title") or "")))
     return items
 

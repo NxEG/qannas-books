@@ -376,12 +376,13 @@ def sentences(book, sig, seed):
     vetted = [h for h in (TOC_ALL.get(book["id"]) or []) if h][:3]
     if len(vetted) >= 3:
         bits.append("ومن أبوابه: %s." % "، ".join(vetted))
-    elif (sig and sig.get("ok") and sig.get("topics")
-          and not _ocr_bad(book["id"])):
-        bits.append("ويكثر في نصّه ذكر %s." % "، ".join(sig["topics"][:4]))
-    if pub:
-        bits.append("الناشر كما في السجل: %s." % pub)
-    sec["about"] = " ".join(bits)
+    # 27 Dec: the two clauses that used to sit here were the whole defect. The
+    # frequency list is the four commonest words in the scan - "الا، وان، عله"
+    # on a lithographed book, "وكان، فيها، تلك" on a novel - which are
+    # stopwords, and the publisher is a record field. A lead built from the
+    # title, the year and the author is not a description either: the page then
+    # shows the record's own fields, which say more and claim less.
+    sec["about"] = " ".join(bits) if len(bits) > 1 else ""
 
     # ---- محتوى الكتاب ----------------------------------------------------
     toc_heads = TOC_ALL.get(book["id"]) or []
@@ -496,7 +497,7 @@ def sentences(book, sig, seed):
                     "النسخة متاحة على %s، والقراءة من صفحة المصدر مباشرة." % src))
     sec["faq"] = faq[:4]
     vl = volume_line(book)
-    if vl:
+    if vl and sec.get("about"):
         sec["about"] = (sec.get("about") or "").rstrip() + " " + vl
     sec["kind"] = kind
     sec["is_latin"] = bool(re.search(r"[A-Za-z]", t)) and not re.search(r"[\u0600-\u06FF]", t)

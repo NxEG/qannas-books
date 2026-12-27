@@ -139,12 +139,34 @@ for _b in books:
 # A generated description that is no longer generated (it described nothing, so
 # the generator stopped producing it) must leave the record: the text lives in
 # descriptions.json, and books.json is rebuilt from it every run.
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import desc_echo as _de
+except Exception as _e:  # noqa: BLE001
+    raise SystemExit("desc_echo.py missing - cannot check descriptions: %s" % _e)
+
 _orphan_desc = 0
+_echo_desc = 0
 for _b in books:
-    if _b.get("desc_source") == "book text" and _b["id"] not in DESCS:
+    # Only the descriptions this file produces. "source record" is the
+    # archive's own text, inherited from the record, and clearing it here wiped
+    # 1,391 honest descriptions on 27 Dec before the rule was narrowed.
+    if (_b.get("desc") or "").strip() and _b["id"] not in DESCS \
+            and _b.get("desc_source") in ("book text", "curated"):
         _b["desc"] = ""
         _b["desc_source"] = None
         _orphan_desc += 1
+# An unlabelled description left over from an older build is held to the same
+# rule as a labelled one: if it repeats the title, it goes.
+for _b in books:
+    if (_b.get("desc") or "").strip() and _b.get("desc_source") != "source record" \
+            and _de.is_template(_b.get("title") or _b.get("original_title") or "",
+                                _b.get("desc") or ""):
+        _b["desc"] = ""
+        _b["desc_source"] = None
+        _echo_desc += 1
+if _echo_desc:
+    print("title-echo descriptions withdrawn by the build: %d" % _echo_desc)
 if _orphan_desc:
     print("generated descriptions withdrawn (no longer produced): %d" % _orphan_desc)
 # A label may not claim a description the record does not have. 3,159 records
@@ -164,6 +186,38 @@ for _b in books:
         _cleared += 1
 print("desc_source cleared where there is no description: %d (boilerplate notices dropped: %d)"
       % (_cleared, _boiler))
+
+# ---- a description must describe the book, or the build stops ----------------
+# 27 Dec: 2,751 records carried "<العنوان>، من مطبوعات القرن التاسع عشر. ومن
+# موضوعاته الا، وان، عله." and the pages showed the same shape from
+# content.json's `about`. Both stores are checked here, and a hit stops the run:
+# a gate that only warns is not a gate.
+_bad_desc = [(b["id"], (b.get("desc") or "")[:90]) for b in books
+             if (b.get("desc_source") or "") != "source record"
+             and _de.is_template(b.get("title") or b.get("original_title") or "",
+                                b.get("desc") or "")]
+# "source record" is the archive's own text, and the owner counts it as an
+# honest source. 1,386 of the 1,391 also repeat the title, so the same rule
+# would remove them - that is the owner's call, not this build's. They are
+# counted and reported, not removed, until he says which way.
+_src_echo = [b["id"] for b in books
+             if (b.get("desc_source") or "") == "source record"
+             and _de.is_template(b.get("title") or "", b.get("desc") or "")]
+if _src_echo:
+    print("source-record descriptions that repeat the title (held for the owner's call): %d"
+          % len(_src_echo))
+_bad_about = []
+for _b in books:
+    _ab = ((CONTENT.get(_b["id"]) or {}).get("about") or "") if CONTENT else ""
+    if _de.is_template(_b.get("title") or "", _ab):
+        _bad_about.append((_b["id"], _ab[:90]))
+if _bad_desc or _bad_about:
+    print("FAIL: descriptions that repeat the title instead of describing the book:")
+    print("  desc: %d | about: %d" % (len(_bad_desc), len(_bad_about)))
+    for _x in (_bad_desc + _bad_about)[:8]:
+        print("   - %s | %r" % _x)
+    raise SystemExit("refusing to build: a description must describe the book")
+print("descriptions checked: none repeats the title (desc + about)")
 
 # ---- the halal filter on descriptions, and no description twice -------------
 # The owner's rule covers descriptions, the front page and the related shelves.
@@ -231,16 +285,37 @@ try:
     _sig = json.load(open(os.path.join(D, "desc_signals.json"), encoding="utf-8"))
 except Exception:
     _sig = {}
+# The stored OCR verdict: share of Arabic words the lexicon does not know. It is
+# a reason of its own - "the scan is rubble" is not the same as "there is no
+# text", and the reader of the report needs to tell them apart.
+try:
+    _OCR = json.load(open(os.path.join(D, "ocr_quality.json"), encoding="utf-8"))
+except Exception:
+    _OCR = {}
 if CONTENT:
     _nod = []
     for _b in books:
-        if not ((CONTENT.get(_b["id"]) or {}).get("specs") or []):
+        # The page shows a description only when `about` is there (see the lede
+        # below); a record can have specs and still show fields, and 27 Dec left
+        # 6,477 of them. The file has to describe the page as it is.
+        if ((CONTENT.get(_b["id"]) or {}).get("about") or "").strip():
             continue
         _s = _sig.get(_b["id"]) or {}
+        _reason = "no readable text at source"
+        if _s.get("ok") is True:
+            if (_OCR.get(_b["id"]) or 0) >= 0.3:
+                _reason = "bad scan (garbled text)"
+            elif (_s.get("chars") or 0) < 2000:
+                _reason = "text too short to describe"
+            else:
+                # The text was read and the generator had something to read: it
+                # still could not say what the book is about. 27 Dec: every
+                # sentence it built was the title, the year and the four
+                # commonest words in the scan - which are stopwords.
+                _reason = "template only (no description from the text)"
         _nod.append({"id": _b["id"], "slug": _b.get("slug"),
                      "language": _b.get("language") or "",
-                     "reason": "text too short to describe" if _s.get("ok") is True
-                               else "no readable text at source",
+                     "reason": _reason,
                      "chars": _s.get("chars") or 0})
     json.dump(_nod, open(os.path.join(D, "no-description.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=0)

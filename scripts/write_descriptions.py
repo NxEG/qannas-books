@@ -364,6 +364,8 @@ def _ocr_dead(bid, sig=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--include-foreign", action="store_true",
+                    help="also describe non-Arabic books (their descriptions repeat the title today)")
     ap.add_argument("--text-only", action="store_true",
                     help="only describe a book from its own readable text; a book without readable "
                          "text gets no description at all rather than prose built from its record fields")
@@ -382,6 +384,13 @@ def main():
         print("descriptions published (curated only): %d" % len(out))
         return
     todo = [b for b in books if b["id"] not in out]
+    # Arabic only, for now, and not because of the language: the generator reads
+    # topics and headings out of the book's own text, and for a non-Arabic book
+    # all it can produce is the title again plus "from the nineteenth century".
+    # 30 sampled descriptions of that kind described nothing (27 Dec), so those
+    # pages say "no description" instead of filling the space with the title.
+    if not args.include_foreign:
+        todo = [b for b in todo if b.get("language") == "ar"]
     todo.sort(key=lambda b: -int(b.get("downloads") or 0))
     if args.limit:
         todo = todo[: args.limit]
@@ -405,6 +414,19 @@ def main():
         # for an Arabic site, but the reader is told where it came from: a
         # description that hides its own source is a quiet guess.
         _lang = (b.get("language") or "")
+        if _lang and _lang != "ar":
+            # A description for a non-Arabic book that only repeats its title and
+            # adds "from the nineteenth century" describes nothing: 20 of 30
+            # sampled said exactly that (27 Dec). It may stay only if it carries
+            # something the book's own text produced - one of its topics.
+            # Topics that are already in the title prove nothing: a book called
+            # "A treatise on the law of evidence" repeats its own title. What
+            # counts is a term the TEXT produced and the title did not.
+            _ttl = (b.get("title") or "").lower()
+            _topics = [t for t in ((sig or {}).get("topics") or [])
+                       if t and len(t) > 3 and t.lower() not in _ttl][:8]
+            if not any(t.lower() in text.lower() for t in _topics):
+                continue
         if _lang and _lang != "ar" and (sig and sig.get("ok")):
             text = "%s الكتاب بـ%s، والوصف ملخّص من نصه." % (text, b.get("language_label") or _lang)
         out[b["id"]] = {"text": text, "grounded": bool(sig and sig.get("ok")),

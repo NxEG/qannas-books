@@ -136,6 +136,17 @@ for _b in books:
     if _d:
         _b["desc"] = _d
         _b["desc_source"] = (DESCS.get(_b["id"]) or {}).get("source")
+# A generated description that is no longer generated (it described nothing, so
+# the generator stopped producing it) must leave the record: the text lives in
+# descriptions.json, and books.json is rebuilt from it every run.
+_orphan_desc = 0
+for _b in books:
+    if _b.get("desc_source") == "book text" and _b["id"] not in DESCS:
+        _b["desc"] = ""
+        _b["desc_source"] = None
+        _orphan_desc += 1
+if _orphan_desc:
+    print("generated descriptions withdrawn (no longer produced): %d" % _orphan_desc)
 # A label may not claim a description the record does not have. 3,159 records
 # said "source record" with an empty description (27 Dec): the page claimed a
 # source for text that was not there, which is worse than a visible blank.

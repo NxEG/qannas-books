@@ -116,7 +116,43 @@ def check(items, threshold=THRESHOLD, label=""):
             _held.add((_e.get("keeper"), _e.get("loser")))
     except Exception:
         _held = set()
-    _new_exact = [pr for pr in exact if tuple(pr) not in _held and (pr[1], pr[0]) not in _held]
+    # A documented pair is exempt by STATE, not by name: the copy that stays has
+    # to be the canonical page and the copy that goes has to carry noindex. A
+    # line in dup_exact.json that no page honours is a written-down intention,
+    # not a fix - and an exemption nobody verifies is how a guard turns into
+    # decoration (27 Dec: the owner asked for exactly this).
+    _unhonoured = []
+    for _a, _b in exact:
+        if tuple((_a, _b)) not in _held and tuple((_b, _a)) not in _held:
+            continue
+        try:
+            _books = {x["id"]: x for x in json.load(open(BOOKS, encoding="utf-8"))}
+        except Exception:
+            _books = {}
+        _loser, _keeper = None, None
+        for _e in json.load(open(os.path.join(ROOT, "data", "dup_exact.json"), encoding="utf-8")):
+            if {_e.get("loser"), _e.get("keeper")} == {_a, _b}:
+                _loser, _keeper = _e.get("loser"), _e.get("keeper")
+                break
+        if not _loser:
+            continue
+        _lp = (_books.get(_loser) or {}).get("slug")
+        _kp = (_books.get(_keeper) or {}).get("slug")
+        try:
+            _html = open(os.path.join(ROOT, "book", _lp + ".html"), encoding="utf-8").read()
+        except Exception:
+            _unhonoured.append((_loser, "no page"))
+            continue
+        if "noindex" not in _html:
+            _unhonoured.append((_loser, "page has no noindex"))
+        elif _kp and (_kp + ".html") not in _html:
+            _unhonoured.append((_loser, "canonical does not point at " + _kp))
+    if _unhonoured:
+        print("documented duplicates whose pages do not honour the rule: %d" % len(_unhonoured))
+        for _i, _w in _unhonoured[:5]:
+            print("   %s (%s)" % (_i, _w))
+    _new_exact = ([pr for pr in exact if tuple(pr) not in _held and (pr[1], pr[0]) not in _held]
+                  or _unhonoured)
     # A pair a person has already looked at and judged two different works is
     # written down in data/similarity_reviewed.json with the reason. Without
     # that file the same six pairs put the build in REVIEW every run, and a

@@ -40,7 +40,11 @@ SCAFFOLD = ("ومن موضوعاته", "ومن موضوعات", "ومن عناو
             # author, the year, and "the file is available for download".
             "كتاب في الدراسات الإسلامية؛", "مخطوط أو مطبوع عربي قديم؛",
             "كتاب علمي؛", "كتاب في الأدب؛", "كتاب في التاريخ والجغرافيا؛",
-            "الملف كامل ومتاح للتحميل بصيغة PDF")
+            "الملف كامل ومتاح للتحميل بصيغة PDF",
+            # Notices, not descriptions: the first says there is nothing to
+            # describe, the second names a folder and repeats its own title.
+            "لا يقدّم سجل المصدر عن هذا الكتاب أكثر من عنوانه",
+            "ملف يجمع عددًا من الكتب والرسائل تحت عنوان")
 
 AR = re.compile(r"[\u0621-\u064A]+")
 LAT = re.compile(r"[A-Za-z]+")

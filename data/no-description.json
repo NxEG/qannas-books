@@ -70,6 +70,13 @@
 "chars": 12816
 },
 {
+"id": "ia-altgweed__c2_white437243724357",
+"slug": "ia-altgweed-c2-white437243724357",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
 "id": "ia-Maktotat_KSU",
 "slug": "ia-maktotat-ksu",
 "language": "ar",
@@ -1183,6 +1190,13 @@
 "chars": 11294
 },
 {
+"id": "ia-fnn05",
+"slug": "ia-fnn05",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 11890
+},
+{
 "id": "ia-mathematicalsolu00finkrich",
 "slug": "ia-mathematicalsolu00finkrich",
 "language": "en",
@@ -1631,6 +1645,13 @@
 "chars": 19577
 },
 {
+"id": "ia-ummaq",
+"slug": "ia-ummaq",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
 "id": "ia-fourfiguremathem00bottrich",
 "slug": "ia-fourfiguremathem00bottrich",
 "language": "en",
@@ -1685,6 +1706,13 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11629
+},
+{
+"id": "ia-fnn07",
+"slug": "ia-fnn07",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 11653
 },
 {
 "id": "ia-s0000003",
@@ -2028,13 +2056,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
-},
-{
-"id": "ia-aberpa.whittierjg.1887.statue",
-"slug": "ia-aberpa-whittierjg-1887-statue",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19902
 },
 {
 "id": "ia-handbookofmathem00huntrich",
@@ -3920,6 +3941,13 @@
 "chars": 11138
 },
 {
+"id": "ia-IslamSpirit-Fiqh-Shafi-PDF-01",
+"slug": "ia-islamspirit-fiqh-shafi-pdf-01",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 11698
+},
+{
 "id": "ia-Quran21s",
 "slug": "ia-quran21s",
 "language": "ar",
@@ -5040,13 +5068,6 @@
 "chars": 11884
 },
 {
-"id": "ia-camptravisitspar00camprich",
-"slug": "ia-camptravisitspar00camprich",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19978
-},
-{
 "id": "ia-theoryofcollecti00smel",
 "slug": "ia-theoryofcollecti00smel",
 "language": "en",
@@ -5887,13 +5908,6 @@
 "chars": 11655
 },
 {
-"id": "ia-TarikhTabari_30",
-"slug": "ia-tarikhtabari-30",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 11307
-},
-{
 "id": "ia-Awraad",
 "slug": "ia-awraad",
 "language": "ar",
@@ -5990,6 +6004,13 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11660
+},
+{
+"id": "ia-elsoufiapdf",
+"slug": "ia-elsoufiapdf",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-44Yameen",
@@ -6139,13 +6160,6 @@
 "chars": 11956
 },
 {
-"id": "ia-facotsstoryoffie00raymrich",
-"slug": "ia-facotsstoryoffie00raymrich",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19953
-},
-{
 "id": "ia-Tafseer_Ebn-Taimia",
 "slug": "ia-tafseer-ebn-taimia",
 "language": "ar",
@@ -6179,13 +6193,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12060
-},
-{
-"id": "ia-playboylearyinte00playrich",
-"slug": "ia-playboylearyinte00playrich",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19944
 },
 {
 "id": "ia-a998n",
@@ -7306,13 +7313,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11212
-},
-{
-"id": "ia-004_20201219",
-"slug": "ia-004-20201219",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 6661
 },
 {
 "id": "ia-almaasoul",
@@ -8629,13 +8629,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
-},
-{
-"id": "ia-Azzeya",
-"slug": "ia-azzeya",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 11246
 },
 {
 "id": "ia-14341435",
@@ -11046,6 +11039,13 @@
 "chars": 213
 },
 {
+"id": "ia-b7r-kotob-slslt-ma-waraa-tabyaa",
+"slug": "ia-b7r-kotob-slslt-ma-waraa-tabyaa",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
 "id": "ia-historicalatlaso00jopprich",
 "slug": "ia-historicalatlaso00jopprich",
 "language": "en",
@@ -11226,6 +11226,13 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 12516
+},
+{
+"id": "ia-IslamSpirit-Mawsoaat-Quran-PDF-02",
+"slug": "ia-islamspirit-mawsoaat-quran-pdf-02",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 14132
 },
 {
 "id": "ia-IslamSpirit-Fiqh-Malaki-PDF-01",
@@ -11464,6 +11471,13 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11513
+},
+{
+"id": "ia-sahiha07ab",
+"slug": "ia-sahiha07ab",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-Targhib_wa_tarhib_imam_mondhiri",
@@ -33775,13 +33789,6 @@
 "chars": 11467
 },
 {
-"id": "ia-1983tower00smcsuoft",
-"slug": "ia-1983tower00smcsuoft",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19968
-},
-{
 "id": "ia-AlbahrAlmuhitZarkashi",
 "slug": "ia-albahralmuhitzarkashi",
 "language": "ar",
@@ -36050,6 +36057,13 @@
 "chars": 19961
 },
 {
+"id": "ia-httpsarchive.orgdetailsIslamSpirit-Fiqh-Hanbli-PDF-01",
+"slug": "ia-httpsarchive-orgdetailsislamspirit-fiqh-hanbli-pdf-01",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 37
+},
+{
 "id": "ia-pepysofmongulind00manurich",
 "slug": "ia-pepysofmongulind00manurich",
 "language": "en",
@@ -37758,13 +37772,6 @@
 "chars": 19953
 },
 {
-"id": "ia-martinfamilyscra00unknuoft",
-"slug": "ia-martinfamilyscra00unknuoft",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19945
-},
-{
 "id": "ia-popularfairytale00tabaiala",
 "slug": "ia-popularfairytale00tabaiala",
 "language": "en",
@@ -37947,13 +37954,6 @@
 "chars": 15708
 },
 {
-"id": "ia-latingrammarfoun00jhalrich",
-"slug": "ia-latingrammarfoun00jhalrich",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19926
-},
-{
 "id": "ia-indiantales00jacorich",
 "slug": "ia-indiantales00jacorich",
 "language": "en",
@@ -37966,13 +37966,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19967
-},
-{
-"id": "ia-farmbuildingscom00farmrich",
-"slug": "ia-farmbuildingscom00farmrich",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19941
 },
 {
 "id": "ia-osteopathyresear00stiliala",
@@ -40656,6 +40649,13 @@
 "chars": 0
 },
 {
+"id": "ia-MajmoaERasailESayyotiJild1",
+"slug": "ia-majmoaerasailesayyotijild1",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 12445
+},
+{
 "id": "ia-altagw245724724747",
 "slug": "ia-altagw245724724747",
 "language": "ar",
@@ -41214,6 +41214,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19980
+},
+{
+"id": "ia-abu_yaala_nibras_alami",
+"slug": "ia-abu-yaala-nibras-alami",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 19297
 },
 {
 "id": "ia-fairytalesfromsp00munoiala",
@@ -44140,13 +44147,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12903
-},
-{
-"id": "ia-bsimleforgerone00landgoog",
-"slug": null,
-"language": "tr",
-"reason": "no readable text at source",
-"chars": 119047
 },
 {
 "id": "ia-McGillLibrary-rbsc_bw_asadullah_bwlw7-16937",
@@ -48893,6 +48893,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19945
+},
+{
+"id": "ia-majmoaerasailenoor",
+"slug": "ia-majmoaerasailenoor",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 12465
 },
 {
 "id": "ia-steelbookstack00steerich",
@@ -55202,13 +55209,6 @@
 "chars": 19439
 },
 {
-"id": "ia-CAT10852839002",
-"slug": "ia-cat10852839002",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19961
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_white-look-1889-53345",
 "slug": "ia-mcgilllibrary-osl-almanac-white-look-1889-53345",
 "language": "en",
@@ -59164,13 +59164,6 @@
 "chars": 19769
 },
 {
-"id": "ia-CAT31323709507",
-"slug": "ia-cat31323709507",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19940
-},
-{
 "id": "ia-CAT31323709519",
 "slug": "ia-cat31323709519",
 "language": "en",
@@ -59349,14 +59342,14 @@
 "id": "ia-b30457932",
 "slug": "ia-b30457932",
 "language": "la",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19872
 },
 {
 "id": "ia-Ayer_BS345_C77_1876",
 "slug": "ia-ayer-bs345-c77-1876",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19594
 },
 {
@@ -59370,35 +59363,35 @@
 "id": "ia-b33773798",
 "slug": "ia-b33773798",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19704
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman_recipe-1889-52946",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-recipe-1889-52946",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19748
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1898-53228",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1898-53228",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19714
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1899-53231",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1899-53231",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19792
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1890-53123",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1890-53123",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19819
 },
 {
@@ -59412,70 +59405,70 @@
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1894-53225",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1894-53225",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19744
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1886-53114",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1886-53114",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19824
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1891-53117",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1891-53117",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19763
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1883-53111",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1883-53111",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19785
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1875-53306",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1875-53306",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19688
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman_recipe-1874-52949",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-recipe-1874-52949",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19735
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman_recipe-1892-53222",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-recipe-1892-53222",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19788
 },
 {
 "id": "ia-b33773725",
 "slug": "ia-b33773725",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19881
 },
 {
 "id": "ia-b33774547",
 "slug": "ia-b33774547",
 "language": "und",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19796
 },
 {
 "id": "ia-b33773397",
 "slug": "ia-b33773397",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19874
 },
 {
@@ -59538,7 +59531,7 @@
 "id": "ia-b2876187x",
 "slug": "ia-b2876187x",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19765
 },
 {
@@ -59552,7 +59545,7 @@
 "id": "ia-b33774730",
 "slug": "ia-b33774730",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 18966
 },
 {
@@ -59566,70 +59559,70 @@
 "id": "ia-McGillLibrary-osl_on-chorea-and-choreiform-affections_WLO82o1894b-53420",
 "slug": "ia-mcgilllibrary-osl-on-chorea-and-choreiform-affections-wlo82o1894b-53420",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19790
 },
 {
 "id": "ia-b33774638",
 "slug": "ia-b33774638",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19907
 },
 {
 "id": "ia-b33773828",
 "slug": "ia-b33773828",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19838
 },
 {
 "id": "ia-b33952577",
 "slug": "ia-b33952577",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19755
 },
 {
 "id": "ia-b33773889",
 "slug": "ia-b33773889",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19753
 },
 {
 "id": "ia-onnaturaltheolog01chal_0",
 "slug": "ia-onnaturaltheolog01chal-0",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19903
 },
 {
 "id": "ia-b33772927",
 "slug": "ia-b33772927",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19770
 },
 {
 "id": "ia-b20405169",
 "slug": "ia-b20405169",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19842
 },
 {
 "id": "ia-b33487637",
 "slug": "ia-b33487637",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19790
 },
 {
 "id": "ia-b33952115",
 "slug": "ia-b33952115",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19904
 },
 {
@@ -59643,7 +59636,7 @@
 "id": "ia-b29329474",
 "slug": "ia-b29329474",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19905
 },
 {
@@ -59657,7 +59650,7 @@
 "id": "ia-b33774377",
 "slug": "ia-b33774377",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19885
 },
 {
@@ -59671,21 +59664,21 @@
 "id": "ia-b33978670",
 "slug": "ia-b33978670",
 "language": "fr",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19663
 },
 {
 "id": "ia-b29315323",
 "slug": "ia-b29315323",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19868
 },
 {
 "id": "ia-b33774407",
 "slug": "ia-b33774407",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19869
 },
 {
@@ -59699,21 +59692,21 @@
 "id": "ia-osceola-1976-01-16_202612",
 "slug": "ia-osceola-1976-01-16-202612",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19765
 },
 {
 "id": "ia-oskarkokoschkada02west",
 "slug": "ia-oskarkokoschkada02west",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19562
 },
 {
 "id": "ia-b33774171",
 "slug": "ia-b33774171",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19921
 },
 {
@@ -59734,21 +59727,21 @@
 "id": "ia-b20390075",
 "slug": "ia-b20390075",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19910
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_davis-1871-53183",
 "slug": "ia-mcgilllibrary-osl-almanac-davis-1871-53183",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19752
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_davis-1867-53021",
 "slug": "ia-mcgilllibrary-osl-almanac-davis-1867-53021",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19742
 },
 {
@@ -59769,14 +59762,14 @@
 "id": "ia-McGillLibrary-osl_almanac_parke-1900-53138",
 "slug": "ia-mcgilllibrary-osl-almanac-parke-1900-53138",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19730
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_parke-1897-53135",
 "slug": "ia-mcgilllibrary-osl-almanac-parke-1897-53135",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19641
 },
 {
@@ -59797,28 +59790,28 @@
 "id": "ia-McGillLibrary-osl_pathological-report_Journal_v1-1876-77-53459",
 "slug": "ia-mcgilllibrary-osl-pathological-report-journal-v1-1876-77-53459",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19837
 },
 {
 "id": "ia-b2040038x_0",
 "slug": "ia-b2040038x-0",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19619
 },
 {
 "id": "ia-paulamodersohnbe01paul",
 "slug": "ia-paulamodersohnbe01paul",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19628
 },
 {
 "id": "ia-Ayer_BS345_C494_1912",
 "slug": "ia-ayer-bs345-c494-1912",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19548
 },
 {
@@ -59832,14 +59825,14 @@
 "id": "ia-McGillLibrary-osl_almanac_davis-1888-53027",
 "slug": "ia-mcgilllibrary-osl-almanac-davis-1888-53027",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19778
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_davis-1891-53024",
 "slug": "ia-mcgilllibrary-osl-almanac-davis-1891-53024",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19809
 },
 {
@@ -59860,35 +59853,35 @@
 "id": "ia-b33774717",
 "slug": "ia-b33774717",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19705
 },
 {
 "id": "ia-b33774791",
 "slug": "ia-b33774791",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19898
 },
 {
 "id": "ia-b33774973",
 "slug": "ia-b33774973",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 18901
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_worlds-dispensary-memorandum-1898-52883",
 "slug": "ia-mcgilllibrary-osl-almanac-worlds-dispensary-memorandum-1898-52883",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19689
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_worlds-dispensary-memorandum-1900-52895",
 "slug": "ia-mcgilllibrary-osl-almanac-worlds-dispensary-memorandum-1900-52895",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19733
 },
 {
@@ -59902,21 +59895,21 @@
 "id": "ia-McGillLibrary-osl_almanac_pond_general-1879-52955",
 "slug": "ia-mcgilllibrary-osl-almanac-pond-general-1879-52955",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19861
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_fowler_popular-1900z-53201",
 "slug": "ia-mcgilllibrary-osl-almanac-fowler-popular-1900z-53201",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19621
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_st-jacobs-popular-1884-53276",
 "slug": "ia-mcgilllibrary-osl-almanac-st-jacobs-popular-1884-53276",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19871
 },
 {
@@ -59937,28 +59930,28 @@
 "id": "ia-b33773816",
 "slug": "ia-b33773816",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19846
 },
 {
 "id": "ia-b33952188",
 "slug": "ia-b33952188",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19755
 },
 {
 "id": "ia-b33774614",
 "slug": "ia-b33774614",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19899
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_robertson-practical-1879-53159",
 "slug": "ia-mcgilllibrary-osl-almanac-robertson-practical-1879-53159",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19923
 },
 {
@@ -59986,7 +59979,7 @@
 "id": "ia-principlesstrat00grab",
 "slug": "ia-principlesstrat00grab",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19934
 },
 {
@@ -60000,7 +59993,7 @@
 "id": "ia-b31934201_0001",
 "slug": "ia-b31934201-0001",
 "language": "la",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 14908
 },
 {
@@ -60014,7 +60007,7 @@
 "id": "ia-b31971015_0001",
 "slug": "ia-b31971015-0001",
 "language": "la",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 18179
 },
 {
@@ -60042,21 +60035,21 @@
 "id": "ia-Ayer_BS345_C85_1891",
 "slug": "ia-ayer-bs345-c85-1891",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19816
 },
 {
 "id": "ia-Ayer_BS345_C85_1887",
 "slug": "ia-ayer-bs345-c85-1887",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19920
 },
 {
 "id": "ia-b3377335x",
 "slug": "ia-b3377335x",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19938
 },
 {
@@ -60070,28 +60063,28 @@
 "id": "ia-b33291810",
 "slug": "ia-b33291810",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19886
 },
 {
 "id": "ia-b3195568x",
 "slug": "ia-b3195568x",
 "language": "la",
-"reason": "bad scan (garbled text)",
+"reason": "text too short to describe",
 "chars": 1357
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_radway-1885-53153",
 "slug": "ia-mcgilllibrary-osl-almanac-radway-1885-53153",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19859
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_radway-1888-53150",
 "slug": "ia-mcgilllibrary-osl-almanac-radway-1888-53150",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19821
 },
 {
@@ -60105,14 +60098,14 @@
 "id": "ia-raffaeldesmeiste02raph",
 "slug": "ia-raffaeldesmeiste02raph",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19690
 },
 {
 "id": "ia-b33774596_0003",
 "slug": "ia-b33774596-0003",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19775
 },
 {
@@ -60175,7 +60168,7 @@
 "id": "ia-reinhardtundsein01ster",
 "slug": "ia-reinhardtundsein01ster",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19030
 },
 {
@@ -60203,7 +60196,7 @@
 "id": "ia-b29290867",
 "slug": "ia-b29290867",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19939
 },
 {
@@ -60238,7 +60231,7 @@
 "id": "ia-b30455406_0001",
 "slug": "ia-b30455406-0001",
 "language": "la",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19810
 },
 {
@@ -60266,14 +60259,14 @@
 "id": "ia-McGillLibrary-osl_almanac_warner-safe-1891_c1-53279",
 "slug": "ia-mcgilllibrary-osl-almanac-warner-safe-1891-c1-53279",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19801
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_warner-safe-1891_c2-53282",
 "slug": "ia-mcgilllibrary-osl-almanac-warner-safe-1891-c2-53282",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19793
 },
 {
@@ -60294,7 +60287,7 @@
 "id": "ia-b30516614",
 "slug": "ia-b30516614",
 "language": "it",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19538
 },
 {
@@ -60308,7 +60301,7 @@
 "id": "ia-b28764572",
 "slug": "ia-b28764572",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 18938
 },
 {
@@ -60329,14 +60322,14 @@
 "id": "ia-McGillLibrary-osl_almanac_white-seven-1890-52940",
 "slug": "ia-mcgilllibrary-osl-almanac-white-seven-1890-52940",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19895
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_white-1886-53162",
 "slug": "ia-mcgilllibrary-osl-almanac-white-1886-53162",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19814
 },
 {
@@ -60350,21 +60343,21 @@
 "id": "ia-sicilia01tour",
 "slug": "ia-sicilia01tour",
 "language": "it",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19615
 },
 {
 "id": "ia-leetaru_signers",
 "slug": "ia-leetaru-signers",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19926
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_brown-simson-1888-53321",
 "slug": "ia-mcgilllibrary-osl-almanac-brown-simson-1888-53321",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19726
 },
 {
@@ -60399,14 +60392,14 @@
 "id": "ia-b30536017_0001",
 "slug": "ia-b30536017-0001",
 "language": "la",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19781
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_white-spring-1898-52898",
 "slug": "ia-mcgilllibrary-osl-almanac-white-spring-1898-52898",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19843
 },
 {
@@ -60420,14 +60413,14 @@
 "id": "ia-studienuberdiepe00sidd",
 "slug": "ia-studienuberdiepe00sidd",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19470
 },
 {
 "id": "ia-studienzurkunstg01laza",
 "slug": "ia-studienzurkunstg01laza",
 "language": "de",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19676
 },
 {
@@ -60497,14 +60490,14 @@
 "id": "ia-McGillLibrary-osl_almanac_williams-take-1883-53273",
 "slug": "ia-mcgilllibrary-osl-almanac-williams-take-1883-53273",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19789
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_white-taking-1892-53270",
 "slug": "ia-mcgilllibrary-osl-almanac-white-taking-1892-53270",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19872
 },
 {
@@ -60518,14 +60511,14 @@
 "id": "ia-b31881142_0001",
 "slug": "ia-b31881142-0001",
 "language": "la",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19779
 },
 {
 "id": "ia-b31887909_0001",
 "slug": "ia-b31887909-0001",
 "language": "la",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19936
 },
 {
@@ -60546,7 +60539,7 @@
 "id": "ia-b20413403_0001_0",
 "slug": "ia-b20413403-0001-0",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19883
 },
 {
@@ -60567,1218 +60560,1218 @@
 "id": "ia-McGillLibrary-osl_almanac_temperance-1877-52922",
 "slug": "ia-mcgilllibrary-osl-almanac-temperance-1877-52922",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19425
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_wells-richardson-1886-53165",
 "slug": "ia-mcgilllibrary-osl-almanac-wells-richardson-1886-53165",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19768
 },
 {
 "id": "ia-eyeopener_vol42_issue1_Aug27-2008",
 "slug": "ia-eyeopener-vol42-issue1-aug27-2008",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19625
 },
 {
 "id": "ia-eyeopener_vol42_issue4_Sept24-2008",
 "slug": "ia-eyeopener-vol42-issue4-sept24-2008",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19550
 },
 {
 "id": "ia-eyeopener_vol42_issue5_Oct1-2008",
 "slug": "ia-eyeopener-vol42-issue5-oct1-2008",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19557
 },
 {
 "id": "ia-eyeopener_vol42_issue6_Oct8-2008",
 "slug": "ia-eyeopener-vol42-issue6-oct8-2008",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19571
 },
 {
 "id": "ia-eyeopener_vol42_issue7_Oct15-2008",
 "slug": "ia-eyeopener-vol42-issue7-oct15-2008",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19583
 },
 {
 "id": "ia-eyeopener_vol42_issue8_Oct22-2008",
 "slug": "ia-eyeopener-vol42-issue8-oct22-2008",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19697
 },
 {
 "id": "ia-eyeopener_vol42_issue9_Oct29-2008",
 "slug": "ia-eyeopener-vol42-issue9-oct29-2008",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19637
 },
 {
 "id": "ia-eyeopener_vol45_issue25_Apr4-2012",
 "slug": "ia-eyeopener-vol45-issue25-apr4-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19630
 },
 {
 "id": "ia-eyeopener_vol46_issue10_Nov14-2012",
 "slug": "ia-eyeopener-vol46-issue10-nov14-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19606
 },
 {
 "id": "ia-eyeopener_vol46_issue11_Nov21-2012",
 "slug": "ia-eyeopener-vol46-issue11-nov21-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19535
 },
 {
 "id": "ia-eyeopener_vol46_issue12_Nov28-2012",
 "slug": "ia-eyeopener-vol46-issue12-nov28-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19657
 },
 {
 "id": "ia-eyeopener_vol46_issue13_Jan16-2013",
 "slug": "ia-eyeopener-vol46-issue13-jan16-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19565
 },
 {
 "id": "ia-eyeopener_vol46_issue14_Jan23-2013",
 "slug": "ia-eyeopener-vol46-issue14-jan23-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19599
 },
 {
 "id": "ia-eyeopener_vol46_issue15_Jan30-2013",
 "slug": "ia-eyeopener-vol46-issue15-jan30-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19583
 },
 {
 "id": "ia-eyeopener_vol46_issue16_Feb6-2013",
 "slug": "ia-eyeopener-vol46-issue16-feb6-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19643
 },
 {
 "id": "ia-eyeopener_vol46_issue17_Feb13-2013",
 "slug": "ia-eyeopener-vol46-issue17-feb13-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19644
 },
 {
 "id": "ia-eyeopener_vol46_issue18_Feb27-2013",
 "slug": "ia-eyeopener-vol46-issue18-feb27-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19604
 },
 {
 "id": "ia-eyeopener_vol46_issue19_Mar6-2013",
 "slug": "ia-eyeopener-vol46-issue19-mar6-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19653
 },
 {
 "id": "ia-eyeopener_vol46_issue20_Mar13-2013",
 "slug": "ia-eyeopener-vol46-issue20-mar13-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19650
 },
 {
 "id": "ia-eyeopener_vol46_issue21_Mar20-2013",
 "slug": "ia-eyeopener-vol46-issue21-mar20-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19593
 },
 {
 "id": "ia-eyeopener_vol46_issue22_Mar27-2013",
 "slug": "ia-eyeopener-vol46-issue22-mar27-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19534
 },
 {
 "id": "ia-eyeopener_vol46_issue23_Apr3-2013",
 "slug": "ia-eyeopener-vol46-issue23-apr3-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19630
 },
 {
 "id": "ia-eyeopener_vol46_issue3_Sept19-2012",
 "slug": "ia-eyeopener-vol46-issue3-sept19-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19616
 },
 {
 "id": "ia-eyeopener_vol46_issue4_Sept26-2012",
 "slug": "ia-eyeopener-vol46-issue4-sept26-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19571
 },
 {
 "id": "ia-eyeopener_vol46_issue5_Oct3-2012",
 "slug": "ia-eyeopener-vol46-issue5-oct3-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19654
 },
 {
 "id": "ia-eyeopener_vol46_issue6_Oct17-2012",
 "slug": "ia-eyeopener-vol46-issue6-oct17-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19611
 },
 {
 "id": "ia-eyeopener_vol46_issue7_Oct24-2012",
 "slug": "ia-eyeopener-vol46-issue7-oct24-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19576
 },
 {
 "id": "ia-eyeopener_vol46_issue8_Oct31-2012",
 "slug": "ia-eyeopener-vol46-issue8-oct31-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19542
 },
 {
 "id": "ia-eyeopener_vol46_issue9_Nov7-2012",
 "slug": "ia-eyeopener-vol46-issue9-nov7-2012",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19539
 },
 {
 "id": "ia-eyeopener_vol47_issue10_Nov13-2013",
 "slug": "ia-eyeopener-vol47-issue10-nov13-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19593
 },
 {
 "id": "ia-eyeopener_vol47_issue11_Nov20-2013",
 "slug": "ia-eyeopener-vol47-issue11-nov20-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19590
 },
 {
 "id": "ia-eyeopener_vol47_issue12_Nov27-2013",
 "slug": "ia-eyeopener-vol47-issue12-nov27-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19552
 },
 {
 "id": "ia-eyeopener_vol47_issue13_Jan15-2014",
 "slug": "ia-eyeopener-vol47-issue13-jan15-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19670
 },
 {
 "id": "ia-eyeopener_vol47_issue14_Jan22-2014",
 "slug": "ia-eyeopener-vol47-issue14-jan22-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19574
 },
 {
 "id": "ia-eyeopener_vol47_issue15_Jan29-2014",
 "slug": "ia-eyeopener-vol47-issue15-jan29-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19445
 },
 {
 "id": "ia-eyeopener_vol47_issue16_Feb5-2014",
 "slug": "ia-eyeopener-vol47-issue16-feb5-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19506
 },
 {
 "id": "ia-eyeopener_vol47_issue17_Feb12-2014",
 "slug": "ia-eyeopener-vol47-issue17-feb12-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19518
 },
 {
 "id": "ia-eyeopener_vol47_issue18_Feb26-2014",
 "slug": "ia-eyeopener-vol47-issue18-feb26-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19604
 },
 {
 "id": "ia-eyeopener_vol47_issue19_Mar5-2014",
 "slug": "ia-eyeopener-vol47-issue19-mar5-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19552
 },
 {
 "id": "ia-eyeopener_vol47_issue20_Mar12-2014",
 "slug": "ia-eyeopener-vol47-issue20-mar12-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19463
 },
 {
 "id": "ia-eyeopener_vol47_issue21_Mar19-2014",
 "slug": "ia-eyeopener-vol47-issue21-mar19-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19591
 },
 {
 "id": "ia-eyeopener_vol47_issue22_Mar26-2014",
 "slug": "ia-eyeopener-vol47-issue22-mar26-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19598
 },
 {
 "id": "ia-eyeopener_vol47_issue23_Apr2-2014",
 "slug": "ia-eyeopener-vol47-issue23-apr2-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19516
 },
 {
 "id": "ia-eyeopener_vol47_issue3_Sapt18-2013",
 "slug": "ia-eyeopener-vol47-issue3-sapt18-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19633
 },
 {
 "id": "ia-eyeopener_vol47_issue4_Sapt25-2013",
 "slug": "ia-eyeopener-vol47-issue4-sapt25-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19562
 },
 {
 "id": "ia-eyeopener_vol47_issue5_Oct2-2013",
 "slug": "ia-eyeopener-vol47-issue5-oct2-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19561
 },
 {
 "id": "ia-eyeopener_vol47_issue6_Oct9-2013",
 "slug": "ia-eyeopener-vol47-issue6-oct9-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19558
 },
 {
 "id": "ia-eyeopener_vol47_issue7_Oct23-2013",
 "slug": "ia-eyeopener-vol47-issue7-oct23-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19599
 },
 {
 "id": "ia-eyeopener_vol47_issue8_Oct30-2014",
 "slug": "ia-eyeopener-vol47-issue8-oct30-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19588
 },
 {
 "id": "ia-eyeopener_vol47_issue9_Nov6-2013",
 "slug": "ia-eyeopener-vol47-issue9-nov6-2013",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19570
 },
 {
 "id": "ia-eyeopener_vol48_issue10_Nov12-2014",
 "slug": "ia-eyeopener-vol48-issue10-nov12-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19432
 },
 {
 "id": "ia-eyeopener_vol48_issue11_Nov19-2014",
 "slug": "ia-eyeopener-vol48-issue11-nov19-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19541
 },
 {
 "id": "ia-eyeopener_vol48_issue12_Nov26-2014",
 "slug": "ia-eyeopener-vol48-issue12-nov26-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19609
 },
 {
 "id": "ia-eyeopener_vol48_issue13_Jan14-2015",
 "slug": "ia-eyeopener-vol48-issue13-jan14-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19609
 },
 {
 "id": "ia-eyeopener_vol48_issue14_Jan21-2015",
 "slug": "ia-eyeopener-vol48-issue14-jan21-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19472
 },
 {
 "id": "ia-eyeopener_vol48_issue15_Jan28-2015",
 "slug": "ia-eyeopener-vol48-issue15-jan28-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19555
 },
 {
 "id": "ia-eyeopener_vol48_issue16_Feb4-2015",
 "slug": "ia-eyeopener-vol48-issue16-feb4-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19608
 },
 {
 "id": "ia-eyeopener_vol48_issue17_Feb11-2015",
 "slug": "ia-eyeopener-vol48-issue17-feb11-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19507
 },
 {
 "id": "ia-eyeopener_vol48_issue18_Feb25-2015",
 "slug": "ia-eyeopener-vol48-issue18-feb25-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19505
 },
 {
 "id": "ia-eyeopener_vol48_issue19_Mar4-2015",
 "slug": "ia-eyeopener-vol48-issue19-mar4-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19478
 },
 {
 "id": "ia-eyeopener_vol48_issue20_Mar11-2015",
 "slug": "ia-eyeopener-vol48-issue20-mar11-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19437
 },
 {
 "id": "ia-eyeopener_vol48_issue21_Mar18-2015",
 "slug": "ia-eyeopener-vol48-issue21-mar18-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19474
 },
 {
 "id": "ia-eyeopener_vol48_issue22_Mar23-2015",
 "slug": "ia-eyeopener-vol48-issue22-mar23-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19557
 },
 {
 "id": "ia-eyeopener_vol48_issue23_Apr1-2015",
 "slug": "ia-eyeopener-vol48-issue23-apr1-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19500
 },
 {
 "id": "ia-eyeopener_vol48_issue24_Apr8-2015",
 "slug": "ia-eyeopener-vol48-issue24-apr8-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19521
 },
 {
 "id": "ia-eyeopener_vol48_issue3_Sept17-2014",
 "slug": "ia-eyeopener-vol48-issue3-sept17-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19525
 },
 {
 "id": "ia-eyeopener_vol48_issue4_Sept24-2014",
 "slug": "ia-eyeopener-vol48-issue4-sept24-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19508
 },
 {
 "id": "ia-eyeopener_vol48_issue5_Oct1-2014",
 "slug": "ia-eyeopener-vol48-issue5-oct1-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19452
 },
 {
 "id": "ia-eyeopener_vol48_issue6_Oct8-2014",
 "slug": "ia-eyeopener-vol48-issue6-oct8-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19544
 },
 {
 "id": "ia-eyeopener_vol48_issue7_Oct22-2014",
 "slug": "ia-eyeopener-vol48-issue7-oct22-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19519
 },
 {
 "id": "ia-eyeopener_vol48_issue8_Oct29-2014",
 "slug": "ia-eyeopener-vol48-issue8-oct29-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19786
 },
 {
 "id": "ia-eyeopener_vol48_issue9_Nov5-2014",
 "slug": "ia-eyeopener-vol48-issue9-nov5-2014",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19562
 },
 {
 "id": "ia-eyeopener_vol49_issue10_Nov18-2015",
 "slug": "ia-eyeopener-vol49-issue10-nov18-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19518
 },
 {
 "id": "ia-eyeopener_vol49_issue11_Nov25-2015",
 "slug": "ia-eyeopener-vol49-issue11-nov25-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19520
 },
 {
 "id": "ia-eyeopener_vol49_issue12_Dec2-2015",
 "slug": "ia-eyeopener-vol49-issue12-dec2-2015",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19512
 },
 {
 "id": "ia-eyeopener_vol49_issue13_Jan20-2016",
 "slug": "ia-eyeopener-vol49-issue13-jan20-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19478
 },
 {
 "id": "ia-eyeopener_vol49_issue14_Jan27-2016",
 "slug": "ia-eyeopener-vol49-issue14-jan27-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19458
 },
 {
 "id": "ia-eyeopener_vol49_issue15_Feb3-2016",
 "slug": "ia-eyeopener-vol49-issue15-feb3-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19617
 },
 {
 "id": "ia-eyeopener_vol49_issue16_Feb10-2016",
 "slug": "ia-eyeopener-vol49-issue16-feb10-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19573
 },
 {
 "id": "ia-eyeopener_vol49_issue17_Feb24-2016",
 "slug": "ia-eyeopener-vol49-issue17-feb24-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19533
 },
 {
 "id": "ia-eyeopener_vol49_issue18_Mar2-2016",
 "slug": "ia-eyeopener-vol49-issue18-mar2-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19559
 },
 {
 "id": "ia-eyeopener_vol49_issue19_Mar9-2016",
 "slug": "ia-eyeopener-vol49-issue19-mar9-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19539
 },
 {
 "id": "ia-eyeopener_vol49_issue20_Mar16-2016",
 "slug": "ia-eyeopener-vol49-issue20-mar16-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19566
 },
 {
 "id": "ia-eyeopener_vol49_issue21_Mar23-2016",
 "slug": "ia-eyeopener-vol49-issue21-mar23-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19572
 },
 {
 "id": "ia-eyeopener_vol49_issue22_Mar30-2016",
 "slug": "ia-eyeopener-vol49-issue22-mar30-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19587
 },
 {
 "id": "ia-eyeopener_vol49_issue23_Apr6-2016",
 "slug": "ia-eyeopener-vol49-issue23-apr6-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19521
 },
 {
 "id": "ia-eyeopener_vol49_issue24_Apr13-2016",
 "slug": "ia-eyeopener-vol49-issue24-apr13-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19498
 },
 {
 "id": "ia-eyeopener_vol50_issue10_Nov16-2016",
 "slug": "ia-eyeopener-vol50-issue10-nov16-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19537
 },
 {
 "id": "ia-eyeopener_vol50_issue11_Nov23-2016",
 "slug": "ia-eyeopener-vol50-issue11-nov23-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19592
 },
 {
 "id": "ia-eyeopener_vol50_issue12_Nov30-2016",
 "slug": "ia-eyeopener-vol50-issue12-nov30-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19644
 },
 {
 "id": "ia-eyeopener_vol50_issue13_Jan18-2017",
 "slug": "ia-eyeopener-vol50-issue13-jan18-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19581
 },
 {
 "id": "ia-eyeopener_vol50_issue14_Jan25-2017",
 "slug": "ia-eyeopener-vol50-issue14-jan25-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19533
 },
 {
 "id": "ia-eyeopener_vol50_issue15_Feb1-2017",
 "slug": "ia-eyeopener-vol50-issue15-feb1-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19575
 },
 {
 "id": "ia-eyeopener_vol50_issue16_Feb8-2017",
 "slug": "ia-eyeopener-vol50-issue16-feb8-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19586
 },
 {
 "id": "ia-eyeopener_vol50_issue17_Feb15-2017",
 "slug": "ia-eyeopener-vol50-issue17-feb15-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19713
 },
 {
 "id": "ia-eyeopener_vol50_issue18_Mar1-2017",
 "slug": "ia-eyeopener-vol50-issue18-mar1-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19589
 },
 {
 "id": "ia-eyeopener_vol50_issue19_Mar8-2017",
 "slug": "ia-eyeopener-vol50-issue19-mar8-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19549
 },
 {
 "id": "ia-eyeopener_vol50_issue20_Mar15-2017",
 "slug": "ia-eyeopener-vol50-issue20-mar15-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19611
 },
 {
 "id": "ia-eyeopener_vol50_issue21_Mar22-2017",
 "slug": "ia-eyeopener-vol50-issue21-mar22-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19635
 },
 {
 "id": "ia-eyeopener_vol50_issue22_Mar29-2017",
 "slug": "ia-eyeopener-vol50-issue22-mar29-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19586
 },
 {
 "id": "ia-eyeopener_vol50_issue23_Apr5-2017",
 "slug": "ia-eyeopener-vol50-issue23-apr5-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19670
 },
 {
 "id": "ia-eyeopener_vol50_issue3_Sept21-2016",
 "slug": "ia-eyeopener-vol50-issue3-sept21-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19620
 },
 {
 "id": "ia-eyeopener_vol50_issue4_Sept28-2016",
 "slug": "ia-eyeopener-vol50-issue4-sept28-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19608
 },
 {
 "id": "ia-eyeopener_vol50_issue5_Oct5-2016",
 "slug": "ia-eyeopener-vol50-issue5-oct5-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19606
 },
 {
 "id": "ia-eyeopener_vol50_issue6_Oct19-2016",
 "slug": "ia-eyeopener-vol50-issue6-oct19-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19539
 },
 {
 "id": "ia-eyeopener_vol50_issue7_Oct26-2016",
 "slug": "ia-eyeopener-vol50-issue7-oct26-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19488
 },
 {
 "id": "ia-eyeopener_vol50_issue8_Nov2-2016",
 "slug": "ia-eyeopener-vol50-issue8-nov2-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19537
 },
 {
 "id": "ia-eyeopener_vol50_issue9_Nov9-2016",
 "slug": "ia-eyeopener-vol50-issue9-nov9-2016",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19581
 },
 {
 "id": "ia-eyeopener_vol51_issue10_Nov15-2017",
 "slug": "ia-eyeopener-vol51-issue10-nov15-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19568
 },
 {
 "id": "ia-eyeopener_vol51_issue11_Nov22-2017",
 "slug": "ia-eyeopener-vol51-issue11-nov22-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19636
 },
 {
 "id": "ia-eyeopener_vol51_issue12_Jan17-2018",
 "slug": "ia-eyeopener-vol51-issue12-jan17-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19594
 },
 {
 "id": "ia-eyeopener_vol51_issue13_Jan24-2018",
 "slug": "ia-eyeopener-vol51-issue13-jan24-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19523
 },
 {
 "id": "ia-eyeopener_vol51_issue14_Jan31-2018",
 "slug": "ia-eyeopener-vol51-issue14-jan31-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19625
 },
 {
 "id": "ia-eyeopener_vol51_issue15_Feb7-2018",
 "slug": "ia-eyeopener-vol51-issue15-feb7-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19614
 },
 {
 "id": "ia-eyeopener_vol51_issue16_Feb14-2018",
 "slug": "ia-eyeopener-vol51-issue16-feb14-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19534
 },
 {
 "id": "ia-eyeopener_vol51_issue17_Feb28-2018",
 "slug": "ia-eyeopener-vol51-issue17-feb28-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19573
 },
 {
 "id": "ia-eyeopener_vol51_issue18_Mar7-2018",
 "slug": "ia-eyeopener-vol51-issue18-mar7-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19498
 },
 {
 "id": "ia-eyeopener_vol51_issue19_Mar14-2018",
 "slug": "ia-eyeopener-vol51-issue19-mar14-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19547
 },
 {
 "id": "ia-eyeopener_vol51_issue2_Sept13-2017",
 "slug": "ia-eyeopener-vol51-issue2-sept13-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19597
 },
 {
 "id": "ia-eyeopener_vol51_issue20_Mar21-2018",
 "slug": "ia-eyeopener-vol51-issue20-mar21-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19600
 },
 {
 "id": "ia-eyeopener_vol51_issue21_Mar28-2018",
 "slug": "ia-eyeopener-vol51-issue21-mar28-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19554
 },
 {
 "id": "ia-eyeopener_vol51_issue22_Apr4-2018",
 "slug": "ia-eyeopener-vol51-issue22-apr4-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19599
 },
 {
 "id": "ia-eyeopener_vol51_issue3_Sept20-2017",
 "slug": "ia-eyeopener-vol51-issue3-sept20-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19606
 },
 {
 "id": "ia-eyeopener_vol51_issue4_Sept27-2017",
 "slug": "ia-eyeopener-vol51-issue4-sept27-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19608
 },
 {
 "id": "ia-eyeopener_vol51_issue5_Oct4-2017",
 "slug": "ia-eyeopener-vol51-issue5-oct4-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19695
 },
 {
 "id": "ia-eyeopener_vol51_issue6_Oct18-2017",
 "slug": "ia-eyeopener-vol51-issue6-oct18-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19607
 },
 {
 "id": "ia-eyeopener_vol51_issue7_Oct25-2017",
 "slug": "ia-eyeopener-vol51-issue7-oct25-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19505
 },
 {
 "id": "ia-eyeopener_vol51_issue8_Nov1-2017",
 "slug": "ia-eyeopener-vol51-issue8-nov1-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19555
 },
 {
 "id": "ia-eyeopener_vol51_issue9_Nov8-2017",
 "slug": "ia-eyeopener-vol51-issue9-nov8-2017",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19544
 },
 {
 "id": "ia-eyeopener_vol52_issue10_Nov14-2018",
 "slug": "ia-eyeopener-vol52-issue10-nov14-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19551
 },
 {
 "id": "ia-eyeopener_vol52_issue11_Nov21-2018",
 "slug": "ia-eyeopener-vol52-issue11-nov21-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19624
 },
 {
 "id": "ia-eyeopener_vol52_issue12_Nov28-2018",
 "slug": "ia-eyeopener-vol52-issue12-nov28-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19516
 },
 {
 "id": "ia-eyeopener_vol52_issue13_Jan16-2019",
 "slug": "ia-eyeopener-vol52-issue13-jan16-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19589
 },
 {
 "id": "ia-eyeopener_vol52_issue14_Jan23-2019",
 "slug": "ia-eyeopener-vol52-issue14-jan23-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19494
 },
 {
 "id": "ia-eyeopener_vol52_issue15_Jan30-2019",
 "slug": "ia-eyeopener-vol52-issue15-jan30-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19516
 },
 {
 "id": "ia-eyeopener_vol52_issue16_Feb6-2019",
 "slug": "ia-eyeopener-vol52-issue16-feb6-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19532
 },
 {
 "id": "ia-eyeopener_vol52_issue17_Feb13-2019",
 "slug": "ia-eyeopener-vol52-issue17-feb13-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19418
 },
 {
 "id": "ia-eyeopener_vol52_issue18_Feb27-2019",
 "slug": "ia-eyeopener-vol52-issue18-feb27-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19473
 },
 {
 "id": "ia-eyeopener_vol52_issue19_Mar6-2019",
 "slug": "ia-eyeopener-vol52-issue19-mar6-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19425
 },
 {
 "id": "ia-eyeopener_vol52_issue20_Mar13-2019",
 "slug": "ia-eyeopener-vol52-issue20-mar13-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19517
 },
 {
 "id": "ia-eyeopener_vol52_issue21_Mar20-2019",
 "slug": "ia-eyeopener-vol52-issue21-mar20-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19488
 },
 {
 "id": "ia-eyeopener_vol52_issue22_Mar27-2019",
 "slug": "ia-eyeopener-vol52-issue22-mar27-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19527
 },
 {
 "id": "ia-eyeopener_vol52_issue23_Apr3-2019",
 "slug": "ia-eyeopener-vol52-issue23-apr3-2019",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19528
 },
 {
 "id": "ia-eyeopener_vol52_issue3_Sept19-2018",
 "slug": "ia-eyeopener-vol52-issue3-sept19-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19588
 },
 {
 "id": "ia-eyeopener_vol52_issue4_Sept26-2018",
 "slug": "ia-eyeopener-vol52-issue4-sept26-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19576
 },
 {
 "id": "ia-eyeopener_vol52_issue5_Oct3-2018",
 "slug": "ia-eyeopener-vol52-issue5-oct3-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19576
 },
 {
 "id": "ia-eyeopener_vol52_issue6_Oct17-2018",
 "slug": "ia-eyeopener-vol52-issue6-oct17-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19515
 },
 {
 "id": "ia-eyeopener_vol52_issue8_Oct31-2018",
 "slug": "ia-eyeopener-vol52-issue8-oct31-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19550
 },
 {
 "id": "ia-eyeopener_vol52_issue9_Nov7-2018",
 "slug": "ia-eyeopener-vol52-issue9-nov7-2018",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19654
 },
 {
 "id": "ia-eyeopener_vol54_issue1_Aug26-2020",
 "slug": "ia-eyeopener-vol54-issue1-aug26-2020",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19639
 },
 {
 "id": "ia-eyeopener_vol54_issue2_Sept23-2020",
 "slug": "ia-eyeopener-vol54-issue2-sept23-2020",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19757
 },
 {
 "id": "ia-eyeopener_vol54_issue3_Oct7-2020",
 "slug": "ia-eyeopener-vol54-issue3-oct7-2020",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19542
 },
 {
 "id": "ia-eyeopener_vol54_issue4_Oct28-2020",
 "slug": "ia-eyeopener-vol54-issue4-oct28-2020",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19577
 },
 {
 "id": "ia-eyeopener_vol54_issue5_Nov11-2020",
 "slug": "ia-eyeopener-vol54-issue5-nov11-2020",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19623
 },
 {
 "id": "ia-eyeopener_vol55_issue1_Aug25-2021",
 "slug": "ia-eyeopener-vol55-issue1-aug25-2021",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19635
 },
 {
 "id": "ia-eyeopener_vol55_issue10_Apr6-2022",
 "slug": "ia-eyeopener-vol55-issue10-apr6-2022",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19617
 },
 {
 "id": "ia-eyeopener_vol55_issue2_Sept8-2021",
 "slug": "ia-eyeopener-vol55-issue2-sept8-2021",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19676
 },
 {
 "id": "ia-eyeopener_vol55_issue3_Sept22-2021",
 "slug": "ia-eyeopener-vol55-issue3-sept22-2021",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19552
 },
 {
 "id": "ia-eyeopener_vol55_issue4_Oct6-2021",
 "slug": "ia-eyeopener-vol55-issue4-oct6-2021",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19726
 },
 {
 "id": "ia-eyeopener_vol55_issue5_Oct27-2021",
 "slug": "ia-eyeopener-vol55-issue5-oct27-2021",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19663
 },
 {
 "id": "ia-eyeopener_vol55_issue6_Nov10-2021",
 "slug": "ia-eyeopener-vol55-issue6-nov10-2021",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19630
 },
 {
 "id": "ia-eyeopener_vol55_issue7_Nov24-2021",
 "slug": "ia-eyeopener-vol55-issue7-nov24-2021",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19644
 },
 {
 "id": "ia-eyeopener_vol55_issue9_Mar30-2022",
 "slug": "ia-eyeopener-vol55-issue9-mar30-2022",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19628
 },
 {
 "id": "ia-eyeopener_vol56_issue10_Nov17-2022",
 "slug": "ia-eyeopener-vol56-issue10-nov17-2022",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19708
 },
 {
 "id": "ia-eyeopener_vol56_issue11_Nov24-2022",
 "slug": "ia-eyeopener-vol56-issue11-nov24-2022",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19662
 },
 {
 "id": "ia-eyeopener_vol56_issue12_Dec1-2022",
 "slug": "ia-eyeopener-vol56-issue12-dec1-2022",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19600
 },
 {
 "id": "ia-eyeopener_vol56_issue13_Jan26-2023",
 "slug": "ia-eyeopener-vol56-issue13-jan26-2023",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19612
 },
 {
 "id": "ia-eyeopener_vol56_issue14_Feb2-2023",
 "slug": "ia-eyeopener-vol56-issue14-feb2-2023",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19524
 },
 {
 "id": "ia-eyeopener_vol56_issue15_Feb9-2023",
 "slug": "ia-eyeopener-vol56-issue15-feb9-2023",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19562
 },
 {
 "id": "ia-eyeopener_vol56_issue16_Feb16-2023",
 "slug": "ia-eyeopener-vol56-issue16-feb16-2023",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19544
 },
 {
 "id": "ia-eyeopener_vol56_issue17_Mar2-2023",
 "slug": "ia-eyeopener-vol56-issue17-mar2-2023",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19514
 },
 {
 "id": "ia-eyeopener_vol56_issue18_Mar9-2023",
 "slug": "ia-eyeopener-vol56-issue18-mar9-2023",
 "language": "en",
-"reason": "bad scan (garbled text)",
+"reason": "template only (no description from the text)",
 "chars": 19592
 },
 {

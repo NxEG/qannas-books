@@ -345,8 +345,18 @@ def _load_ocr():
 OCR = _load_ocr()
 
 
-def _ocr_dead(bid):
-    """True when the stored verdict says this book's scan is too broken to quote."""
+def _ocr_dead(bid, sig=None):
+    """True when the stored verdict says this book's scan is too broken to quote.
+
+    The stored verdict is the share of ARABIC tokens the Arabic lexicon does not
+    know (ocr_quality.bad_ratio). For a book that is not in Arabic that share is
+    1.0 by construction - every English word is unknown to an Arabic lexicon -
+    so the measure said "OCR dead" about 1,508 perfectly readable English,
+    German, Italian, Latin and Dutch books. It is only allowed to speak about
+    Arabic text (27 Dec).
+    """
+    if sig is not None and (sig.get("arabic_ratio") or 0) < 0.5:
+        return False
     r = OCR.get(bid)
     return r is not None and r >= OCR_BAD
 
@@ -383,7 +393,7 @@ def main():
             grounded += 1
             continue
         sig = sigs.get(b["id"])
-        if sig and _ocr_dead(b["id"]):
+        if sig and _ocr_dead(b["id"], sig):
             sig = None          # the scan is rubble: say only what the record says
         if sig and sig.get("ok"):
             sig = dict(sig)

@@ -60,6 +60,10 @@ jobs:
         run: python scripts/asset_check.py --local
       - name: Rebuild site
         run: python scripts/build.py
+      # A record may not claim a description it does not have: a false label
+      # hides the gap a blank would show.
+      - name: Reject a description label with no description
+        run: python scripts/desc_source_check.py
       - name: Record run
         run: python scripts/mark_run.py auto
       # A Latin-only title with no hand-written Arabic title may stay on the

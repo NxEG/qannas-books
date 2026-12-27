@@ -136,6 +136,23 @@ for _b in books:
     if _d:
         _b["desc"] = _d
         _b["desc_source"] = (DESCS.get(_b["id"]) or {}).get("source")
+# A label may not claim a description the record does not have. 3,159 records
+# said "source record" with an empty description (27 Dec): the page claimed a
+# source for text that was not there, which is worse than a visible blank.
+# The boilerplate "the title is in Ottoman Turkish" notice is not a description
+# either - it repeated 9 times and says in a sentence what the title already
+# says; those records go back to "no description" with no label.
+_BOILERPLATE = "عنوان السجل مكتوب بالتركية العثمانية"
+_cleared = _boiler = 0
+for _b in books:
+    if (_b.get("desc") or "").startswith(_BOILERPLATE):
+        _b["desc"] = ""
+        _boiler += 1
+    if not (_b.get("desc") or "").strip() and _b.get("desc_source"):
+        _b["desc_source"] = None
+        _cleared += 1
+print("desc_source cleared where there is no description: %d (boilerplate notices dropped: %d)"
+      % (_cleared, _boiler))
 # ---- the day's numbers: published only, and they never go back down --------
 # Two defects fixed here (26 Dec):
 #  * collect.py counted the day from what it had just collected, before this

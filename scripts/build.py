@@ -162,6 +162,31 @@ _entry = {"date": _TODAY, "total": len(books), "added": len(_new_today),
           "added_arabic": sum(1 for b in _new_today if b.get("language") == "ar"),
           "added_other": sum(1 for b in _new_today if b.get("language") != "ar"),
           "by_source": _by_src}
+# The page says its numbers come from the same database as the catalogue, so
+# every past day is read from the catalogue itself: a day's additions are the
+# published records carrying that date. Anything else was a number nobody could
+# reproduce - 20 Dec claimed 0 added with a 1,489/927 split under it, and 26 Dec
+# claimed 283 while the catalogue held 65 (218 held for a missing Arabic title).
+_pub_by_day = collections.Counter(b.get("added") for b in books)
+_pub_ar_by_day = collections.Counter(b.get("added") for b in books if b.get("language") == "ar")
+for _e in _log:
+    _d = _e.get("date")
+    if _d == _TODAY or _d not in _pub_by_day:
+        continue
+    _was = (int(_e.get("added") or 0), _e.get("added_arabic"), _e.get("added_other"))
+    _e["added"] = _pub_by_day[_d]
+    _e["added_arabic"] = _pub_ar_by_day.get(_d, 0)
+    _e["added_other"] = _e["added"] - _e["added_arabic"]
+    if _was[0] != _e["added"] or _was[1] != _e["added_arabic"]:
+        print("day %s: %s/%s/%s -> %d/%d/%d (from the catalogue)"
+              % (_d, _was[0], _was[1], _was[2], _e["added"], _e["added_arabic"], _e["added_other"]))
+_known = {e.get("date") for e in _log}
+for _d, _n in sorted(_pub_by_day.items()):
+    if _d and _d != _TODAY and _d not in _known:
+        _log.append({"date": _d, "total": len(books), "added": _n,
+                     "added_arabic": _pub_ar_by_day.get(_d, 0),
+                     "added_other": _n - _pub_ar_by_day.get(_d, 0), "by_source": {}})
+        print("day %s: added to the log from the catalogue (%d)" % (_d, _n))
 _prev_day = next((e for e in _log if e.get("date") == _TODAY), None)
 if _prev_day is not None and _entry["added"] <= int(_prev_day.get("added") or 0):
     # Equal or lower: keep the day exactly as first written. Taking the new

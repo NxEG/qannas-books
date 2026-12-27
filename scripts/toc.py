@@ -90,7 +90,16 @@ FUNC = {"في", "من", "على", "إلى", "عن", "أن", "هل", "ثم", "و�
 
 
 def coherent(s):
-    """Reject OCR rubble and narrative fragments: they are not headings."""
+    """Reject OCR rubble and narrative fragments: they are not headings.
+
+    This is a SHAPE test, not a vocabulary test: no dictionary is consulted.
+    The name and the module docstring used to say the entry's words "must be
+    words the rest of the library uses"; that was never true, and a filter that
+    measures something other than its name is how a wrong number gets trusted
+    (27 Dec). Measured on 12 Arabic books with readable text: this drops 80% of
+    candidate lines, and relaxing it changes nothing because `titleish` then
+    drops the rest.
+    """
     toks = s.split()
     if len(toks) < 2 or toks[0] in FUNC:
         return False

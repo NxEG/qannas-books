@@ -518,6 +518,13 @@ def sentences(book, sig, seed):
         # empty field simply does not appear.
         _hand_ar = (_hand_titles().get(book.get("id")) or "").strip()
         specs = []
+        # Two volumes of one work carry the same title, author and publisher, so
+        # a fields-only page for each read as the same page: on 27 Dec the
+        # duplicate gate found "مجمع الفائدة" volume 1 and volume 2 identical and
+        # would have noindexed a real volume. The volume belongs in the fields.
+        _vm = _volume_marker(book)
+        if _vm:
+            specs.append(["المجلد", _vm])
         if _hand_ar:
             specs.append(["العنوان العربي", _hand_ar])
         # The record title is only worth a row when the page shows a different

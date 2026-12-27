@@ -146,6 +146,13 @@ def load_items():
         curated = json.load(open(cpath, encoding="utf-8"))
     items = []
     for b in books:
+        # A record with no title is not a duplicate, it is a record waiting for
+        # its title: the title gate holds it a few steps later. Comparing two of
+        # them on the fields they share called three untitled volumes of one
+        # book exact copies on 27 Dec and failed the run.
+        if not (b.get("title") or "").strip():
+            items.append((b["id"], ""))
+            continue
         sec = content.get(b["id"]) or {}
         if sec.get("specs"):
             # This page carries no prose: it shows the record's fields. Compare

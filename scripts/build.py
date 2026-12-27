@@ -224,25 +224,24 @@ for _b in books:
 print("desc_source cleared where there is no description: %d (boilerplate notices dropped: %d)"
       % (_cleared, _boiler))
 
-# ---- a source description the page can show ---------------------------------
-# 353 records carried a real description in `desc` that never reached the page:
-# the lede reads `about` only. A source-record description that already passed
-# the echo guard is shown as it is, marked with where it came from.
-_about_from_desc = 0
-if CONTENT:
-    for _b in books:
-        _sec = CONTENT.get(_b["id"])
-        if not isinstance(_sec, dict):
-            continue
-        if (_sec.get("about") or "").strip():
-            continue
-        _d = (_b.get("desc") or "").strip()
-        if _d and (_b.get("desc_source") or "") == "source record":
-            _sec["about"] = _d
-            _sec["about_source"] = "source record"
-            _about_from_desc += 1
-if _about_from_desc:
-    print("source descriptions shown on the page: %d" % _about_from_desc)
+def _has_desc(b, c):
+    """The one rule for "this record has a description".
+
+    about, else the record's own description when it passed the echo guard, else
+    nothing. The page, the no-description file and the counters all ask this
+    function, so the number in the report and the text on the page cannot drift
+    apart - 27 Dec they were two different numbers because the page read `about`
+    and the report read `about` + `desc`.
+    """
+    if (c.get("about") or "").strip():
+        return "about"
+    d = (b.get("desc") or "").strip()
+    if d and not _de.is_template(b.get("title") or b.get("original_title") or "", d) \
+            and not _de.is_physical(d):
+        return "desc"
+    return ""
+
+
 
 # ---- a description must describe the book, or the build stops ----------------
 # 27 Dec: 2,751 records carried "<العنوان>، من مطبوعات القرن التاسع عشر. ومن
@@ -348,7 +347,7 @@ if CONTENT:
         # The page shows a description only when `about` is there (see the lede
         # below); a record can have specs and still show fields, and 27 Dec left
         # 6,477 of them. The file has to describe the page as it is.
-        if ((CONTENT.get(_b["id"]) or {}).get("about") or "").strip():
+        if _has_desc(_b, CONTENT.get(_b["id"]) or {}):
             continue
         _s = _sig.get(_b["id"]) or {}
         _reason = "no readable text at source"
@@ -806,7 +805,7 @@ def card(b):
 <div class="actions"><a class="btn sm" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">تحميل {esc(b['format'])}</a>
 <a class="btn sm ghost" href="book/{b['slug']}.html">التفاصيل</a></div></div></article>'''
 
-def _specs_block(c):
+def _specs_block(c, b=None):
     """The record's own fields, when the book's text could not be read.
 
     Fields, not prose: a paragraph built from the same fields on thousands of
@@ -818,9 +817,16 @@ def _specs_block(c):
     # description AND a fields table, and this branch returned the table before
     # looking, so their description never reached the page (27 Dec: 3 of them
     # were measured as "no lede" on the live site).
-    about = c.get("about") or ""
-    if about:
-        return '<h2 class="about-h">عن الكتاب</h2><p class="lede">' + esc(about) + '</p>'
+    _src = _has_desc(b or {}, c)
+    if _src == "about":
+        return ('<h2 class="about-h">عن الكتاب</h2><p class="lede">'
+                + esc(c.get("about") or "") + '</p>')
+    if _src == "desc":
+        _d = clean_desc(b.get("desc") or "", b.get("id") or "")
+        _note = ""
+        if not re.search(r"[\u0600-\u06FF]", _d):
+            _note = '<p class="title-note">الوصف كما فى السجل الأصلى.</p>'
+        return '<h2 class="about-h">عن الكتاب</h2><p class="lede">' + esc(_d) + '</p>' + _note
     specs = c.get("specs") or []
     if specs:
         rows = "".join('<div class="spec"><dt>%s</dt><dd>%s</dd></div>'
@@ -1117,7 +1123,7 @@ for b in books:
     ("التحميلات", ("%s"%format(int(b['downloads'] or 0), ',')) if b.get('downloads') else ""),
     ("الصيغة", esc(b['format']) if b.get('format') and b['format'] != 'صفحة' else ""),
   ] if val)}</dl>
-{_specs_block(_c)}
+{_specs_block(_c, b)}
 <div class="prose">
 {('<h2>محتوى الكتاب</h2><p>'+esc(_c['contents'])+'</p>') if _c.get('contents') else ''}
 {_toc_html(b)}

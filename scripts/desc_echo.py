@@ -202,3 +202,19 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
+# A cataloguer's physical note is not a description of a book: "1 sheet : ill. ;
+# 18 x 14 cm ... Manuscript, title devised by cataloger". It is honest metadata,
+# and it belongs in the record's fields, not in the sentence that tells a reader
+# what the book is about. Two or more of these markers and it is a physical note.
+PHYS = re.compile(
+    r"\b\d+\s*(?:x\s*\d+\s*)?cm\b|unnumbered|\bfolio\b|\bp\.\s*;|\bv\.\s*:|"
+    r"\bmanuscript\b|title devised|in printed|\bill\.\b|\bplates?\b|\bex libris\b|"
+    r"\bcloth\b|\bleaves\b|\bcataloger\b", re.I)
+
+
+def is_physical(text):
+    """True when the text is a cataloguer's description of the object."""
+    hits = len(set(m.group(0).lower() for m in PHYS.finditer(text or "")))
+    return hits >= 2
+

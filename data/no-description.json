@@ -29680,13 +29680,6 @@
 "chars": 0
 },
 {
-"id": "ia-sixsystemsofindi00mulliala",
-"slug": "ia-sixsystemsofindi00mulliala",
-"language": "und",
-"reason": "bad scan (garbled text)",
-"chars": 19999
-},
-{
 "id": "ia-Mozakkira",
 "slug": "ia-mozakkira",
 "language": "ar",
@@ -37518,13 +37511,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19938
-},
-{
-"id": "ia-smithsonianphysi00smitrich",
-"slug": "ia-smithsonianphysi00smitrich",
-"language": "und",
-"reason": "bad scan (garbled text)",
-"chars": 19956
 },
 {
 "id": "ia-legalmercantileh00coneiala",
@@ -50533,13 +50519,6 @@
 "chars": 19901
 },
 {
-"id": "ia-mauxetcames00campgoog",
-"slug": "ia-mauxetcames00campgoog",
-"language": "fr",
-"reason": "no readable text at source",
-"chars": 19326
-},
-{
 "id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0180-17109",
 "slug": "ia-mcgilllibrary-rbsc-ms-bw-ivanow-0180-17109",
 "language": "ar",
@@ -54537,13 +54516,6 @@
 "chars": 19525
 },
 {
-"id": "ia-nationalcarlocov241",
-"slug": "ia-nationalcarlocov241",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 19771
-},
-{
 "id": "ia-diemittelalterli00habi_0",
 "slug": "ia-diemittelalterli00habi-0",
 "language": "de",
@@ -55594,13 +55566,6 @@
 "chars": 19911
 },
 {
-"id": "ia-McGillLibrary-osl_almanac_worlds-dispensary-treatise-1894-52907",
-"slug": "ia-mcgilllibrary-osl-almanac-worlds-dispensary-treatise-1894-52907",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19621
-},
-{
 "id": "ia-b33287922",
 "slug": "ia-b33287922",
 "language": "en",
@@ -56222,13 +56187,6 @@
 "language": "it",
 "reason": "no readable text at source",
 "chars": 19793
-},
-{
-"id": "ia-catalogodellacol00ratt_10",
-"slug": "ia-catalogodellacol00ratt-10",
-"language": "it",
-"reason": "no readable text at source",
-"chars": 19800
 },
 {
 "id": "ia-catalogodellacol00ratt_7",
@@ -57400,13 +57358,6 @@
 "chars": 16531
 },
 {
-"id": "ia-McGillLibrary-osl_almanac_northrop_lyman_electric-1870z-53129",
-"slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-electric-1870z-53129",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 15652
-},
-{
 "id": "ia-b33703474_0001",
 "slug": "ia-b33703474-0001",
 "language": "en",
@@ -58140,13 +58091,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19779
-},
-{
-"id": "ia-McGillLibrary-osl_almanac_milburn_name-1882-53096",
-"slug": "ia-mcgilllibrary-osl-almanac-milburn-name-1882-53096",
-"language": "en",
-"reason": "bad scan (garbled text)",
-"chars": 19763
 },
 {
 "id": "ia-b2040301x",
@@ -58940,13 +58884,6 @@
 "chars": 19815
 },
 {
-"id": "loc-2002362441",
-"slug": "loc-2002362441",
-"language": "fa",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-lombardicarchite22rivo",
 "slug": "ia-lombardicarchite22rivo",
 "language": "en",
@@ -59423,20 +59360,6 @@
 "chars": 19788
 },
 {
-"id": "ia-McGillLibrary-osl_almanac_northrop_lyman_recipe-1897-52952",
-"slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-recipe-1897-52952",
-"language": "en",
-"reason": "template only (no description from the text)",
-"chars": 19831
-},
-{
-"id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1896-53192",
-"slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1896-53192",
-"language": "en",
-"reason": "template only (no description from the text)",
-"chars": 19774
-},
-{
 "id": "ia-b33773725",
 "slug": "ia-b33773725",
 "language": "en",
@@ -59575,13 +59498,6 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19753
-},
-{
-"id": "ia-b33773841",
-"slug": "ia-b33773841",
-"language": "und",
-"reason": "template only (no description from the text)",
-"chars": 19693
 },
 {
 "id": "ia-onnaturaltheolog01chal_0",
@@ -63271,13 +63187,6 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19847
-},
-{
-"id": "ia-McGillLibrary-osl_almanac_vennor-1877b-53171",
-"slug": "ia-mcgilllibrary-osl-almanac-vennor-1877b-53171",
-"language": "en",
-"reason": "template only (no description from the text)",
-"chars": 19830
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_vennor-1882-53177",

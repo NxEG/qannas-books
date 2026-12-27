@@ -233,5 +233,14 @@
   "added_other": 0,
   "numbers_for": "2026-12-27",
   "backlog_waiting": 2105
+ },
+ {
+  "ts": "2026-12-27T15:47:59Z",
+  "type": "workflow_dispatch",
+  "items": 9400,
+  "added_arabic": 6,
+  "added_other": 0,
+  "numbers_for": "2026-12-27",
+  "backlog_waiting": 2105
  }
 ]

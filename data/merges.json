@@ -557,5 +557,21 @@
    "year": true
   },
   "at": "2026-12-27"
+ },
+ {
+  "loser_id": "ia-McGillLibrary-rbsc_islam-ms-isl-0092-18138",
+  "loser_title": "الصحيفة السجادية",
+  "loser_author": "Zayn al-ʻĀbidīn ʻAlī ibn al-Ḥusayn, -710?, author",
+  "loser_year": 1700,
+  "winner_id": "ia-McGillLibrary-rbsc_ms-isl_0168-18287",
+  "winner_title": "الصحيفة السجادية",
+  "winner_author": "Zayn al-ʻĀbidīn ʻAlī ibn al-Ḥusayn, -710?, author",
+  "winner_year": 1700,
+  "same": {
+   "title": true,
+   "author": true,
+   "year": true
+  },
+  "at": "2026-12-27"
  }
 ]

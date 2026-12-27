@@ -218,18 +218,30 @@ def headings_from(text):
 
 
 def work(book):
+    """Read one book and return (id, headings, bad_ratio, status).
+
+    The status is the point. Until 27 Dec a fetch that failed and a scan that
+    held no contents page both came back as an empty list, so "this book has no
+    table of contents" and "we could not read this book" were the same row - and
+    a report built on it would have been wrong in a way nobody could see.
+    """
     src = book.get("src_id")
     if not src or book.get("source") != "archive":
-        return book["id"], [], None
+        return book["id"], [], None, "not_archive"
     try:
         name = text_file(src)
-        if not name:
-            return book["id"], [], None
+    except Exception:
+        return book["id"], [], None, "fetch_failed"
+    if not name:
+        return book["id"], [], None, "no_text_file"
+    try:
         raw = fetch("https://archive.org/download/%s/%s"
                     % (urllib.parse.quote(src, safe=""), urllib.parse.quote(name, safe="")), 220000)
     except Exception:
-        return book["id"], [], None
-    return book["id"], headings_from(raw), round(ocr_quality.bad_ratio(raw[:200000]), 3)
+        return book["id"], [], None, "fetch_failed"
+    heads = headings_from(raw)
+    return book["id"], heads, round(ocr_quality.bad_ratio(raw[:200000]), 3), (
+        "ok" if heads else "read_no_headings")
 
 
 def main():
@@ -267,9 +279,16 @@ def main():
     todo = todo[: args.limit]
     print("toc: cached %d, fetching %d" % (len(done), len(todo)))
     got = ok = 0
+    status_of = {}
+    sp = os.path.join(DATA, "toc_status.json")
+    try:
+        status_of = json.load(open(sp, encoding="utf-8")) or {}
+    except Exception:
+        status_of = {}
     with cf.ThreadPoolExecutor(max_workers=6) as ex:
-        for bid, heads, q in ex.map(work, todo):
+        for bid, heads, q, status in ex.map(work, todo):
             done[bid] = heads
+            status_of[bid] = status
             if q is not None:
                 quality[bid] = q
             got += 1
@@ -281,6 +300,13 @@ def main():
                 json.dump(quality, open(QUALITY, "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(done, open(OUT, "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(quality, open(QUALITY, "w", encoding="utf-8"), ensure_ascii=False)
+    try:
+        json.dump(status_of, open(sp, "w", encoding="utf-8"), ensure_ascii=False)
+        from collections import Counter
+        c = Counter(status_of.values())
+        print("toc status: " + " | ".join("%s=%d" % (k, v) for k, v in c.most_common()))
+    except Exception as _e:
+        print("toc status not written: %s" % _e)
     print("toc stored: %d books | with 5+ headings: %d | ocr verdicts: %d (bad %d)"
           % (len(done), sum(1 for v in done.values() if len(v) >= 5), len(quality),
              sum(1 for v in quality.values() if v >= ocr_quality.BAD)))

@@ -64,6 +64,11 @@ jobs:
       # hides the gap a blank would show.
       - name: Reject a description label with no description
         run: python scripts/desc_source_check.py
+      # The owner's halal filter, on the text itself: no sexual, sorcery,
+      # astrology or other-faith devotional material in a description, and no
+      # description shared verbatim by several records.
+      - name: Reject an excluded or shared description
+        run: python scripts/halal_check.py
       - name: Record run
         run: python scripts/mark_run.py auto
       # A Latin-only title with no hand-written Arabic title may stay on the

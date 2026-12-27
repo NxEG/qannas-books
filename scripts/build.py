@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import difflib, json, os, re, html, datetime, collections
+import difflib, json, os, re, html, datetime, collections, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
@@ -153,6 +153,35 @@ for _b in books:
         _cleared += 1
 print("desc_source cleared where there is no description: %d (boilerplate notices dropped: %d)"
       % (_cleared, _boiler))
+
+# ---- the halal filter on descriptions, and no description twice -------------
+# The owner's rule covers descriptions, the front page and the related shelves.
+# It runs here, on the text itself, so it does not matter whether the sentence
+# came from the source record or from the book's own text. A description that
+# appears verbatim on more than one record is not a description of either book.
+try:
+    import halal_filter
+except Exception:  # noqa: BLE001
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import halal_filter
+_blocked = collections.Counter()
+for _b in books:
+    _g = halal_filter.blocked(_b.get("desc"))
+    if _g:
+        _b["desc"] = ""
+        _b["desc_source"] = None
+        _blocked[_g] += 1
+_desc_counts = collections.Counter((_b.get("desc") or "").strip() for _b in books
+                                   if (_b.get("desc") or "").strip())
+_dupes = 0
+for _b in books:
+    _d = (_b.get("desc") or "").strip()
+    if _d and _desc_counts[_d] > 1:
+        _b["desc"] = ""
+        _b["desc_source"] = None
+        _dupes += 1
+print("halal filter removed %d description(s) %s | duplicated descriptions removed: %d"
+      % (sum(_blocked.values()), dict(_blocked), _dupes))
 # ---- the day's numbers: published only, and they never go back down --------
 # Two defects fixed here (26 Dec):
 #  * collect.py counted the day from what it had just collected, before this

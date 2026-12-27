@@ -197,5 +197,14 @@
   "added_other": 0,
   "numbers_for": "2026-12-27",
   "backlog_waiting": 2105
+ },
+ {
+  "ts": "2026-12-27T05:39:49Z",
+  "type": "auto",
+  "items": 9226,
+  "added_arabic": 6,
+  "added_other": 0,
+  "numbers_for": "2026-12-27",
+  "backlog_waiting": 2105
  }
 ]

@@ -1622,6 +1622,41 @@
   "added": "2026-12-26"
  },
  {
+  "id": "ia-McGillLibrary-osl_robe_0389-16-19395",
+  "source": "archive",
+  "src_id": "McGillLibrary-osl_robe_0389-16-19395",
+  "title": "Fawā'id ṭabi'īyah",
+  "author": "Osler, William, Sir, 1849-1919, former owner. Osler Library. Manuscript. Arabic 0389/16.",
+  "year": 1800,
+  "language": "en",
+  "language_label": "الإنجليزية",
+  "category": "religion",
+  "subjects": [
+   "Medicine, Arab -- Manuscripts.",
+   "Medicine, Medieval.",
+   "Islam -- Medicine.",
+   "Manuscripts, Arabic -- Québec (Province) -- Montréal.",
+   "Medicine, Arabic.",
+   "McGill University Library Digitized Title"
+  ],
+  "pages": null,
+  "downloads": 541,
+  "publisher": "",
+  "cover": "https://archive.org/services/img/McGillLibrary-osl_robe_0389-16-19395",
+  "file_url": "https://archive.org/download/McGillLibrary-osl_robe_0389-16-19395/osl_robe_0389-16_text.pdf",
+  "format": "PDF",
+  "source_url": "https://archive.org/details/McGillLibrary-osl_robe_0389-16-19395",
+  "source_label": "أرشيف الإنترنت",
+  "rights": {
+   "key": "public_domain",
+   "label": "موثّق ملكية عامة",
+   "evidence": "نسخة مؤسسية (مكتبة جامعية) لطبعة صدرت عام 1800 قبل 1929",
+   "url": ""
+  },
+  "desc": "177 unnumbered pages ; 18 x 12 cm Manuscript ff. 89, 11 lines per page Wove European paper Egyptian hand, rubricated, catch words Pictorial plate of Casey Wood on the back paste-down Pictorial plate of Max Mayerhof on the back paste-down Red cloth binding, stab sewn",
+  "added": "2026-12-27"
+ },
+ {
   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_005-19407",
   "source": "archive",
   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_005-19407",
@@ -2140,6 +2175,41 @@
   },
   "desc": "1 sheet ; 24 x 14 cm Manuscript Calligraphy, title devised by cataloger, Inscription of a Ḥadīth 4 lines in the sheet, vocalized, separating marks Comprising the first two upper lines in large and bold black Thuluth script The remaining lines below in neat Naskh script, contains prophet's sayings Calligrapher's name from the colophon Water stained, laid down on card with black-speckled slightly damaged on the corners",
   "added": "2026-12-26"
+ },
+ {
+  "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0127-18155",
+  "source": "archive",
+  "src_id": "McGillLibrary-rbsc_islam-ms-isl-0127-18155",
+  "title": "Arba'ūn hadīthan",
+  "author": "ʻĀmilī, Bahāʼ al-Dīn Muḥammad ibn Ḥusayn, 1547-1621, author",
+  "year": 1600,
+  "language": "en",
+  "language_label": "الإنجليزية",
+  "category": "religion",
+  "subjects": [
+   "Hadith.",
+   "Islam -- Doctrines.",
+   "Manuscripts, Arabic -- Québec (Province) -- Montréal.",
+   "Ḥadīth.",
+   "Manuscrits arabes -- Québec (Province) -- Montréal.",
+   "McGill University Library Digitized Title"
+  ],
+  "pages": null,
+  "downloads": 382,
+  "publisher": "",
+  "cover": "https://archive.org/services/img/McGillLibrary-rbsc_islam-ms-isl-0127-18155",
+  "file_url": "https://archive.org/download/McGillLibrary-rbsc_islam-ms-isl-0127-18155/rbsc_islam-ms-isl-0127_text.pdf",
+  "format": "PDF",
+  "source_url": "https://archive.org/details/McGillLibrary-rbsc_islam-ms-isl-0127-18155",
+  "source_label": "أرشيف الإنترنت",
+  "rights": {
+   "key": "public_domain",
+   "label": "موثّق ملكية عامة",
+   "evidence": "نسخة مؤسسية (مكتبة جامعية) لطبعة صدرت عام 1600 قبل 1929",
+   "url": ""
+  },
+  "desc": "vi, 402 unnumbered pages ; 19 x 9 cm Manuscript Title from first page, (f.1b) 14 lines per page, laid oriental paper Elegant Nasta'alīq hand with some elements of shikastah, rubricated, catchwords, marginal notes and glosses Preceded by table of contents (jadwal, fihrist) Folios 1-42 and 200-201 supplied in 1249/1833 Marginal glosses signed minhu Seal (f.1a): 'abduhu Muḥammad 'Alī al-Ḥusaynī Full bound brown leather wrapper, stab sewn",
+  "added": "2026-12-27"
  },
  {
   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_048-19472",

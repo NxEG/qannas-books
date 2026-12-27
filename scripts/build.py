@@ -97,8 +97,20 @@ _held = [b["id"] for b in books
 # gone from the store and only comes back if the source returns it again.
 try:
     _held_records = [b for b in _all_books if b["id"] in set(_held)]
-    json.dump(_held_records, open(os.path.join(D, "held_records.json"), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
+    # The hold is cumulative. A record the source did not return this run is
+    # still a record we are holding back, and dropping it from this file would
+    # erase the only copy of it we have (26 Dec: 6 left the hold this way).
+    _hp = os.path.join(D, "held_records.json")
+    try:
+        _prev_held = json.load(open(_hp, encoding="utf-8")) or []
+    except Exception:
+        _prev_held = []
+    _seen = {b["id"] for b in _held_records}
+    _carried = [b for b in _prev_held if b.get("id") and b["id"] not in _seen]
+    _held_records = _held_records + _carried
+    json.dump(_held_records, open(_hp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if _carried:
+        print("held records carried from the previous run: %d" % len(_carried))
     if _held_records:
         print("held records kept for the title queue: %d" % len(_held_records))
 except Exception as _e:

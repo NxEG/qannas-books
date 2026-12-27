@@ -1,0 +1,907 @@
+{
+ "note": "The first 100 records to write a description for, ordered by downloads. Written down before the work starts so two weeks of it can be measured. A description here is Arabic, built from the book's own text, and carries the reader-facing label «وصف من نص الكتاب».",
+ "created": "2026-12-27",
+ "order": "downloads (desc)",
+ "records": [
+  {
+   "rank": 1,
+   "id": "ia-islami_naam_201611",
+   "slug": "ia-islami-naam-201611",
+   "downloads": 263246,
+   "chars": 12005,
+   "title": "islami naam اسلامی نام",
+   "done": false
+  },
+  {
+   "rank": 2,
+   "id": "ia-20210728_20210728_1705",
+   "slug": "ia-20210728-20210728-1705",
+   "downloads": 239912,
+   "chars": 14047,
+   "title": "بطاقات سور القرآن للموقع",
+   "done": false
+  },
+  {
+   "rank": 3,
+   "id": "ia-Benseddiq",
+   "slug": "ia-benseddiq",
+   "downloads": 236327,
+   "chars": 11582,
+   "title": "المكتبة الغمارية",
+   "done": false
+  },
+  {
+   "rank": 4,
+   "id": "ia-shababgamed_msn",
+   "slug": "ia-shababgamed-msn",
+   "downloads": 226895,
+   "chars": 11350,
+   "title": "إيكادولى عصير الكتب",
+   "done": false
+  },
+  {
+   "rank": 5,
+   "id": "ia-ahmedsaied1003_gmail_20150416",
+   "slug": "ia-ahmedsaied1003-gmail-20150416",
+   "downloads": 217908,
+   "chars": 11363,
+   "title": "فن و أسرار اتخاذ القرار مكتبة نور",
+   "done": false
+  },
+  {
+   "rank": 6,
+   "id": "ia-Habib-Said-5",
+   "slug": "ia-habib-said-5",
+   "downloads": 203566,
+   "chars": 11564,
+   "title": "من مؤلفات الحبيب محمد (سعد) بن علوي العيدروس",
+   "done": false
+  },
+  {
+   "rank": 7,
+   "id": "ia-Elkawthari",
+   "slug": "ia-elkawthari",
+   "downloads": 201634,
+   "chars": 11814,
+   "title": "مكتبة محمد زاهد الكوثري رحمه الله",
+   "done": false
+  },
+  {
+   "rank": 8,
+   "id": "ia-musnadahmed",
+   "slug": "ia-musnadahmed",
+   "downloads": 201602,
+   "chars": 11457,
+   "title": "مسند الإمام أحمد بن حنبل 50 جزء تحقيق الشيخ / شعيب الأرنؤوط",
+   "done": false
+  },
+  {
+   "rank": 9,
+   "id": "ia-almoamltv_gmail_20131004",
+   "slug": "ia-almoamltv-gmail-20131004",
+   "downloads": 201392,
+   "chars": 11302,
+   "title": "أخبار الزمان",
+   "done": false
+  },
+  {
+   "rank": 10,
+   "id": "ia-fnn03",
+   "slug": "ia-fnn03",
+   "downloads": 199210,
+   "chars": 11151,
+   "title": "كتب فن - عمارة - اثار - خط - حضارة - المجموعة 03",
+   "done": false
+  },
+  {
+   "rank": 11,
+   "id": "ia-lianakallah",
+   "slug": "ia-lianakallah",
+   "downloads": 192277,
+   "chars": 11644,
+   "title": "Lianak Allah موقع جديد بدف",
+   "done": false
+  },
+  {
+   "rank": 12,
+   "id": "ia-37611-foulabook.com",
+   "slug": "ia-37611-foulabook-com",
+   "downloads": 180073,
+   "chars": 11484,
+   "title": "ثم صار المخ عقلًا 37611 Foulabook.com",
+   "done": false
+  },
+  {
+   "rank": 13,
+   "id": "ia-quranona-1",
+   "slug": "ia-quranona-1",
+   "downloads": 173576,
+   "chars": 11413,
+   "title": "قرآننا بيان وإعجاز",
+   "done": false
+  },
+  {
+   "rank": 14,
+   "id": "ia-hmmt06",
+   "slug": "ia-hmmt06",
+   "downloads": 173182,
+   "chars": 11345,
+   "title": "مطبوعات مركز الملك عبد الله بن عبد العزيز الدولي لخدمة اللغة العربية",
+   "done": false
+  },
+  {
+   "rank": 15,
+   "id": "ia-aliaasas53_gmail_201611",
+   "slug": "ia-aliaasas53-gmail-201611",
+   "downloads": 172741,
+   "chars": 11476,
+   "title": "فضائل سور وآيات قرآنية",
+   "done": false
+  },
+  {
+   "rank": 16,
+   "id": "ia-ahmedsaied1003_gmail_201701",
+   "slug": "ia-ahmedsaied1003-gmail-201701",
+   "downloads": 166434,
+   "chars": 11311,
+   "title": "كتب عباس العقاد",
+   "done": false
+  },
+  {
+   "rank": 17,
+   "id": "ia-Ihsaat-Qraaniyh",
+   "slug": "ia-ihsaat-qraaniyh",
+   "downloads": 163106,
+   "chars": 11643,
+   "title": "إحصائيات قرآنية",
+   "done": false
+  },
+  {
+   "rank": 18,
+   "id": "ia-QasasunNabiyyeenNadwi",
+   "slug": "ia-qasasunnabiyyeennadwi",
+   "downloads": 161425,
+   "chars": 12135,
+   "title": "قصص النبيين -الجزء الأول والثاني والثالث والرابع والخامس- أبو الحسن ال",
+   "done": false
+  },
+  {
+   "rank": 19,
+   "id": "ia-pdf_20250106_202501",
+   "slug": "ia-pdf-20250106-202501",
+   "downloads": 160980,
+   "chars": 11481,
+   "title": "رواية السجيل PDF أحمد آل حمدان",
+   "done": false
+  },
+  {
+   "rank": 20,
+   "id": "ia-aboughoda",
+   "slug": "ia-aboughoda",
+   "downloads": 158945,
+   "chars": 11390,
+   "title": "مكتبة عبد الفتاح أبو غدة رحمه الله",
+   "done": false
+  },
+  {
+   "rank": 21,
+   "id": "ia-abdelqaderjilani",
+   "slug": "ia-abdelqaderjilani",
+   "downloads": 157876,
+   "chars": 11509,
+   "title": "مكتبة الشيخ عبد القادر الجيلاني",
+   "done": false
+  },
+  {
+   "rank": 22,
+   "id": "ia-ozkorallh_20181023_2048",
+   "slug": "ia-ozkorallh-20181023-2048",
+   "downloads": 153258,
+   "chars": 11323,
+   "title": "تيسير الكريم الرحمن في تفسير كلام المنان = تفسير السعدي (ط. دار السلام",
+   "done": false
+  },
+  {
+   "rank": 23,
+   "id": "ia-ma3lama-m-00",
+   "slug": "ia-ma3lama-m-00",
+   "downloads": 153068,
+   "chars": 11434,
+   "title": "معلمة المغرب",
+   "done": false
+  },
+  {
+   "rank": 24,
+   "id": "ia-alabadiaschool_gmail_20190215_1631",
+   "slug": "ia-alabadiaschool-gmail-20190215-1631",
+   "downloads": 150752,
+   "chars": 11661,
+   "title": "كتب البونى",
+   "done": false
+  },
+  {
+   "rank": 25,
+   "id": "ia-Manteq",
+   "slug": "ia-manteq",
+   "downloads": 150226,
+   "chars": 11959,
+   "title": "مجموع كتب في المنطق والفلسفة والعقيدة",
+   "done": false
+  },
+  {
+   "rank": 26,
+   "id": "ia-rodoudach3ariya",
+   "slug": "ia-rodoudach3ariya",
+   "downloads": 150064,
+   "chars": 11320,
+   "title": "مجموعة من الكتب في العقيدة على منهج الأشعري وردود على الشبهات",
+   "done": false
+  },
+  {
+   "rank": 27,
+   "id": "ia-Mawlid-ibn.jazari",
+   "slug": "ia-mawlid-ibn-jazari",
+   "downloads": 149650,
+   "chars": 11421,
+   "title": "مجموعة كتب في الاحتفال بالمولد النبوي الشريف",
+   "done": false
+  },
+  {
+   "rank": 28,
+   "id": "ia-pdf-1_202501",
+   "slug": "ia-pdf-1-202501",
+   "downloads": 148185,
+   "chars": 11284,
+   "title": "كتاب السما PDF شادي عبدالحافظ ( 1)",
+   "done": false
+  },
+  {
+   "rank": 29,
+   "id": "ia-123boukrika44_maktoob_11",
+   "slug": "ia-123boukrika44-maktoob-11",
+   "downloads": 147000,
+   "chars": 11903,
+   "title": "التنمية البشرية",
+   "done": false
+  },
+  {
+   "rank": 30,
+   "id": "ia-QasasulAnbiya_20160826",
+   "slug": "ia-qasasulanbiya-20160826",
+   "downloads": 146686,
+   "chars": 12107,
+   "title": "قصص الأنبیاء –اول، دوم ، سوم ، چہارم- اردو ترجمہ قصص النبیین الجزء الأ",
+   "done": false
+  },
+  {
+   "rank": 31,
+   "id": "ia-Alfwyd.Almojrrabh",
+   "slug": "ia-alfwyd-almojrrabh",
+   "downloads": 145593,
+   "chars": 10457,
+   "title": "الفوائد المجرَّبة لقضاء الحاجات",
+   "done": false
+  },
+  {
+   "rank": 32,
+   "id": "ia-chorouhjawahara",
+   "slug": "ia-chorouhjawahara",
+   "downloads": 144544,
+   "chars": 11500,
+   "title": "شروح جوهرة التوحيد",
+   "done": false
+  },
+  {
+   "rank": 33,
+   "id": "ia-20220820_20220820_1750",
+   "slug": "ia-20220820-20220820-1750",
+   "downloads": 143773,
+   "chars": 11571,
+   "title": "رواية خوف رواياتي",
+   "done": false
+  },
+  {
+   "rank": 34,
+   "id": "ia-mishref_gmail_114_20150830",
+   "slug": "ia-mishref-gmail-114-20150830",
+   "downloads": 143380,
+   "chars": 4574,
+   "title": "مخطوطات جامعة الملك سعود 1001-2000",
+   "done": false
+  },
+  {
+   "rank": 35,
+   "id": "ia-chorou7hikam",
+   "slug": "ia-chorou7hikam",
+   "downloads": 141611,
+   "chars": 13096,
+   "title": "شروح الحكم العطائية",
+   "done": false
+  },
+  {
+   "rank": 36,
+   "id": "ia-BooksSea.comDirtyWar",
+   "slug": "ia-bookssea-comdirtywar",
+   "downloads": 137176,
+   "chars": 11665,
+   "title": "الحرب القذرة - حبيب سويدية",
+   "done": false
+  },
+  {
+   "rank": 37,
+   "id": "ia-ghiloufik_gmail_20161029",
+   "slug": "ia-ghiloufik-gmail-20161029",
+   "downloads": 137116,
+   "chars": 11364,
+   "title": "المكتبة العربية المفتوحة",
+   "done": false
+  },
+  {
+   "rank": 38,
+   "id": "ia-diwan_20171019",
+   "slug": "ia-diwan-20171019",
+   "downloads": 134102,
+   "chars": 11445,
+   "title": "نواضر الايك في معرفة النيك",
+   "done": false
+  },
+  {
+   "rank": 39,
+   "id": "ia-Water-life",
+   "slug": "ia-water-life",
+   "downloads": 131566,
+   "chars": 11357,
+   "title": "الماء أصل الحياة",
+   "done": false
+  },
+  {
+   "rank": 40,
+   "id": "ia-ktb05",
+   "slug": "ia-ktb05",
+   "downloads": 129922,
+   "chars": 11292,
+   "title": "كتب منوعة - المائة السادسة pdf",
+   "done": false
+  },
+  {
+   "rank": 41,
+   "id": "ia-Quran25",
+   "slug": "ia-quran25",
+   "downloads": 129845,
+   "chars": 13108,
+   "title": "مصحف التجويد مع تفسير الجلالين - ملون - ط دار المعرفة",
+   "done": false
+  },
+  {
+   "rank": 42,
+   "id": "ia-AlimamAlhaddad",
+   "slug": "ia-alimamalhaddad",
+   "downloads": 126076,
+   "chars": 11900,
+   "title": "سلسلة كتب الإمام عبدالله بن علوي بن محمد الحداد",
+   "done": false
+  },
+  {
+   "rank": 43,
+   "id": "ia-nhot5",
+   "slug": "ia-nhot5",
+   "downloads": 125700,
+   "chars": 11761,
+   "title": "النحو التطبيقي PDF",
+   "done": false
+  },
+  {
+   "rank": 44,
+   "id": "ia-Alaathar.Annaawyah",
+   "slug": "ia-alaathar-annaawyah",
+   "downloads": 121379,
+   "chars": 11559,
+   "title": "الآثار النبوية والأخبار المحمَّدية",
+   "done": false
+  },
+  {
+   "rank": 45,
+   "id": "ia-shmaathar",
+   "slug": "ia-shmaathar",
+   "downloads": 120194,
+   "chars": 11265,
+   "title": "شرح معاني الآثار",
+   "done": false
+  },
+  {
+   "rank": 46,
+   "id": "ia-1_20191212_20191212_2142",
+   "slug": "ia-1-20191212-20191212-2142",
+   "downloads": 119828,
+   "chars": 11723,
+   "title": "الفهرس الموحد للمخطوطات الإيرانية - 45مجلد",
+   "done": false
+  },
+  {
+   "rank": 47,
+   "id": "ia-Hikam.Imam.Ali",
+   "slug": "ia-hikam-imam-ali",
+   "downloads": 118941,
+   "chars": 11775,
+   "title": "حكم الإمام علي كرَّم الله وجهه ورضي عنه",
+   "done": false
+  },
+  {
+   "rank": 48,
+   "id": "ia-Khlast.ahlag.alsalaf",
+   "slug": "ia-khlast-ahlag-alsalaf",
+   "downloads": 118117,
+   "chars": 11344,
+   "title": "خلاصة أخلاق السلف الصالح",
+   "done": false
+  },
+  {
+   "rank": 49,
+   "id": "ia-alsewak",
+   "slug": "ia-alsewak",
+   "downloads": 117246,
+   "chars": 11385,
+   "title": "فوائد السواك الشرعية والصحية",
+   "done": false
+  },
+  {
+   "rank": 50,
+   "id": "ia-kid129",
+   "slug": "ia-kid129",
+   "downloads": 116654,
+   "chars": 2561,
+   "title": "سلاسل كتب اطفال - المجموعة الاولي",
+   "done": false
+  },
+  {
+   "rank": 51,
+   "id": "ia-AlawilAlawahr",
+   "slug": "ia-alawilalawahr",
+   "downloads": 115582,
+   "chars": 11451,
+   "title": "الأوائل والأواخرl",
+   "done": false
+  },
+  {
+   "rank": 52,
+   "id": "ia-sumer_201609",
+   "slug": "ia-sumer-201609",
+   "downloads": 114965,
+   "chars": 11535,
+   "title": "مجلة سومر - مجلة علمية تبحث في اثار العراق والوطن العربي - ط. مديرية ا",
+   "done": false
+  },
+  {
+   "rank": 53,
+   "id": "ia-a1011n",
+   "slug": "ia-a1011n",
+   "downloads": 113755,
+   "chars": 11502,
+   "title": "النحو الواضح للمرحلة الابتدائية مع إجابة التمرينات PDF",
+   "done": false
+  },
+  {
+   "rank": 54,
+   "id": "ia-ThilalQuran",
+   "slug": "ia-thilalquran",
+   "downloads": 111381,
+   "chars": 11521,
+   "title": "في ظلال القرآن - سيد قطب",
+   "done": false
+  },
+  {
+   "rank": 55,
+   "id": "ia-105-1991",
+   "slug": "ia-105-1991",
+   "downloads": 110792,
+   "chars": 11640,
+   "title": "مجلة السياسة الدولية",
+   "done": false
+  },
+  {
+   "rank": 56,
+   "id": "ia-Library.mmn_201603",
+   "slug": "ia-library-mmn-201603",
+   "downloads": 110689,
+   "chars": 12616,
+   "title": "دلائل الخيرات",
+   "done": false
+  },
+  {
+   "rank": 57,
+   "id": "ia-TheTime-Ghali",
+   "slug": "ia-thetime-ghali",
+   "downloads": 109783,
+   "chars": 11405,
+   "title": "الوقت أغلى ما يملكه الإنسان",
+   "done": false
+  },
+  {
+   "rank": 58,
+   "id": "ia-ALMALNAFS",
+   "slug": "ia-almalnafs",
+   "downloads": 109390,
+   "chars": 11263,
+   "title": "كتب علم النفس",
+   "done": false
+  },
+  {
+   "rank": 59,
+   "id": "ia-makhtutat-aya-sofya-06",
+   "slug": "ia-makhtutat-aya-sofya-06",
+   "downloads": 108464,
+   "chars": 12580,
+   "title": "مخطوطات آيا صوفيا 06 - Aya Sofya Manuscripts 06 - Makhtutat Aya Sofya ",
+   "done": false
+  },
+  {
+   "rank": 60,
+   "id": "ia-sultanolama",
+   "slug": "ia-sultanolama",
+   "downloads": 105078,
+   "chars": 11622,
+   "title": "مكتبة العز بن عبد السلام",
+   "done": false
+  },
+  {
+   "rank": 61,
+   "id": "ia-20200603_20200603_0243",
+   "slug": "ia-20200603-20200603-0243",
+   "downloads": 104588,
+   "chars": 11460,
+   "title": "كيف تمسك بزمام القوة - روبرت غرين",
+   "done": false
+  },
+  {
+   "rank": 62,
+   "id": "ia-ahmedsaied1003_gmail_20150118_0512",
+   "slug": "ia-ahmedsaied1003-gmail-20150118-0512",
+   "downloads": 104585,
+   "chars": 11295,
+   "title": "العدالة الاجتماعية فى الاسلام",
+   "done": false
+  },
+  {
+   "rank": 63,
+   "id": "ia-mn.musamratina",
+   "slug": "ia-mn-musamratina",
+   "downloads": 104169,
+   "chars": 11845,
+   "title": "من مسامراتنا",
+   "done": false
+  },
+  {
+   "rank": 64,
+   "id": "ia-20200516_20200516_1950",
+   "slug": "ia-20200516-20200516-1950",
+   "downloads": 104145,
+   "chars": 11355,
+   "title": "من مجربات الصالحين في كشف كرب المكروبين - د. محمد عادل الكيالي",
+   "done": false
+  },
+  {
+   "rank": 65,
+   "id": "ia-2020_20200601",
+   "slug": "ia-2020-20200601",
+   "downloads": 102967,
+   "chars": 11812,
+   "title": "نور البيان 2020",
+   "done": false
+  },
+  {
+   "rank": 66,
+   "id": "ia-sirajeddine",
+   "slug": "ia-sirajeddine",
+   "downloads": 99869,
+   "chars": 11297,
+   "title": "مكتبة عبد الله سراج الدين",
+   "done": false
+  },
+  {
+   "rank": 67,
+   "id": "ia-Ana.and.sisters",
+   "slug": "ia-ana-and-sisters",
+   "downloads": 99797,
+   "chars": 11714,
+   "title": "أنا وأخواتها - سلمان العودة",
+   "done": false
+  },
+  {
+   "rank": 68,
+   "id": "ia-Mukhtasr_tafsir",
+   "slug": "ia-mukhtasr-tafsir",
+   "downloads": 99636,
+   "chars": 11974,
+   "title": "المختصر فى تفسير القرآن الكريم",
+   "done": false
+  },
+  {
+   "rank": 69,
+   "id": "ia-massalik-mamalik-bakry",
+   "slug": "ia-massalik-mamalik-bakry",
+   "downloads": 98760,
+   "chars": 11506,
+   "title": "المسالك والممالك - أبو عبيد البكري بتحقيق أدريان فان ليوفن",
+   "done": false
+  },
+  {
+   "rank": 70,
+   "id": "ia-63109s",
+   "slug": "ia-63109s",
+   "downloads": 98469,
+   "chars": 11608,
+   "title": "الوابل الصيب ورافع الكلم الطيب",
+   "done": false
+  },
+  {
+   "rank": 71,
+   "id": "ia-vet_392",
+   "slug": "ia-vet-392",
+   "downloads": 98406,
+   "chars": 11715,
+   "title": "ستعشقني رغما عنك",
+   "done": false
+  },
+  {
+   "rank": 72,
+   "id": "ia-tafsir_muyassar",
+   "slug": "ia-tafsir-muyassar",
+   "downloads": 98364,
+   "chars": 12498,
+   "title": "التفسير الميسر",
+   "done": false
+  },
+  {
+   "rank": 73,
+   "id": "ia-alhelawy03",
+   "slug": "ia-alhelawy03",
+   "downloads": 97916,
+   "chars": 11548,
+   "title": "تفسير الشعراوي",
+   "done": false
+  },
+  {
+   "rank": 74,
+   "id": "ia-20221007_20221007_1431",
+   "slug": "ia-20221007-20221007-1431",
+   "downloads": 97562,
+   "chars": 11294,
+   "title": "عقدك النفسية سجنك الأبدي",
+   "done": false
+  },
+  {
+   "rank": 75,
+   "id": "ia-20250107_20250107_2009",
+   "slug": "ia-20250107-20250107-2009",
+   "downloads": 96290,
+   "chars": 11557,
+   "title": "كتاب دليل استخدام الإنسان – إيهاب القواسمة",
+   "done": false
+  },
+  {
+   "rank": 76,
+   "id": "ia-ozkorallh_201711",
+   "slug": "ia-ozkorallh-201711",
+   "downloads": 95543,
+   "chars": 11323,
+   "title": "pdf تفسير القرآن الكريم ( كاملا ) من كتاب تفسير السعدي",
+   "done": false
+  },
+  {
+   "rank": 77,
+   "id": "ia-20191013_20191013_0534",
+   "slug": "ia-20191013-20191013-0534",
+   "downloads": 95095,
+   "chars": 11351,
+   "title": "أبو معشر الفلكى الكبير فيه طوالع الرجال والنساء بالتمام والكمال",
+   "done": false
+  },
+  {
+   "rank": 78,
+   "id": "ia-20250107_20250107_2211",
+   "slug": "ia-20250107-20250107-2211",
+   "downloads": 93595,
+   "chars": 11596,
+   "title": "رواية جمرة",
+   "done": false
+  },
+  {
+   "rank": 79,
+   "id": "ia-724724724742a2035_yahoo_23",
+   "slug": "ia-724724724742a2035-yahoo-23",
+   "downloads": 92943,
+   "chars": 11501,
+   "title": "تفسير منهج القرآن تدبر و عمل مقسم اجزاء 30 جزء ل علماء السعودية على من",
+   "done": false
+  },
+  {
+   "rank": 80,
+   "id": "ia-kotob_arabia_qadima",
+   "slug": "ia-kotob-arabia-qadima",
+   "downloads": 91833,
+   "chars": 12035,
+   "title": "كتب عربية - طبعات قديمة",
+   "done": false
+  },
+  {
+   "rank": 81,
+   "id": "ia-adelbelkheiri_gmail_Pdf",
+   "slug": "ia-adelbelkheiri-gmail-pdf",
+   "downloads": 91076,
+   "chars": 11316,
+   "title": "علي حرب نقد النص Pdf",
+   "done": false
+  },
+  {
+   "rank": 82,
+   "id": "ia-books-28_ahlalhdeeth",
+   "slug": "ia-books-28-ahlalhdeeth",
+   "downloads": 88042,
+   "chars": 11451,
+   "title": "كتب مصورة من ملتقى أهل الحديث",
+   "done": false
+  },
+  {
+   "rank": 83,
+   "id": "ia-20200228_20200228_0849",
+   "slug": "ia-20200228-20200228-0849",
+   "downloads": 88013,
+   "chars": 11336,
+   "title": "مجموعة كتب قيمة في علمي النحو والصرف",
+   "done": false
+  },
+  {
+   "rank": 84,
+   "id": "ia-yahyazekry",
+   "slug": "ia-yahyazekry",
+   "downloads": 87691,
+   "chars": 11190,
+   "title": "سلسلة عالم المعرفة",
+   "done": false
+  },
+  {
+   "rank": 85,
+   "id": "ia-2020_20200904_20200904_1947",
+   "slug": "ia-2020-20200904-20200904-1947",
+   "downloads": 86712,
+   "chars": 12220,
+   "title": "مذكرة الماث للصف الثالث الاعدادي الترم الاول 2020",
+   "done": false
+  },
+  {
+   "rank": 86,
+   "id": "ia-Rabeea-Alasrar",
+   "slug": "ia-rabeea-alasrar",
+   "downloads": 86384,
+   "chars": 11970,
+   "title": "ربيع الأسرار في دعوات وتحصينات النبي المختار",
+   "done": false
+  },
+  {
+   "rank": 87,
+   "id": "ia-stkhm",
+   "slug": "ia-stkhm",
+   "downloads": 85672,
+   "chars": 11525,
+   "title": "سلسلة صفحات من تاريخ مصر",
+   "done": false
+  },
+  {
+   "rank": 88,
+   "id": "ia-Fath-ul-Bari_Darrussalam",
+   "slug": "ia-fath-ul-bari-darrussalam",
+   "downloads": 85160,
+   "chars": 11433,
+   "title": "فتح الباري شرح صحيح البخاري – دار السلام",
+   "done": false
+  },
+  {
+   "rank": 89,
+   "id": "ia-al-Muqtabas_v.8",
+   "slug": "ia-al-muqtabas-v-8",
+   "downloads": 84772,
+   "chars": 12202,
+   "title": "مجلة المقتبس",
+   "done": false
+  },
+  {
+   "rank": 90,
+   "id": "ia-rodoud_ach3ariya",
+   "slug": "ia-rodoud-ach3ariya",
+   "downloads": 84186,
+   "chars": 11256,
+   "title": "مجموع كتب في العقيدة الأشعرية",
+   "done": false
+  },
+  {
+   "rank": 91,
+   "id": "ia-Bookjuicepublishing_gmail_20171001_1838",
+   "slug": "ia-bookjuicepublishing-gmail-20171001-1838",
+   "downloads": 84174,
+   "chars": 11390,
+   "title": "لأنها استثناء عصير الكتب",
+   "done": false
+  },
+  {
+   "rank": 92,
+   "id": "ia-Skirej",
+   "slug": "ia-skirej",
+   "downloads": 84156,
+   "chars": 11310,
+   "title": "أحمد سكيرج - Ahmed Skirej",
+   "done": false
+  },
+  {
+   "rank": 93,
+   "id": "ia-saidfouda",
+   "slug": "ia-saidfouda",
+   "downloads": 83749,
+   "chars": 11309,
+   "title": "مكتبة سعيد فودة",
+   "done": false
+  },
+  {
+   "rank": 94,
+   "id": "ia-m.emara",
+   "slug": "ia-m-emara",
+   "downloads": 83542,
+   "chars": 11883,
+   "title": "كتب الدّكتور محمّد عمارة",
+   "done": false
+  },
+  {
+   "rank": 95,
+   "id": "ia-Kholast-noor.alyageen",
+   "slug": "ia-kholast-noor-alyageen",
+   "downloads": 83212,
+   "chars": 11750,
+   "title": "خلاصة نور اليقين في سيرة سيد المرسلين",
+   "done": false
+  },
+  {
+   "rank": 96,
+   "id": "ia-0500_20211122",
+   "slug": "ia-0500-20211122",
+   "downloads": 82982,
+   "chars": 11799,
+   "title": "سمير 4",
+   "done": false
+  },
+  {
+   "rank": 97,
+   "id": "ia-20250106_20250106_2055",
+   "slug": "ia-20250106-20250106-2055",
+   "downloads": 82801,
+   "chars": 11627,
+   "title": "رواية الحب الاعمي ( الجزء الاول ) بقلم سوسو",
+   "done": false
+  },
+  {
+   "rank": 98,
+   "id": "ia-wfofaz",
+   "slug": "ia-wfofaz",
+   "downloads": 82330,
+   "chars": 11306,
+   "title": "الوجيز في أصول الفقه - د. عبدالكريم زيدان",
+   "done": false
+  },
+  {
+   "rank": 99,
+   "id": "ia-tanm2014",
+   "slug": "ia-tanm2014",
+   "downloads": 82258,
+   "chars": 11630,
+   "title": "مجموعة من 10 كتب في التنمية البشرية",
+   "done": false
+  },
+  {
+   "rank": 100,
+   "id": "ia-20220728_20220728_0748",
+   "slug": "ia-20220728-20220728-0748",
+   "downloads": 81882,
+   "chars": 11405,
+   "title": "رواية الجساسة رواياتي",
+   "done": false
+  }
+ ]
+}

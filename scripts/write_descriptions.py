@@ -354,6 +354,9 @@ def _ocr_dead(bid):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--text-only", action="store_true",
+                    help="only describe a book from its own readable text; a book without readable "
+                         "text gets no description at all rather than prose built from its record fields")
     ap.add_argument("--curated-only", action="store_true",
                     help="publish only the hand-written descriptions; the generated ones stay off the site")
     args = ap.parse_args()
@@ -386,6 +389,8 @@ def main():
         if sig and sig.get("ok"):
             sig = dict(sig)
             sig["open"] = (sig.get("head") or "")[:120]
+        if args.text_only and not (sig and sig.get("ok")):
+            continue
         text = describe(b, sig)
         out[b["id"]] = {"text": text, "grounded": bool(sig and sig.get("ok")),
                         "source": "book text" if (sig and sig.get("ok")) else "source record"}

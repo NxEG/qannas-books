@@ -136,7 +136,48 @@ for _b in books:
     if _d:
         _b["desc"] = _d
         _b["desc_source"] = (DESCS.get(_b["id"]) or {}).get("source")
-log = json.load(open(os.path.join(D, "updates.json"), encoding="utf-8"))
+# ---- the day's numbers: published only, and they never go back down --------
+# Two defects fixed here (26 Dec):
+#  * collect.py counted the day from what it had just collected, before this
+#    build holds back records waiting for a hand-written Arabic title, so the
+#    day's numbers included 218 records that never reached the site.
+#  * with several runs a day the same day was rewritten four times
+#    (215/73, 71/217, 222/72, 215/68): four answers to one question, and any
+#    monitor reading the site saw movement that did not exist.
+# The day's number is now the count of PUBLISHED records carrying that date,
+# and once written it only moves up: a later run may add to the day, nothing
+# takes the day back down. total and by_source are facts about the catalogue
+# now, so they are rewritten every run.
+UPDATES_P = os.path.join(D, "updates.json")
+try:
+    _log = json.load(open(UPDATES_P, encoding="utf-8"))
+except Exception:
+    _log = []
+_TODAY = datetime.date.today().isoformat()
+_new_today = [b for b in books if b.get("added") == _TODAY]
+_by_src = {}
+for _b in books:
+    _by_src[_b["source"]] = _by_src.get(_b["source"], 0) + 1
+_entry = {"date": _TODAY, "total": len(books), "added": len(_new_today),
+          "added_arabic": sum(1 for b in _new_today if b.get("language") == "ar"),
+          "added_other": sum(1 for b in _new_today if b.get("language") != "ar"),
+          "by_source": _by_src}
+_prev_day = next((e for e in _log if e.get("date") == _TODAY), None)
+if _prev_day is not None and _entry["added"] <= int(_prev_day.get("added") or 0):
+    # Equal or lower: keep the day exactly as first written. Taking the new
+    # split on an equal total is what made 215/73 become 71/217 with nothing
+    # added in between.
+    for _k in ("added", "added_arabic", "added_other"):
+        _entry[_k] = _prev_day.get(_k)
+    if _entry["added"] != len(_new_today):
+        print("day %s keeps its number: %s added (this build publishes %d)"
+              % (_TODAY, _entry["added"], len(_new_today)))
+_log = [e for e in _log if e.get("date") != _TODAY] + [_entry]
+_log.sort(key=lambda e: e["date"])
+json.dump(_log, open(UPDATES_P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("day %s: added %s (ar %s / other %s) | catalogue %d"
+      % (_TODAY, _entry["added"], _entry["added_arabic"], _entry["added_other"], len(books)))
+log = json.load(open(UPDATES_P, encoding="utf-8"))
 CAT = {"heritage":"تراث عربي وإسلامي","literature":"أدب وشعر","history":"تاريخ وجغرافيا",
  "religion":"دين ودراسات إسلامية","philosophy":"فلسفة وعلم نفس","science":"علوم وطب",
  "language":"لغة وقواميس","children":"أطفال وناشئة","reference":"مراجع وموسوعات",
@@ -394,7 +435,26 @@ def stamp(ts):
 
 last_auto = next((r["ts"] for r in reversed(_runs) if r.get("type") == "auto"), None)
 last_manual = next((r["ts"] for r in reversed(_runs) if r.get("type") == "manual"), None)
-ASSET_V = datetime.datetime.utcnow().strftime("%Y%m%d%H%M")
+def _asset_version():
+    """Cache-buster from the asset's own bytes, not from the build clock.
+
+    A timestamp here rewrote all 18,477 files on every build even when no asset
+    had changed, so any diff or deploy comparison read as a full-site change
+    (26 Dec: five pushes that looked like five whole-site rebuilds). The point
+    of lastmod is that a page reports change only when its content changed;
+    the same has to hold for the files that carry the pages.
+    """
+    import hashlib
+    _h = hashlib.sha1()
+    for _n in ("style.css", "app.js"):
+        try:
+            _h.update(open(os.path.join(ROOT, "assets", _n), "rb").read())
+        except Exception:
+            _h.update(_n.encode("utf-8"))
+    return _h.hexdigest()[:10]
+
+
+ASSET_V = _asset_version()
 n = len(books)
 langs = collections.Counter(b["language"] for b in books)
 cats = collections.Counter(b["category"] for b in books)
@@ -882,6 +942,27 @@ for _f in os.listdir(os.path.join(ROOT, "book")):
 
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
 urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+CAT_URLS+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
+# Pages that must never be advertised in the sitemap, and why, in one file. A
+# decision taken once and written down: without it the five redirect stubs went
+# into the sitemap in two builds and out again in the next (9,253 <-> 9,248
+# URLs), and nobody could tell from the repo which number was the intended one.
+_EXC_P = os.path.join(D, "sitemap-exceptions.json")
+try:
+    _exc = json.load(open(_EXC_P, encoding="utf-8"))
+    _exc = _exc.get("exceptions", []) if isinstance(_exc, dict) else _exc
+    _exc_slugs = {(e.get("slug") if isinstance(e, dict) else e) for e in _exc}
+    _exc_slugs.discard(None)
+except Exception as _e:
+    _exc_slugs = set()
+    print("sitemap-exceptions.json not read: %s" % _e)
+if _exc_slugs:
+    _before_exc = len(urls)
+    urls = [u for u in urls if u.rsplit("/", 1)[-1][:-5] not in _exc_slugs]
+    print("sitemap: %d page(s) held out by sitemap-exceptions.json" % (_before_exc - len(urls)))
+    _gone = sorted(s for s in _exc_slugs if not os.path.exists(os.path.join(ROOT, "book", s + ".html")))
+    if _gone:
+        print("sitemap-exceptions: %d slug(s) no longer have a page: %s"
+              % (len(_gone), ", ".join(_gone[:5])))
 def _sm(u):
     # No lastmod unless the page carries its own change date. A wrong date is
     # worse than no date: it teaches the crawler to ignore the field.

@@ -1232,23 +1232,11 @@ def main():
     with open(CACHE, "w", encoding="utf-8") as fh:
         json.dump(cache, fh, ensure_ascii=False)
 
-    # daily log
-    log = load(UPDATES, [])
-    # One unit for the three numbers, so they add up: every record that is in
-    # the catalogue with today's date. `added` used to be a per-run counter of
-    # records created, while the other two counted the whole catalogue by date;
-    # with several runs a day they could not be compared or summed.
-    _new_today = [r for r in allrecs if r.get("added") == TODAY]
-    entry = {"date": TODAY, "total": len(allrecs), "added": len(_new_today),
-             "added_arabic": sum(1 for r in _new_today if r.get("language") == "ar"),
-             "added_other": sum(1 for r in _new_today if r.get("language") != "ar"),
-             "by_source": {}}
-    for r in allrecs:
-        entry["by_source"][r["source"]] = entry["by_source"].get(r["source"], 0) + 1
-    log = [e for e in log if e.get("date") != TODAY] + [entry]
-    log.sort(key=lambda e: e["date"])
-    with open(UPDATES, "w", encoding="utf-8") as fh:
-        json.dump(log, fh, ensure_ascii=False, indent=1)
+    # The day's three numbers are written by build.py, not here: only build knows
+    # which records survived the hold, and a number that counts records the site
+    # never published is an inflated number (26 Dec: 283 collected, 65 published,
+    # 218 held). See the day-numbers block in scripts/build.py.
+    print("new today (collected): %d" % sum(1 for r in allrecs if r.get("added") == TODAY))
 
     if first_run:
         added = len(allrecs)

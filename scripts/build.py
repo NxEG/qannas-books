@@ -108,7 +108,14 @@ try:
     _seen = {b["id"] for b in _held_records}
     _carried = [b for b in _prev_held if b.get("id") and b["id"] not in _seen]
     _held_records = _held_records + _carried
-    json.dump(_held_records, open(_hp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # A build run from an incomplete local copy must never erase the production
+    # hold list. If the file has records and this build has none to offer, stop
+    # and say so instead of writing an empty file (26 Dec: a local build wrote
+    # zero over 218 records).
+    if not _held_records and _prev_held:
+        print("REFUSING to write held_records.json: would drop %d records" % len(_prev_held))
+    else:
+        json.dump(_held_records, open(_hp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if _carried:
         print("held records carried from the previous run: %d" % len(_carried))
     if _held_records:
@@ -882,7 +889,18 @@ def _sm(u):
     _d = BOOK_LASTMOD.get(_s) if "/book/" in u else ""
     return "<url><loc>%s</loc>%s</url>" % (esc(u), ("<lastmod>%s</lastmod>" % _d) if _d else "")
 open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write(fix('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+ "".join(_sm(u) for u in urls)+"</urlset>"))
-json.dump(PAGE_HASHES, open(HASHES_P, "w", encoding="utf-8"), ensure_ascii=False)
+# Same rule for the fingerprint baselines: a partial build (a handful of pages)
+# must not replace the baselines of the whole catalogue, or every page it did not
+# see loses its history and gets a fresh date next run.
+try:
+    _prev_h = json.load(open(HASHES_P, encoding="utf-8"))
+except Exception:
+    _prev_h = {}
+if _prev_h and len(PAGE_HASHES) < len(_prev_h) * 0.5:
+    print("REFUSING to write page_hashes.json: %d entries would replace %d"
+          % (len(PAGE_HASHES), len(_prev_h)))
+else:
+    json.dump(PAGE_HASHES, open(HASHES_P, "w", encoding="utf-8"), ensure_ascii=False)
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
 json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)
 print("built", n, "books;", len(urls), "urls")

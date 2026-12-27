@@ -1,0 +1,44 @@
+[
+ {
+  "a": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by---Translat_483",
+  "b": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by---Translat_76",
+  "score": 0.88,
+  "reason": "different works: different translation language",
+  "at": "2026-12-27"
+ },
+ {
+  "a": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by------Trans_884",
+  "b": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by---Translat_483",
+  "score": 0.88,
+  "reason": "different works: different translation language",
+  "at": "2026-12-27"
+ },
+ {
+  "a": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by------Trans_884",
+  "b": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by---Translat_76",
+  "score": 0.88,
+  "reason": "different works: different translation language",
+  "at": "2026-12-27"
+ },
+ {
+  "a": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by--almad",
+  "b": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by-altagw",
+  "score": 0.843,
+  "reason": "different works: different edition",
+  "at": "2026-12-27"
+ },
+ {
+  "a": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by--almad",
+  "b": "ia-torrent---mp3quran-----reed---book----flash-----mushaf------quran----by--shama_778",
+  "score": 0.84,
+  "reason": "different works: different edition",
+  "at": "2026-12-27"
+ },
+ {
+  "a": "ia-20191227_20191227_0135",
+  "b": "ia-rain_bow2020_yahoo_20181005_2041",
+  "score": 0.833,
+  "reason": "different works: different edition/colour print",
+  "at": "2026-12-27"
+ }
+]

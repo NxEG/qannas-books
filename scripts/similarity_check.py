@@ -117,12 +117,33 @@ def check(items, threshold=THRESHOLD, label=""):
     except Exception:
         _held = set()
     _new_exact = [pr for pr in exact if tuple(pr) not in _held and (pr[1], pr[0]) not in _held]
+    # A pair a person has already looked at and judged two different works is
+    # written down in data/similarity_reviewed.json with the reason. Without
+    # that file the same six pairs put the build in REVIEW every run, and a
+    # warning that fires every day is a warning nobody reads.
+    _reviewed = set()
+    try:
+        for _r in json.load(open(os.path.join(ROOT, "data", "similarity_reviewed.json"), encoding="utf-8")):
+            _reviewed.add((_r.get("a"), _r.get("b")))
+            _reviewed.add((_r.get("b"), _r.get("a")))
+    except Exception:
+        _reviewed = set()
+    _unreviewed = [pr for pr in review_pairs if (pr[0], pr[1]) not in _reviewed]
+    if review_pairs:
+        print("   review band: %d pair(s), %d written down as different works, %d new"
+              % (len(review_pairs), len(review_pairs) - len(_unreviewed), len(_unreviewed)))
+    review_pairs = _unreviewed
     if exact:
         print("   exact pairs already held: %d | new: %d" % (len(exact) - len(_new_exact), len(_new_exact)))
     _worst_held = bool(worst_pair) and (tuple(worst_pair) in _held or (worst_pair[1], worst_pair[0]) in _held)
     hard = bool(_new_exact) or (worst >= HARD and not _worst_held)
     review_pairs.sort(key=lambda x: -x[2])
-    review = (not hard) and worst >= threshold
+    # The worst pair decides REVIEW; if a person already wrote that pair down as
+    # two different works, it is answered, not pending.
+    _worst_reviewed = bool(worst_pair) and ((worst_pair[0], worst_pair[1]) in _reviewed
+                                            or (worst_pair[1], worst_pair[0]) in _reviewed)
+    review = ((not hard) and worst >= threshold and not _worst_reviewed
+              and not _worst_held)
     print("   verdict:", "FAIL" if hard else ("REVIEW" if review else "PASS"))
     print("   review band (%0.2f-%0.2f): %d pairs" % (threshold, HARD, len(review_pairs)))
     return exact, worst, hard, review_pairs

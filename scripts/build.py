@@ -793,6 +793,14 @@ def _specs_block(c):
     pages is the same paragraph, and the similarity gate was right to call it a
     duplicate. An empty field is left out rather than shown as "غير محدد".
     """
+    # A real description comes first. The fields table is the fallback for a
+    # record whose text could not be read - but 48 records have a hand-written
+    # description AND a fields table, and this branch returned the table before
+    # looking, so their description never reached the page (27 Dec: 3 of them
+    # were measured as "no lede" on the live site).
+    about = c.get("about") or ""
+    if about:
+        return '<h2 class="about-h">عن الكتاب</h2><p class="lede">' + esc(about) + '</p>'
     specs = c.get("specs") or []
     if specs:
         rows = "".join('<div class="spec"><dt>%s</dt><dd>%s</dd></div>'

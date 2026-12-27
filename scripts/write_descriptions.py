@@ -372,7 +372,6 @@ def main():
         print("descriptions published (curated only): %d" % len(out))
         return
     todo = [b for b in books if b["id"] not in out]
-    todo = [b for b in todo if b.get("language") == "ar"]
     todo.sort(key=lambda b: -int(b.get("downloads") or 0))
     if args.limit:
         todo = todo[: args.limit]
@@ -392,6 +391,12 @@ def main():
         if args.text_only and not (sig and sig.get("ok")):
             continue
         text = describe(b, sig)
+        # A description built from a French or German book is written in Arabic
+        # for an Arabic site, but the reader is told where it came from: a
+        # description that hides its own source is a quiet guess.
+        _lang = (b.get("language") or "")
+        if _lang and _lang != "ar" and (sig and sig.get("ok")):
+            text = "%s (الوصف مبني على نص الكتاب %s.)" % (text, b.get("language_label") or _lang)
         out[b["id"]] = {"text": text, "grounded": bool(sig and sig.get("ok")),
                         "source": "book text" if (sig and sig.get("ok")) else "source record"}
         made += 1

@@ -83,14 +83,42 @@ except Exception:
 # the site only while it is on the backlog. Anything newer waits here until its
 # title is written: a page never publishes with the source title standing in
 # for an Arabic one.
+# 27 Dec, the owner's decision: a record with a Latin title is published with
+# that title and a visible line saying so, instead of being held out of the
+# catalogue. 2,105 records with Latin titles were already published, so the old
+# rule did not protect the catalogue from anything - it hid 224 books behind a
+# rule nobody applied to their neighbours. The label is what makes it honest.
+HOLD_LATIN_TITLES = False
+
+
 def _needs_title(b):
     t = (b.get("title") or "").strip()
     return bool(t) and bool(_LAT.search(t)) and not _AR.search(t)
 
 
+# The hold list is the only copy of those records: books.json does not carry
+# them. With the hold rule off they come back into the catalogue here, with the
+# Latin-title note on their pages.
+if not HOLD_LATIN_TITLES:
+    try:
+        _hp0 = os.path.join(D, "held_records.json")
+        _back = json.load(open(_hp0, encoding="utf-8")) or []
+        _have0 = {b["id"] for b in books}
+        _added0 = [b for b in _back if b.get("id") and b["id"] not in _have0]
+        if _added0:
+            books = books + _added0
+            print("held records returned to the catalogue: %d" % len(_added0))
+    except Exception as _e:
+        print("held records not read back: %s" % _e)
+
 _all_books = books          # every collected record, published or held back
+# 27 Dec, the owner's decision: a record with a Latin title is published with
+# that title and a visible line saying so, instead of being held out of the
+# catalogue. 2,105 records with Latin titles were already published, so the old
+# rule did not protect the catalogue from anything - it hid 224 books behind a
+# rule nobody applied to their neighbours. The label is what makes it honest.
 _held = [b["id"] for b in books
-         if _needs_title(b) and not (TITLE_AR.get(b["id"]) or "").strip()
+         if HOLD_LATIN_TITLES and _needs_title(b) and not (TITLE_AR.get(b["id"]) or "").strip()
          and b["id"] not in BACKLOG]
 # A held record is not a rejected one: it is waiting for a hand-written Arabic
 # title. books.json is rewritten without it, so without this file the record is
@@ -106,15 +134,24 @@ try:
     except Exception:
         _prev_held = []
     _seen = {b["id"] for b in _held_records}
-    _carried = [b for b in _prev_held if b.get("id") and b["id"] not in _seen]
+    # With the hold rule off, the queue is empty by design: the records are in
+    # the catalogue now, and keeping them here would hold them a second time.
+    _carried = [] if not HOLD_LATIN_TITLES else [
+        b for b in _prev_held if b.get("id") and b["id"] not in _seen]
     _held_records = _held_records + _carried
     # A build run from an incomplete local copy must never erase the production
     # hold list. If the file has records and this build has none to offer, stop
     # and say so instead of writing an empty file (26 Dec: a local build wrote
     # zero over 218 records).
-    if not _held_records and _prev_held:
+    if not HOLD_LATIN_TITLES:
+        # Leave the file alone: it is the only copy of these records until
+        # books.json is written with them in it. It is rewritten below, after
+        # the catalogue is on disk (27 Dec: emptying it here and then failing
+        # the build erased the whole queue).
+        pass
+    elif not _held_records and _prev_held:
         print("REFUSING to write held_records.json: would drop %d records" % len(_prev_held))
-    else:
+    elif HOLD_LATIN_TITLES:
         json.dump(_held_records, open(_hp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if _carried:
         print("held records carried from the previous run: %d" % len(_carried))
@@ -1000,6 +1037,16 @@ for b in books:
     _h1 = "%s%s%s%s%s" % (_lead, _td,
                                  (" — " + _ar_title) if _ar_title else "",
                                  (" — " + _kind) if _kind else "", _pdf)
+    # The visible line that says the title is not Arabic. It reads the record's
+    # own title, not content.json: a record that has no content entry yet still
+    # has a Latin title, and the note must appear on its page from the first
+    # build (27 Dec: 224 such records came in without it).
+    _latin_title = bool(re.search(r"[A-Za-z]", _t)) and not re.search(r"[\u0600-\u06FF]", _t)
+    _title_note = ""
+    if _latin_title:
+        _title_note = ('<p class="title-note">العنوان مكتوب بحروف لاتينية فى السجل، والكتاب بالعربية.</p>'
+                       if (b.get("language") == "ar") else
+                       '<p class="title-note">الكتاب بلغة أخرى، والعنوان كما هو فى السجل.</p>')
     _desc = clean_desc(b.get("desc") or "", b["id"])
 
     _meta = "%s%s. %s تحميل وقراءة نسخة PDF من %s، مع بيانات المؤلف والمصدر وأساس الحقوق." % (
@@ -1028,7 +1075,7 @@ for b in books:
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(_td[:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
-{('<h1>كتاب <span lang="en" dir="ltr">'+esc(_td)+'</span>' + ((' — '+esc(TITLE_AR[b["id"]])) if TITLE_AR.get(b["id"]) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}
+{('<h1>كتاب <span lang="en" dir="ltr">'+esc(_td)+'</span>' + ((' — '+esc(TITLE_AR[b["id"]])) if TITLE_AR.get(b["id"]) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}{_title_note}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(
@@ -1231,4 +1278,15 @@ else:
     json.dump(PAGE_HASHES, open(HASHES_P, "w", encoding="utf-8"), ensure_ascii=False)
 open(os.path.join(ROOT,".nojekyll"),"w").write(fix(""))
 json.dump(books, open(os.path.join(ROOT,"data","books.json"),"w",encoding="utf-8"), ensure_ascii=False)
+if not HOLD_LATIN_TITLES:
+    # Now that the catalogue is on disk, the hold list keeps only what is not in
+    # it. With the rule off that is nothing, and the file says so.
+    try:
+        _hp2 = os.path.join(D, "held_records.json")
+        _still = [b for b in (json.load(open(_hp2, encoding="utf-8")) or [])
+                  if b.get("id") not in {x["id"] for x in books}]
+        json.dump(_still, open(_hp2, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("hold list after the build: %d record(s) still held" % len(_still))
+    except Exception as _e:
+        print("hold list not rewritten: %s" % _e)
 print("built", n, "books;", len(urls), "urls")

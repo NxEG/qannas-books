@@ -6440,6 +6440,13 @@
 "chars": 11603
 },
 {
+"id": "ia-brandeisuniversi2613bran",
+"slug": "ia-brandeisuniversi2613bran",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19924
+},
+{
 "id": "ia-idarat_al-jawda_al-chamela",
 "slug": "ia-idarat-al-jawda-al-chamela",
 "language": "ar",
@@ -9450,6 +9457,13 @@
 "chars": 19976
 },
 {
+"id": "ia-conciseoxforddic00fowlrich",
+"slug": "ia-conciseoxforddic00fowlrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19986
+},
+{
 "id": "ia-a1404n",
 "slug": "ia-a1404n",
 "language": "ar",
@@ -9735,6 +9749,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19913
+},
+{
+"id": "ia-brandeisuniversi2812bran",
+"slug": "ia-brandeisuniversi2812bran",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19946
 },
 {
 "id": "ia-14412020",
@@ -12010,6 +12031,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-howenglandsavede02fitc",
+"slug": "ia-howenglandsavede02fitc",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19910
 },
 {
 "id": "ia-alhawililfatawi",
@@ -18235,6 +18263,13 @@
 "chars": 11454
 },
 {
+"id": "ia-smithsonianphys00smitrich",
+"slug": "ia-smithsonianphys00smitrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19927
+},
+{
 "id": "ia-skawsttb",
 "slug": "ia-skawsttb",
 "language": "ar",
@@ -18625,6 +18660,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11743
+},
+{
+"id": "ia-smithsphystables00smitrich",
+"slug": "ia-smithsphystables00smitrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19924
 },
 {
 "id": "ia-mohamedalla10_gmail_201902",
@@ -20571,6 +20613,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-guideforperplexe00maim",
+"slug": "ia-guideforperplexe00maim",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19877
 },
 {
 "id": "ia-abo_abdrahman_kordi_barid_20150414_2108",
@@ -29715,6 +29764,13 @@
 "chars": 0
 },
 {
+"id": "ia-sixsystemsofindi00mulliala",
+"slug": "ia-sixsystemsofindi00mulliala",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19999
+},
+{
 "id": "ia-Mozakkira",
 "slug": "ia-mozakkira",
 "language": "ar",
@@ -35819,6 +35875,13 @@
 "chars": 19962
 },
 {
+"id": "ia-historyofmexico01bancrich",
+"slug": "ia-historyofmexico01bancrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19685
+},
+{
 "id": "ia-autobiographyand00stiliala",
 "slug": "ia-autobiographyand00stiliala",
 "language": "en",
@@ -36393,6 +36456,13 @@
 "chars": 19910
 },
 {
+"id": "ia-historyofphiloso01erdmiala",
+"slug": "ia-historyofphiloso01erdmiala",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19965
+},
+{
 "id": "ia-folkstoriesfroms00dayrrich",
 "slug": "ia-folkstoriesfroms00dayrrich",
 "language": "en",
@@ -36811,6 +36881,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19978
+},
+{
+"id": "ia-logarithmicother00newcrich",
+"slug": "ia-logarithmicother00newcrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19982
 },
 {
 "id": "ia-treatiseonconsti00coolrich",
@@ -37450,6 +37527,13 @@
 "chars": 19979
 },
 {
+"id": "ia-popularhistory00clerrich",
+"slug": "ia-popularhistory00clerrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19614
+},
+{
 "id": "ia-poemsofwiat02foxwufoft",
 "slug": "ia-poemsofwiat02foxwufoft",
 "language": "en",
@@ -37525,6 +37609,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19938
+},
+{
+"id": "ia-smithsonianphysi00smitrich",
+"slug": "ia-smithsonianphysi00smitrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19956
 },
 {
 "id": "ia-legalmercantileh00coneiala",
@@ -38031,6 +38122,13 @@
 "chars": 19896
 },
 {
+"id": "ia-practicalbusines00moorrich",
+"slug": "ia-practicalbusines00moorrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19979
+},
+{
 "id": "ia-tablesphysical00kayerich",
 "slug": "ia-tablesphysical00kayerich",
 "language": "en",
@@ -38050,6 +38148,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19770
+},
+{
+"id": "ia-browneethics00arisrich",
+"slug": "ia-browneethics00arisrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19976
 },
 {
 "id": "ia-lushaiexpedition00woodrich",
@@ -38120,6 +38225,13 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11518
+},
+{
+"id": "ia-tablesphysicchem00kayerich",
+"slug": "ia-tablesphysicchem00kayerich",
+"language": "und",
+"reason": "no readable text at source",
+"chars": 19712
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_DS38-2-I24-1886_v9-17963",
@@ -38253,6 +38365,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19978
+},
+{
+"id": "ia-physismithsonian00smitrich",
+"slug": "ia-physismithsonian00smitrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19951
 },
 {
 "id": "ia-astronomischetaf00peterich",
@@ -38486,6 +38605,13 @@
 "chars": 19974
 },
 {
+"id": "ia-earlygreekphilos00burnrich",
+"slug": "ia-earlygreekphilos00burnrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19784
+},
+{
 "id": "ia-TasheelUlAnsha",
 "slug": "ia-tasheelulansha",
 "language": "ar",
@@ -38661,6 +38787,13 @@
 "chars": 19935
 },
 {
+"id": "ia-irishfairytales00yeatrich",
+"slug": "ia-irishfairytales00yeatrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19956
+},
+{
 "id": "ia-celticwondertale00younrich",
 "slug": "ia-celticwondertale00younrich",
 "language": "en",
@@ -38673,6 +38806,13 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 8729
+},
+{
+"id": "ia-nicomacheanethic00arisrich",
+"slug": "ia-nicomacheanethic00arisrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19778
 },
 {
 "id": "ia-gilbertusanglicu00hand",
@@ -39039,6 +39179,13 @@
 "chars": 19945
 },
 {
+"id": "ia-testamentsoftwel00char",
+"slug": "ia-testamentsoftwel00char",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19992
+},
+{
 "id": "ia-rowais----an---ya3qoop",
 "slug": "ia-rowais-an-ya3qoop",
 "language": "ar",
@@ -39200,6 +39347,13 @@
 "chars": 19982
 },
 {
+"id": "ia-graysanatomy00grayrich",
+"slug": "ia-graysanatomy00grayrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19982
+},
+{
 "id": "ia-qayyumzamman_gmail_20160909_1426",
 "slug": "ia-qayyumzamman-gmail-20160909-1426",
 "language": "ar",
@@ -39298,6 +39452,13 @@
 "chars": 19180
 },
 {
+"id": "ia-dialoguesonhindu00baneiala",
+"slug": "ia-dialoguesonhindu00baneiala",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19967
+},
+{
 "id": "ia-handbookofanatom00bjrich",
 "slug": "ia-handbookofanatom00bjrich",
 "language": "en",
@@ -39331,6 +39492,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19990
+},
+{
+"id": "ia-philosofindu01whewrich",
+"slug": "ia-philosofindu01whewrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19959
 },
 {
 "id": "ia-way2llh22_20171016_1144",
@@ -39478,6 +39646,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19974
+},
+{
+"id": "ia-hansandersensfai00andeiala",
+"slug": "ia-hansandersensfai00andeiala",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19957
 },
 {
 "id": "ia-londonmedicaldic01parrrich",
@@ -39639,6 +39814,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19977
+},
+{
+"id": "ia-irishfairytales00steprich",
+"slug": "ia-irishfairytales00steprich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19983
 },
 {
 "id": "ia-groupofeasternro00clou",
@@ -40068,6 +40250,13 @@
 "chars": 19954
 },
 {
+"id": "ia-fairytalesindian00jacorich",
+"slug": "ia-fairytalesindian00jacorich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19970
+},
+{
 "id": "ia-lartetlamedecine00richrich",
 "slug": "ia-lartetlamedecine00richrich",
 "language": "fr",
@@ -40108,6 +40297,13 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11433
+},
+{
+"id": "ia-fairytales00anderich",
+"slug": "ia-fairytales00anderich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19981
 },
 {
 "id": "ia-addressespapersd00zhon",
@@ -40227,6 +40423,13 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11392
+},
+{
+"id": "ia-moreenglishfairy00jacorich",
+"slug": "ia-moreenglishfairy00jacorich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19970
 },
 {
 "id": "ia-scottishfairyboo00grierich",
@@ -40411,6 +40614,13 @@
 "chars": 15091
 },
 {
+"id": "ia-redfairybook00langrich",
+"slug": "ia-redfairybook00langrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19965
+},
+{
 "id": "ia-folklorelegends07cjttiala",
 "slug": "ia-folklorelegends07cjttiala",
 "language": "en",
@@ -40572,6 +40782,13 @@
 "chars": 19912
 },
 {
+"id": "ia-indianfairytales00stokrich",
+"slug": "ia-indianfairytales00stokrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19992
+},
+{
 "id": "ia-bibliothecaarab06unkngoog",
 "slug": "ia-bibliothecaarab06unkngoog",
 "language": "ar",
@@ -40619,6 +40836,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19941
+},
+{
+"id": "ia-bibliothecaarab02unkngoog",
+"slug": "ia-bibliothecaarab02unkngoog",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19824
 },
 {
 "id": "ia-al-sharah-al-mutawwal",
@@ -40682,6 +40906,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12544
+},
+{
+"id": "ia-yellowfairybook00langrich",
+"slug": "ia-yellowfairybook00langrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19974
 },
 {
 "id": "ia-TareekhOFazailMakkaTulMukarma",
@@ -41013,6 +41244,13 @@
 "chars": 11830
 },
 {
+"id": "ia-indianfairytales00jacorich",
+"slug": "ia-indianfairytales00jacorich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19968
+},
+{
 "id": "ia-HayatBaadMamatByShaikhGhulamEMuhammad_201505",
 "slug": "ia-hayatbaadmamatbyshaikhghulamemuhammad-201505",
 "language": "ar",
@@ -41221,6 +41459,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19975
+},
+{
+"id": "ia-bibliothecaarab05unkngoog",
+"slug": "ia-bibliothecaarab05unkngoog",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 19785
 },
 {
 "id": "ia-kinglongbeardora00macgiala",
@@ -41629,6 +41874,13 @@
 "chars": 0
 },
 {
+"id": "ia-germanhistory00kohlrich",
+"slug": "ia-germanhistory00kohlrich",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19112
+},
+{
 "id": "ia-tafseer-al-siraj-ul-muneer",
 "slug": "ia-tafseer-al-siraj-ul-muneer",
 "language": "ar",
@@ -41900,6 +42152,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 16803
+},
+{
+"id": "ia-bibliothecaarab03unkngoog",
+"slug": "ia-bibliothecaarab03unkngoog",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19932
 },
 {
 "id": "ia-frenchbelleslett00scariala",
@@ -42586,6 +42845,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12955
+},
+{
+"id": "ia-bibliothecaarab01unkngoog",
+"slug": "ia-bibliothecaarab01unkngoog",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19952
 },
 {
 "id": "ia-qayyumzamman_gmail_20161208_1256",
@@ -44954,6 +45220,13 @@
 "chars": 19975
 },
 {
+"id": "ia-bookofjob00gilbrich",
+"slug": "ia-bookofjob00gilbrich",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19949
+},
+{
 "id": "ia-costofproduction00beanrich",
 "slug": "ia-costofproduction00beanrich",
 "language": "en",
@@ -45430,6 +45703,13 @@
 "chars": 19992
 },
 {
+"id": "ia-bibliothecaarab00unkngoog",
+"slug": "ia-bibliothecaarab00unkngoog",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 19338
+},
+{
 "id": "ia-undineothertales00frierich",
 "slug": "ia-undineothertales00frierich",
 "language": "en",
@@ -45561,6 +45841,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 20000
+},
+{
+"id": "ia-principlesofagri00lhbarich",
+"slug": "ia-principlesofagri00lhbarich",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19903
 },
 {
 "id": "ia-McGillLibrary-osl_robe_0389-08_1073014773-20851",
@@ -45745,6 +46032,13 @@
 "chars": 19814
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_161-19616",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-161-19616",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 5427
+},
+{
 "id": "ia-McGillLibrary-osl_robe_0389-28-19397",
 "slug": "ia-mcgilllibrary-osl-robe-0389-28-19397",
 "language": "ar",
@@ -45876,6 +46170,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19996
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_184-19637",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-184-19637",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 18
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_al-arjuzah_ISLM-OCTAVO-12-21809",
@@ -46221,6 +46522,13 @@
 "chars": 19998
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_158-19613",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-158-19613",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 698
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_kitab-qamus_PJ6620F531850-19138",
 "slug": "ia-mcgilllibrary-rbsc-isl-kitab-qamus-pj6620f531850-19138",
 "language": "ar",
@@ -46303,6 +46611,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 19739
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_040-19464",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-040-19464",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 1995
 },
 {
 "id": "ia-parisviennethyst00caxt",
@@ -46716,6 +47031,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19945
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_181-19634",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-181-19634",
+"language": "en",
+"reason": "text too short to describe",
+"chars": 787
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_004138077-18632",
@@ -47376,6 +47698,13 @@
 "chars": 12132
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_163-19618",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-163-19618",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 3766
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_tazkirah_PK6434S91878-17212",
 "slug": "ia-mcgilllibrary-rbsc-isl-tazkirah-pk6434s91878-17212",
 "language": "fa",
@@ -47570,6 +47899,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19752
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_157-19612",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-157-19612",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 755
 },
 {
 "id": "ia-BaabMadinaTulIlmMurtazaMushkilKushaMaolaAli",
@@ -47964,6 +48300,13 @@
 "chars": 19935
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_153-19608",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-153-19608",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 13
+},
+{
 "id": "ia-qayyumzamman_gmail_20160904_0724",
 "slug": "ia-qayyumzamman-gmail-20160904-0724",
 "language": "ar",
@@ -48193,6 +48536,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11682
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_151-19606",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-151-19606",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 84
 },
 {
 "id": "ia-gpl_1880974",
@@ -48650,6 +49000,13 @@
 "chars": 19942
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_196-19648",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-196-19648",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 10
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_hujjat_BP160W31869-16842",
 "slug": "ia-mcgilllibrary-rbsc-isl-hujjat-bp160w31869-16842",
 "language": "ar",
@@ -48956,6 +49313,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19968
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_166-19621",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-166-19621",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 143
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_al-intiqad_BP165.5W343M841800z-16311",
@@ -49483,6 +49847,13 @@
 "chars": 11519
 },
 {
+"id": "ia-McGillLibrary-rbsc_blackerwood_folioMSBWIvanow0222-16920",
+"slug": "ia-mcgilllibrary-rbsc-blackerwood-foliomsbwivanow0222-16920",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 12624
+},
+{
 "id": "ia-alhikimahalkamilabymuhammadkashifiqbal_202001",
 "slug": "ia-alhikimahalkamilabymuhammadkashifiqbal-202001",
 "language": "ar",
@@ -49630,6 +50001,13 @@
 "chars": 11688
 },
 {
+"id": "ia-McGillLibrary-osl_robe_0389-16-19395",
+"slug": "ia-mcgilllibrary-osl-robe-0389-16-19395",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 12077
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0093-17934",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0093-17934",
 "language": "ar",
@@ -49714,6 +50092,13 @@
 "chars": 12889
 },
 {
+"id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0171-17288",
+"slug": "ia-mcgilllibrary-rbsc-ms-bw-ivanow-0171-17288",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 14187
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_030-19454",
 "slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-030-19454",
 "language": "ar",
@@ -49796,6 +50181,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12644
+},
+{
+"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0033-18164",
+"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0033-18164",
+"language": "ar",
+"reason": "bad scan (garbled text)",
+"chars": 11726
 },
 {
 "id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0132-17874",
@@ -50085,6 +50477,13 @@
 "chars": 14534
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_005-19407",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-005-19407",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 266
+},
+{
 "id": "ia-qayyumzamman_gmail_20161211_1923",
 "slug": "ia-qayyumzamman-gmail-20161211-1923",
 "language": "ar",
@@ -50167,6 +50566,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19964
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_176-19629",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-176-19629",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 1287
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0111-18145",
@@ -50337,6 +50743,13 @@
 "chars": 19901
 },
 {
+"id": "ia-mauxetcames00campgoog",
+"slug": "ia-mauxetcames00campgoog",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 19326
+},
+{
 "id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0180-17109",
 "slug": "ia-mcgilllibrary-rbsc-ms-bw-ivanow-0180-17109",
 "language": "ar",
@@ -50475,6 +50888,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 13782
+},
+{
+"id": "ia-McGillLibrary-osl_robe_0389-29-19413",
+"slug": "ia-mcgilllibrary-osl-robe-0389-29-19413",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 12493
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
@@ -50834,11 +51254,25 @@
 "chars": 13417
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_147-19602",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-147-19602",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 455
+},
+{
 "id": "ia-mazarat-par-qubba-jaat",
 "slug": "ia-mazarat-par-qubba-jaat",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11924
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_060-19486",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-060-19486",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 439
 },
 {
 "id": "ia-difaesayyidunaameeremuavia_201910",
@@ -50853,6 +51287,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19881
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_141-19591",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-141-19591",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 397
 },
 {
 "id": "ia-okba_144",
@@ -50925,11 +51366,25 @@
 "chars": 11994
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_185-19638",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-185-19638",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 184
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_103-19538",
 "slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-103-19538",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 135
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_190-19643",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-190-19643",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 2472
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0095-18556",
@@ -50988,6 +51443,13 @@
 "chars": 12324
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_057-19483",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-057-19483",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 208
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0024-18303",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0024-18303",
 "language": "ar",
@@ -51030,6 +51492,13 @@
 "chars": 12505
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_041-19465",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-041-19465",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 439
+},
+{
 "id": "ia-McGillLibrary-osl_robe_7785-73-20061",
 "slug": "ia-mcgilllibrary-osl-robe-7785-73-20061",
 "language": "ar",
@@ -51056,6 +51525,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12470
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_013-19437",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-013-19437",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 251
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0070-18125",
@@ -51191,6 +51667,13 @@
 "chars": 12565
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_073-19499",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-073-19499",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 223
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_045-19469",
 "slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-045-19469",
 "language": "ar",
@@ -51254,6 +51737,13 @@
 "chars": 424
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_165-19620",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-165-19620",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 263
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_rihlat_al-siddiq_BP1873M84361872-20080",
 "slug": "ia-mcgilllibrary-rbsc-isl-rihlat-al-siddiq-bp1873m84361872-20080",
 "language": "ar",
@@ -51296,6 +51786,13 @@
 "chars": 0
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_020-19444",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-020-19444",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 252
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0070-18545",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0070-18545",
 "language": "ar",
@@ -51317,6 +51814,13 @@
 "chars": 12388
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_034-19458",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-034-19458",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 207
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_144-19599",
 "slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-144-19599",
 "language": "ar",
@@ -51329,6 +51833,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12735
+},
+{
+"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0127-18155",
+"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0127-18155",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 12325
 },
 {
 "id": "ia-matn-o-shazoor-ul-zahab",
@@ -51364,6 +51875,20 @@
 "language": "ar",
 "reason": "bad scan (garbled text)",
 "chars": 11825
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_048-19472",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-048-19472",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 678
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_016-19440",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-016-19440",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 393
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0086-18136",
@@ -51450,6 +51975,13 @@
 "chars": 12713
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_074-19500",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-074-19500",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 655
+},
+{
 "id": "ia-McGillLibrary-osl_robe_7786-18-20883",
 "slug": "ia-mcgilllibrary-osl-robe-7786-18-20883",
 "language": "ar",
@@ -51471,6 +52003,13 @@
 "chars": 12879
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_012-19436",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-012-19436",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 493
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_al-kitab_BP19318A2F51857-18806",
 "slug": "ia-mcgilllibrary-rbsc-isl-al-kitab-bp19318a2f51857-18806",
 "language": "ar",
@@ -51490,6 +52029,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11908
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_115-19558",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-115-19558",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 104
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_hadha-diwan_PJ7755B3A171860-18813",
@@ -51527,11 +52073,25 @@
 "chars": 12362
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_062-19488",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-062-19488",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 286
+},
+{
 "id": "ia-McGillLibrary-rbsc_ms_isl_0083-17852",
 "slug": "ia-mcgilllibrary-rbsc-ms-isl-0083-17852",
 "language": "ar",
 "reason": "bad scan (garbled text)",
 "chars": 11520
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_072-19498",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-072-19498",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_al-fitrah_BP194K571860-18829",
@@ -51567,6 +52127,20 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12030
+},
+{
+"id": "ia-chrestomathiaar00arnogoog",
+"slug": "ia-chrestomathiaar00arnogoog",
+"language": "en",
+"reason": "template only (no description from the text)",
+"chars": 18422
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_053-19479",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-053-19479",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 281
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0084-18553",
@@ -51618,6 +52192,27 @@
 "chars": 11946
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_123-19568",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-123-19568",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_200-19652",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-200-19652",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 495
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_008-19410",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-008-19410",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 252
+},
+{
 "id": "ia-qadiyanikazzab_202003",
 "slug": "ia-qadiyanikazzab-202003",
 "language": "ar",
@@ -51653,11 +52248,25 @@
 "chars": 0
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_021-19445",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-021-19445",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 81
+},
+{
 "id": "ia-allimam-bi-ahadees-il-ahkam",
 "slug": "ia-allimam-bi-ahadees-il-ahkam",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12092
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_071-19497",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-071-19497",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 9
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0002-18163",
@@ -51686,6 +52295,20 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 8535
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_031-19455",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-031-19455",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 1033
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_117-19561",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-117-19561",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 23
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0115-18148",
@@ -51721,6 +52344,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12145
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_084-19515",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-084-19515",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 14
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0101-18561",
@@ -51765,6 +52395,20 @@
 "chars": 13321
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_059-19485",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-059-19485",
+"language": "en",
+"reason": "template only (no description from the text)",
+"chars": 3282
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_082-19512",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-082-19512",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 856
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_matuq-ibn-shihab_PJ7765H8A171873-20078",
 "slug": "ia-mcgilllibrary-rbsc-isl-matuq-ibn-shihab-pj7765h8a171873-20078",
 "language": "ar",
@@ -51786,6 +52430,20 @@
 "chars": 12735
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_043-19467",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-043-19467",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_064-19490",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-064-19490",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 22
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_061-19487",
 "slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-061-19487",
 "language": "ar",
@@ -51798,6 +52456,20 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 13353
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_107-19542",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-107-19542",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 894
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_094-19528",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-094-19528",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 148
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0041-18167",
@@ -51835,6 +52507,13 @@
 "chars": 12811
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_067-19493",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-067-19493",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 231
+},
+{
 "id": "ia-Quran2_201312",
 "slug": "ia-quran2-201312",
 "language": "ar",
@@ -51847,6 +52526,13 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11707
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_086-19517",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-086-19517",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_al-anwar_BP1667J391852-19137",
@@ -51870,6 +52556,20 @@
 "chars": 12276
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_002-19404",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-002-19404",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 5
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_023-19447",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-023-19447",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 931
+},
+{
 "id": "ia-tzkerah_gmail_20170905_2236",
 "slug": "ia-tzkerah-gmail-20170905-2236",
 "language": "ar",
@@ -51882,6 +52582,20 @@
 "language": "ar",
 "reason": "bad scan (garbled text)",
 "chars": 19970
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_188-19641",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-188-19641",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 1028
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy-195-18671",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-195-18671",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 138
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0085-18555",
@@ -51903,6 +52617,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 13690
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_110-19545",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-110-19545",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 667
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_kitab-al-musamma_KCLQ481870-20563",
@@ -51940,11 +52661,46 @@
 "chars": 39
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_197-19649",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-197-19649",
+"language": "en",
+"reason": "template only (no description from the text)",
+"chars": 2618
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_116-19560",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-116-19560",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 102
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_093-19527",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-093-19527",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 506
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_015-19439",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-015-19439",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 480
+},
+{
 "id": "ia-ahadees-ul-meraj",
 "slug": "ia-ahadees-ul-meraj",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_022-19446",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-022-19446",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 271
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0126-18563",
@@ -51961,6 +52717,20 @@
 "chars": 13187
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_014-19438",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-014-19438",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 227
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_193-19646",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-193-19646",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 192
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0044-18119",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0044-18119",
 "language": "ar",
@@ -51975,11 +52745,32 @@
 "chars": 12351
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_128-19575",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-128-19575",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 24
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_018-19442",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-018-19442",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 69
+},
+{
 "id": "ia-ittimam-ud-daraya-liqura-naqaya",
 "slug": "ia-ittimam-ud-daraya-liqura-naqaya",
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11770
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_044-19468",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-044-19468",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 222
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_001-19403",
@@ -52010,11 +52801,39 @@
 "chars": 12259
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_056-19482",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-056-19482",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 32
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_026-19450",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-026-19450",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 642
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_dunquz-al_PJ6131I2363D81853-18810",
 "slug": "ia-mcgilllibrary-rbsc-isl-dunquz-al-pj6131i2363d81853-18810",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11752
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_077-19504",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-077-19504",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 383
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_177-19630",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-177-19630",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 1491
 },
 {
 "id": "ia-McGillLibrary-isl_surat-al-khutbat-al-adabiyah_LA1646W341908-22103",
@@ -52031,11 +52850,32 @@
 "chars": 12967
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_143-19598",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-143-19598",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 2154
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0053-17990",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0053-17990",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12120
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_125-19571",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-125-19571",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 95
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_065-19491",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-065-19491",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 90
 },
 {
 "id": "ia-McGillLibrary-osl_robe_7785-72-19421",
@@ -52050,6 +52890,20 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12091
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_124-19569",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-124-19569",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 57
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_083-19514",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-083-19514",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 132
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0113-18146",
@@ -52080,6 +52934,13 @@
 "chars": 12685
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_105-19540",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-105-19540",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 94
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0044-18539",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0044-18539",
 "language": "ar",
@@ -52094,6 +52955,13 @@
 "chars": 12376
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_009-19433",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-009-19433",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 971
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0044-18538",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0044-18538",
 "language": "ar",
@@ -52106,6 +52974,20 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12300
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_179-19632",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-179-19632",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 85
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_192-19645",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-192-19645",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 2322
 },
 {
 "id": "ia-McGillLibrary-osl_robe_7785-87-1060615587-21528",
@@ -52129,11 +53011,32 @@
 "chars": 14768
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_068-19494",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-068-19494",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 258
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_063-19489",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-063-19489",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 23
+},
+{
 "id": "ia-qayyumzamman_gmail_201610",
 "slug": "ia-qayyumzamman-gmail-201610",
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11572
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_069-19495",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-069-19495",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 417
 },
 {
 "id": "ia-daryabahadiyehain_202004",
@@ -52157,6 +53060,27 @@
 "chars": 11501
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_042-19466",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-042-19466",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 859
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_096-19530",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-096-19530",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 123
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_108-19543",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-108-19543",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 876
+},
+{
 "id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0175-17274",
 "slug": "ia-mcgilllibrary-rbsc-ms-bw-ivanow-0175-17274",
 "language": "ar",
@@ -52164,11 +53088,39 @@
 "chars": 13452
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_011-19435",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-011-19435",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 327
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_085-19516",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-085-19516",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_089-19521",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-089-19521",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 139
+},
+{
 "id": "ia-qadiyaniyatkhatrahjaizatajaweez",
 "slug": "ia-qadiyaniyatkhatrahjaizatajaweez",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12237
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_112-19547",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-112-19547",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-qutbulasartazkarahkhawajadeenmuhammad",
@@ -52190,6 +53142,27 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 527
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_122-19566",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-122-19566",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 41
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_097-19531",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-097-19531",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 337
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_075-19501",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-075-19501",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 25
 },
 {
 "id": "ia-DataKaAstana",
@@ -52227,6 +53200,13 @@
 "chars": 13175
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_080-19508",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-080-19508",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 807
+},
+{
 "id": "ia-McGillLibrary-osl_robe_7785-87-1060614683-21532",
 "slug": "ia-mcgilllibrary-osl-robe-7785-87-1060614683-21532",
 "language": "ar",
@@ -52239,6 +53219,20 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12791
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_055-19481",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-055-19481",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 70
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_129-19576",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-129-19576",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 10
 },
 {
 "id": "ia-McGillLibrary-osl_robe_7786-26-20287",
@@ -52269,6 +53263,13 @@
 "chars": 47
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_049-19473",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-049-19473",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 354
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_al-mustatab_KCLH553S51870-20189",
 "slug": "ia-mcgilllibrary-rbsc-isl-al-mustatab-kclh553s51870-20189",
 "language": "ar",
@@ -52283,6 +53284,13 @@
 "chars": 12453
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_106-19541",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-106-19541",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 252
+},
+{
 "id": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v12-22688",
 "slug": "ia-mcgilllibrary-isl-al-manar-islam-ap-m266-v12-22688",
 "language": "ar",
@@ -52290,11 +53298,46 @@
 "chars": 11766
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_170-19624",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-170-19624",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 435
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_hadha-shawahid_PJ6161S253Q2538351854-18836",
 "slug": "ia-mcgilllibrary-rbsc-isl-hadha-shawahid-pj6161s253q2538351854-18836",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11820
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_100-19534",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-100-19534",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 411
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_017-19441",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-017-19441",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 5
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_099-19533",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-099-19533",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 274
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_154-19609",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-154-19609",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0102-18143",
@@ -52311,11 +53354,46 @@
 "chars": 11751
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_033-19457",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-033-19457",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
 "id": "ia-sayanat-ul-quboor",
 "slug": "ia-sayanat-ul-quboor",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11669
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_052-19478",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-052-19478",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_101-19536",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-101-19536",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_152-19607",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-152-19607",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 224
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_194-19647",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-194-19647",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 427
 },
 {
 "id": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v8-22686",
@@ -52339,11 +53417,67 @@
 "chars": 11933
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_134-19582",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-134-19582",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 64
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_174-19627",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-174-19627",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 1672
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_186-19639",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-186-19639",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 387
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_051-19477",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-051-19477",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_191-19644",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-191-19644",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 1551
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_hadha-kitab_folioAE1055K341870-20562",
 "slug": "ia-mcgilllibrary-rbsc-isl-hadha-kitab-folioae1055k341870-20562",
 "language": "ar",
 "reason": "bad scan (garbled text)",
 "chars": 11416
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_091-19524",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-091-19524",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_119-19563",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-119-19563",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 361
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_111-19546",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-111-19546",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 416
 },
 {
 "id": "ia-ahya-e-makhtotat-waqt-ka-taqaza",
@@ -52381,11 +53515,39 @@
 "chars": 19879
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_027-19451",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-027-19451",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 463
+},
+{
 "id": "ia-McGillLibrary-osl_robe_7785-87-1061147803-21530",
 "slug": "ia-mcgilllibrary-osl-robe-7785-87-1061147803-21530",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11931
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_087-19519",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-087-19519",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 58
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_142-19597",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-142-19597",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 128
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_145-19600",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-145-19600",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 766
 },
 {
 "id": "ia-McGillLibrary-osl_robe_7786-32-20839",
@@ -52402,6 +53564,13 @@
 "chars": 12922
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_167-19622",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-167-19622",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 750
+},
+{
 "id": "ia-qayyumzamman_gmail_20161208_1358",
 "slug": "ia-qayyumzamman-gmail-20161208-1358",
 "language": "ar",
@@ -52409,11 +53578,32 @@
 "chars": 0
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_175-19628",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-175-19628",
+"language": "en",
+"reason": "text too short to describe",
+"chars": 672
+},
+{
 "id": "ia-qadiyanionkebayanakanjaam",
 "slug": "ia-qadiyanionkebayanakanjaam",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12368
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_187-19640",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-187-19640",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 131
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_133-19581",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-133-19581",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 231
 },
 {
 "id": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v1-22559",
@@ -52428,6 +53618,20 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12335
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_088-19520",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-088-19520",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 6
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_092-19526",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-092-19526",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-aimaemujtahideenkedarmiyanikhtilaf",
@@ -52451,6 +53655,13 @@
 "chars": 11907
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_136-19584",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-136-19584",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 275
+},
+{
 "id": "ia-JASIMSUNNYHD_GMAIL_1_201709",
 "slug": "ia-jasimsunnyhd-gmail-1-201709",
 "language": "ar",
@@ -52458,11 +53669,32 @@
 "chars": 15382
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_138-19587",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-138-19587",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 193
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_118-19562",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-118-19562",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 27
+},
+{
 "id": "ia-McGillLibrary-rbsc_ISLM-OCTAVO-186-17965",
 "slug": "ia-mcgilllibrary-rbsc-islm-octavo-186-17965",
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11586
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_006-19408",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-006-19408",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 1353
 },
 {
 "id": "ia-qayyumzamman_gmail_20161208_1352",
@@ -52500,6 +53732,27 @@
 "chars": 19530
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_139-19588",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-139-19588",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 516
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_090-19522",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-090-19522",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 13
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_102-19537",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-102-19537",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 35
+},
+{
 "id": "ia-jahannam-ka-dulha-aur-uske-barati",
 "slug": "ia-jahannam-ka-dulha-aur-uske-barati",
 "language": "ar",
@@ -52507,11 +53760,46 @@
 "chars": 12489
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_076-19502",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-076-19502",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 218
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0120-18153",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0120-18153",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12558
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_037-19461",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-037-19461",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_137-19585",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-137-19585",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 811
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_036-19460",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-036-19460",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 47
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_148-19603",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-148-19603",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 729
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0078-18551",
@@ -52542,6 +53830,27 @@
 "chars": 12204
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_098-19532",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-098-19532",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_078-19505",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-078-19505",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 305
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_131-19579",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-131-19579",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 538
+},
+{
 "id": "ia-McGillLibrary-isl_al-manar_islam-AP-M266_v22-22917",
 "slug": "ia-mcgilllibrary-isl-al-manar-islam-ap-m266-v22-22917",
 "language": "ar",
@@ -52549,11 +53858,32 @@
 "chars": 12232
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_104-19539",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-104-19539",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 264
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0044-18537",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0044-18537",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12833
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_114-19557",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-114-19557",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_140-19589",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-140-19589",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-way2sona_20170516_1629",
@@ -52598,11 +53928,25 @@
 "chars": 19468
 },
 {
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_095-19529",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-095-19529",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 226
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_natijah-ihsa-iyah-umumiyah_L686N381875-22242",
 "slug": "ia-mcgilllibrary-rbsc-isl-natijah-ihsa-iyah-umumiyah-l686n381875-22242",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11907
+},
+{
+"id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_132-19580",
+"slug": "ia-mcgilllibrary-rbsc-isl-arabic-calligraphy-132-19580",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 351
 },
 {
 "id": "ia-nokbah236",
@@ -54187,6 +55531,13 @@
 "chars": 19826
 },
 {
+"id": "ia-b33774079",
+"slug": "ia-b33774079",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19829
+},
+{
 "id": "ia-b33773142",
 "slug": "ia-b33773142",
 "language": "en",
@@ -54355,6 +55706,13 @@
 "chars": 19712
 },
 {
+"id": "ia-b33772435",
+"slug": "ia-b33772435",
+"language": "und",
+"reason": "no readable text at source",
+"chars": 19864
+},
+{
 "id": "ia-b33774031",
 "slug": "ia-b33774031",
 "language": "en",
@@ -54439,6 +55797,20 @@
 "chars": 19808
 },
 {
+"id": "ia-b33773762",
+"slug": "ia-b33773762",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19753
+},
+{
+"id": "ia-b33773968",
+"slug": "ia-b33773968",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19837
+},
+{
 "id": "ia-b33487297",
 "slug": "ia-b33487297",
 "language": "en",
@@ -54467,6 +55839,13 @@
 "chars": 19911
 },
 {
+"id": "ia-McGillLibrary-osl_almanac_worlds-dispensary-treatise-1894-52907",
+"slug": "ia-mcgilllibrary-osl-almanac-worlds-dispensary-treatise-1894-52907",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19621
+},
+{
 "id": "ia-b33287922",
 "slug": "ia-b33287922",
 "language": "en",
@@ -54479,6 +55858,20 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19209
+},
+{
+"id": "ia-b33773099_0002",
+"slug": "ia-b33773099-0002",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19151
+},
+{
+"id": "ia-b33773063_0002",
+"slug": "ia-b33773063-0002",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 19217
 },
 {
 "id": "ia-b33773890",
@@ -54768,6 +56161,13 @@
 "chars": 2288
 },
 {
+"id": "os-81",
+"slug": "os-81",
+"language": "en",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
 "id": "os-576",
 "slug": "os-576",
 "language": "en",
@@ -54815,6 +56215,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19757
+},
+{
+"id": "ia-McGillLibrary-osl_almanac_ayer-1891-53297",
+"slug": "ia-mcgilllibrary-osl-almanac-ayer-1891-53297",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19777
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_ayer-1893-53303",
@@ -55102,6 +56509,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19900
+},
+{
+"id": "ia-McGillLibrary-osl_almanac_milburn_memo_randum-1891-53090",
+"slug": "ia-mcgilllibrary-osl-almanac-milburn-memo-randum-1891-53090",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19880
 },
 {
 "id": "loc-79970525",
@@ -56574,6 +57988,13 @@
 "chars": 16531
 },
 {
+"id": "ia-McGillLibrary-osl_almanac_northrop_lyman_electric-1870z-53129",
+"slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-electric-1870z-53129",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 15652
+},
+{
 "id": "ia-b33703474_0001",
 "slug": "ia-b33703474-0001",
 "language": "en",
@@ -57421,6 +58842,13 @@
 "chars": 19779
 },
 {
+"id": "ia-McGillLibrary-osl_almanac_milburn_name-1882-53096",
+"slug": "ia-mcgilllibrary-osl-almanac-milburn-name-1882-53096",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19763
+},
+{
 "id": "ia-b2040301x",
 "slug": "ia-b2040301x",
 "language": "en",
@@ -57580,6 +59008,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19670
+},
+{
+"id": "ia-McGillLibrary-osl_intercolonial-medical-journal-of-australasia_v1-n12-dec20-1896-53477",
+"slug": "ia-mcgilllibrary-osl-intercolonial-medical-journal-of-australasia-v1-n12-dec20-1896-53477",
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 19700
 },
 {
 "id": "ia-McGillLibrary-osl_intercolonial_medical-journal-of-australasia_v1-n2-feb20-1896-53444",
@@ -58121,6 +59556,13 @@
 "chars": 19601
 },
 {
+"id": "ia-b28761583",
+"slug": "ia-b28761583",
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 18986
+},
+{
 "id": "ia-Ayer_BS345_C77_1872",
 "slug": "ia-ayer-bs345-c77-1872",
 "language": "en",
@@ -58238,6 +59680,13 @@
 "language": "de",
 "reason": "bad scan (garbled text)",
 "chars": 19616
+},
+{
+"id": "ia-b33773609",
+"slug": "ia-b33773609",
+"language": "und",
+"reason": "no readable text at source",
+"chars": 19163
 },
 {
 "id": "ia-b33773518",
@@ -58490,6 +59939,13 @@
 "language": "fr",
 "reason": "no readable text at source",
 "chars": 19347
+},
+{
+"id": "ia-McGillLibrary-osl_memoires-pour-servir-lhistoire-insectes_QL462R28_v6-53369",
+"slug": "ia-mcgilllibrary-osl-memoires-pour-servir-lhistoire-insectes-ql462r28-v6-53369",
+"language": "fr",
+"reason": "no readable text at source",
+"chars": 19233
 },
 {
 "id": "ia-b3348806x_0001",
@@ -58870,6 +60326,13 @@
 "chars": 19688
 },
 {
+"id": "ia-McGillLibrary-osl_almanac_northrop_lyman_recipe-1874-52949",
+"slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-recipe-1874-52949",
+"language": "en",
+"reason": "template only (no description from the text)",
+"chars": 19735
+},
+{
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman_recipe-1892-53222",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-recipe-1892-53222",
 "language": "en",
@@ -58877,11 +60340,32 @@
 "chars": 19788
 },
 {
+"id": "ia-McGillLibrary-osl_almanac_northrop_lyman_recipe-1897-52952",
+"slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-recipe-1897-52952",
+"language": "en",
+"reason": "template only (no description from the text)",
+"chars": 19831
+},
+{
+"id": "ia-McGillLibrary-osl_almanac_northrop_lyman-1896-53192",
+"slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-1896-53192",
+"language": "en",
+"reason": "template only (no description from the text)",
+"chars": 19774
+},
+{
 "id": "ia-b33773725",
 "slug": "ia-b33773725",
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19881
+},
+{
+"id": "ia-b33774547",
+"slug": "ia-b33774547",
+"language": "und",
+"reason": "template only (no description from the text)",
+"chars": 19796
 },
 {
 "id": "ia-b33773397",
@@ -59015,6 +60499,13 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19753
+},
+{
+"id": "ia-b33773841",
+"slug": "ia-b33773841",
+"language": "und",
+"reason": "template only (no description from the text)",
+"chars": 19693
 },
 {
 "id": "ia-onnaturaltheolog01chal_0",
@@ -59801,6 +61292,13 @@
 "chars": 19095
 },
 {
+"id": "ia-recordsofcourtof1812fran",
+"slug": "ia-recordsofcourtof1812fran",
+"language": "und",
+"reason": "no readable text at source",
+"chars": 19540
+},
+{
 "id": "ia-registrationrec_74-69-181",
 "slug": "ia-registrationrec-74-69-181",
 "language": "en",
@@ -59960,6 +61458,13 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19801
+},
+{
+"id": "ia-McGillLibrary-osl_almanac_warner-safe-1891_c2-53282",
+"slug": "ia-mcgilllibrary-osl-almanac-warner-safe-1891-c2-53282",
+"language": "en",
+"reason": "template only (no description from the text)",
+"chars": 19793
 },
 {
 "id": "ia-saintmartin02mart",
@@ -62167,6 +63672,13 @@
 "chars": 19605
 },
 {
+"id": "ia-b33951962",
+"slug": "ia-b33951962",
+"language": "und",
+"reason": "template only (no description from the text)",
+"chars": 19602
+},
+{
 "id": "ia-b33773580",
 "slug": "ia-b33773580",
 "language": "en",
@@ -62468,6 +63980,13 @@
 "chars": 18890
 },
 {
+"id": "ia-b33773270",
+"slug": "ia-b33773270",
+"language": "und",
+"reason": "template only (no description from the text)",
+"chars": 19855
+},
+{
 "id": "ia-b33771868",
 "slug": "ia-b33771868",
 "language": "en",
@@ -62517,6 +64036,13 @@
 "chars": 19853
 },
 {
+"id": "ia-b33771728",
+"slug": "ia-b33771728",
+"language": "und",
+"reason": "no readable text at source",
+"chars": 19728
+},
+{
 "id": "ia-b33773129",
 "slug": "ia-b33773129",
 "language": "en",
@@ -62536,6 +64062,20 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19639
+},
+{
+"id": "ia-b33774365",
+"slug": "ia-b33774365",
+"language": "und",
+"reason": "template only (no description from the text)",
+"chars": 19696
+},
+{
+"id": "ia-b33774328",
+"slug": "ia-b33774328",
+"language": "und",
+"reason": "template only (no description from the text)",
+"chars": 19646
 },
 {
 "id": "ia-b29305755",
@@ -62587,11 +64127,25 @@
 "chars": 19570
 },
 {
+"id": "ia-b33952103",
+"slug": "ia-b33952103",
+"language": "und",
+"reason": "template only (no description from the text)",
+"chars": 19662
+},
+{
 "id": "ia-McGillLibrary-rbsc_voyage-of-the-discovery-v2_G8501901D68S361905-53405",
 "slug": "ia-mcgilllibrary-rbsc-voyage-of-the-discovery-v2-g8501901d68s361905-53405",
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19336
+},
+{
+"id": "ia-McGillLibrary-rbsc_voyage-of-the-discovery-v1_G8501901D68S361905-53402",
+"slug": "ia-mcgilllibrary-rbsc-voyage-of-the-discovery-v1-g8501901d68s361905-53402",
+"language": "en",
+"reason": "template only (no description from the text)",
+"chars": 19323
 },
 {
 "id": "ia-McGillLibrary-rbsc_voyage-of-the-fox_G6651857M2551881-53408",
@@ -63014,6 +64568,13 @@
 "chars": 19847
 },
 {
+"id": "ia-McGillLibrary-osl_almanac_vennor-1877b-53171",
+"slug": "ia-mcgilllibrary-osl-almanac-vennor-1877b-53171",
+"language": "en",
+"reason": "template only (no description from the text)",
+"chars": 19830
+},
+{
 "id": "ia-McGillLibrary-osl_almanac_vennor-1882-53177",
 "slug": "ia-mcgilllibrary-osl-almanac-vennor-1882-53177",
 "language": "en",
@@ -63117,6 +64678,13 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-b29316042",
+"slug": "ia-b29316042",
+"language": "und",
+"reason": "template only (no description from the text)",
+"chars": 19041
 },
 {
 "id": "ia-whatischurchhist00scha_0",

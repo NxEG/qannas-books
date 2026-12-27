@@ -213,6 +213,7 @@ p,li,dd,dt{line-height:1.95}
 .detail .coverbox{position:sticky;top:96px;width:320px;max-width:100%}
 .detail .coverbox .cover{width:100%;position:relative}
 .lede{font-size:1.05rem;line-height:1.95;max-width:var(--measure);margin:var(--s3) 0 var(--s2)}
+.title-note{font-size:.9rem;color:var(--muted,#666);margin:var(--s1) 0 0;border-inline-start:3px solid var(--line,#ddd);padding-inline-start:.6rem}
 .detail .cta{margin:var(--s3) 0 var(--s2)}
 /* facts: a clean grid, only the fields that exist */
 .facts{display:flex;flex-wrap:wrap;gap:0;

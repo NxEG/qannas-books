@@ -45,6 +45,14 @@ def main(argv):
         print("REFUSING: books.json, descriptions.json or content.json is empty")
         return 2
     titles = {b["id"]: (b.get("title") or b.get("original_title") or "") for b in books}
+    # A record held out of books.json is still a record with a title: without it
+    # the echo test compares against an empty string and passes everything.
+    try:
+        for _h in (load("held_records.json", []) or []):
+            if _h.get("id") and _h["id"] not in titles:
+                titles[_h["id"]] = _h.get("title") or _h.get("original_title") or ""
+    except Exception:
+        pass
 
     gone_desc, gone_about = [], []
     for rid in list(descs):

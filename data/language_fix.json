@@ -1,0 +1,4387 @@
+{
+ "checked": 2972,
+ "changed": 622,
+ "no_language_at_source": 0,
+ "fetch_failed": 1,
+ "by_new_language": {
+  "ar": 111,
+  "es": 66,
+  "it": 45,
+  "fr": 117,
+  "de": 170,
+  "nl": 13,
+  "he": 2,
+  "sv": 13,
+  "ja": 2,
+  "pt": 10,
+  "ca": 1,
+  "da": 3,
+  "la": 63,
+  "ru": 3,
+  "mul": 1,
+  "zh": 2
+ },
+ "by_old_language": {
+  "ur": 1,
+  "en": 591,
+  "tr": 11,
+  "fr": 12,
+  "de": 7
+ },
+ "changes": [
+  {
+   "id": "ia-islami_naam_201611",
+   "src_id": "islami_naam_201611",
+   "old": "ur",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-diccionariodemej00ramo",
+   "src_id": "diccionariodemej00ramo",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-idialettidellere00devo",
+   "src_id": "idialettidellere00devo",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-tierrafirmeindias01simbrich",
+   "src_id": "tierrafirmeindias01simbrich",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-generalynatural01fernrich",
+   "src_id": "generalynatural01fernrich",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-theoriedelafigur00rube",
+   "src_id": "theoriedelafigur00rube",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-geistderutopi00bloc",
+   "src_id": "geistderutopi00bloc",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_201-19653",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_201-19653",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-librodelconsulad00capm",
+   "src_id": "librodelconsulad00capm",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-initiationphiloso00fagu",
+   "src_id": "initiationphiloso00fagu",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-werkecarlf03gausrich",
+   "src_id": "werkecarlf03gausrich",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-histoirelastrono00doub",
+   "src_id": "histoirelastrono00doub",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-principidiscienz01vico",
+   "src_id": "principidiscienz01vico",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-encyklomath106encyrich",
+   "src_id": "encyklomath106encyrich",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-histconceptions00cajorich",
+   "src_id": "histconceptions00cajorich",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-lehrbuchderalgeb02weberich",
+   "src_id": "lehrbuchderalgeb02weberich",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-wissenschaftundh00poin",
+   "src_id": "wissenschaftundh00poin",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-taschenbuchmath00wolfrich",
+   "src_id": "taschenbuchmath00wolfrich",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-storiadellafilos07lama",
+   "src_id": "storiadellafilos07lama",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-scienceettechniq01geny",
+   "src_id": "scienceettechniq01geny",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-astronomischetaf00peterich",
+   "src_id": "astronomischetaf00peterich",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-geschichtedermed02neub",
+   "src_id": "geschichtedermed02neub",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-vomewigenimmensc00sche",
+   "src_id": "vomewigenimmensc00sche",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-kitabelistiqali00salgoog",
+   "src_id": "kitabelistiqali00salgoog",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-natuurlykenschil00goer",
+   "src_id": "natuurlykenschil00goer",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-essaysaddresseso00hgrich",
+   "src_id": "essaysaddresseso00hgrich",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-laexistenciacomo00caso",
+   "src_id": "laexistenciacomo00caso",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-historiadelafilo03gonz",
+   "src_id": "historiadelafilo03gonz",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-souvenirsdun00poum",
+   "src_id": "souvenirsdun00poum",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-rabelaisanatomis00ledo",
+   "src_id": "rabelaisanatomis00ledo",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-TalamaziHazrathSafiAurangabadi",
+   "src_id": "TalamaziHazrathSafiAurangabadi",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-kilmtarabymerat00fiskgoog",
+   "src_id": "kilmtarabymerat00fiskgoog",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-latifolmarifauc00jonggoog",
+   "src_id": "latifolmarifauc00jonggoog",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-concordantiaeco00flgoog",
+   "src_id": "concordantiaeco00flgoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-lartetlamedecine00richrich",
+   "src_id": "lartetlamedecine00richrich",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-bibliothecaarab06unkngoog",
+   "src_id": "bibliothecaarab06unkngoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-107557-410",
+   "src_id": "McGillLibrary-107557-410",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-analectaorienta00arisgoog",
+   "src_id": "analectaorienta00arisgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-fourgospelsinara00newy",
+   "src_id": "fourgospelsinara00newy",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic."
+  },
+  {
+   "id": "ia-saadjaalfajjmis00schrgoog",
+   "src_id": "saadjaalfajjmis00schrgoog",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Judeo-Arabic"
+  },
+  {
+   "id": "ia-thekoran00kazarich",
+   "src_id": "thekoran00kazarich",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic."
+  },
+  {
+   "id": "ia-ablmahsinibntag00poppgoog",
+   "src_id": "ablmahsinibntag00poppgoog",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-acommentaryonbo00aligoog",
+   "src_id": "acommentaryonbo00aligoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-104401-286",
+   "src_id": "McGillLibrary-104401-286",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_159-19614",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_159-19614",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-correspondenciac00luriiala",
+   "src_id": "correspondenciac00luriiala",
+   "old": "en",
+   "new": "es",
+   "source_says": "['spa', 'eng']"
+  },
+  {
+   "id": "ia-laversionarabed00cheigoog",
+   "src_id": "laversionarabed00cheigoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_majmu-ah_MS_ISL0166-20215",
+   "src_id": "McGillLibrary-rbsc_majmu-ah_MS_ISL0166-20215",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-129852-5052",
+   "src_id": "McGillLibrary-129852-5052",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-saadiaalfajjm00saad",
+   "src_id": "saadiaalfajjm00saad",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "arabic (judeo-arabic)."
+  },
+  {
+   "id": "ia-chrestomathiaar00freygoog",
+   "src_id": "chrestomathiaar00freygoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-117953-1402",
+   "src_id": "McGillLibrary-117953-1402",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_156-19611",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_156-19611",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-philosophieundt00mlgoog",
+   "src_id": "philosophieundt00mlgoog",
+   "old": "de",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_MS-RBD-Arabic-0011-17686",
+   "src_id": "McGillLibrary-rbsc_isl_MS-RBD-Arabic-0011-17686",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-anarabicversion00sinagoog",
+   "src_id": "anarabicversion00sinagoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-synesiusdefebri00isragoog",
+   "src_id": "synesiusdefebri00isragoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-kitabelistiqali01salgoog",
+   "src_id": "kitabelistiqali01salgoog",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_ms-rbd-arabic-0007-18179",
+   "src_id": "McGillLibrary-rbsc_isl_ms-rbd-arabic-0007-18179",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-incidentstravel12stepgoog",
+   "src_id": "incidentstravel12stepgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-geschichtevonsu00seybgoog",
+   "src_id": "geschichtevonsu00seybgoog",
+   "old": "de",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-dailynewscookbo00unkngoog",
+   "src_id": "dailynewscookbo00unkngoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-bsimleforgerone01landgoog",
+   "src_id": "bsimleforgerone01landgoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_prayer-calligram-MSRBDArabic0037-18531",
+   "src_id": "McGillLibrary-rbsc_isl_prayer-calligram-MSRBDArabic0037-18531",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-gospelofstjohn00lond",
+   "src_id": "gospelofstjohn00lond",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_bv245-b66-1700z-17626",
+   "src_id": "McGillLibrary-rbsc_bv245-b66-1700z-17626",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-125791-2604",
+   "src_id": "McGillLibrary-125791-2604",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-saadiaalfajmsar00marggoog",
+   "src_id": "saadiaalfajmsar00marggoog",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-specimeneliteri00kuengoog",
+   "src_id": "specimeneliteri00kuengoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-saadiaalfajjmis00josegoog",
+   "src_id": "saadiaalfajjmis00josegoog",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Judeo-Arabic"
+  },
+  {
+   "id": "ia-apocryphasinait02gibsgoog",
+   "src_id": "apocryphasinait02gibsgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-chrestomathieau00brgoog",
+   "src_id": "chrestomathieau00brgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0100-18142",
+   "src_id": "McGillLibrary-rbsc_islam-ms-isl-0100-18142",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-arabicchrestoma00hirsgoog",
+   "src_id": "arabicchrestoma00hirsgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_164-19619",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_164-19619",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-zoubdatkachfelm00algoog",
+   "src_id": "zoubdatkachfelm00algoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-mauxetcames00gautgoog",
+   "src_id": "mauxetcames00gautgoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_amir-lubnan_DS84S371906-16259",
+   "src_id": "McGillLibrary-rbsc_isl_amir-lubnan_DS84S371906-16259",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-civilitmusulman00cadogoog",
+   "src_id": "civilitmusulman00cadogoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-autobiographyco00rousgoog",
+   "src_id": "autobiographyco00rousgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-125787-2602",
+   "src_id": "McGillLibrary-125787-2602",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0042-18294",
+   "src_id": "McGillLibrary-rbsc_islam-ms-isl-0042-18294",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-librikoheletvers00ibng",
+   "src_id": "librikoheletvers00ibng",
+   "old": "en",
+   "new": "ar",
+   "source_says": "arabic (judaeo-arabic)."
+  },
+  {
+   "id": "ia-thefourgospelstr00",
+   "src_id": "thefourgospelstr00",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-gpl_1880974",
+   "src_id": "gpl_1880974",
+   "old": "en",
+   "new": "he",
+   "source_says": "['heb', 'lat', 'Amharic', 'Arabic']"
+  },
+  {
+   "id": "ia-lopraeauxfortes00cohegoog",
+   "src_id": "lopraeauxfortes00cohegoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-pomponiimelaede00partgoog",
+   "src_id": "pomponiimelaede00partgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-historiapoltica00lassgoog",
+   "src_id": "historiapoltica00lassgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_sharhrisalat_PJ6161A63Q371800z-16496",
+   "src_id": "McGillLibrary-rbsc_isl_sharhrisalat_PJ6161A63Q371800z-16496",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-bicycleroutesin00unkngoog",
+   "src_id": "bicycleroutesin00unkngoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_vazir_DS485O94A71876-17204",
+   "src_id": "McGillLibrary-rbsc_isl_vazir_DS485O94A71876-17204",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-anonymearabisch00berlgoog",
+   "src_id": "anonymearabisch00berlgoog",
+   "old": "de",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-osl_robe_0389-17-19396",
+   "src_id": "McGillLibrary-osl_robe_0389-17-19396",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-textezurarabisc00agoog",
+   "src_id": "textezurarabisc00agoog",
+   "old": "de",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_bw-ms-bw_ivanow-0203-17336",
+   "src_id": "McGillLibrary-rbsc_bw-ms-bw_ivanow-0203-17336",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-saadiaalfajjmis00gallgoog",
+   "src_id": "saadiaalfajjmis00gallgoog",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_tartib_BP133N3351800z-16494",
+   "src_id": "McGillLibrary-rbsc_isl_tartib_BP133N3351800z-16494",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-translationisant00baud",
+   "src_id": "translationisant00baud",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_030-19454",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_030-19454",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_bw-ms-bw-ivanow_0120-18786",
+   "src_id": "McGillLibrary-rbsc_bw-ms-bw-ivanow_0120-18786",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_004-19406",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_004-19406",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_079-19507",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_079-19507",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-injilmatta00amer",
+   "src_id": "injilmatta00amer",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_029-19453",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_029-19453",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-berdiegleicheit00agoog",
+   "src_id": "berdiegleicheit00agoog",
+   "old": "de",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-biographienmuha00sachgoog",
+   "src_id": "biographienmuha00sachgoog",
+   "old": "de",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-osl_robe_7786_39-20281",
+   "src_id": "McGillLibrary-osl_robe_7786_39-20281",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0066-18124",
+   "src_id": "McGillLibrary-rbsc_islam-ms-isl-0066-18124",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-lajacquerieouin00unkngoog",
+   "src_id": "lajacquerieouin00unkngoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_mir-isaghuji_BC66A7A25351867-20565",
+   "src_id": "McGillLibrary-rbsc_isl_mir-isaghuji_BC66A7A25351867-20565",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_103-19538",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_103-19538",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_024-19448",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_024-19448",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_045-19469",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_045-19469",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-militialawstate00offigoog",
+   "src_id": "militialawstate00offigoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_135-19583",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_135-19583",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_144-19599",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_144-19599",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-militialawstate01offigoog",
+   "src_id": "militialawstate01offigoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-specimentheolog00unkngoog",
+   "src_id": "specimentheolog00unkngoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-chrestomathiaar01arnogoog",
+   "src_id": "chrestomathiaar01arnogoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_150-19605",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_150-19605",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-dedsvrrummapoet00rrugoog",
+   "src_id": "dedsvrrummapoet00rrugoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_parchment-leaf-quran_ELF-195-21358",
+   "src_id": "McGillLibrary-rbsc_isl_parchment-leaf-quran_ELF-195-21358",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_189-19642",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_189-19642",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0078-18550",
+   "src_id": "McGillLibrary-rbsc_islam-ms-isl-0078-18550",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0053-18541",
+   "src_id": "McGillLibrary-rbsc_islam-ms-isl-0053-18541",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_061-19487",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_061-19487",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-addresstopeople00whipgoog",
+   "src_id": "addresstopeople00whipgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_035-19459",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_035-19459",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_001-19403",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_001-19403",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_kadimir-hasiyesi_B748A583H537351855-18822",
+   "src_id": "McGillLibrary-rbsc_isl_kadimir-hasiyesi_B748A583H537351855-18822",
+   "old": "tr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-letterapastoral00abukgoog",
+   "src_id": "letterapastoral00abukgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-rbms_ms-54_koran_1893",
+   "src_id": "rbms_ms-54_koran_1893",
+   "old": "en",
+   "new": "ar",
+   "source_says": "['Arabic', 'Persian']"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_jarbardi_PJ6131I173J371854-20076",
+   "src_id": "McGillLibrary-rbsc_isl_jarbardi_PJ6131I173J371854-20076",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_146-19601",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_146-19601",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-osl_robe_7786-26-20287",
+   "src_id": "McGillLibrary-osl_robe_7786-26-20287",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-summarysurfaceg00survgoog",
+   "src_id": "summarysurfaceg00survgoog",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_121-19565",
+   "src_id": "McGillLibrary-rbsc_isl_arabic-calligraphy_121-19565",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-fragmenteinerar00hirsgoog",
+   "src_id": "fragmenteinerar00hirsgoog",
+   "old": "de",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0078-18551",
+   "src_id": "McGillLibrary-rbsc_islam-ms-isl-0078-18551",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-bub_gb_BAVHAAAAcAAJ",
+   "src_id": "bub_gb_BAVHAAAAcAAJ",
+   "old": "en",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-exposicinquedir00caprgoog",
+   "src_id": "exposicinquedir00caprgoog",
+   "old": "fr",
+   "new": "ar",
+   "source_says": "Arabic"
+  },
+  {
+   "id": "ia-professorvogelsa00stue",
+   "src_id": "professorvogelsa00stue",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-romanischebauorn00fast",
+   "src_id": "romanischebauorn00fast",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-dieweserrenaissa00sonn_0",
+   "src_id": "dieweserrenaissa00sonn_0",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-choixdelivresanc232leos",
+   "src_id": "choixdelivresanc232leos",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-altbayerischefru00graf",
+   "src_id": "altbayerischefru00graf",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-dieniederrheinis01luth",
+   "src_id": "dieniederrheinis01luth",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-kulturhistoriska00hels",
+   "src_id": "kulturhistoriska00hels",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-lasindustriasdea00lugo_0",
+   "src_id": "lasindustriasdea00lugo_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-toyeishukov1free",
+   "src_id": "toyeishukov1free",
+   "old": "en",
+   "new": "ja",
+   "source_says": "jpn"
+  },
+  {
+   "id": "ia-arteromanicaempo00unse",
+   "src_id": "arteromanicaempo00unse",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-italienskahandte00sire",
+   "src_id": "italienskahandte00sire",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-manvaledellornat00mela_0",
+   "src_id": "manvaledellornat00mela_0",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-ronnebybyggnadsh00erix",
+   "src_id": "ronnebybyggnadsh00erix",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-dieschoneheimatb00unse_1",
+   "src_id": "dieschoneheimatb00unse_1",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-espagneetportuga00monm_0",
+   "src_id": "espagneetportuga00monm_0",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lecomtedeprovenc00dubo",
+   "src_id": "lecomtedeprovenc00dubo",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-leschapiteauxdel00roch",
+   "src_id": "leschapiteauxdel00roch",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-seriesdelosmasim02madr",
+   "src_id": "seriesdelosmasim02madr",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-haizurueinbildha00behn",
+   "src_id": "haizurueinbildha00behn",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-derpapstunddiero00eber",
+   "src_id": "derpapstunddiero00eber",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-altflandernbraba00grau",
+   "src_id": "altflandernbraba00grau",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-delaintroduccion00sanp_0",
+   "src_id": "delaintroduccion00sanp_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-elalcazardesegov00oliv",
+   "src_id": "elalcazardesegov00oliv",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-galileiundseinka01wohl",
+   "src_id": "galileiundseinka01wohl",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diemittelalterli00habi_0",
+   "src_id": "diemittelalterli00habi_0",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-beitragezurkennt00jahn",
+   "src_id": "beitragezurkennt00jahn",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diesteledesbelha00unge",
+   "src_id": "diesteledesbelha00unge",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-lediciomaguntina00gott",
+   "src_id": "lediciomaguntina00gott",
+   "old": "en",
+   "new": "ca",
+   "source_says": "['cat', 'fre', 'ger', 'lat']"
+  },
+  {
+   "id": "ia-poblet00dome",
+   "src_id": "poblet00dome",
+   "old": "en",
+   "new": "es",
+   "source_says": "['spa', 'fre', 'eng']"
+  },
+  {
+   "id": "ia-bibliografiadela02ribe",
+   "src_id": "bibliografiadela02ribe",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-diegraphikdesluc00kahn",
+   "src_id": "diegraphikdesluc00kahn",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-landundleuteinam00naub",
+   "src_id": "landundleuteinam00naub",
+   "old": "en",
+   "new": "de",
+   "source_says": "['ger', 'eng']"
+  },
+  {
+   "id": "ia-architektencfhar00weil",
+   "src_id": "architektencfhar00weil",
+   "old": "en",
+   "new": "da",
+   "source_says": "dan"
+  },
+  {
+   "id": "ia-bestehendemittel00hart",
+   "src_id": "bestehendemittel00hart",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-fraangelicoausde00stru",
+   "src_id": "fraangelicoausde00stru",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-kyrkoridanderyds111bran",
+   "src_id": "kyrkoridanderyds111bran",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-lostapicesdezara01mons",
+   "src_id": "lostapicesdezara01mons",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-dasangelsachsisc00feli",
+   "src_id": "dasangelsachsisc00feli",
+   "old": "en",
+   "new": "de",
+   "source_says": "['ger', 'ang', 'lat']"
+  },
+  {
+   "id": "ia-einhartderlachle01haup",
+   "src_id": "einhartderlachle01haup",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-expositiondechef00boye",
+   "src_id": "expositiondechef00boye",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-leseauxfortesetl00vial",
+   "src_id": "leseauxfortesetl00vial",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-titien00basc",
+   "src_id": "titien00basc",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-uitmijn50jarigel00jego",
+   "src_id": "uitmijn50jarigel00jego",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-laciviltagrecaco00baum",
+   "src_id": "laciviltagrecaco00baum",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-derubenskapelind00herc",
+   "src_id": "derubenskapelind00herc",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-perlarestaurazio00piac",
+   "src_id": "perlarestaurazio00piac",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-sedicioperedideg00dega",
+   "src_id": "sedicioperedideg00dega",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-veitstossundsein00daun",
+   "src_id": "veitstossundsein00daun",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-velazquez00rehr",
+   "src_id": "velazquez00rehr",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-impressionismuse11weis",
+   "src_id": "impressionismuse11weis",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-derschweizermale00widm",
+   "src_id": "derschweizermale00widm",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diefruherenratha00koch",
+   "src_id": "diefruherenratha00koch",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-edvardmunch00glas",
+   "src_id": "edvardmunch00glas",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-lhommedanslascul00breh",
+   "src_id": "lhommedanslascul00breh",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-skenetragikeeine00noac",
+   "src_id": "skenetragikeeine00noac",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-vallywygodzinski00wygo",
+   "src_id": "vallywygodzinski00wygo",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-stiftstpeterinsa00mart",
+   "src_id": "stiftstpeterinsa00mart",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-thomasvincotte00unse",
+   "src_id": "thomasvincotte00unse",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-dennyaarkitektur00paul",
+   "src_id": "dennyaarkitektur00paul",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-seiikikokozufuv2kaga",
+   "src_id": "seiikikokozufuv2kaga",
+   "old": "en",
+   "new": "ja",
+   "source_says": "jpn"
+  },
+  {
+   "id": "ia-dessinsancienset00unse_2",
+   "src_id": "dessinsancienset00unse_2",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-diealtgriechisch00fric",
+   "src_id": "diealtgriechisch00fric",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-elementarbuchder00sten_1",
+   "src_id": "elementarbuchder00sten_1",
+   "old": "en",
+   "new": "de",
+   "source_says": "['ger', 'san']"
+  },
+  {
+   "id": "ia-deoudchristelijk00smit",
+   "src_id": "deoudchristelijk00smit",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-elhombredeelpedr00mena",
+   "src_id": "elhombredeelpedr00mena",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-kunstlervereinig00unse",
+   "src_id": "kunstlervereinig00unse",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-lesmonumentsital00ojet",
+   "src_id": "lesmonumentsital00ojet",
+   "old": "en",
+   "new": "fr",
+   "source_says": "['fre', 'ita']"
+  },
+  {
+   "id": "ia-medaillenundplak00bern_1",
+   "src_id": "medaillenundplak00bern_1",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-derbelialkolorie00heub",
+   "src_id": "derbelialkolorie00heub",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-palazzocaffarell00leon",
+   "src_id": "palazzocaffarell00leon",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-cezannegestaltwe00pfis",
+   "src_id": "cezannegestaltwe00pfis",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-desmeisterseserw00buhl",
+   "src_id": "desmeisterseserw00buhl",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-ombetydelsenavgr00lund",
+   "src_id": "ombetydelsenavgr00lund",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-b28756538",
+   "src_id": "b28756538",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diegotischeplast00schi",
+   "src_id": "diegotischeplast00schi",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b30455741_0017",
+   "src_id": "b30455741_0017",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-leetaru_1576-green",
+   "src_id": "leetaru_1576-green",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-capelladesfructu02barr",
+   "src_id": "capelladesfructu02barr",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-frenchenglishdic00lolm",
+   "src_id": "frenchenglishdic00lolm",
+   "old": "en",
+   "new": "fr",
+   "source_says": "['fre', 'eng']"
+  },
+  {
+   "id": "ia-laventurecroquis00bazi",
+   "src_id": "laventurecroquis00bazi",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-abstraktionundei01worr",
+   "src_id": "abstraktionundei01worr",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-31761119740645",
+   "src_id": "31761119740645",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-albrechtdurersha01wald",
+   "src_id": "albrechtdurersha01wald",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-alfredrethelderk02gers",
+   "src_id": "alfredrethelderk02gers",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b30449418",
+   "src_id": "b30449418",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-altniederlandisc01heid",
+   "src_id": "altniederlandisc01heid",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-artetscolastique00mari",
+   "src_id": "artetscolastique00mari",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30514332",
+   "src_id": "b30514332",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-b33546174_0003",
+   "src_id": "b33546174_0003",
+   "old": "en",
+   "new": "it",
+   "source_says": "['ita', 'und']"
+  },
+  {
+   "id": "ia-b33773695",
+   "src_id": "b33773695",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b30450731",
+   "src_id": "b30450731",
+   "old": "en",
+   "new": "ru",
+   "source_says": "rus"
+  },
+  {
+   "id": "ia-b33772587_0002",
+   "src_id": "b33772587_0002",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-bennoberneisgeda01bern",
+   "src_id": "bennoberneisgeda01bern",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-berrugueteysuobr01orue",
+   "src_id": "berrugueteysuobr01orue",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-b30456472_0001",
+   "src_id": "b30456472_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-bidragtillkanned01hans",
+   "src_id": "bidragtillkanned01hans",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-bilderumlieder01neur",
+   "src_id": "bilderumlieder01neur",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-bildnisseausdrei02sche",
+   "src_id": "bildnisseausdrei02sche",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-briefehansrichte0000wagn",
+   "src_id": "briefehansrichte0000wagn",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-briefeimkriege02beck",
+   "src_id": "briefeimkriege02beck",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-bulletinetcatalo00brus",
+   "src_id": "bulletinetcatalo00brus",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30533661",
+   "src_id": "b30533661",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b30535943",
+   "src_id": "b30535943",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-catalogodaexposi01pint",
+   "src_id": "catalogodaexposi01pint",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_4",
+   "src_id": "catalogodellacol00ratt_4",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_6",
+   "src_id": "catalogodellacol00ratt_6",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_11",
+   "src_id": "catalogodellacol00ratt_11",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_10",
+   "src_id": "catalogodellacol00ratt_10",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_5",
+   "src_id": "catalogodellacol00ratt_5",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_7",
+   "src_id": "catalogodellacol00ratt_7",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_9",
+   "src_id": "catalogodellacol00ratt_9",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_2",
+   "src_id": "catalogodellacol00ratt_2",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_1",
+   "src_id": "catalogodellacol00ratt_1",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_3",
+   "src_id": "catalogodellacol00ratt_3",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt",
+   "src_id": "catalogodellacol00ratt",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodellacol00ratt_0",
+   "src_id": "catalogodellacol00ratt_0",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodescritt00gros",
+   "src_id": "catalogodescritt00gros",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodimedagl00ratt",
+   "src_id": "catalogodimedagl00ratt",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodimonete00ratt_0",
+   "src_id": "catalogodimonete00ratt_0",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodimonete00ratt",
+   "src_id": "catalogodimonete00ratt",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodimonete00ratt_1",
+   "src_id": "catalogodimonete00ratt_1",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-catalogodimonetg00ratt",
+   "src_id": "catalogodimonetg00ratt",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-cataloguedelacol02muse",
+   "src_id": "cataloguedelacol02muse",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-cataloguedelaco00mann",
+   "src_id": "cataloguedelaco00mann",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-cataloguedesscul0000deon",
+   "src_id": "cataloguedesscul0000deon",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-cataloguedescrip02pita",
+   "src_id": "cataloguedescrip02pita",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-catalogusderteek00west",
+   "src_id": "catalogusderteek00west",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-b30513170",
+   "src_id": "b30513170",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b32159274",
+   "src_id": "b32159274",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-collezionideldot00ratt",
+   "src_id": "collezionideldot00ratt",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-comediaeldivinon00pere",
+   "src_id": "comediaeldivinon00pere",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaqua00cani_0",
+   "src_id": "comediafamosaqua00cani_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaafe00cald",
+   "src_id": "comediafamosaafe00cald",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosacom00pere_1",
+   "src_id": "comediafamosacom00pere_1",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaelh00cani",
+   "src_id": "comediafamosaelh00cani",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaelm00pere_0",
+   "src_id": "comediafamosaelm00pere_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaelm00salv_0",
+   "src_id": "comediafamosaelm00salv_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaels00cani",
+   "src_id": "comediafamosaels00cani",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaels00cald_0",
+   "src_id": "comediafamosaels00cald_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosafin00more_0",
+   "src_id": "comediafamosafin00more_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosalaf00herr_0",
+   "src_id": "comediafamosalaf00herr_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosalag00pere_0",
+   "src_id": "comediafamosalag00pere_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosalai00cani_0",
+   "src_id": "comediafamosalai00cani_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosalam00pere",
+   "src_id": "comediafamosalam00pere",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosalap00pere",
+   "src_id": "comediafamosalap00pere",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosalav00cani_0",
+   "src_id": "comediafamosalav00cani_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosalas00cald_3",
+   "src_id": "comediafamosalas00cald_3",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaloq00rami_0",
+   "src_id": "comediafamosaloq00rami_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaloq00cani",
+   "src_id": "comediafamosaloq00cani",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosalos00pere_1",
+   "src_id": "comediafamosalos00pere_1",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosalos00cald_3",
+   "src_id": "comediafamosalos00cald_3",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosanoh00cald",
+   "src_id": "comediafamosanoh00cald",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosapor00cani",
+   "src_id": "comediafamosapor00cani",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosaqua00vill_0",
+   "src_id": "comediafamosaqua00vill_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediafamosatam00cani_0",
+   "src_id": "comediafamosatam00cani_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comediaeldominel00cani",
+   "src_id": "comediaeldominel00cani",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comedialamascons00pere",
+   "src_id": "comedialamascons00pere",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comedialamasilus00cani",
+   "src_id": "comedialamasilus00cani",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comedialoquesonj00pere",
+   "src_id": "comedialoquesonj00pere",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-comoparteprimase02mont",
+   "src_id": "comoparteprimase02mont",
+   "old": "en",
+   "new": "it",
+   "source_says": "['ita', 'fre']"
+  },
+  {
+   "id": "ia-b30512384",
+   "src_id": "b30512384",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33549898_0002",
+   "src_id": "b33549898_0002",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-dasaltebuchundse00unse",
+   "src_id": "dasaltebuchundse00unse",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-daskleinodienbuc02stet",
+   "src_id": "daskleinodienbuc02stet",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-daslandhaussanct00osti",
+   "src_id": "daslandhaussanct00osti",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-daslebenadolphme01kirs",
+   "src_id": "daslebenadolphme01kirs",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b3395169x",
+   "src_id": "b3395169x",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b30772308_0001",
+   "src_id": "b30772308_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b33491707_0002",
+   "src_id": "b33491707_0002",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-deloshechizosdea00cani_0",
+   "src_id": "deloshechizosdea00cani_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-b31944875",
+   "src_id": "b31944875",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31887788_0001",
+   "src_id": "b31887788_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-denieuwebeweging01does",
+   "src_id": "denieuwebeweging01does",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-b31911560",
+   "src_id": "b31911560",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31959805",
+   "src_id": "b31959805",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b3188409x_0001",
+   "src_id": "b3188409x_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-detweereizenvanc02cors",
+   "src_id": "detweereizenvanc02cors",
+   "old": "en",
+   "new": "it",
+   "source_says": "['ita', 'dut']"
+  },
+  {
+   "id": "ia-b30384047_0002",
+   "src_id": "b30384047_0002",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31911985",
+   "src_id": "b31911985",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-denisetcheverrys01etch",
+   "src_id": "denisetcheverrys01etch",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-depoisdoterremot32mato",
+   "src_id": "depoisdoterremot32mato",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-derkorperdesmens01haus",
+   "src_id": "derkorperdesmens01haus",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-derplatanenhaine02hild",
+   "src_id": "derplatanenhaine02hild",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-derporticodelagl01busc",
+   "src_id": "derporticodelagl01busc",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-derzinnsoldatein0000hamp",
+   "src_id": "derzinnsoldatein0000hamp",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-dergruneheinrich12kell",
+   "src_id": "dergruneheinrich12kell",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33774109",
+   "src_id": "b33774109",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b32159067",
+   "src_id": "b32159067",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30452764",
+   "src_id": "b30452764",
+   "old": "en",
+   "new": "es",
+   "source_says": "['spa', 'baq', 'lat']"
+  },
+  {
+   "id": "ia-diegrossebilderh00amir",
+   "src_id": "diegrossebilderh00amir",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diegegenstandlic01utit",
+   "src_id": "diegegenstandlic01utit",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diekleinwohnungu01wirt",
+   "src_id": "diekleinwohnungu01wirt",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b22035308",
+   "src_id": "b22035308",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33952255",
+   "src_id": "b33952255",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diekulturderrena21burc",
+   "src_id": "diekulturderrena21burc",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33952279_0003",
+   "src_id": "b33952279_0003",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-dieornamentedern00lehm",
+   "src_id": "dieornamentedern00lehm",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diesammlungdesfr01heyd",
+   "src_id": "diesammlungdesfr01heyd",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diestgeorgenkirc02schu",
+   "src_id": "diestgeorgenkirc02schu",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b20410608",
+   "src_id": "b20410608",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33774043",
+   "src_id": "b33774043",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33774341",
+   "src_id": "b33774341",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33763744",
+   "src_id": "b33763744",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diefrauimislam00hart",
+   "src_id": "diefrauimislam00hart",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-diegotischekolne02lubb",
+   "src_id": "diegotischekolne02lubb",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33773701",
+   "src_id": "b33773701",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b30540732",
+   "src_id": "b30540732",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b29346666",
+   "src_id": "b29346666",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b31892371",
+   "src_id": "b31892371",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31912278",
+   "src_id": "b31912278",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31942490",
+   "src_id": "b31942490",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31962415_0001",
+   "src_id": "b31962415_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31920469",
+   "src_id": "b31920469",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31911158",
+   "src_id": "b31911158",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31897411",
+   "src_id": "b31897411",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31878738_0002",
+   "src_id": "b31878738_0002",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b30383936_0002",
+   "src_id": "b30383936_0002",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31890635",
+   "src_id": "b31890635",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31939752",
+   "src_id": "b31939752",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31907933",
+   "src_id": "b31907933",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31962208",
+   "src_id": "b31962208",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31918517",
+   "src_id": "b31918517",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31883278",
+   "src_id": "b31883278",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31932861",
+   "src_id": "b31932861",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31927294",
+   "src_id": "b31927294",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31898944",
+   "src_id": "b31898944",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31889062_0001",
+   "src_id": "b31889062_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31944590",
+   "src_id": "b31944590",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31929229",
+   "src_id": "b31929229",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31925091",
+   "src_id": "b31925091",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b3192797x",
+   "src_id": "b3192797x",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31887442_0002",
+   "src_id": "b31887442_0002",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b30546941_0001",
+   "src_id": "b30546941_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31897952",
+   "src_id": "b31897952",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31885913",
+   "src_id": "b31885913",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31888161",
+   "src_id": "b31888161",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31884994",
+   "src_id": "b31884994",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31899122_0001",
+   "src_id": "b31899122_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-donjuandeespinae00cani",
+   "src_id": "donjuandeespinae00cani",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-dordracumillustr21gijn",
+   "src_id": "dordracumillustr21gijn",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-dresden01schu",
+   "src_id": "dresden01schu",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-drievoordrachten01does",
+   "src_id": "drievoordrachten01does",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-edelacroixlhomme00gill",
+   "src_id": "edelacroixlhomme00gill",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33972679_0001",
+   "src_id": "b33972679_0001",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-edouardmanetsein02dure",
+   "src_id": "edouardmanetsein02dure",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-einkriegstagebuc01slev",
+   "src_id": "einkriegstagebuc01slev",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-einekunstlerinpa02mode",
+   "src_id": "einekunstlerinpa02mode",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-elamordichosomel00zava_1",
+   "src_id": "elamordichosomel00zava_1",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-elcavallerodeolm00mont",
+   "src_id": "elcavallerodeolm00mont",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-eldibujantejuanm01fern",
+   "src_id": "eldibujantejuanm01fern",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-elegiralenemigoc00sala_0",
+   "src_id": "elegiralenemigoc00sala_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-enlasdescalzasre11torm",
+   "src_id": "enlasdescalzasre11torm",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-erinnerungenferd02widm",
+   "src_id": "erinnerungenferd02widm",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-erinnerungenpaul02bern",
+   "src_id": "erinnerungenpaul02bern",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-ernstzuschaumbur01bruc",
+   "src_id": "ernstzuschaumbur01bruc",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-eserciziditraduz03tagl",
+   "src_id": "eserciziditraduz03tagl",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-b29308240",
+   "src_id": "b29308240",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30536698_0002",
+   "src_id": "b30536698_0002",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30512281_0003",
+   "src_id": "b30512281_0003",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b32159055",
+   "src_id": "b32159055",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-etymologischeswo00loko",
+   "src_id": "etymologischeswo00loko",
+   "old": "en",
+   "new": "de",
+   "source_says": "['ger', 'eng', 'spa', 'fre']"
+  },
+  {
+   "id": "ia-evreiskaiaentsik02unse",
+   "src_id": "evreiskaiaentsik02unse",
+   "old": "en",
+   "new": "ru",
+   "source_says": "rus"
+  },
+  {
+   "id": "ia-expositionalfred00stev",
+   "src_id": "expositionalfred00stev",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-expositiondeport02gale",
+   "src_id": "expositiondeport02gale",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-expositiondesoeu00tass",
+   "src_id": "expositiondesoeu00tass",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b28762551",
+   "src_id": "b28762551",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33972692",
+   "src_id": "b33972692",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b30378424",
+   "src_id": "b30378424",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-feestbundeldrabr21unse",
+   "src_id": "feestbundeldrabr21unse",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-festschriftfurgu02unse",
+   "src_id": "festschriftfurgu02unse",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-feupierrot18571901will",
+   "src_id": "feupierrot18571901will",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-franzosischekuns02unse",
+   "src_id": "franzosischekuns02unse",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-friedrichwasmann01wasm",
+   "src_id": "friedrichwasmann01wasm",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-funcionamientode00unse",
+   "src_id": "funcionamientode00unse",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-fuhrerdurchdendo01warn",
+   "src_id": "fuhrerdurchdendo01warn",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-galeriadospresid03egas",
+   "src_id": "galeriadospresid03egas",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-gasschauspielinf00kais",
+   "src_id": "gasschauspielinf00kais",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33773178",
+   "src_id": "b33773178",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33487017",
+   "src_id": "b33487017",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-geschichtederpad02raum",
+   "src_id": "geschichtederpad02raum",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-gerarddeneversst00lowe",
+   "src_id": "gerarddeneversst00lowe",
+   "old": "en",
+   "new": "mul",
+   "source_says": "mul"
+  },
+  {
+   "id": "ia-giambattistapira01herm",
+   "src_id": "giambattistapira01herm",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-b30448797",
+   "src_id": "b30448797",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-graphischeausste01nold",
+   "src_id": "graphischeausste01nold",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-griechischevasen01hoeb",
+   "src_id": "griechischevasen01hoeb",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-grosseburgerbaut01unse",
+   "src_id": "grosseburgerbaut01unse",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-grunewaldderroma01maye",
+   "src_id": "grunewaldderroma01maye",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33771674_0001",
+   "src_id": "b33771674_0001",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33771649",
+   "src_id": "b33771649",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-handworterbuchde01klot",
+   "src_id": "handworterbuchde01klot",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-hermannernstfreu01oppe",
+   "src_id": "hermannernstfreu01oppe",
+   "old": "en",
+   "new": "da",
+   "source_says": "dan"
+  },
+  {
+   "id": "ia-histoiredelapein00sten_0",
+   "src_id": "histoiredelapein00sten_0",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-histoiredestreiz00balz",
+   "src_id": "histoiredestreiz00balz",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30455613_0005",
+   "src_id": "b30455613_0005",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30454207",
+   "src_id": "b30454207",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-historyofsaintan00unse",
+   "src_id": "historyofsaintan00unse",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fra"
+  },
+  {
+   "id": "ia-hodlersundhofman02grae",
+   "src_id": "hodlersundhofman02grae",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-hommageeugenelae00unse",
+   "src_id": "hommageeugenelae00unse",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-holzelundseinkre02holz",
+   "src_id": "holzelundseinkre02holz",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33774055",
+   "src_id": "b33774055",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-imonumentimedioe21vina",
+   "src_id": "imonumentimedioe21vina",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-leetaru_tournes",
+   "src_id": "leetaru_tournes",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-idealismusundnat01dvor",
+   "src_id": "idealismusundnat01dvor",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-ilburatolibroder01paga",
+   "src_id": "ilburatolibroder01paga",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-ilduomodifirenze02pogg",
+   "src_id": "ilduomodifirenze02pogg",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-ilfiammingosilho01stie",
+   "src_id": "ilfiammingosilho01stie",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-imwinterdesleben02thom",
+   "src_id": "imwinterdesleben02thom",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-influenciadelpod00lang",
+   "src_id": "influenciadelpod00lang",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-ingresdapresunec01ingr",
+   "src_id": "ingresdapresunec01ingr",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30512736",
+   "src_id": "b30512736",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-institutionesphi34jacq_0",
+   "src_id": "institutionesphi34jacq_0",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-insulindeoderdie00ortn",
+   "src_id": "insulindeoderdie00ortn",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-istoriarusskogoi61grab",
+   "src_id": "istoriarusskogoi61grab",
+   "old": "en",
+   "new": "ru",
+   "source_says": "rus"
+  },
+  {
+   "id": "ia-jacobsmits00puli_0",
+   "src_id": "jacobsmits00puli_0",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-jacquescallotmit02nass",
+   "src_id": "jacquescallotmit02nass",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b28773019",
+   "src_id": "b28773019",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b33292115",
+   "src_id": "b33292115",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-jungereschweizer12grab",
+   "src_id": "jungereschweizer12grab",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-jliodenisesuaobr0000moni",
+   "src_id": "jliodenisesuaobr0000moni",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-katalogderausste02unse",
+   "src_id": "katalogderausste02unse",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-katalogderoeffen02offe",
+   "src_id": "katalogderoeffen02offe",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33774262",
+   "src_id": "b33774262",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b30538592",
+   "src_id": "b30538592",
+   "old": "en",
+   "new": "da",
+   "source_says": "['dan', 'gem', 'lat']"
+  },
+  {
+   "id": "ia-kriegundkunst01hild",
+   "src_id": "kriegundkunst01hild",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b3377254x",
+   "src_id": "b3377254x",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-kyrkorileksandso01boet",
+   "src_id": "kyrkorileksandso01boet",
+   "old": "en",
+   "new": "sv",
+   "source_says": "['swe', 'ger']"
+  },
+  {
+   "id": "ia-litinerairephilo00blon",
+   "src_id": "litinerairephilo00blon",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lartdelislam00koec",
+   "src_id": "lartdelislam00koec",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lherediteromanti00este",
+   "src_id": "lherediteromanti00este",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lhommederrierele00favr",
+   "src_id": "lhommederrierele00favr",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-linfluenceoccide00grda",
+   "src_id": "linfluenceoccide00grda",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-loeuvreducomtede00mira",
+   "src_id": "loeuvreducomtede00mira",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-ladalmaziamonume01vent",
+   "src_id": "ladalmaziamonume01vent",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-lafamilledelcour00unse",
+   "src_id": "lafamilledelcour00unse",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b32158919",
+   "src_id": "b32158919",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-laplacedarmesdem00leje",
+   "src_id": "laplacedarmesdem00leje",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-latourderpastell02lato",
+   "src_id": "latourderpastell02lato",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-lavieenfranceaum0000lang_y7e5",
+   "src_id": "lavieenfranceaum0000lang_y7e5",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lagrancomedialas00cald",
+   "src_id": "lagrancomedialas00cald",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-lajeunesculpture01salm",
+   "src_id": "lajeunesculpture01salm",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-policiaysusmist00roch",
+   "src_id": "policiaysusmist00roch",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-b33774833",
+   "src_id": "b33774833",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lavaleurdocument00gros",
+   "src_id": "lavaleurdocument00gros",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lasruinasdepalen01batr",
+   "src_id": "lasruinasdepalen01batr",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-b32159304",
+   "src_id": "b32159304",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lecantiquepopula0000gast",
+   "src_id": "lecantiquepopula0000gast",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lechateaudevince01foss",
+   "src_id": "lechateaudevince01foss",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lestylemoderne01baya",
+   "src_id": "lestylemoderne01baya",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lebenserinnerung01rich",
+   "src_id": "lebenserinnerung01rich",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b20415242_0003",
+   "src_id": "b20415242_0003",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33774420",
+   "src_id": "b33774420",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33952425_0001",
+   "src_id": "b33952425_0001",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b3377366x",
+   "src_id": "b3377366x",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33773518",
+   "src_id": "b33773518",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33772538",
+   "src_id": "b33772538",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33291524_0001",
+   "src_id": "b33291524_0001",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-lesetatsunis00cest",
+   "src_id": "lesetatsunis00cest",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lesedificesrelig02boin",
+   "src_id": "lesedificesrelig02boin",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33774419",
+   "src_id": "b33774419",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-lesprimitifsalle02reau",
+   "src_id": "lesprimitifsalle02reau",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-sculpturesetgra00baud",
+   "src_id": "sculpturesetgra00baud",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30417430_0002",
+   "src_id": "b30417430_0002",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33773427",
+   "src_id": "b33773427",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-leonollelaprune100blon",
+   "src_id": "leonollelaprune100blon",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30530817",
+   "src_id": "b30530817",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-losaborigenesdel02oute",
+   "src_id": "losaborigenesdel02oute",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-leetaru_vellum-cicero",
+   "src_id": "leetaru_vellum-cicero",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b33774389",
+   "src_id": "b33774389",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-matthiasgrunewal02maye",
+   "src_id": "matthiasgrunewal02maye",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-medalhasportuges01lama",
+   "src_id": "medalhasportuges01lama",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-b31933002",
+   "src_id": "b31933002",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-memorialedimolte01albe",
+   "src_id": "memorialedimolte01albe",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-memoiresouessais0000gret_n7r3",
+   "src_id": "memoiresouessais0000gret_n7r3",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-methodeberlitzpo00berl_0",
+   "src_id": "methodeberlitzpo00berl_0",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-monetevenezianep00ratt",
+   "src_id": "monetevenezianep00ratt",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-monnaiesromaines00vaut",
+   "src_id": "monnaiesromaines00vaut",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-museodivillagiul02muse",
+   "src_id": "museodivillagiul02muse",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-b33492529_0003",
+   "src_id": "b33492529_0003",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b20419739_0",
+   "src_id": "b20419739_0",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-nebenmeinerkunst02bock",
+   "src_id": "nebenmeinerkunst02bock",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b30457932",
+   "src_id": "b30457932",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-nomenclaturademo00mont",
+   "src_id": "nomenclaturademo00mont",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-b33773798",
+   "src_id": "b33773798",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-notespourservirl00coli",
+   "src_id": "notespourservirl00coli",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-noticesurlavieet00flam",
+   "src_id": "noticesurlavieet00flam",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b29330567_0002",
+   "src_id": "b29330567_0002",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-McGillLibrary-osl_nouveau-recueil-dosteologie-myologie_elfWZ260G178n1779-53465",
+   "src_id": "McGillLibrary-osl_nouveau-recueil-dosteologie-myologie_elfWZ260G178n1779-53465",
+   "old": "en",
+   "new": "fr",
+   "source_says": "['fre', 'lat']"
+  },
+  {
+   "id": "ia-b29306280",
+   "src_id": "b29306280",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33773907",
+   "src_id": "b33773907",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33774730",
+   "src_id": "b33774730",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b20386904",
+   "src_id": "b20386904",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-b20413531",
+   "src_id": "b20413531",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-opinionsdepeintr00chav",
+   "src_id": "opinionsdepeintr00chav",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33978670",
+   "src_id": "b33978670",
+   "old": "en",
+   "new": "fr",
+   "source_says": "['fre', 'lat']"
+  },
+  {
+   "id": "ia-osquadrosdasedev00more",
+   "src_id": "osquadrosdasedev00more",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-oskarkokoschkada02west",
+   "src_id": "oskarkokoschkada02west",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-pastordeslaurier00unse",
+   "src_id": "pastordeslaurier00unse",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fra"
+  },
+  {
+   "id": "ia-b2040038x_0",
+   "src_id": "b2040038x_0",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-paulamodersohnbe01paul",
+   "src_id": "paulamodersohnbe01paul",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-petitehistoirede00guin",
+   "src_id": "petitehistoirede00guin",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b3348739x_0001",
+   "src_id": "b3348739x_0001",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33774973",
+   "src_id": "b33774973",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-pilgerchorausta00wagn",
+   "src_id": "pilgerchorausta00wagn",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-31761045150133",
+   "src_id": "31761045150133",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b31934201_0001",
+   "src_id": "b31934201_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31933300",
+   "src_id": "b31933300",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31971015_0001",
+   "src_id": "b31971015_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-proposdepeintres03blan",
+   "src_id": "proposdepeintres03blan",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-provinciadealava01cast",
+   "src_id": "provinciadealava01cast",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-b3195568x",
+   "src_id": "b3195568x",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-raffaeldesmeiste02raph",
+   "src_id": "raffaeldesmeiste02raph",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33774596_0003",
+   "src_id": "b33774596_0003",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33288896_0002",
+   "src_id": "b33288896_0002",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-reimslacathedral00mayo",
+   "src_id": "reimslacathedral00mayo",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-reinhardtundsein01ster",
+   "src_id": "reinhardtundsein01ster",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-rodinlhoteldebir02coqu",
+   "src_id": "rodinlhoteldebir02coqu",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30455406_0001",
+   "src_id": "b30455406_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-roteirodelisboah02pinh",
+   "src_id": "roteirodelisboah02pinh",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-rudolfvonalt01roes",
+   "src_id": "rudolfvonalt01roes",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-saintmartin02mart",
+   "src_id": "saintmartin02mart",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30516614",
+   "src_id": "b30516614",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-b28764572",
+   "src_id": "b28764572",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-sicilia01tour",
+   "src_id": "sicilia01tour",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-skizzenbuchgriec02reic",
+   "src_id": "skizzenbuchgriec02reic",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-31761115741993",
+   "src_id": "31761115741993",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-31761045175494",
+   "src_id": "31761045175494",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b30536017_0001",
+   "src_id": "b30536017_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-studienuberdiepe00sidd",
+   "src_id": "studienuberdiepe00sidd",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-studienzurkunstg01laza",
+   "src_id": "studienzurkunstg01laza",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b29006946",
+   "src_id": "b29006946",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-studierilinkopin00romd",
+   "src_id": "studierilinkopin00romd",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-ldpd_in00034396345_000",
+   "src_id": "ldpd_in00034396345_000",
+   "old": "en",
+   "new": "zh",
+   "source_says": "chi"
+  },
+  {
+   "id": "ia-b33545480_0002",
+   "src_id": "b33545480_0002",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b29811995",
+   "src_id": "b29811995",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b31881142_0001",
+   "src_id": "b31881142_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b31887909_0001",
+   "src_id": "b31887909_0001",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-tentoonstellingv02haag",
+   "src_id": "tentoonstellingv02haag",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-b22032320",
+   "src_id": "b22032320",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b29306267",
+   "src_id": "b29306267",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-tintoretgrecomag00bern",
+   "src_id": "tintoretgrecomag00bern",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-torridepicenardi02somm",
+   "src_id": "torridepicenardi02somm",
+   "old": "en",
+   "new": "it",
+   "source_says": "ita"
+  },
+  {
+   "id": "ia-tragicomedianuev00pere_0",
+   "src_id": "tragicomedianuev00pere_0",
+   "old": "en",
+   "new": "es",
+   "source_says": "spa"
+  },
+  {
+   "id": "ia-b28118297_0002",
+   "src_id": "b28118297_0002",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30529426_0002",
+   "src_id": "b30529426_0002",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33771698",
+   "src_id": "b33771698",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b29305767",
+   "src_id": "b29305767",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33774432_0001",
+   "src_id": "b33774432_0001",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33774158",
+   "src_id": "b33774158",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b30511835",
+   "src_id": "b30511835",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b3377402x",
+   "src_id": "b3377402x",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b3377397x_0002",
+   "src_id": "b3377397x_0002",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b3377299x_0001",
+   "src_id": "b3377299x_0001",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-Ayer_885_T62_1885",
+   "src_id": "Ayer_885_T62_1885",
+   "old": "en",
+   "new": "es",
+   "source_says": "['spa', 'afr']"
+  },
+  {
+   "id": "ia-b33952620",
+   "src_id": "b33952620",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-uitvlaanderensku00beug",
+   "src_id": "uitvlaanderensku00beug",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-ulrikaeleonorael02olss",
+   "src_id": "ulrikaeleonorael02olss",
+   "old": "en",
+   "new": "sv",
+   "source_says": "['swe', 'ger']"
+  },
+  {
+   "id": "ia-umseculodepintur02frei",
+   "src_id": "umseculodepintur02frei",
+   "old": "en",
+   "new": "pt",
+   "source_says": "por"
+  },
+  {
+   "id": "ia-uneenigmehistori00blon_0",
+   "src_id": "uneenigmehistori00blon_0",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b20401772",
+   "src_id": "b20401772",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-leetaru_silurian-form",
+   "src_id": "leetaru_silurian-form",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-utstallningafald00unse",
+   "src_id": "utstallningafald00unse",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-utstallningenafa00stoc",
+   "src_id": "utstallningenafa00stoc",
+   "old": "en",
+   "new": "sv",
+   "source_says": "swe"
+  },
+  {
+   "id": "ia-b3053835x",
+   "src_id": "b3053835x",
+   "old": "en",
+   "new": "nl",
+   "source_says": "dut"
+  },
+  {
+   "id": "ia-b30514137",
+   "src_id": "b30514137",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-vongriechischerm00mich",
+   "src_id": "vongriechischerm00mich",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-vorlesungenuberd00krau_0",
+   "src_id": "vorlesungenuberd00krau_0",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33773646",
+   "src_id": "b33773646",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b28756137",
+   "src_id": "b28756137",
+   "old": "en",
+   "new": "fr",
+   "source_says": "['fre', 'ger']"
+  },
+  {
+   "id": "ia-vraieetfausseegl00voel",
+   "src_id": "vraieetfausseegl00voel",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-wilhelmtrubnermi02rose",
+   "src_id": "wilhelmtrubnermi02rose",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-williammorris00vida",
+   "src_id": "williammorris00vida",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-xiangduixingyuan0000zhou",
+   "src_id": "xiangduixingyuan0000zhou",
+   "old": "en",
+   "new": "zh",
+   "source_says": "chi"
+  },
+  {
+   "id": "ia-b22019273_0006",
+   "src_id": "b22019273_0006",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b33952590",
+   "src_id": "b33952590",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-b28981352",
+   "src_id": "b28981352",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-zurpsychologiede02verw_0",
+   "src_id": "zurpsychologiede02verw_0",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-zurcherbildnisse00unse",
+   "src_id": "zurcherbildnisse00unse",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  },
+  {
+   "id": "ia-ldpd_in00034388774_000",
+   "src_id": "ldpd_in00034388774_000",
+   "old": "en",
+   "new": "he",
+   "source_says": "heb"
+  },
+  {
+   "id": "ia-ldpd_in00034220175_000",
+   "src_id": "ldpd_in00034220175_000",
+   "old": "en",
+   "new": "la",
+   "source_says": "lat"
+  },
+  {
+   "id": "ia-b20405807",
+   "src_id": "b20405807",
+   "old": "en",
+   "new": "fr",
+   "source_says": "fre"
+  },
+  {
+   "id": "ia-b33951470",
+   "src_id": "b33951470",
+   "old": "en",
+   "new": "de",
+   "source_says": "ger"
+  }
+ ]
+}

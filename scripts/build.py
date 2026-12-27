@@ -159,7 +159,7 @@ for _b in books:
 # An unlabelled description left over from an older build is held to the same
 # rule as a labelled one: if it repeats the title, it goes.
 for _b in books:
-    if (_b.get("desc") or "").strip() and _b.get("desc_source") != "source record" \
+    if (_b.get("desc") or "").strip() \
             and _de.is_template(_b.get("title") or _b.get("original_title") or "",
                                 _b.get("desc") or ""):
         _b["desc"] = ""
@@ -193,19 +193,12 @@ print("desc_source cleared where there is no description: %d (boilerplate notice
 # content.json's `about`. Both stores are checked here, and a hit stops the run:
 # a gate that only warns is not a gate.
 _bad_desc = [(b["id"], (b.get("desc") or "")[:90]) for b in books
-             if (b.get("desc_source") or "") != "source record"
-             and _de.is_template(b.get("title") or b.get("original_title") or "",
+             if _de.is_template(b.get("title") or b.get("original_title") or "",
                                 b.get("desc") or "")]
-# "source record" is the archive's own text, and the owner counts it as an
-# honest source. 1,386 of the 1,391 also repeat the title, so the same rule
-# would remove them - that is the owner's call, not this build's. They are
-# counted and reported, not removed, until he says which way.
-_src_echo = [b["id"] for b in books
-             if (b.get("desc_source") or "") == "source record"
-             and _de.is_template(b.get("title") or "", b.get("desc") or "")]
-if _src_echo:
-    print("source-record descriptions that repeat the title (held for the owner's call): %d"
-          % len(_src_echo))
+# The owner's call, 27 Dec: "a description that repeats the title is not a
+# description" - and that covers the source record too. 1,201 of the 1,391
+# source-record descriptions were the title plus a year or a publisher, so they
+# leave the catalogue like every other echo; the 190 that say something stay.
 _bad_about = []
 for _b in books:
     _ab = ((CONTENT.get(_b["id"]) or {}).get("about") or "") if CONTENT else ""

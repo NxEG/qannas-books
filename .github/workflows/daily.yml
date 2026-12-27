@@ -47,8 +47,10 @@ jobs:
       # A pair that reads the same is held (noindex, out of the sitemap) and the
       # run continues; the held pages are named in the day's report. A broken
       # build is what stops a publish, not a held pair.
+      # An exact copy fails the run so a person sees it; once it is written down
+      # in data/dup_exact.json the build holds it (noindex + canonical) and the
+      # gate passes with it named. A high score between different works only warns.
       - name: Hold duplicate page text
-        continue-on-error: true
         run: python scripts/similarity_check.py
       - name: Arabise Arabic-shelf titles and descriptions
         run: python scripts/arabize.py

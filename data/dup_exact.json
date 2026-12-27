@@ -1,0 +1,20 @@
+[
+ {
+  "keeper": "ia-McGillLibrary-rbsc_isl_mughni_PJ6151I1981800z-16495",
+  "loser": "ia-McGillLibrary-rbsc_isl_hadha_PJ6101I1341800z-16480",
+  "score": 1.0,
+  "reason": "same title, same publisher, same year, no author: the two pages say the same thing"
+ },
+ {
+  "keeper": "ia-McGillLibrary-rbsc_isl_majma_KCLI126853A71800z_volume1-16488",
+  "loser": "ia-McGillLibrary-rbsc_isl_majma_KCLI126853A71800z_volume2-16560",
+  "score": 1.0,
+  "reason": "same title, same publisher, same year, no author: the two pages say the same thing"
+ },
+ {
+  "keeper": "ia-McGillLibrary-rbsc_isl_kitab-al-matalib-al-tibbiyah_ISLM-OCTAVO-285_v1-21953",
+  "loser": "ia-McGillLibrary-rbsc_isl_kitab-al-matalib-al-tibbiyah_ISLM-OCTAVO-285_v3-21954",
+  "score": 1.0,
+  "reason": "same title, same publisher, same year, no author: the two pages say the same thing"
+ }
+]

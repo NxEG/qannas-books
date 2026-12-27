@@ -406,7 +406,7 @@ def main():
         # description that hides its own source is a quiet guess.
         _lang = (b.get("language") or "")
         if _lang and _lang != "ar" and (sig and sig.get("ok")):
-            text = "%s (الوصف مبني على نص الكتاب %s.)" % (text, b.get("language_label") or _lang)
+            text = "%s الكتاب بـ%s، والوصف ملخّص من نصه." % (text, b.get("language_label") or _lang)
         out[b["id"]] = {"text": text, "grounded": bool(sig and sig.get("ok")),
                         "source": "book text" if (sig and sig.get("ok")) else "source record"}
         made += 1

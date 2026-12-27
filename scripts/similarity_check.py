@@ -106,7 +106,21 @@ def check(items, threshold=THRESHOLD, label=""):
     # Two tiers: an exact copy or a page that says the same thing as another is a
     # failure. A high-but-not-identical score is only allowed when the two records
     # are different works (their titles differ), which the caller supplies.
-    hard = bool(exact) or worst >= HARD
+    # A pair already written down as held (noindex + canonical on the copy that
+    # stays) is resolved, not a new problem: the gate passes with it named. A
+    # NEW exact copy fails the run so a person sees it before it is held.
+    _held = set()
+    try:
+        for _e in json.load(open(os.path.join(ROOT, "data", "dup_exact.json"), encoding="utf-8")):
+            _held.add((_e.get("loser"), _e.get("keeper")))
+            _held.add((_e.get("keeper"), _e.get("loser")))
+    except Exception:
+        _held = set()
+    _new_exact = [pr for pr in exact if tuple(pr) not in _held and (pr[1], pr[0]) not in _held]
+    if exact:
+        print("   exact pairs already held: %d | new: %d" % (len(exact) - len(_new_exact), len(_new_exact)))
+    _worst_held = bool(worst_pair) and (tuple(worst_pair) in _held or (worst_pair[1], worst_pair[0]) in _held)
+    hard = bool(_new_exact) or (worst >= HARD and not _worst_held)
     review_pairs.sort(key=lambda x: -x[2])
     review = (not hard) and worst >= threshold
     print("   verdict:", "FAIL" if hard else ("REVIEW" if review else "PASS"))

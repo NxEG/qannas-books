@@ -798,6 +798,20 @@ except Exception:
     _q = {}
 Q_RECORDS = _q.get("records") or []
 CANON = {}
+# An exact copy of another page keeps its URL (an indexed address is never
+# deleted) but stops competing with it: noindex,follow, canonical on the copy
+# that stays, and out of the sitemap. data/dup_exact.json is the written
+# decision, so the gate does not have to re-litigate the same pair every run.
+DUP_LOSERS = {}
+try:
+    for _d in json.load(open(os.path.join(D, "dup_exact.json"), encoding="utf-8")):
+        if _d.get("loser") and _d.get("keeper"):
+            DUP_LOSERS[_d["loser"]] = _d["keeper"]
+            CANON[_d["loser"]] = _d["keeper"]
+    if DUP_LOSERS:
+        print("exact copies held out of the index: %d" % len(DUP_LOSERS))
+except Exception:
+    pass
 try:
     CANON.update(json.load(open(os.path.join(D, "canonical_map.json"), encoding="utf-8")))
 except Exception:
@@ -972,6 +986,11 @@ for b in books:
     # read. Search and analytics can then tell the two apart from outside.
     _kind_cls = "pg-fields" if (_c.get("specs") or []) else "pg-text"
     page = page.replace("<body>", '<body class="%s">' % _kind_cls, 1)
+    if b["id"] in DUP_LOSERS:
+        # An exact copy stops competing with the page it copies, without losing
+        # its URL: noindex,follow plus the canonical already set above.
+        page = page.replace('<link rel="canonical"',
+                            '<meta name="robots" content="noindex,follow"><link rel="canonical"', 1)
     page = fix(page)
     _lm = _lastmod_for(b["slug"], b, _c)
     if _lm:
@@ -1090,7 +1109,7 @@ for _f in os.listdir(os.path.join(ROOT, "book")):
         os.remove(os.path.join(ROOT, "book", _f))
 
 open(os.path.join(ROOT,"robots.txt"),"w").write(fix("User-agent: *\nAllow: /\nSitemap: https://nxeg.github.io/qannas-books/sitemap.xml\n"))
-urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+CAT_URLS+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books]
+urls = ["https://nxeg.github.io/qannas-books/","https://nxeg.github.io/qannas-books/log.html","https://nxeg.github.io/qannas-books/methodology.html"]+CAT_URLS+[f'https://nxeg.github.io/qannas-books/book/{b["slug"]}.html' for b in books if b["id"] not in DUP_LOSERS]
 # Pages that must never be advertised in the sitemap, and why, in one file. A
 # decision taken once and written down: without it the five redirect stubs went
 # into the sitemap in two builds and out again in the next (9,253 <-> 9,248

@@ -34,7 +34,13 @@ GLUE = (
 # The generator's own scaffold. If it is still in the sentence, the sentence was
 # assembled from the title, a year and a frequency list - not from the book.
 SCAFFOLD = ("ومن موضوعاته", "ومن موضوعات", "ومن عناوينه", "ويكثر في نصّه",
-            "الناشر كما في السجل")
+            "الناشر كما في السجل",
+            # An older generator's record-field paragraph. It reads like a
+            # description and says nothing: the subject, the material, the
+            # author, the year, and "the file is available for download".
+            "كتاب في الدراسات الإسلامية؛", "مخطوط أو مطبوع عربي قديم؛",
+            "كتاب علمي؛", "كتاب في الأدب؛", "كتاب في التاريخ والجغرافيا؛",
+            "الملف كامل ومتاح للتحميل بصيغة PDF")
 
 AR = re.compile(r"[\u0621-\u064A]+")
 LAT = re.compile(r"[A-Za-z]+")

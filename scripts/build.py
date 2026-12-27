@@ -224,6 +224,26 @@ for _b in books:
 print("desc_source cleared where there is no description: %d (boilerplate notices dropped: %d)"
       % (_cleared, _boiler))
 
+# ---- a source description the page can show ---------------------------------
+# 353 records carried a real description in `desc` that never reached the page:
+# the lede reads `about` only. A source-record description that already passed
+# the echo guard is shown as it is, marked with where it came from.
+_about_from_desc = 0
+if CONTENT:
+    for _b in books:
+        _sec = CONTENT.get(_b["id"])
+        if not isinstance(_sec, dict):
+            continue
+        if (_sec.get("about") or "").strip():
+            continue
+        _d = (_b.get("desc") or "").strip()
+        if _d and (_b.get("desc_source") or "") == "source record":
+            _sec["about"] = _d
+            _sec["about_source"] = "source record"
+            _about_from_desc += 1
+if _about_from_desc:
+    print("source descriptions shown on the page: %d" % _about_from_desc)
+
 # ---- a description must describe the book, or the build stops ----------------
 # 27 Dec: 2,751 records carried "<العنوان>، من مطبوعات القرن التاسع عشر. ومن
 # موضوعاته الا، وان، عله." and the pages showed the same shape from

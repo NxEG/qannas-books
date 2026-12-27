@@ -70,13 +70,6 @@
 "chars": 12816
 },
 {
-"id": "ia-altgweed__c2_white437243724357",
-"slug": "ia-altgweed-c2-white437243724357",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-Maktotat_KSU",
 "slug": "ia-maktotat-ksu",
 "language": "ar",
@@ -1190,13 +1183,6 @@
 "chars": 11294
 },
 {
-"id": "ia-fnn05",
-"slug": "ia-fnn05",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11890
-},
-{
 "id": "ia-mathematicalsolu00finkrich",
 "slug": "ia-mathematicalsolu00finkrich",
 "language": "en",
@@ -1645,13 +1631,6 @@
 "chars": 19577
 },
 {
-"id": "ia-ummaq",
-"slug": "ia-ummaq",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-fourfiguremathem00bottrich",
 "slug": "ia-fourfiguremathem00bottrich",
 "language": "en",
@@ -1706,13 +1685,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11629
-},
-{
-"id": "ia-fnn07",
-"slug": "ia-fnn07",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11653
 },
 {
 "id": "ia-s0000003",
@@ -3941,13 +3913,6 @@
 "chars": 11138
 },
 {
-"id": "ia-IslamSpirit-Fiqh-Shafi-PDF-01",
-"slug": "ia-islamspirit-fiqh-shafi-pdf-01",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11698
-},
-{
 "id": "ia-Quran21s",
 "slug": "ia-quran21s",
 "language": "ar",
@@ -5348,13 +5313,6 @@
 "chars": 11628
 },
 {
-"id": "ia-ata3arrof-3-m",
-"slug": "ia-ata3arrof-3-m",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 19301
-},
-{
 "id": "ia-sar.alhrof-1",
 "slug": "ia-sar-alhrof-1",
 "language": "ar",
@@ -6011,13 +5969,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11660
-},
-{
-"id": "ia-elsoufiapdf",
-"slug": "ia-elsoufiapdf",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-44Yameen",
@@ -6879,13 +6830,6 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 19668
-},
-{
-"id": "ia-mag-dirassat-andalosya",
-"slug": "ia-mag-dirassat-andalosya",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 19374
 },
 {
 "id": "ia-mabadea_ilm_nfs_trbawi",
@@ -8293,13 +8237,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19936
-},
-{
-"id": "ia-dorrat_al-asrar_wa_tohfat_al-abrar",
-"slug": "ia-dorrat-al-asrar-wa-tohfat-al-abrar",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11485
 },
 {
 "id": "ia-143610",
@@ -11060,13 +10997,6 @@
 "chars": 213
 },
 {
-"id": "ia-b7r-kotob-slslt-ma-waraa-tabyaa",
-"slug": "ia-b7r-kotob-slslt-ma-waraa-tabyaa",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-historicalatlaso00jopprich",
 "slug": "ia-historicalatlaso00jopprich",
 "language": "en",
@@ -11247,13 +11177,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 12516
-},
-{
-"id": "ia-IslamSpirit-Mawsoaat-Quran-PDF-02",
-"slug": "ia-islamspirit-mawsoaat-quran-pdf-02",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 14132
 },
 {
 "id": "ia-IslamSpirit-Fiqh-Malaki-PDF-01",
@@ -11492,13 +11415,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11513
-},
-{
-"id": "ia-sahiha07ab",
-"slug": "ia-sahiha07ab",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-Targhib_wa_tarhib_imam_mondhiri",
@@ -36085,13 +36001,6 @@
 "chars": 19961
 },
 {
-"id": "ia-httpsarchive.orgdetailsIslamSpirit-Fiqh-Hanbli-PDF-01",
-"slug": "ia-httpsarchive-orgdetailsislamspirit-fiqh-hanbli-pdf-01",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 37
-},
-{
 "id": "ia-pepysofmongulind00manurich",
 "slug": "ia-pepysofmongulind00manurich",
 "language": "en",
@@ -39081,13 +38990,6 @@
 "chars": 19939
 },
 {
-"id": "ia-spanishteacherpr00franrich",
-"slug": "ia-spanishteacherpr00franrich",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 19953
-},
-{
 "id": "ia-musha34734734747f-nory",
 "slug": "ia-musha34734734747f-nory",
 "language": "ar",
@@ -39352,13 +39254,6 @@
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 19982
-},
-{
-"id": "ia-qayyumzamman_gmail_20160909_1426",
-"slug": "ia-qayyumzamman-gmail-20160909-1426",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11238
 },
 {
 "id": "ia-medicaleconomydu00fort",
@@ -39935,13 +39830,6 @@
 "chars": 13015
 },
 {
-"id": "ia-naser_-_-_---alqatamy---full---quran---mp3---114---sora---koran",
-"slug": "ia-naser-alqatamy-full-quran-mp3-114-sora-koran",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-qayyumzamman_gmail_20161208_1458",
 "slug": "ia-qayyumzamman-gmail-20161208-1458",
 "language": "ar",
@@ -39996,13 +39884,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 19786
-},
-{
-"id": "ia-qayyumzamman_gmail_20161020",
-"slug": "ia-qayyumzamman-gmail-20161020",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-sahi-bukhari_202005",
@@ -40712,13 +40593,6 @@
 "chars": 0
 },
 {
-"id": "ia-MajmoaERasailESayyotiJild1",
-"slug": "ia-majmoaerasailesayyotijild1",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12445
-},
-{
 "id": "ia-altagw245724724747",
 "slug": "ia-altagw245724724747",
 "language": "ar",
@@ -41279,13 +41153,6 @@
 "chars": 19980
 },
 {
-"id": "ia-abu_yaala_nibras_alami",
-"slug": "ia-abu-yaala-nibras-alami",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 19297
-},
-{
 "id": "ia-fairytalesfromsp00munoiala",
 "slug": "ia-fairytalesfromsp00munoiala",
 "language": "en",
@@ -41298,13 +41165,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
-},
-{
-"id": "ia-qayyumzamman_gmail",
-"slug": "ia-qayyumzamman-gmail",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11186
 },
 {
 "id": "ia-manzil-o-ahed-nama",
@@ -41543,13 +41403,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 13090
-},
-{
-"id": "ia-qayyumzamman_gmail_20160904_1544",
-"slug": "ia-qayyumzamman-gmail-20160904-1544",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-torrent---mp3quran-----reed---book---pdf----mushaf------quran----by---Translat_76",
@@ -42110,13 +41963,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11900
-},
-{
-"id": "ia-20191227_20191227_0135",
-"slug": "ia-20191227-20191227-0135",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-McGillLibrary-rbsc_blackerwood_folioMSBWIvanowW65-17299",
@@ -43617,13 +43463,6 @@
 "chars": 19968
 },
 {
-"id": "ia-aboomir1000_yahoo_20130922",
-"slug": "ia-aboomir1000-yahoo-20130922",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-SaifUlAta",
 "slug": "ia-saifulata",
 "language": "ar",
@@ -43825,13 +43664,6 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 19432
-},
-{
-"id": "ia-qayyumzamman_gmail_20160904_1334",
-"slug": "ia-qayyumzamman-gmail-20160904-1334",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11713
 },
 {
 "id": "ia-AnwaarEQutbEMadina",
@@ -44644,13 +44476,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12761
-},
-{
-"id": "ia-rain_bow2020_yahoo_20181005_2041",
-"slug": "ia-rain-bow2020-yahoo-20181005-2041",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-guidetosthelenad00joserich",
@@ -46452,13 +46277,6 @@
 "chars": 12552
 },
 {
-"id": "ia-qayyumzamman_gmail_20160904_1551",
-"slug": "ia-qayyumzamman-gmail-20160904-1551",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11656
-},
-{
 "id": "ia-educationalproce00arthrich",
 "slug": "ia-educationalproce00arthrich",
 "language": "en",
@@ -47493,13 +47311,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 13495
-},
-{
-"id": "ia-rain_bow2020_yahoo_20180921_0713",
-"slug": "ia-rain-bow2020-yahoo-20180921-0713",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-McGillLibrary-rbsc_ms-isl-0158-18895",
@@ -48559,13 +48370,6 @@
 "chars": 12963
 },
 {
-"id": "ia-McGillLibrary-rbsc_isl_hadha-al-kitab_KCLH3381850-18830",
-"slug": "ia-mcgilllibrary-rbsc-isl-hadha-al-kitab-kclh3381850-18830",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11749
-},
-{
 "id": "ia-deenemustafa",
 "slug": "ia-deenemustafa",
 "language": "ar",
@@ -49019,13 +48823,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19945
-},
-{
-"id": "ia-majmoaerasailenoor",
-"slug": "ia-majmoaerasailenoor",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12465
 },
 {
 "id": "ia-steelbookstack00steerich",
@@ -49712,13 +49509,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 19480
-},
-{
-"id": "ia-McGillLibrary-rbsc_isl_al-fusul_KBP370R39A3481857-18804",
-"slug": "ia-mcgilllibrary-rbsc-isl-al-fusul-kbp370r39a3481857-18804",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11818
 },
 {
 "id": "ia-institutesofeduc00sslarich",
@@ -54334,13 +54124,6 @@
 "chars": 15068
 },
 {
-"id": "ia-HertzLincSeer4",
-"slug": "ia-hertzlincseer4",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 10915
-},
-{
 "id": "ia-020_muslim1.net",
 "slug": "ia-020-muslim1-net",
 "language": "ar",
@@ -55426,13 +55209,6 @@
 "chars": 19749
 },
 {
-"id": "ax-2612.24791v1",
-"slug": "ax-2612-24791v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_worlds-dispensary-treatise-1889-53219",
 "slug": "ia-mcgilllibrary-osl-almanac-worlds-dispensary-treatise-1889-53219",
 "language": "en",
@@ -55508,13 +55284,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19855
-},
-{
-"id": "ax-2612.24909v1",
-"slug": "ax-2612-24909v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-gazetteerofstate00spaf_1",
@@ -55643,13 +55412,6 @@
 "chars": 19746
 },
 {
-"id": "ax-2612.23250v1",
-"slug": "ax-2612-23250v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b33774961",
 "slug": "ia-b33774961",
 "language": "en",
@@ -55725,13 +55487,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19877
-},
-{
-"id": "ax-2612.23510v1",
-"slug": "ax-2612-23510v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b33492876_0001",
@@ -55923,20 +55678,6 @@
 "chars": 19842
 },
 {
-"id": "ax-2612.24947v1",
-"slug": "ax-2612-24947v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-873",
-"slug": "os-873",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b3377383x",
 "slug": "ia-b3377383x",
 "language": "en",
@@ -55972,27 +55713,6 @@
 "chars": 19089
 },
 {
-"id": "os-867",
-"slug": "os-867",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-38",
-"slug": "os-38",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-553",
-"slug": "os-553",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_white-almanack-1885-53246",
 "slug": "ia-mcgilllibrary-osl-almanac-white-almanack-1885-53246",
 "language": "en",
@@ -56019,34 +55739,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19618
-},
-{
-"id": "os-84",
-"slug": "os-84",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-300",
-"slug": "os-300",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-518",
-"slug": "os-518",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-931",
-"slug": "os-931",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-amiensbeforeduri01unse",
@@ -56126,20 +55818,6 @@
 "chars": 19939
 },
 {
-"id": "os-35",
-"slug": "os-35",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-585",
-"slug": "os-585",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-artetscolastique00mari",
 "slug": "ia-artetscolastique00mari",
 "language": "fr",
@@ -56163,13 +55841,6 @@
 {
 "id": "os-81",
 "slug": "os-81",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-576",
-"slug": "os-576",
 "language": "en",
 "reason": "no readable text at source",
 "chars": 0
@@ -56287,13 +55958,6 @@
 "chars": 19759
 },
 {
-"id": "ax-2612.25139v1",
-"slug": "ax-2612-25139v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_zam-buk-barbarous-1900-53333",
 "slug": "ia-mcgilllibrary-osl-almanac-zam-buk-barbarous-1900-53333",
 "language": "en",
@@ -56362,34 +56026,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 12893
-},
-{
-"id": "os-121",
-"slug": "os-121",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-207",
-"slug": "os-207",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-162",
-"slug": "os-162",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-1011",
-"slug": "os-1011",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b32159122",
@@ -56532,48 +56168,6 @@
 "chars": 4533
 },
 {
-"id": "os-261",
-"slug": "os-261",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-340",
-"slug": "os-340",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-975",
-"slug": "os-975",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-74",
-"slug": "os-74",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-75",
-"slug": "os-75",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-76",
-"slug": "os-76",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_campbell-fluid-1890z-53342",
 "slug": "ia-mcgilllibrary-osl-almanac-campbell-fluid-1890z-53342",
 "language": "en",
@@ -56635,13 +56229,6 @@
 "language": "it",
 "reason": "no readable text at source",
 "chars": 19800
-},
-{
-"id": "ia-catalogodellacol00ratt_5",
-"slug": "ia-catalogodellacol00ratt-5",
-"language": "it",
-"reason": "no readable text at source",
-"chars": 19783
 },
 {
 "id": "ia-catalogodellacol00ratt_7",
@@ -56812,34 +56399,6 @@
 "chars": 19892
 },
 {
-"id": "os-43",
-"slug": "os-43",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-298",
-"slug": "os-298",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-93",
-"slug": "os-93",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-299",
-"slug": "os-299",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b33774651",
 "slug": "ia-b33774651",
 "language": "en",
@@ -56873,13 +56432,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19742
-},
-{
-"id": "os-814",
-"slug": "os-814",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b33774274",
@@ -56924,64 +56476,8 @@
 "chars": 19596
 },
 {
-"id": "os-39",
-"slug": "os-39",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-550",
-"slug": "os-550",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-554",
-"slug": "os-554",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "os-443",
 "slug": "os-443",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-31",
-"slug": "os-31",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-603",
-"slug": "os-603",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-604",
-"slug": "os-604",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-382",
-"slug": "os-382",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-694",
-"slug": "os-694",
 "language": "en",
 "reason": "no readable text at source",
 "chars": 0
@@ -56999,13 +56495,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19904
-},
-{
-"id": "ia-comediaeldivinon00pere",
-"slug": "ia-comediaeldivinon00pere",
-"language": "es",
-"reason": "no readable text at source",
-"chars": 19583
 },
 {
 "id": "ia-comediafamosaqua00cani_0",
@@ -57027,13 +56516,6 @@
 "language": "es",
 "reason": "no readable text at source",
 "chars": 19718
-},
-{
-"id": "ia-comediafamosaelh00cani",
-"slug": "ia-comediafamosaelh00cani",
-"language": "es",
-"reason": "no readable text at source",
-"chars": 19591
 },
 {
 "id": "ia-comediafamosaelm00pere_0",
@@ -57134,13 +56616,6 @@
 "chars": 19791
 },
 {
-"id": "ia-comediafamosalos00pere_1",
-"slug": "ia-comediafamosalos00pere-1",
-"language": "es",
-"reason": "no readable text at source",
-"chars": 19735
-},
-{
 "id": "ia-comediafamosalos00cald_3",
 "slug": "ia-comediafamosalos00cald-3",
 "language": "es",
@@ -57211,32 +56686,11 @@
 "chars": 19670
 },
 {
-"id": "os-34",
-"slug": "os-34",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "ax-2612.24715v1",
-"slug": "ax-2612-24715v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b30512384",
 "slug": "ia-b30512384",
 "language": "fr",
 "reason": "no readable text at source",
 "chars": 19261
-},
-{
-"id": "os-689",
-"slug": "os-689",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b20401267",
@@ -57281,27 +56735,6 @@
 "chars": 19208
 },
 {
-"id": "os-578",
-"slug": "os-578",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-579",
-"slug": "os-579",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-580",
-"slug": "os-580",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-Ayer_BS345_D25_1874b",
 "slug": "ia-ayer-bs345-d25-1874b",
 "language": "en",
@@ -57342,13 +56775,6 @@
 "language": "de",
 "reason": "bad scan (garbled text)",
 "chars": 19669
-},
-{
-"id": "ax-2612.25131v1",
-"slug": "ax-2612-25131v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b30772308_0001",
@@ -57510,20 +56936,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19803
-},
-{
-"id": "ax-2612.24200v1",
-"slug": "ax-2612-24200v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "ia-b30452764",
-"slug": "ia-b30452764",
-"language": "es",
-"reason": "no readable text at source",
-"chars": 19844
 },
 {
 "id": "ia-diegrossebilderh00amir",
@@ -58100,20 +57512,6 @@
 "chars": 19782
 },
 {
-"id": "os-130",
-"slug": "os-130",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-414",
-"slug": "os-414",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b33489427_0003",
 "slug": "ia-b33489427-0003",
 "language": "en",
@@ -58140,13 +57538,6 @@
 "language": "es",
 "reason": "no readable text at source",
 "chars": 19627
-},
-{
-"id": "os-314",
-"slug": "os-314",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b33773403",
@@ -58359,41 +57750,6 @@
 "chars": 19160
 },
 {
-"id": "os-190",
-"slug": "os-190",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-219",
-"slug": "os-219",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-245",
-"slug": "os-245",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-870",
-"slug": "os-870",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "ax-2612.24547v1",
-"slug": "ax-2612-24547v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-franzosischekuns02unse",
 "slug": "ia-franzosischekuns02unse",
 "language": "de",
@@ -58415,25 +57771,11 @@
 "chars": 19030
 },
 {
-"id": "ax-2612.24680v1",
-"slug": "ax-2612-24680v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-funcionamientode00unse",
 "slug": "ia-funcionamientode00unse",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 19611
-},
-{
-"id": "os-815",
-"slug": "os-815",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-fuhrerdurchdendo01warn",
@@ -58448,13 +57790,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19630
-},
-{
-"id": "os-534",
-"slug": "os-534",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "os-547",
@@ -58574,13 +57909,6 @@
 "language": "la",
 "reason": "bad scan (garbled text)",
 "chars": 19823
-},
-{
-"id": "ax-2612.24814v1",
-"slug": "ax-2612-24814v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_zam-buk-good-1900z_c2-53264",
@@ -58723,25 +58051,11 @@
 "chars": 19848
 },
 {
-"id": "ax-2612.25128v1",
-"slug": "ax-2612-25128v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-hermannernstfreu01oppe",
 "slug": "ia-hermannernstfreu01oppe",
 "language": "da",
 "reason": "no readable text at source",
 "chars": 19625
-},
-{
-"id": "ax-2612.24383v1",
-"slug": "ax-2612-24383v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-histoiredelapein00sten_0",
@@ -58812,20 +58126,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19895
-},
-{
-"id": "ax-2612.24576v1",
-"slug": "ax-2612-24576v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "ax-2612.24853v1",
-"slug": "ax-2612-24853v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_robertson-acquire-1879-53147",
@@ -58996,13 +58296,6 @@
 "chars": 19468
 },
 {
-"id": "ax-2612.25017v1",
-"slug": "ax-2612-25017v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_intercolonia-medical-journal-of-australasia_v2-n3-mar20-1897-53483",
 "slug": "ia-mcgilllibrary-osl-intercolonia-medical-journal-of-australasia-v2-n3-mar20-1897-53483",
 "language": "en",
@@ -59052,137 +58345,11 @@
 "chars": 19732
 },
 {
-"id": "os-131",
-"slug": "os-131",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-418",
-"slug": "os-418",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-564",
-"slug": "os-564",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-565",
-"slug": "os-565",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-573",
-"slug": "os-573",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-844",
-"slug": "os-844",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-960",
-"slug": "os-960",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-847",
-"slug": "os-847",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-489",
-"slug": "os-489",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-601",
-"slug": "os-601",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-598",
-"slug": "os-598",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-775",
-"slug": "os-775",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-32",
-"slug": "os-32",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-515",
-"slug": "os-515",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b33774778",
 "slug": "ia-b33774778",
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19798
-},
-{
-"id": "os-189",
-"slug": "os-189",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-751",
-"slug": "os-751",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-36",
-"slug": "os-36",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-750",
-"slug": "os-750",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-isaacfwoodburybu00unse",
@@ -59535,13 +58702,6 @@
 "chars": 19599
 },
 {
-"id": "ax-2612.24889v1",
-"slug": "ax-2612-24889v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-lawsuitrebuttal07unse",
 "slug": "ia-lawsuitrebuttal07unse",
 "language": "en",
@@ -59780,20 +58940,6 @@
 "chars": 19815
 },
 {
-"id": "os-834",
-"slug": "os-834",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "ax-2612.24911v1",
-"slug": "ax-2612-24911v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "loc-2002362441",
 "slug": "loc-2002362441",
 "language": "fa",
@@ -59827,13 +58973,6 @@
 "language": "la",
 "reason": "bad scan (garbled text)",
 "chars": 19874
-},
-{
-"id": "os-743",
-"slug": "os-743",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b33774742",
@@ -59885,13 +59024,6 @@
 "chars": 19600
 },
 {
-"id": "os-813",
-"slug": "os-813",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-matthiasgrunewal02maye",
 "slug": "ia-matthiasgrunewal02maye",
 "language": "de",
@@ -59918,13 +59050,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19837
-},
-{
-"id": "os-820",
-"slug": "os-820",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b31933002",
@@ -59990,13 +59115,6 @@
 "chars": 19834
 },
 {
-"id": "os-83",
-"slug": "os-83",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b30450925",
 "slug": "ia-b30450925",
 "language": "en",
@@ -60009,13 +59127,6 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 18593
-},
-{
-"id": "os-610",
-"slug": "os-610",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-miscellanies00coll_0",
@@ -60051,13 +59162,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19787
-},
-{
-"id": "ia-monetevenezianep00ratt",
-"slug": "ia-monetevenezianep00ratt",
-"language": "it",
-"reason": "no readable text at source",
-"chars": 19793
 },
 {
 "id": "ia-monnaiesromaines00vaut",
@@ -60119,13 +59223,6 @@
 "id": "loc-2002343358",
 "slug": "loc-2002343358",
 "language": "ar",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "ax-2612.25038v1",
-"slug": "ax-2612-25038v1",
-"language": "en",
 "reason": "no readable text at source",
 "chars": 0
 },
@@ -60207,25 +59304,11 @@
 "chars": 19571
 },
 {
-"id": "ax-2612.25112v1",
-"slug": "ax-2612-25112v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_pinkham_nerve-1876-53285",
 "slug": "ia-mcgilllibrary-osl-almanac-pinkham-nerve-1876-53285",
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 6991
-},
-{
-"id": "ax-2612.24729v1",
-"slug": "ax-2612-24729v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b30457932",
@@ -60417,13 +59500,6 @@
 "chars": 19209
 },
 {
-"id": "os-771",
-"slug": "os-771",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_cholera-morbus_yakimanka-a-moscou_WCBM337p1831-53423",
 "slug": "ia-mcgilllibrary-osl-cholera-morbus-yakimanka-a-moscou-wcbm337p1831-53423",
 "language": "fr",
@@ -60585,32 +59661,11 @@
 "chars": 19663
 },
 {
-"id": "os-707",
-"slug": "os-707",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b29315323",
 "slug": "ia-b29315323",
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19868
-},
-{
-"id": "os-315",
-"slug": "os-315",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "ax-2612.24823v1",
-"slug": "ax-2612-24823v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b33774407",
@@ -60739,13 +59794,6 @@
 "chars": 19619
 },
 {
-"id": "ax-2612.25084v1",
-"slug": "ax-2612-25084v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-paulamodersohnbe01paul",
 "slug": "ia-paulamodersohnbe01paul",
 "language": "de",
@@ -60788,13 +59836,6 @@
 "chars": 19175
 },
 {
-"id": "os-770",
-"slug": "os-770",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b3348739x_0001",
 "slug": "ia-b3348739x-0001",
 "language": "fr",
@@ -60814,13 +59855,6 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19898
-},
-{
-"id": "os-415",
-"slug": "os-415",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b33774973",
@@ -60851,13 +59885,6 @@
 "chars": 19587
 },
 {
-"id": "ax-2612.25144v1",
-"slug": "ax-2612-25144v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_pond_general-1879-52955",
 "slug": "ia-mcgilllibrary-osl-almanac-pond-general-1879-52955",
 "language": "en",
@@ -60877,13 +59904,6 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19871
-},
-{
-"id": "os-772",
-"slug": "os-772",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-porcelains00watt",
@@ -60935,55 +59955,6 @@
 "chars": 19719
 },
 {
-"id": "os-46",
-"slug": "os-46",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-392",
-"slug": "os-392",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-37",
-"slug": "os-37",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-551",
-"slug": "os-551",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-597",
-"slug": "os-597",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-720",
-"slug": "os-720",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-303",
-"slug": "os-303",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "os-292",
 "slug": "os-292",
 "language": "en",
@@ -60991,113 +59962,8 @@
 "chars": 0
 },
 {
-"id": "os-865",
-"slug": "os-865",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-40",
-"slug": "os-40",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-177",
-"slug": "os-177",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-620",
-"slug": "os-620",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-583",
-"slug": "os-583",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-976",
-"slug": "os-976",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-41",
-"slug": "os-41",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-178",
-"slug": "os-178",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-622",
-"slug": "os-622",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-48",
-"slug": "os-48",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "os-186",
 "slug": "os-186",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-304",
-"slug": "os-304",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-629",
-"slug": "os-629",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-42",
-"slug": "os-42",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-155",
-"slug": "os-155",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-621",
-"slug": "os-621",
 "language": "en",
 "reason": "no readable text at source",
 "chars": 0
@@ -61159,34 +60025,6 @@
 "chars": 19517
 },
 {
-"id": "os-810",
-"slug": "os-810",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-470",
-"slug": "os-470",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-45",
-"slug": "os-45",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-417",
-"slug": "os-417",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-Ayer_BS345_C85_1891",
 "slug": "ia-ayer-bs345-c85-1891",
 "language": "en",
@@ -61229,20 +60067,6 @@
 "chars": 1357
 },
 {
-"id": "os-599",
-"slug": "os-599",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-600",
-"slug": "os-600",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_radway-1885-53153",
 "slug": "ia-mcgilllibrary-osl-almanac-radway-1885-53153",
 "language": "en",
@@ -61269,13 +60093,6 @@
 "language": "de",
 "reason": "template only (no description from the text)",
 "chars": 19690
-},
-{
-"id": "ax-2612.25148v1",
-"slug": "ax-2612-25148v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b33774596_0003",
@@ -61313,13 +60130,6 @@
 "chars": 19874
 },
 {
-"id": "ia-registrationrec_74-69-183",
-"slug": "ia-registrationrec-74-69-183",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 19874
-},
-{
 "id": "ia-registrationrec_74-69-184",
 "slug": "ia-registrationrec-74-69-184",
 "language": "en",
@@ -61346,13 +60156,6 @@
 "language": "fr",
 "reason": "no readable text at source",
 "chars": 19254
-},
-{
-"id": "ax-2612.25089v1",
-"slug": "ax-2612-25089v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-reinhardtundsein01ster",
@@ -61402,13 +60205,6 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 19750
-},
-{
-"id": "ax-2612.24760v1",
-"slug": "ax-2612-24760v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-robertadamhisbro01swar",
@@ -61516,13 +60312,6 @@
 "chars": 19724
 },
 {
-"id": "ax-2612.24830v1",
-"slug": "ax-2612-24830v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_white-seven-1890-52940",
 "slug": "ia-mcgilllibrary-osl-almanac-white-seven-1890-52940",
 "language": "en",
@@ -61563,13 +60352,6 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19726
-},
-{
-"id": "ax-2612.24885v1",
-"slug": "ax-2612-24885v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-31761041653346",
@@ -61621,13 +60403,6 @@
 "chars": 19784
 },
 {
-"id": "os-413",
-"slug": "os-413",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-studienuberdiepe00sidd",
 "slug": "ia-studienuberdiepe00sidd",
 "language": "de",
@@ -61668,13 +60443,6 @@
 "language": "zh",
 "reason": "no readable text at source",
 "chars": 7267
-},
-{
-"id": "ax-2612.24046v1",
-"slug": "ax-2612-24046v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b33771595",
@@ -61775,13 +60543,6 @@
 "chars": 19739
 },
 {
-"id": "os-47",
-"slug": "os-47",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-Ayer_BS345_C51_1900",
 "slug": "ia-ayer-bs345-c51-1900",
 "language": "en",
@@ -61794,13 +60555,6 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19425
-},
-{
-"id": "ax-2612.25135v1",
-"slug": "ax-2612-25135v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_wells-richardson-1886-53165",
@@ -63539,13 +62293,6 @@
 "chars": 19011
 },
 {
-"id": "ax-2612.24843v1",
-"slug": "ax-2612-24843v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-McGillLibrary-osl_almanac_chamberlain-shoshonees-1869-53216",
 "slug": "ia-mcgilllibrary-osl-almanac-chamberlain-shoshonees-1869-53216",
 "language": "en",
@@ -64239,13 +62986,6 @@
 "chars": 19238
 },
 {
-"id": "ax-2612.25092v1",
-"slug": "ax-2612-25092v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-torridepicenardi02somm",
 "slug": "ia-torridepicenardi02somm",
 "language": "it",
@@ -64253,25 +62993,11 @@
 "chars": 19676
 },
 {
-"id": "ax-2612.25037v1",
-"slug": "ax-2612-25037v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-tragicomedianuev00pere_0",
 "slug": "ia-tragicomedianuev00pere-0",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 19726
-},
-{
-"id": "ax-2612.25133v1",
-"slug": "ax-2612-25133v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b28118297_0002",
@@ -64442,13 +63168,6 @@
 "chars": 19585
 },
 {
-"id": "ax-2612.24913v1",
-"slug": "ax-2612-24913v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-31761119740173",
 "slug": "ia-31761119740173",
 "language": "en",
@@ -64461,13 +63180,6 @@
 "language": "es",
 "reason": "no readable text at source",
 "chars": 19627
-},
-{
-"id": "os-44",
-"slug": "os-44",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-b33952620",
@@ -64538,13 +63250,6 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 476
-},
-{
-"id": "ax-2612.24667v1",
-"slug": "ax-2612-24667v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-utstallningafald00unse",
@@ -64673,13 +63378,6 @@
 "chars": 19825
 },
 {
-"id": "ax-2612.23145v1",
-"slug": "ax-2612-23145v1",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-b29316042",
 "slug": "ia-b29316042",
 "language": "und",
@@ -64720,34 +63418,6 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19965
-},
-{
-"id": "os-745",
-"slug": "os-745",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-690",
-"slug": "os-690",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-623",
-"slug": "os-623",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
-"id": "os-555",
-"slug": "os-555",
-"language": "en",
-"reason": "no readable text at source",
-"chars": 0
 },
 {
 "id": "ia-xiangduixingyuan0000zhou",

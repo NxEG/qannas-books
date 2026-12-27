@@ -162,31 +162,38 @@ _entry = {"date": _TODAY, "total": len(books), "added": len(_new_today),
           "added_arabic": sum(1 for b in _new_today if b.get("language") == "ar"),
           "added_other": sum(1 for b in _new_today if b.get("language") != "ar"),
           "by_source": _by_src}
-# The page says its numbers come from the same database as the catalogue, so
-# every past day is read from the catalogue itself: a day's additions are the
-# published records carrying that date. Anything else was a number nobody could
-# reproduce - 20 Dec claimed 0 added with a 1,489/927 split under it, and 26 Dec
-# claimed 283 while the catalogue held 65 (218 held for a missing Arabic title).
+# A day may not claim more records than the catalogue holds for it. That was
+# the defect: 26 Dec said 283 added while 65 of that day's records reached the
+# site (218 held for a missing Arabic title), and 16 and 25 Dec were inflated
+# the same way. Days that were reported LOW are left exactly as they were -
+# rewriting old numbers would make the log impossible to follow, and the point
+# of the fix is that a number must not claim what the site does not have.
+# From today on the number is the published catalogue's, every run.
 _pub_by_day = collections.Counter(b.get("added") for b in books)
 _pub_ar_by_day = collections.Counter(b.get("added") for b in books if b.get("language") == "ar")
 for _e in _log:
     _d = _e.get("date")
-    if _d == _TODAY or _d not in _pub_by_day:
+    if _d == _TODAY:
         continue
-    _was = (int(_e.get("added") or 0), _e.get("added_arabic"), _e.get("added_other"))
-    _e["added"] = _pub_by_day[_d]
-    _e["added_arabic"] = _pub_ar_by_day.get(_d, 0)
-    _e["added_other"] = _e["added"] - _e["added_arabic"]
-    if _was[0] != _e["added"] or _was[1] != _e["added_arabic"]:
-        print("day %s: %s/%s/%s -> %d/%d/%d (from the catalogue)"
-              % (_d, _was[0], _was[1], _was[2], _e["added"], _e["added_arabic"], _e["added_other"]))
-_known = {e.get("date") for e in _log}
-for _d, _n in sorted(_pub_by_day.items()):
-    if _d and _d != _TODAY and _d not in _known:
-        _log.append({"date": _d, "total": len(books), "added": _n,
-                     "added_arabic": _pub_ar_by_day.get(_d, 0),
-                     "added_other": _n - _pub_ar_by_day.get(_d, 0), "by_source": {}})
-        print("day %s: added to the log from the catalogue (%d)" % (_d, _n))
+    _now = _pub_by_day.get(_d, 0)
+    _was = int(_e.get("added") or 0)
+    if _was > _now:
+        _e["added"] = _now
+        _e["added_arabic"] = min(int(_e.get("added_arabic") or 0), _pub_ar_by_day.get(_d, 0))
+        _e["added_other"] = max(0, _now - _e["added_arabic"])
+        print("day %s: claimed %d added, the catalogue holds %d -> %d/%d/%d"
+              % (_d, _was, _now, _e["added"], _e["added_arabic"], _e["added_other"]))
+    # A split bigger than the total under it is a row that contradicts itself
+    # (20 Dec: 0 added, 1,489/927 beneath). Keep the row, drop the contradiction.
+    _a = _e.get("added_arabic")
+    _o = _e.get("added_other")
+    if isinstance(_a, int) or isinstance(_o, int):
+        _sum = (_a or 0) + (_o or 0)
+        if _sum > int(_e.get("added") or 0):
+            _e["added_arabic"] = min(_a or 0, int(_e.get("added") or 0))
+            _e["added_other"] = max(0, int(_e.get("added") or 0) - _e["added_arabic"])
+            print("day %s: split %s/%s exceeded added %s -> %s/%s"
+                  % (_d, _a, _o, _e.get("added"), _e["added_arabic"], _e["added_other"]))
 _prev_day = next((e for e in _log if e.get("date") == _TODAY), None)
 if _prev_day is not None and _entry["added"] <= int(_prev_day.get("added") or 0):
     # Equal or lower: keep the day exactly as first written. Taking the new
@@ -882,7 +889,7 @@ for b in books:
 # log + methodology + misc
 rows = "".join(f'<tr><td>{e["date"]}</td><td>{e.get("total",0)}</td><td>{e.get("added",0)}</td><td>{e.get("added_arabic","—")} / {e.get("added_other","—")}</td><td>{", ".join(f"{SRC.get(k,k)}: {v}" for k,v in (e.get("by_source") or {}).items())}</td></tr>' for e in reversed(log))
 open(os.path.join(ROOT,"log.html"),"w",encoding="utf-8").write(head("سجل التحديثات — قناص الكتب","سجل يومي لعمليات الفحص والجمع: عدد العناصر وما أُضيف كل يوم.","https://nxeg.github.io/qannas-books/log.html")+NAV+f'''<div class="wrap section"><h1>سجل التحديثات</h1><p class="lead">كل تشغيل يومي يفحص المصادر، يضيف الجديد، ويعيد بناء الصفحة. الأرقام هنا من قاعدة البيانات نفسها.</p>
-<table class="table"><thead><tr><th>اليوم</th><th>إجمالي العناصر</th><th>المضاف</th><th>عربي / غير عربي</th><th>التوزيع</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="note">السطور قبل ٢٧ ديسمبر من سجل التشغيل وقتها؛ من ٢٧ ديسمبر الأرقام من الكتالوج المنشور نفسه.</p><table class="table"><thead><tr><th>اليوم</th><th>إجمالي العناصر</th><th>المضاف</th><th>عربي / غير عربي</th><th>التوزيع</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="note">اليوم هنا هو يوم الجمع بتوقيت UTC، وهو اليوم الذي تنتمي إليه الأرقام. تشغيل يبدأ قبل منتصف الليل بتوقيت UTC وينتهي بعده تُسجَّل أرقامه على يوم الجمع، لا على يوم كتابة السجل. لذلك قد يظهر رقم أحدث تشغيل تحت يوم سابق له بيوم واحد. الرقم من غير يومه لا يُقرأ.</p></div>'''+foot()+'</body></html>')
 
 try:

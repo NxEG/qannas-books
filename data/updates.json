@@ -2,12 +2,14 @@
  {
   "date": "2026-12-16",
   "total": 1395,
-  "added": 433,
+  "added": 405,
   "by_source": {
    "archive": 1232,
    "arxiv": 39,
    "openstax": 124
-  }
+  },
+  "added_arabic": 0,
+  "added_other": 405
  },
  {
   "date": "2026-12-17",
@@ -104,9 +106,9 @@
  {
   "date": "2026-12-25",
   "total": 9423,
-  "added": 416,
-  "added_arabic": 341,
-  "added_other": 75,
+  "added": 148,
+  "added_arabic": 139,
+  "added_other": 9,
   "by_source": {
    "archive": 9235,
    "arxiv": 39,
@@ -117,13 +119,26 @@
  {
   "date": "2026-12-26",
   "total": 9438,
-  "added": 283,
-  "added_arabic": 215,
-  "added_other": 68,
+  "added": 65,
+  "added_arabic": 65,
+  "added_other": 0,
   "by_source": {
    "archive": 9250,
    "arxiv": 39,
    "openstax": 122,
+   "loc": 27
+  }
+ },
+ {
+  "date": "2026-12-27",
+  "total": 9220,
+  "added": 0,
+  "added_arabic": 0,
+  "added_other": 0,
+  "by_source": {
+   "archive": 9033,
+   "arxiv": 39,
+   "openstax": 121,
    "loc": 27
   }
  }

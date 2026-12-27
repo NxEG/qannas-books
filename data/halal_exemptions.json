@@ -1,0 +1,10 @@
+{
+ "note": "Records whose title or description matched the halal filter but do not carry the excluded material. Each needs a written reason, or the filter becomes a title-keyword trap.",
+ "exemptions": [
+  {"id": "ia-alaql_wa_achjaroho", "reason": "«السحرية» here is a metaphor (the magical growth of a child's mind), not sorcery"},
+  {"id": "ia-foulabook.com_20250126_1543", "reason": "«سحر الكلمة» is a phrase about the power of writing, not sorcery"},
+  {"id": "ia-kashf_hyal_wa_asrar", "reason": "stage magic tricks, not sorcery"},
+  {"id": "ia-elementarycatech00stanrich", "reason": "a civics catechism on the US Constitution, not religious material"},
+  {"id": "ia-b22019273_0006", "reason": "Zauber-Bibliothek is a scholarly bibliography of magic literature"}
+ ]
+}

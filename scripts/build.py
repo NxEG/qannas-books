@@ -165,12 +165,30 @@ except Exception:  # noqa: BLE001
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import halal_filter
 _blocked = collections.Counter()
+_removed_slugs = set()
+_removed = []
+_keep = []
 for _b in books:
-    _g = halal_filter.blocked(_b.get("desc"))
+    _g = halal_filter.blocked_record(_b)
     if _g:
-        _b["desc"] = ""
-        _b["desc_source"] = None
         _blocked[_g] += 1
+        _removed.append({"id": _b.get("id"), "title": _b.get("title"),
+                         "reason": _g, "removed_at": datetime.date.today().isoformat()})
+        continue
+    _keep.append(_b)
+if _removed:
+    # The owner's rule is a hard limit: the record leaves the catalogue, not
+    # just its description. Kept in one file so the rate is visible and nobody
+    # has to remember which records were taken out.
+    _hp = os.path.join(D, "halal_removed.json")
+    try:
+        _prev = json.load(open(_hp, encoding="utf-8"))
+    except Exception:
+        _prev = []
+    _seen = {r.get("id") for r in _prev}
+    _prev.extend(r for r in _removed if r["id"] not in _seen)
+    json.dump(_prev, open(_hp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    books = _keep
 _desc_counts = collections.Counter((_b.get("desc") or "").strip() for _b in books
                                    if (_b.get("desc") or "").strip())
 _dupes = 0
@@ -180,7 +198,7 @@ for _b in books:
         _b["desc"] = ""
         _b["desc_source"] = None
         _dupes += 1
-print("halal filter removed %d description(s) %s | duplicated descriptions removed: %d"
+print("halal filter removed %d record(s) from the catalogue %s | duplicated descriptions removed: %d"
       % (sum(_blocked.values()), dict(_blocked), _dupes))
 # ---- the day's numbers: published only, and they never go back down --------
 # Two defects fixed here (26 Dec):
@@ -1023,7 +1041,28 @@ json.dump(_pub, open(os.path.join(D, "published_ids.json"), "w", encoding="utf-8
 # A record that left the catalogue must not leave a live page behind: a page
 # nobody links to, that the sitemap does not list and that carries no noindex,
 # is worse than no page at all.
-_written = {b["slug"] + ".html" for b in books}
+# Every record the halal filter has ever removed keeps a page at its old
+# address: the owner's rule is that an indexed URL is never deleted, and the
+# stub says the record was removed without repeating what it was about. Written
+# here, after fix() and slugify() exist, so it covers this run and every earlier
+# one from data/halal_removed.json.
+_removed_slugs = set()
+try:
+    for _r in json.load(open(os.path.join(D, "halal_removed.json"), encoding="utf-8")):
+        _sl = slugify(_r["id"])
+        open(os.path.join(ROOT, "book", _sl + ".html"), "w", encoding="utf-8").write(fix(
+            '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+            '<meta name="robots" content="noindex,follow">'
+            '<link rel="canonical" href="https://nxeg.github.io/qannas-books/book/%s.html">'
+            '<title>سجل أُزيل من الكتالوج — قناص الكتب</title></head><body>'
+            '<p>هذا السجل أُزيل من الكتالوج ولا يُعرض. '
+            '<a href="/qannas-books/">ارجع للمكتبة</a>.</p></body></html>' % _sl))
+        _removed_slugs.add(_sl + ".html")
+    if _removed_slugs:
+        print("removed-record stubs kept alive: %d" % len(_removed_slugs))
+except Exception as _e:
+    print("halal_removed.json not read: %s" % _e)
+_written = {b["slug"] + ".html" for b in books} | _removed_slugs
 # A moved page must stay reachable. 404.html redirects with JavaScript, which a
 # crawler does not run: at the HTTP level the old address is a 404. Write a real
 # page there instead, so the old link answers 200 and points at the new one.

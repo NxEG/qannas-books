@@ -15,14 +15,14 @@ import halal_filter
 ROOT = os.path.dirname(HERE)
 books = json.load(open(os.path.join(ROOT, "data", "books.json"), encoding="utf-8"))
 
-bad = [(b.get("id"), halal_filter.blocked(b.get("desc")))
-       for b in books if halal_filter.blocked(b.get("desc"))]
+bad = [(b.get("id"), halal_filter.blocked_record(b))
+       for b in books if halal_filter.blocked_record(b)]
 counts = collections.Counter((b.get("desc") or "").strip() for b in books
                              if (b.get("desc") or "").strip())
 dupes = [(b.get("id"), (_b := (b.get("desc") or "").strip())[:60], counts[_b])
          for b in books if (_b := (b.get("desc") or "").strip()) and counts[_b] > 1]
 
-print("descriptions blocked by the halal filter: %d" % len(bad))
+print("records blocked by the halal filter (title, description or subjects): %d" % len(bad))
 for i, g in bad[:10]:
     print("  - %s | %s" % (i, g))
 print("descriptions used verbatim on more than one record: %d records in %d texts"

@@ -33,7 +33,7 @@ SORCERY = [
 ]
 ASTROLOGY = [
     re.compile(r"\bastrolog(y|ical|er)\b|\bhoroscope", re.I),
-    re.compile(r"التنجيم|تنجيم|الأبراج|أبراج(?![\u0621-\u064A])|الطالع"),
+    re.compile(r"التنجيم|تنجيم|الأبراج|أبراج(?![\u0621-\u064A])|horoscope|astrolog"),
 ]
 OTHER_FAITH = [
     # Only explicit devotional material, not comparative or historical works:
@@ -58,6 +58,35 @@ def blocked(text):
     return None
 
 
+def _exempt_ids():
+    import json, os
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                     "data", "halal_exemptions.json")
+    try:
+        d = json.load(open(p, encoding="utf-8"))
+        return {e["id"] for e in (d.get("exemptions") or []) if e.get("id") and e.get("reason")}
+    except Exception:
+        return set()
+
+
+def blocked_record(book):
+    """The group that removes this record from the catalogue, or None.
+
+    The owner's rule is a hard limit, not a trade-off: a book whose own title or
+    record carries the excluded material does not belong in the catalogue with
+    its description removed - the title is on the page either way. Five records
+    left the catalogue on 27 Dec for this reason.
+    """
+    if book.get("id") in _exempt_ids():
+        return None
+    for field in ("title", "desc", "original_title"):
+        g = blocked(book.get(field))
+        if g:
+            return g
+    g = blocked(" ".join(str(x) for x in (book.get("subjects") or [])))
+    return g
+
+
 def _selftest():
     must_block = [
         ("sexual", "Annual Love and Sex edition. Paper contains sensitive content."),
@@ -66,6 +95,15 @@ def _selftest():
         ("sexual", "an erotic novel"),
         ("sorcery", "كتاب الطلاسم والتعاويذ"),
         ("astrology", "دليل الأبراج والتنجيم"),
+    ]
+    must_remove = [
+        ("sexual", {"title": "الجنس أزواج وزوجات وأمور أخرى"}),
+        ("sexual", {"title": "الحياة الجنسية في مصر القديمة"}),
+        ("sorcery", {"title": "كتاب الطلاسم والتعاويذ"}),
+    ]
+    must_keep = [
+        {"title": "الرجال من المريخ والنساء من الزهرة: العلاقات بين الجنسين"},
+        {"title": "مغني اللبيب عن كتب الأعاريب"},
     ]
     must_pass = [
         "الرجال من المريخ والنساء من الزهرة: كتاب في العلاقات بين الجنسين",
@@ -84,6 +122,16 @@ def _selftest():
         got = blocked(text)
         if got:
             print("FAIL: should pass, blocked as %s: %r" % (got, text[:50]))
+            bad += 1
+    for want, rec in must_remove:
+        got = blocked_record(rec)
+        if got != want:
+            print("FAIL: record should be removed as %s, got %s: %r" % (want, got, rec["title"][:40]))
+            bad += 1
+    for rec in must_keep:
+        got = blocked_record(rec)
+        if got:
+            print("FAIL: record should stay, removed as %s: %r" % (got, rec["title"][:40]))
             bad += 1
     print("selftest: %d cases failed" % bad)
     return bad

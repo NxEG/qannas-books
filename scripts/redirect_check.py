@@ -47,7 +47,18 @@ def main():
     live_slugs = {b.get("slug") or slugify(b["id"]) for b in books}
     gone = {i: s for i, s in pub.items() if s not in live_slugs}
     renamed = {i: s for i, s in pub.items() if i not in live_ids and s in live_slugs}
-    missing = {i: s for i, s in gone.items() if s not in redir}
+    # A record removed on purpose (the halal filter) is not a broken link: its
+    # page is still served as a noindex stub, and halal_removed.json says why.
+    removed = {r.get("id") for r in load("halal_removed.json", []) if r.get("id")}
+    missing = {i: s for i, s in gone.items() if s not in redir and i not in removed}
+    explained = {i: s for i, s in gone.items() if i in removed and s not in redir}
+    _bd = os.path.join(ROOT, "book")
+    _have = {f[:-5] for f in os.listdir(_bd) if f.endswith(".html")} if os.path.isdir(_bd) else set()
+    _nostub = {i: s for i, s in explained.items() if s not in _have}
+    print("removed on purpose (halal filter): %d | page still served: %d | stub missing: %d"
+          % (len(explained), len(explained) - len(_nostub), len(_nostub)))
+    if _nostub:
+        print("FAIL: %d removed record(s) have no page at their old address" % len(_nostub))
     print("published ids remembered: %d | live: %d | gone: %d | with a redirect: %d"
           % (len(pub), len(live_ids), len(gone), len(gone) - len(missing)))
     print("ids renamed but the URL is unchanged: %d" % len(renamed))

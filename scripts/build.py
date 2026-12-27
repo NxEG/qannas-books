@@ -224,6 +224,13 @@ for _b in books:
 print("desc_source cleared where there is no description: %d (boilerplate notices dropped: %d)"
       % (_cleared, _boiler))
 
+def dl_label(b, direct="تحميل", landing="صفحة التحميل على أرشيف الإنترنت"):
+    """The button says what it does. 58% of records point at an archive.org
+    details page, and a button that says "download" and lands on a page is a
+    promise the click does not keep (27 Dec)."""
+    return landing if "/details/" in (b.get("file_url") or "") else direct
+
+
 def _has_desc(b, c):
     """The one rule for "this record has a description".
 
@@ -794,7 +801,7 @@ def card(b):
 <div class="body"><a href="book/{esc(b['slug'])}.html"><h3>{esc(b['title'])}</h3></a>
 <div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span>{'<span>·</span><span class="undoc">بلا ترخيص موثّق</span>' if b.get('no_detail') else ''}</div>
-<div class="actions">{'<a class="btn sm" href="' + esc(b['source_url']) + '" target="_blank" rel="noopener nofollow">صفحة المصدر</a>' if b.get('no_detail') else '<a class="btn sm" href="' + esc(b['file_url']) + '" target="_blank" rel="noopener nofollow">تحميل ' + esc(b['format']) + '</a><a class="btn sm ghost" href="book/' + b['slug'] + '.html">التفاصيل</a>'}</div></div></article>'''
+<div class="actions">{'<a class="btn sm" href="' + esc(b['source_url']) + '" target="_blank" rel="noopener nofollow">صفحة المصدر</a>' if b.get('no_detail') else '<a class="btn sm" href="' + esc(b['file_url']) + '" target="_blank" rel="noopener nofollow">' + esc(dl_label(b, "تحميل " + (b['format'] or ""))) + '</a><a class="btn sm ghost" href="book/' + b['slug'] + '.html">التفاصيل</a>'}</div></div></article>'''
     return f'''<article class="card"><a href="book/{b['slug']}.html"><div class="cover">
 <div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>{esc(b['title'][:62])}</b><span>PDF</span></div>
 {img_tag(b)}
@@ -802,7 +809,7 @@ def card(b):
 <div class="body"><a href="book/{b['slug']}.html"><h3>{esc(b['title'])}</h3></a>
 <div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span></div>
-<div class="actions"><a class="btn sm" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">تحميل {esc(b['format'])}</a>
+<div class="actions"><a class="btn sm" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">{esc(dl_label(b, "تحميل " + (b['format'] or "")))}</a>
 <a class="btn sm ghost" href="book/{b['slug']}.html">التفاصيل</a></div></div></article>'''
 
 def _specs_block(c, b=None):
@@ -1111,7 +1118,7 @@ for b in books:
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
 {('<h1>كتاب <span lang="en" dir="ltr">'+esc(_td)+'</span>' + ((' — '+esc(TITLE_AR[b["id"]])) if TITLE_AR.get(b["id"]) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}{_title_note}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
-<div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">تحميل '+esc(b['format'])+' مباشرة</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
+<div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">'+esc(dl_label(b, "تحميل "+ (b['format'] or "") +" مباشرة"))+'</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(
   '<div><dt>'+lbl+'</dt><dd>'+val+'</dd></div>' for lbl,val in [
     ("المؤلف", esc(b['author']) if b.get('author') else ""),

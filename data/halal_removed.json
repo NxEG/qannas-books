@@ -3,252 +3,420 @@
   "id": "ia-3dartist908_gmail",
   "title": "كتاب مدينة الطلاسم للشيخ انور المشايخي",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "الطلاسم",
+  "text": "كتاب مدينة الطلاسم للشيخ انور المشايخي",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-20190929_20190929_0222",
   "title": "كتاب طلاسم واوفاق حكيم روحاني",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "طلاسم",
+  "text": "كتاب طلاسم واوفاق حكيم روحاني",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-maktabah2000_gmail_20160916",
   "title": "الابتهاج بخلاصة العلاج",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "السحر",
+  "text": "علاج السحر والحسد",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-JASIMSUNNYHD_GMAIL_20170902",
   "title": "سحر الأنوار للبوني ملون",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "سحر",
+  "text": "سحر الأنوار للبوني ملون",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-aljens_azwaj_wa_zawjat",
   "title": "الجنس أزواج وزوجات وأمور أخرى - خليل فاضل",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "الجنس",
+  "text": "الجنس أزواج وزوجات وأمور أخرى - خليل فاضل",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-Sihr_al_Kahhan__al_Thookhi",
   "title": "سحر الكهان في حضور الجان - عبد الفتاح السيد الطوخي",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "سحر",
+  "text": "سحر الكهان في حضور الجان - عبد الفتاح السيد الطوخي",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-al-hayat_al-jensya_fi_mesr_al-qadima",
   "title": "الحياة الجنسية في مصر القديمة - ليز مانيش",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "جنسية",
+  "text": "الحياة الجنسية في مصر القديمة - ليز مانيش",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-ednan_20180115_2236",
   "title": "السحر العظيم كامل للطوخى",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "السحر",
+  "text": "السحر العظيم كامل للطوخى",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-20210329_20210329_0849",
   "title": "الشذوذ الجنسي في الفكر الغربي وأثره على العالم العربي نهى عدنان قاطرجي",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "جنسي",
+  "text": "الشذوذ الجنسي في الفكر الغربي وأثره على العالم العربي نهى عدنان قاطرجي",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-saeedalshammari_mohmal",
   "title": "السحر والسحرة عند الفراعنة ايفان كونج",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "السحر",
+  "text": "السحر والسحرة عند الفراعنة ايفان كونج",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-mohamed_201406",
   "title": "الموسوعة النفسية الجنسية",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "جنسية",
+  "text": "الموسوعة النفسية الجنسية",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-212807936Pdf",
   "title": "212807936 طمطم الهندي Pdf",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "Talisman",
+  "text": "Talisman Magic Arabic Amulets Sufism",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-470411",
   "title": "47041 شمس المعارف الكبرى ج 1",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "Talisman",
+  "text": "Islam Magic Sufism Talisman",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-20191004_20191004_1857",
   "title": "دماغك تحت تأثير الإباحية",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "إباحي",
+  "text": "دماغك تحت تأثير الإباحية",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-azm101010_gmail_20180226_1507",
   "title": "الجنس والفزع باسكال كينيار",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "الجنس",
+  "text": "الجنس والفزع باسكال كينيار",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-saharelsaman11161_gmail_20171118_1327",
   "title": "المرأة والجنس",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "الجنس",
+  "text": "المرأة والجنس",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-ppnq5",
   "title": "السحر والتنجيم والكهانة عند الصوفية - مجموعة من الباحثين PDF",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "السحر",
+  "text": "السحر والتنجيم والكهانة عند الصوفية - مجموعة من الباحثين PDF",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-sharh_werd_sahar",
   "title": "شرح ورد السحر: إرشاد المريدين إلى معرفه كلام العارفين - سيدي مصطفى البكري الصديقي",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "السحر",
+  "text": "شرح ورد السحر: إرشاد المريدين إلى معرفه كلام العارفين - سيدي مصطفى البكري الصديقي",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-maktabah2000_gmail_20150725_0219",
   "title": "أسرار غزو القرين والجان جسد الإنسان",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "السحر",
+  "text": "علاج السحر والحسد",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-ilajurrobani",
   "title": "العلاج الرباني للسحر والمس الشيطاني",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "سحر",
+  "text": "العلاج الرباني للسحر والمس الشيطاني",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-FathHa9",
   "title": "فتح الحق المبين في علاج الصرع والسحر والعين - عبدالله الطيار وسامي المبارك (ط2) دار الوطن - ويليه رسالتان لابن باز",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "السحر",
+  "text": "فتح الحق المبين في علاج الصرع والسحر والعين - عبدالله الطيار وسامي المبارك (ط2) دار الوطن - ويليه رسالتان لابن باز",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-20230725_20230725_1315",
   "title": "السحر الابيض في جلب الحبيب",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "السحر",
+  "text": "السحر الابيض في جلب الحبيب",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-20230724_20230724_2345",
   "title": "‎⁨الطلاسم الهندية وتسخير الروحانيات وأسرار البخور⁩",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "الطلاسم",
+  "text": "‎⁨الطلاسم الهندية وتسخير الروحانيات وأسرار البخور⁩",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-maktabah2000_gmail_20150812_1435",
   "title": "رحلتى الى عالم الجن و العلاج الروحانى",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "السحر",
+  "text": "علاج السحر والحسد",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-maktabah2000_gmail_20160911_1443",
   "title": "السحر و الأعمال الشيطانيه مسيحي",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "السحر",
+  "text": "السحر و الأعمال الشيطانيه مسيحي",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-marvelsbeyondsci00grasrich",
   "title": "The marvels beyond science = L'occultisme hier et aujourd'hui : le merveilleux préscientifique : being a record of progress made in the reduction of occult phenomena to a scientific basis",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "occult",
+  "text": "The marvels beyond science = L'occultisme hier et aujourd'hui : le merveilleux préscientifique : being a record of progress made in the reduction of occult phenomena to a scientific basis",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-heavenlybridegro00schrrich",
   "title": "Heavenly bridegrooms : an unintentional contribution to the erotogenetic interpretation of religion",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "Sex",
+  "text": "Sex -- Religious aspects Psychology, Religious",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-sexualinstinctit00scot",
   "title": "The Sexual instinct : its use and dangers as affecting heredity and morals : essentials to the welfare of the individual and the future of the race",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "Sexual",
+  "text": "The Sexual instinct : its use and dangers as affecting heredity and morals : essentials to the welfare of the individual and the future of the race",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-sirhrt00angoog",
   "title": "سحر هاروت",
   "reason": "sorcery",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "سحر",
+  "text": "سحر هاروت",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-McGillLibrary-131574-5140",
   "title": "Lavāyiḥ al-qamar",
   "reason": "astrology",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "Astrology",
+  "text": "Astrology, Arab -- 16th century. Manuscripts, Persian -- Québec (Province) -- Montréal. McGill University Library Digitized Title Rare Books & Special Collections - Blacker Wood Astrology, Arab Manuscripts, Persian",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-essaytowardseasy00johnrich",
   "title": "An essay towards and easy, plain, practical, and extensive explication of the Assembly's shorter catechism",
   "reason": "other-faith",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "catechism",
+  "text": "An essay towards and easy, plain, practical, and extensive explication of the Assembly's shorter catechism",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-shortercatechism00revrrich",
   "title": "The Shorter catechism with proofs, analyses, and illustrative anecdotes,",
   "reason": "other-faith",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "catechism",
+  "text": "The Shorter catechism with proofs, analyses, and illustrative anecdotes,",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-McGillLibrary-osl_robe_7786-19-20907",
   "title": "المبتكر في بيان ما يتعلق المءنث والمذكر",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "Sex",
+  "text": "Arabic language -- Gender -- Dictionaries. Arabic language -- Grammar. Arabic literature -- History and criticism. Gender identity in literature. Sex role in literature. Literature, Medieval.",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-derkorperdesmens01haus",
   "title": "Der Körper des Menschen in der Geschichte der Kunst",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "Nude",
+  "text": "Nude in art Nude in art",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-McGillLibrary-osl_almanac_civiale_facts-1891-53003",
   "title": "Facts for men of all ages",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "Sexual",
+  "text": "Medicine -- Popular. Almanacs -- Canadian. Almanacs -- American. Generative organs, Male -- Diseases. Genital Diseases, Male Sexual Dysfunction, Physiological",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-loeuvreducomtede00mira",
   "title": "L'oeuvre du comte de Mirabeau; Erotica Biblion avec annotations du Chevalier de Pierrugues ..",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "Erotica",
+  "text": "L'oeuvre du comte de Mirabeau; Erotica Biblion avec annotations du Chevalier de Pierrugues ..",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-b32159286",
   "title": "Suggestion : the secret of sex",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "sex",
+  "text": "Suggestion : the secret of sex",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-b32159092",
   "title": "The science of a new life",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "subjects",
+  "matched": "Sex",
+  "text": "Sex instruction -- Social aspects Sex instruction -- Political aspects Human reproduction -- Social aspects Human reproduction -- Political aspects Sex Reproduction -- ethics",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-b32159006",
   "title": "The strike of a sex",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "title",
+  "matched": "sex",
+  "text": "The strike of a sex",
+  "evidence_from": "git:02f1fe83a08"
  },
  {
   "id": "ia-Ebda3_Book_OsraWay.com",
   "title": "كتاب الابداع في فن الاستمتاع - طريق الأسرة",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "about (generated)",
+  "matched": "الجنس",
+  "text": "تحت عنوان «كتاب الابداع في فن الاستمتاع - طريق الأسرة» يقع هذا الكتاب في قسم التراث العربي والإسلامي، والمتاح منه نسخة على أرشيف الإنترنت. ويكثر في نصّه ذكر الجنس، الله، الجنسية، ذكر.",
+  "evidence_from": "git:c36b54ddf03"
  },
  {
   "id": "ia-plaintive27_gmail_20190420",
   "title": "الكبت فرويد",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "about (generated)",
+  "matched": "جنسية",
+  "text": "يقع كتاب «الكبت فرويد» في كتب ممنوعة ونادرة. ويكثر في نصّه ذكر الذى، الى، لان، الجنسية.",
+  "evidence_from": "git:c36b54ddf03"
  },
  {
   "id": "ia-rehlat_haj",
   "title": "رحلة الحج إلى بيت الله الحرام",
   "reason": "sexual",
-  "removed_at": "2026-12-27"
+  "removed_at": "2026-12-27",
+  "field": "about (generated)",
+  "matched": "الجنس",
+  "text": "كتاب «رحلة الحج إلى بيت الله الحرام». ويكثر في نصّه ذكر الجنس، الفرق، الله، اسم.",
+  "evidence_from": "git:65929093ec3"
  }
 ]

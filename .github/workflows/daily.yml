@@ -71,6 +71,11 @@ jobs:
       # description shared verbatim by several records.
       - name: Reject an excluded or shared description
         run: python scripts/halal_check.py
+      # A removed record never comes back on its own: it is out of the store and
+      # out of the sitemap, its old address still answers as a noindex stub, and
+      # every removal carries the field and the text that removed it.
+      - name: Reject a removed record that came back
+        run: python scripts/halal_consistency_check.py
       - name: Record run
         run: python scripts/mark_run.py ${{ github.event_name }}
       # A Latin-only title with no hand-written Arabic title may stay on the

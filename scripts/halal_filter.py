@@ -11,6 +11,7 @@ Word boundaries matter in Arabic too: "عاري" is inside "الأعاريب" (a
 about Arabic grammar) and "الجنس" is inside "الجنسين" (both sexes, i.e. gender).
 A filter that cannot tell those apart would delete honest descriptions.
 """
+import os
 import re
 
 SEXUAL = [
@@ -87,6 +88,61 @@ def blocked_record(book):
     return g
 
 
+def blocked_evidence(book):
+    """The field and the exact text that removes this record, or None.
+
+    A removal that records only the group name cannot be reviewed: nobody can
+    tell whether the filter caught the book or a bad generated description. The
+    evidence travels with the removal so the decision can be checked later.
+    """
+    if book.get("id") in _exempt_ids():
+        return None
+    for field in ("title", "desc", "original_title"):
+        text = book.get(field)
+        g = blocked(text)
+        if g:
+            return {"group": g, "field": field, "text": (text or "").strip(),
+                    "matched": _matched(text, g)}
+    subs = " ".join(str(x) for x in (book.get("subjects") or []))
+    g = blocked(subs)
+    if g:
+        return {"group": g, "field": "subjects", "text": subs.strip(),
+                "matched": _matched(subs, g)}
+    return None
+
+
+def _matched(text, group):
+    """The substring that made the group fire, so the evidence is quotable."""
+    t = text or ""
+    for name, pats in GROUPS:
+        if name != group:
+            continue
+        for p in pats:
+            m = p.search(t)
+            if m:
+                return m.group(0)
+    return ""
+
+
+_REMOVED_P = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                          "data", "halal_removed.json")
+
+
+def removed_ids(path=None):
+    """Every id the halal filter has ever removed. These never come back.
+
+    The removal is a decision, not a text match: a record removed once stays out
+    even if its text later reads clean, because a cleaner description does not
+    change what the book is. Bringing one back is an explicit edit to this file.
+    """
+    import json
+    try:
+        d = json.load(open(path or _REMOVED_P, encoding="utf-8"))
+    except Exception:
+        return set()
+    return {e.get("id") for e in (d or []) if isinstance(e, dict) and e.get("id")}
+
+
 def _selftest():
     must_block = [
         ("sexual", "Annual Love and Sex edition. Paper contains sensitive content."),
@@ -133,6 +189,30 @@ def _selftest():
         if got:
             print("FAIL: record should stay, removed as %s: %r" % (got, rec["title"][:40]))
             bad += 1
+    # evidence: the field and the exact text, not just the group name
+    ev = blocked_evidence({"title": "كتاب الطلاسم والتعاويذ"})
+    if not ev or ev.get("field") != "title" or ev.get("group") != "sorcery" or not ev.get("matched"):
+        print("FAIL: evidence for a sorcery title: %r" % (ev,))
+        bad += 1
+    ev = blocked_evidence({"title": "مغني اللبيب عن كتب الأعاريب", "desc": "an erotic novel"})
+    if not ev or ev.get("field") != "desc" or ev.get("matched") != "erotic":
+        print("FAIL: evidence should point at desc/erotic: %r" % (ev,))
+        bad += 1
+    if blocked_evidence({"title": "مغني اللبيب عن كتب الأعاريب"}) is not None:
+        print("FAIL: evidence on a clean record must be None")
+        bad += 1
+    # a removed id is removed for good, whatever its text says now
+    import json as _j, tempfile as _t
+    _f = _t.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+    _j.dump([{"id": "ia-x", "reason": "sexual"}], _f)
+    _f.close()
+    if removed_ids(_f.name) != {"ia-x"}:
+        print("FAIL: removed_ids did not read the file")
+        bad += 1
+    if removed_ids("/nonexistent/halal_removed.json") != set():
+        print("FAIL: a missing removal file must mean no removals, not a crash")
+        bad += 1
+    os.unlink(_f.name)
     print("selftest: %d cases failed" % bad)
     return bad
 

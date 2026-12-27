@@ -1119,6 +1119,22 @@ def main():
     for _h in load(os.path.join(DATA, "held_records.json"), []) or []:
         if _h.get("id") and _h["id"] not in {b["id"] for b in books}:
             books.append(_h)
+    # A record the halal filter has removed is never collected again (27 Dec,
+    # the owner's decision): the removal is a decision, not a text match, and a
+    # crawl must not be able to reverse it. Dropped here, before any fetch, so
+    # it does not even return as metadata.
+    _gone = set()
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import halal_filter as _hf
+        _gone = _hf.removed_ids()
+        if _gone:
+            _n0 = len(books)
+            books = [b for b in books if b.get("id") not in _gone]
+            if _n0 != len(books):
+                print("halal removals dropped before collection: %d" % (_n0 - len(books)))
+    except Exception as _e:
+        print("halal_removed.json not read: %s" % _e)
     by_id = {b["id"]: b for b in books}
     # The ids that were already published BEFORE this run adds anything. Passing
     # set(by_id) instead made every record "known", so a live book could lose a
@@ -1211,6 +1227,13 @@ def main():
             added += 1
 
     allrecs = list(by_id.values())
+    if _gone:
+        # Defence in depth: a source may return a removed id under a variant of
+        # its own, and the build drops it too, but the store must not carry it.
+        _before_gone = len(allrecs)
+        allrecs = [r for r in allrecs if r.get("id") not in _gone]
+        if _before_gone != len(allrecs):
+            print("halal removals dropped from the store: %d" % (_before_gone - len(allrecs)))
     # drop records whose rights check is missing (defensive)
     allrecs = [r for r in allrecs if r.get("rights") and r.get("file_url")]
     allrecs = dedupe(allrecs, known=_published_ids)

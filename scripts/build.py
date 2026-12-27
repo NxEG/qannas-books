@@ -111,6 +111,24 @@ if not HOLD_LATIN_TITLES:
     except Exception as _e:
         print("held records not read back: %s" % _e)
 
+# ---- the halal removals are permanent, and they happen here, not later ------
+# 27 Dec, the owner's decision: a record the filter has ever removed does not
+# come back, whatever its text says today. A cleaner description does not change
+# what the book is, and a crawl must not decide it. The record is dropped before
+# anything is written, so no page and no stub compete for the same address.
+# Reversing a removal is an edit to data/halal_removed.json, not a side effect.
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import halal_filter as _hf
+    _gone_ids = _hf.removed_ids()
+    if _gone_ids:
+        _before_gone = len(books)
+        books = [b for b in books if b.get("id") not in _gone_ids]
+        print("halal removals kept out of the catalogue: %d record(s) (%d -> %d)"
+              % (_before_gone - len(books), _before_gone, len(books)))
+except Exception as _e:
+    print("halal_removed.json not read: %s" % _e)
+
 _all_books = books          # every collected record, published or held back
 # 27 Dec, the owner's decision: a record with a Latin title is published with
 # that title and a visible line saying so, instead of being held out of the
@@ -290,11 +308,14 @@ _removed_slugs = set()
 _removed = []
 _keep = []
 for _b in books:
-    _g = halal_filter.blocked_record(_b)
-    if _g:
-        _blocked[_g] += 1
+    _ev = halal_filter.blocked_evidence(_b)
+    if _ev:
+        _blocked[_ev["group"]] += 1
         _removed.append({"id": _b.get("id"), "title": _b.get("title"),
-                         "reason": _g, "removed_at": datetime.date.today().isoformat()})
+                         "reason": _ev["group"], "field": _ev["field"],
+                         "matched": _ev["matched"], "text": _ev["text"],
+                         "desc_source": _b.get("desc_source"),
+                         "removed_at": datetime.date.today().isoformat()})
         continue
     _keep.append(_b)
 if _removed:
@@ -527,9 +548,13 @@ def strip_site(s):
 
 
 def esc(s): return html.escape(str(s or ""), quote=True)
-def slugify(s):
-    s = re.sub(r"[^a-z0-9\-]+", "-", (s or "").lower())
-    return re.sub(r"-{2,}", "-", s).strip("-")[:90] or "book"
+# One slug rule, in scripts/slugs.py: the page writer and the removal stub must
+# derive the same address from the same id, or they stop meeting.
+try:
+    from slugs import slugify
+except Exception:  # noqa: BLE001
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from slugs import slugify
 # ---------------------------------------------------------------- designed covers
 CAT_COLORS = {
  "heritage": ("#3b2a1e", "#8a5a2b"), "literature": ("#2a1f33", "#6b3f7a"),
@@ -1295,6 +1320,16 @@ try:
 except Exception as _e:
     _exc_slugs = set()
     print("sitemap-exceptions.json not read: %s" % _e)
+# A removed record's stub must not be advertised: a noindex URL in the sitemap
+# is a contradictory signal to a crawler, and the removal is a decision, not a
+# page state that a crawl can flip back.
+try:
+    _before_rm = len(urls)
+    urls = [u for u in urls if u.rsplit("/", 1)[-1] not in _removed_slugs]
+    if _before_rm != len(urls):
+        print("sitemap: %d removed-record stub(s) kept out" % (_before_rm - len(urls)))
+except NameError:
+    pass
 if _exc_slugs:
     _before_exc = len(urls)
     urls = [u for u in urls if u.rsplit("/", 1)[-1][:-5] not in _exc_slugs]

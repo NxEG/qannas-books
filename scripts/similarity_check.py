@@ -146,7 +146,18 @@ def load_items():
         else:
             text = (curated.get(b["id"]) or sec.get("about")
                     or (descs.get(b["id"]) or {}).get("text") or b.get("desc") or "")
-        items.append((b["id"], text + " " + (b.get("title") or "")))
+        # Compare page text, not titles. A record with no prose of its own (a
+        # fields-only page, or one whose text is just its title) has nothing to
+        # be a duplicate of: two records of one book share a title, and two
+        # records with no prose share nothing else.
+        _t = b.get("title") or ""
+        if "بلا بيانات عنوان" in _t or "— عنوانه الأصلي" in _t:
+            _t = ""
+        _body = text if len(norm(text)) >= MIN_CHARS else ""
+        if not _body:
+            items.append((b["id"], ""))
+            continue
+        items.append((b["id"], _body + " " + _t))
     return items
 
 

@@ -93,3 +93,30 @@
 - **أى ملف حالة جديد:** اتكتب بحارس من أول يوم، مش بعد أول مرة يتمسح.
 
 - **الكرون مش ضمان — الويك هو الضمان، والكرون بيسرّع بس.** `schedule` فى GitHub «هيحاول»، مش ساعة: 27 Dec فاتت فاتحة 00:10Z بالكامل (4س 46د) وفاتحة 04:10Z اتأخرت 46 دقيقة، ومواقيت الصلاة اتأخرت 3–4 ساعات فى نفس الليلة. أى شغل يومى لازم يكون معاه ويك بيتحقق، وdispatch مسجّل لو الفاتحة عدّت +30 دقيقة.
+
+## Lessons from 27 Dec: numbers that measured us, not the catalogue
+
+Four numbers were reported and then withdrawn in one day, and all four were
+about the measuring, not the catalogue:
+
+1. **URL encoding.** Fetching book text without `urllib.parse.quote` failed on
+   every filename with a space or Arabic letter, and the failures were read as
+   "this book has no text". Fetch with a quoted URL, or the sample is a sample
+   of the ASCII filenames.
+2. **400 bytes.** A scan's first page is its title page and it is rubble in most
+   books. Judging `ocr_quality` from the first 400 bytes called a clean book
+   garbage; the middle of the same file was readable Arabic. Sample from the
+   middle and say where the sample came from.
+3. **The wrong element.** Download links were measured from `class="btn sm"`
+   (the related-book cards at the bottom of the page) instead of `class="btn"`
+   (the record's own button), and the button's label was assumed instead of
+   read. Two different records appeared to share one PDF; they did not.
+4. **One thread.** Fetching twelve items back to back on a single connection
+   returned 401/460 on most of them; the same items returned 200 with eight
+   threads. That "25% of books are restricted" was a number about the fetching,
+   not the catalogue: on 16 random records the real rate was 1/16.
+
+**The rule.** Before a number goes into a report, ask: *did I measure this
+element myself, or did I infer it from something near it?* If the answer is
+"inferred", it is not ready. A number that arrives five minutes late is worth
+more than a number that comes back corrected.

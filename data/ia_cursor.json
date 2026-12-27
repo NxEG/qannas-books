@@ -5,7 +5,7 @@
   "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(library_of_congress) AND addeddate:[2026-10-28 TO 2026-12-27]",
   "rows": 200,
-  "seen_at": "2026-12-27T11:50:18Z",
+  "seen_at": "2026-12-27T15:19:05Z",
   "sort": "addeddate desc",
   "total": 0
  },
@@ -31,11 +31,11 @@
  },
  "11a1977fe625": {
   "last_docs": 300,
-  "last_page": 1,
-  "page": 2,
+  "last_page": 2,
+  "page": 3,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(toronto)",
   "rows": 300,
-  "seen_at": "2026-12-27T11:49:36Z",
+  "seen_at": "2026-12-27T15:18:19Z",
   "sort": "downloads desc",
   "total": 822
  },
@@ -50,14 +50,14 @@
   "total": 1
  },
  "15a84666862a": {
-  "last_docs": 1200,
-  "last_page": 8,
-  "page": 9,
+  "last_docs": 0,
+  "last_page": 9,
+  "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(booksbylanguage_arabic)",
   "rows": 1200,
-  "seen_at": "2026-12-27T11:50:44Z",
+  "seen_at": "2026-12-27T15:19:33Z",
   "sort": "downloads desc",
-  "total": 328103
+  "total": 0
  },
  "16c48f5823ed": {
   "last_docs": 1,
@@ -90,12 +90,12 @@
   "total": 1
  },
  "3047c3262c50": {
-  "last_docs": 17,
-  "last_page": 2,
-  "page": 1,
+  "last_docs": 120,
+  "last_page": 1,
+  "page": 2,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(americana)",
   "rows": 120,
-  "seen_at": "2026-12-27T11:49:37Z",
+  "seen_at": "2026-12-27T15:18:20Z",
   "sort": "downloads desc",
   "total": 137
  },
@@ -105,7 +105,7 @@
   "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversity) AND addeddate:[2026-10-28 TO 2026-12-27]",
   "rows": 200,
-  "seen_at": "2026-12-27T11:50:14Z",
+  "seen_at": "2026-12-27T15:19:02Z",
   "sort": "addeddate desc",
   "total": 1
  },
@@ -115,7 +115,7 @@
   "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(americana) AND addeddate:[2026-10-28 TO 2026-12-27]",
   "rows": 200,
-  "seen_at": "2026-12-27T11:50:17Z",
+  "seen_at": "2026-12-27T15:19:04Z",
   "sort": "addeddate desc",
   "total": 1
  },
@@ -125,7 +125,7 @@
   "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversityislamicstudies)",
   "rows": 800,
-  "seen_at": "2026-12-27T11:49:33Z",
+  "seen_at": "2026-12-27T15:18:13Z",
   "sort": "downloads desc",
   "total": 616
  },
@@ -185,7 +185,7 @@
   "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversityislamicstudies) AND addeddate:[2026-10-28 TO 2026-12-27]",
   "rows": 200,
-  "seen_at": "2026-12-27T11:50:13Z",
+  "seen_at": "2026-12-27T15:19:01Z",
   "sort": "addeddate desc",
   "total": 1
  },
@@ -205,17 +205,17 @@
   "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND possible-copyright-status:(NOT_IN_COPYRIGHT)",
   "rows": 150,
-  "seen_at": "2026-12-27T11:49:38Z",
+  "seen_at": "2026-12-27T15:18:21Z",
   "sort": "downloads desc",
   "total": 96
  },
  "7b8cee41a9ed": {
   "last_docs": 300,
-  "last_page": 1,
-  "page": 2,
+  "last_page": 2,
+  "page": 3,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversity)",
   "rows": 300,
-  "seen_at": "2026-12-27T11:49:35Z",
+  "seen_at": "2026-12-27T15:18:16Z",
   "sort": "downloads desc",
   "total": 817
  },
@@ -255,7 +255,7 @@
   "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND possible-copyright-status:(NOT_IN_COPYRIGHT)",
   "rows": 150,
-  "seen_at": "2026-12-27T11:49:48Z",
+  "seen_at": "2026-12-27T15:18:34Z",
   "sort": "addeddate desc",
   "total": 96
  },
@@ -265,7 +265,7 @@
   "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(islamic_studies) AND addeddate:[2026-10-28 TO 2026-12-27]",
   "rows": 200,
-  "seen_at": "2026-12-27T11:50:16Z",
+  "seen_at": "2026-12-27T15:19:03Z",
   "sort": "addeddate desc",
   "total": 0
  },
@@ -290,12 +290,12 @@
   "total": 1
  },
  "b7a179fd1e85": {
-  "last_docs": 16,
-  "last_page": 4,
-  "page": 1,
+  "last_docs": 200,
+  "last_page": 1,
+  "page": 2,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(mcgilluniversityislamicstudies)",
   "rows": 200,
-  "seen_at": "2026-12-27T11:49:47Z",
+  "seen_at": "2026-12-27T15:18:33Z",
   "sort": "addeddate desc",
   "total": 616
  },
@@ -365,7 +365,7 @@
   "page": 1,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(toronto) AND addeddate:[2026-10-28 TO 2026-12-27]",
   "rows": 200,
-  "seen_at": "2026-12-27T11:50:14Z",
+  "seen_at": "2026-12-27T15:19:02Z",
   "sort": "addeddate desc",
   "total": 1
  },
@@ -441,17 +441,17 @@
  },
  "f54d28fe4a99": {
   "last_docs": 1200,
-  "last_page": 1,
-  "page": 2,
+  "last_page": 2,
+  "page": 3,
   "query": "mediatype:texts AND language:(Arabic) AND collection:(islamic_studies)",
   "rows": 1200,
-  "seen_at": "2026-12-27T11:50:46Z",
+  "seen_at": "2026-12-27T15:19:44Z",
   "sort": "downloads desc",
   "total": 2956
  },
  "loc:arabic": {
   "lookups": 0,
-  "seen_at": "2026-12-27T11:50:54Z",
+  "seen_at": "2026-12-27T15:20:02Z",
   "sp": 16,
   "total": null
  }

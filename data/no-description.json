@@ -44233,13 +44233,6 @@
 "chars": 12977
 },
 {
-"id": "ia-bsimleforgerone00landgoog",
-"slug": "ia-bsimleforgerone00landgoog",
-"language": "tr",
-"reason": "no readable text at source",
-"chars": 119047
-},
-{
 "id": "ia-McGillLibrary-rbsc_isl_prayer-calligram-MSRBDArabic0037-18531",
 "slug": "ia-mcgilllibrary-rbsc-isl-prayer-calligram-msrbdarabic0037-18531",
 "language": "ar",
@@ -49798,13 +49791,6 @@
 "chars": 11519
 },
 {
-"id": "ia-McGillLibrary-rbsc_blackerwood_folioMSBWIvanow0222-16920",
-"slug": "ia-mcgilllibrary-rbsc-blackerwood-foliomsbwivanow0222-16920",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12624
-},
-{
 "id": "ia-alhikimahalkamilabymuhammadkashifiqbal_202001",
 "slug": "ia-alhikimahalkamilabymuhammadkashifiqbal-202001",
 "language": "ar",
@@ -50050,13 +50036,6 @@
 "chars": 70
 },
 {
-"id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0171-17288",
-"slug": "ia-mcgilllibrary-rbsc-ms-bw-ivanow-0171-17288",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 14187
-},
-{
 "id": "ia-DifaEHazratMujadadAlfSani",
 "slug": "ia-difaehazratmujadadalfsani",
 "language": "ar",
@@ -50146,13 +50125,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 14288
-},
-{
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0033-18164",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0033-18164",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 11726
 },
 {
 "id": "ia-alkhabar-ul-abdaal",
@@ -50834,13 +50806,6 @@
 "chars": 13782
 },
 {
-"id": "ia-McGillLibrary-osl_robe_0389-29-19413",
-"slug": "ia-mcgilllibrary-osl-robe-0389-29-19413",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12493
-},
-{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0055-18542",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0055-18542",
 "language": "ar",
@@ -51084,6 +51049,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12207
+},
+{
+"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0092-18138",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 13542
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_risalat_BP1941B51899-15614",
@@ -61876,210 +61848,210 @@
 "id": "ia-eyeopener_vol56_issue19_Mar16-2023",
 "slug": "ia-eyeopener-vol56-issue19-mar16-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19538
 },
 {
 "id": "ia-eyeopener_vol56_issue20_Mar23-2023",
 "slug": "ia-eyeopener-vol56-issue20-mar23-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19652
 },
 {
 "id": "ia-eyeopener_vol56_issue21_Mar30-2023",
 "slug": "ia-eyeopener-vol56-issue21-mar30-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19657
 },
 {
 "id": "ia-eyeopener_vol56_issue22_Apr6-2023",
 "slug": "ia-eyeopener-vol56-issue22-apr6-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19721
 },
 {
 "id": "ia-eyeopener_vol56_issue3_Sep22-2022",
 "slug": "ia-eyeopener-vol56-issue3-sep22-2022",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19684
 },
 {
 "id": "ia-eyeopener_vol56_issue4_Sep29-2022",
 "slug": "ia-eyeopener-vol56-issue4-sep29-2022",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19602
 },
 {
 "id": "ia-eyeopener_vol56_issue5_Oct6-2022",
 "slug": "ia-eyeopener-vol56-issue5-oct6-2022",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19599
 },
 {
 "id": "ia-eyeopener_vol56_issue6_Oct20-2022",
 "slug": "ia-eyeopener-vol56-issue6-oct20-2022",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19687
 },
 {
 "id": "ia-eyeopener_vol56_issue7_Oct27-2022",
 "slug": "ia-eyeopener-vol56-issue7-oct27-2022",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19572
 },
 {
 "id": "ia-eyeopener_vol56_issue8_Nov3-2022",
 "slug": "ia-eyeopener-vol56-issue8-nov3-2022",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19560
 },
 {
 "id": "ia-eyeopener_vol56_issue9_Nov10-2022",
 "slug": "ia-eyeopener-vol56-issue9-nov10-2022",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19584
 },
 {
 "id": "ia-eyeopener_vol57_issue1_Aug20-2023",
 "slug": "ia-eyeopener-vol57-issue1-aug20-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19768
 },
 {
 "id": "ia-eyeopener_vol57_issue10_Feb28-2024",
 "slug": "ia-eyeopener-vol57-issue10-feb28-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19505
 },
 {
 "id": "ia-eyeopener_vol57_issue11_Mar13-2024",
 "slug": "ia-eyeopener-vol57-issue11-mar13-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19580
 },
 {
 "id": "ia-eyeopener_vol57_issue12_Mar27-2024",
 "slug": "ia-eyeopener-vol57-issue12-mar27-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19673
 },
 {
 "id": "ia-eyeopener_vol57_issue13_Apr10-2024",
 "slug": "ia-eyeopener-vol57-issue13-apr10-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19654
 },
 {
 "id": "ia-eyeopener_vol57_issue2_Sep13-2023",
 "slug": "ia-eyeopener-vol57-issue2-sep13-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19618
 },
 {
 "id": "ia-eyeopener_vol57_issue3_Sept27-2023",
 "slug": "ia-eyeopener-vol57-issue3-sept27-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19565
 },
 {
 "id": "ia-eyeopener_vol57_issue4_Oct18-2023",
 "slug": "ia-eyeopener-vol57-issue4-oct18-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19661
 },
 {
 "id": "ia-eyeopener_vol57_issue5_Nov1-2023",
 "slug": "ia-eyeopener-vol57-issue5-nov1-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19622
 },
 {
 "id": "ia-eyeopener_vol57_issue6_Nov15-2023",
 "slug": "ia-eyeopener-vol57-issue6-nov15-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19701
 },
 {
 "id": "ia-eyeopener_vol57_issue7_Nov29-2023",
 "slug": "ia-eyeopener-vol57-issue7-nov29-2023",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19654
 },
 {
 "id": "ia-eyeopener_vol57_issue8_Jan24-2024",
 "slug": "ia-eyeopener-vol57-issue8-jan24-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19783
 },
 {
 "id": "ia-eyeopener_vol57_issue9_Feb7-2024",
 "slug": "ia-eyeopener-vol57-issue9-feb7-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19640
 },
 {
 "id": "ia-eyeopener_vol58_issue1_Aug22-2024",
 "slug": "ia-eyeopener-vol58-issue1-aug22-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19693
 },
 {
 "id": "ia-eyeopener_vol58_issue10_Feb12-2025",
 "slug": "ia-eyeopener-vol58-issue10-feb12-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19547
 },
 {
 "id": "ia-eyeopener_vol58_issue11_Feb26-2025",
 "slug": "ia-eyeopener-vol58-issue11-feb26-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19526
 },
 {
 "id": "ia-eyeopener_vol58_issue12_Mar12-2025",
 "slug": "ia-eyeopener-vol58-issue12-mar12-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19609
 },
 {
 "id": "ia-eyeopener_vol58_issue14_Apr9-2025",
 "slug": "ia-eyeopener-vol58-issue14-apr9-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19662
 },
 {
 "id": "ia-eyeopener_vol58_issue2_Sept11-2024",
 "slug": "ia-eyeopener-vol58-issue2-sept11-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19600
 },
 {
@@ -62093,196 +62065,196 @@
 "id": "ia-eyeopener_vol58_issue4_Oct9-2024",
 "slug": "ia-eyeopener-vol58-issue4-oct9-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19561
 },
 {
 "id": "ia-eyeopener_vol58_issue5_Oct30-2024",
 "slug": "ia-eyeopener-vol58-issue5-oct30-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19661
 },
 {
 "id": "ia-eyeopener_vol58_issue6_Nov13-2024",
 "slug": "ia-eyeopener-vol58-issue6-nov13-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19509
 },
 {
 "id": "ia-eyeopener_vol58_issue7_Nov27-2024",
 "slug": "ia-eyeopener-vol58-issue7-nov27-2024",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19594
 },
 {
 "id": "ia-eyeopener_vol58_issue8_Jan22-2025",
 "slug": "ia-eyeopener-vol58-issue8-jan22-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19564
 },
 {
 "id": "ia-eyeopener_vol58_issue9_Feb5-2025",
 "slug": "ia-eyeopener-vol58-issue9-feb5-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19532
 },
 {
 "id": "ia-eyeopener_vol59_issue10_Nov19-2025",
 "slug": "ia-eyeopener-vol59-issue10-nov19-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19628
 },
 {
 "id": "ia-eyeopener_vol59_issue11_Nov26-2025",
 "slug": "ia-eyeopener-vol59-issue11-nov26-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19550
 },
 {
 "id": "ia-eyeopener_vol59_issue12_Jan21-2026",
 "slug": "ia-eyeopener-vol59-issue12-jan21-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19674
 },
 {
 "id": "ia-eyeopener_vol59_issue13_Jan28-2026",
 "slug": "ia-eyeopener-vol59-issue13-jan28-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19628
 },
 {
 "id": "ia-eyeopener_vol59_issue14_Feb4-2026",
 "slug": "ia-eyeopener-vol59-issue14-feb4-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19644
 },
 {
 "id": "ia-eyeopener_vol59_issue15_Feb11-2026",
 "slug": "ia-eyeopener-vol59-issue15-feb11-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19586
 },
 {
 "id": "ia-eyeopener_vol59_issue16_Feb25-2026",
 "slug": "ia-eyeopener-vol59-issue16-feb25-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19715
 },
 {
 "id": "ia-eyeopener_vol59_issue17_Mar4-2026",
 "slug": "ia-eyeopener-vol59-issue17-mar4-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19700
 },
 {
 "id": "ia-eyeopener_vol59_issue18_Mar11-2026",
 "slug": "ia-eyeopener-vol59-issue18-mar11-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19584
 },
 {
 "id": "ia-eyeopener_vol59_issue19_Mar18-2026",
 "slug": "ia-eyeopener-vol59-issue19-mar18-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19629
 },
 {
 "id": "ia-eyeopener_vol59_issue2_Sept17-2025",
 "slug": "ia-eyeopener-vol59-issue2-sept17-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19630
 },
 {
 "id": "ia-eyeopener_vol59_issue20_Mar25-2026",
 "slug": "ia-eyeopener-vol59-issue20-mar25-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19595
 },
 {
 "id": "ia-eyeopener_vol59_issue21_Apr1-2026",
 "slug": "ia-eyeopener-vol59-issue21-apr1-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19698
 },
 {
 "id": "ia-eyeopener_vol59_issue22_Apr8-2026",
 "slug": "ia-eyeopener-vol59-issue22-apr8-2026",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19678
 },
 {
 "id": "ia-eyeopener_vol59_issue3_Sept24-2025",
 "slug": "ia-eyeopener-vol59-issue3-sept24-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19550
 },
 {
 "id": "ia-eyeopener_vol59_issue4_Oct1-2025",
 "slug": "ia-eyeopener-vol59-issue4-oct1-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19608
 },
 {
 "id": "ia-eyeopener_vol59_issue5_Oct8-2025",
 "slug": "ia-eyeopener-vol59-issue5-oct8-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19558
 },
 {
 "id": "ia-eyeopener_vol59_issue6_Oct22-2025",
 "slug": "ia-eyeopener-vol59-issue6-oct22-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19540
 },
 {
 "id": "ia-eyeopener_vol59_issue7_Oct29-2025",
 "slug": "ia-eyeopener-vol59-issue7-oct29-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19501
 },
 {
 "id": "ia-eyeopener_vol59_issue8_Nov5-2025",
 "slug": "ia-eyeopener-vol59-issue8-nov5-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19479
 },
 {
 "id": "ia-eyeopener_vol59_issue9_Nov12-2025",
 "slug": "ia-eyeopener-vol59-issue9-nov12-2025",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19536
 },
 {
 "id": "ia-godmancollectio00godm",
 "slug": "ia-godmancollectio00godm",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19847
 },
 {
@@ -62296,7 +62268,7 @@
 "id": "ia-Ayer_885_G9_1883",
 "slug": "ia-ayer-885-g9-1883",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19751
 },
 {
@@ -62310,63 +62282,63 @@
 "id": "ia-the-link-vol-28-no-01",
 "slug": "ia-the-link-vol-28-no-01",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19734
 },
 {
 "id": "ia-the-link-vol-28-no-02",
 "slug": "ia-the-link-vol-28-no-02",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19824
 },
 {
 "id": "ia-the-link-vol-28-no-03",
 "slug": "ia-the-link-vol-28-no-03",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19883
 },
 {
 "id": "ia-the-link-vol-28-no-04",
 "slug": "ia-the-link-vol-28-no-04",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19732
 },
 {
 "id": "ia-the-link-vol-28-no-05",
 "slug": "ia-the-link-vol-28-no-05",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19662
 },
 {
 "id": "ia-the-link-vol-28-no-06",
 "slug": "ia-the-link-vol-28-no-06",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19775
 },
 {
 "id": "ia-the-link-vol-28-no-07",
 "slug": "ia-the-link-vol-28-no-07",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19717
 },
 {
 "id": "ia-b33774894",
 "slug": "ia-b33774894",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19449
 },
 {
 "id": "ia-b33774705",
 "slug": "ia-b33774705",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19901
 },
 {
@@ -62380,14 +62352,14 @@
 "id": "ia-McGillLibrary-osl_almanac_centaur-1888-52979",
 "slug": "ia-mcgilllibrary-osl-almanac-centaur-1888-52979",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19755
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_wells-richardson-new-york-1885-53234",
 "slug": "ia-mcgilllibrary-osl-almanac-wells-richardson-new-york-1885-53234",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19848
 },
 {
@@ -62401,35 +62373,35 @@
 "id": "ia-McGillLibrary-osl_almanac_chamberlain-shoshonees-1869-53216",
 "slug": "ia-mcgilllibrary-osl-almanac-chamberlain-shoshonees-1869-53216",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19830
 },
 {
 "id": "ia-b33773634",
 "slug": "ia-b33773634",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19911
 },
 {
 "id": "ia-b30546278_0001",
 "slug": "ia-b30546278-0001",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19758
 },
 {
 "id": "ia-b2877677x_0003",
 "slug": "ia-b2877677x-0003",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19660
 },
 {
 "id": "ia-b33773488",
 "slug": "ia-b33773488",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19889
 },
 {
@@ -62443,147 +62415,147 @@
 "id": "ia-Ayer_BS345_C61_1871",
 "slug": "ia-ayer-bs345-c61-1871",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19778
 },
 {
 "id": "ia-Ayer_BS345_C51_1874",
 "slug": "ia-ayer-bs345-c51-1874",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19956
 },
 {
 "id": "ia-McGillLibrary-mucc_bride-of-the-sun_PQ2623E6B7-52874",
 "slug": "ia-mcgilllibrary-mucc-bride-of-the-sun-pq2623e6b7-52874",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19427
 },
 {
 "id": "ia-b33774869",
 "slug": "ia-b33774869",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19825
 },
 {
 "id": "ia-McGillLibrary-osl_cerebral-palsies-of-children_WSO82c1889a_c1-53360",
 "slug": "ia-mcgilllibrary-osl-cerebral-palsies-of-children-wso82c1889a-c1-53360",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19648
 },
 {
 "id": "ia-b3045282x",
 "slug": "ia-b3045282x",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19838
 },
 {
 "id": "ia-b33492517",
 "slug": "ia-b33492517",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19520
 },
 {
 "id": "ia-b29338748",
 "slug": "ia-b29338748",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19823
 },
 {
 "id": "ia-b33774298",
 "slug": "ia-b33774298",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19449
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_wells-richardson-diamond-1897-53210",
 "slug": "ia-mcgilllibrary-osl-almanac-wells-richardson-diamond-1897-53210",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19910
 },
 {
 "id": "ia-McGillLibrary-rbsc_north-west-passage_G6651850M331856-53390",
 "slug": "ia-mcgilllibrary-rbsc-north-west-passage-g6651850m331856-53390",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19077
 },
 {
 "id": "ia-b33952127",
 "slug": "ia-b33952127",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19605
 },
 {
 "id": "ia-b33951962",
 "slug": "ia-b33951962",
 "language": "und",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19602
 },
 {
 "id": "ia-b33773580",
 "slug": "ia-b33773580",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19736
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_kendall_doctor-1884-52889",
 "slug": "ia-mcgilllibrary-osl-almanac-kendall-doctor-1884-52889",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19862
 },
 {
 "id": "ia-b33774316",
 "slug": "ia-b33774316",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19881
 },
 {
 "id": "ia-b33774390",
 "slug": "ia-b33774390",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19883
 },
 {
 "id": "ia-b30511069",
 "slug": "ia-b30511069",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19852
 },
 {
 "id": "ia-Ayer_BS345_C61_1871b",
 "slug": "ia-ayer-bs345-c61-1871b",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19795
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_worlds-dispensary-fortune-teller-1900z-53144",
 "slug": "ia-mcgilllibrary-osl-almanac-worlds-dispensary-fortune-teller-1900z-53144",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19661
 },
 {
 "id": "ia-b33774584",
 "slug": "ia-b33774584",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19615
 },
 {
@@ -62597,77 +62569,77 @@
 "id": "ia-b29289695",
 "slug": "ia-b29289695",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19775
 },
 {
 "id": "ia-b30451814",
 "slug": "ia-b30451814",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19756
 },
 {
 "id": "ia-historyofancient00robe_0",
 "slug": "ia-historyofancient00robe-0",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19780
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_fowle-1858-53042",
 "slug": "ia-mcgilllibrary-osl-almanac-fowle-1858-53042",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19789
 },
 {
 "id": "ia-b29009789",
 "slug": "ia-b29009789",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19802
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_household-1889-52919",
 "slug": "ia-mcgilllibrary-osl-almanac-household-1889-52919",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19867
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_edmanson_household-1886-53126",
 "slug": "ia-mcgilllibrary-osl-almanac-edmanson-household-1886-53126",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19917
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_henry-1882-52943",
 "slug": "ia-mcgilllibrary-osl-almanac-henry-1882-52943",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19763
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_chase_ills-1898-53006",
 "slug": "ia-mcgilllibrary-osl-almanac-chase-ills-1898-53006",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19713
 },
 {
 "id": "ia-b32159110",
 "slug": "ia-b32159110",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19747
 },
 {
 "id": "ia-McGillLibrary-rbsc_land-of-the-white-bear_G6701875L54-53384",
 "slug": "ia-mcgilllibrary-rbsc-land-of-the-white-bear-g6701875l54-53384",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19436
 },
 {
@@ -62681,35 +62653,35 @@
 "id": "ia-medallicportrait00hill_0",
 "slug": "ia-medallicportrait00hill-0",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19880
 },
 {
 "id": "ia-b33773506",
 "slug": "ia-b33773506",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19912
 },
 {
 "id": "ia-mindofartistthou02biny",
 "slug": "ia-mindofartistthou02biny",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19899
 },
 {
 "id": "ia-b30528999_0001",
 "slug": "ia-b30528999-0001",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19894
 },
 {
 "id": "ia-b3377478x",
 "slug": "ia-b3377478x",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19906
 },
 {
@@ -62723,63 +62695,63 @@
 "id": "ia-b29295634",
 "slug": "ia-b29295634",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19818
 },
 {
 "id": "ia-b22041886",
 "slug": "ia-b22041886",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19565
 },
 {
 "id": "ia-b30535785",
 "slug": "ia-b30535785",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19876
 },
 {
 "id": "ia-b2878019x",
 "slug": "ia-b2878019x",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19361
 },
 {
 "id": "ia-b33774560",
 "slug": "ia-b33774560",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19888
 },
 {
 "id": "ia-b33771881",
 "slug": "ia-b33771881",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19097
 },
 {
 "id": "ia-b33774006",
 "slug": "ia-b33774006",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19878
 },
 {
 "id": "ia-b3377450x",
 "slug": "ia-b3377450x",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19884
 },
 {
 "id": "ia-b20411996",
 "slug": "ia-b20411996",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19856
 },
 {
@@ -62807,56 +62779,56 @@
 "id": "ia-McGillLibrary-osl_almanac_fowler-1842-53048",
 "slug": "ia-mcgilllibrary-osl-almanac-fowler-1842-53048",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19838
 },
 {
 "id": "ia-b33489725_0001",
 "slug": "ia-b33489725-0001",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19845
 },
 {
 "id": "ia-b33772320",
 "slug": "ia-b33772320",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19660
 },
 {
 "id": "ia-b33765510_0002",
 "slug": "ia-b33765510-0002",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 18890
 },
 {
 "id": "ia-b33773270",
 "slug": "ia-b33773270",
 "language": "und",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19855
 },
 {
 "id": "ia-b33771868",
 "slug": "ia-b33771868",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19850
 },
 {
 "id": "ia-b33773993",
 "slug": "ia-b33773993",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19845
 },
 {
 "id": "ia-b33773312",
 "slug": "ia-b33773312",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19820
 },
 {
@@ -62877,7 +62849,7 @@
 "id": "ia-religiousworlddi02adam_0",
 "slug": "ia-religiousworlddi02adam-0",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19864
 },
 {
@@ -62898,49 +62870,49 @@
 "id": "ia-b33773129",
 "slug": "ia-b33773129",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 18988
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_northrop_lyman_social-1877-53354",
 "slug": "ia-mcgilllibrary-osl-almanac-northrop-lyman-social-1877-53354",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19748
 },
 {
 "id": "ia-b33774225",
 "slug": "ia-b33774225",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19639
 },
 {
 "id": "ia-b33774365",
 "slug": "ia-b33774365",
 "language": "und",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19696
 },
 {
 "id": "ia-b33774328",
 "slug": "ia-b33774328",
 "language": "und",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19646
 },
 {
 "id": "ia-b29305755",
 "slug": "ia-b29305755",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 18726
 },
 {
 "id": "ia-b33291822",
 "slug": "ia-b33291822",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19243
 },
 {
@@ -62954,21 +62926,21 @@
 "id": "ia-b33774493",
 "slug": "ia-b33774493",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19704
 },
 {
 "id": "ia-b33772290",
 "slug": "ia-b33772290",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19869
 },
 {
 "id": "ia-b33774468",
 "slug": "ia-b33774468",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19843
 },
 {
@@ -62982,63 +62954,63 @@
 "id": "ia-b33952103",
 "slug": "ia-b33952103",
 "language": "und",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19662
 },
 {
 "id": "ia-McGillLibrary-rbsc_voyage-of-the-discovery-v2_G8501901D68S361905-53405",
 "slug": "ia-mcgilllibrary-rbsc-voyage-of-the-discovery-v2-g8501901d68s361905-53405",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19336
 },
 {
 "id": "ia-McGillLibrary-rbsc_voyage-of-the-discovery-v1_G8501901D68S361905-53402",
 "slug": "ia-mcgilllibrary-rbsc-voyage-of-the-discovery-v1-g8501901d68s361905-53402",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19323
 },
 {
 "id": "ia-McGillLibrary-rbsc_voyage-of-the-fox_G6651857M2551881-53408",
 "slug": "ia-mcgilllibrary-rbsc-voyage-of-the-fox-g6651857m2551881-53408",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19779
 },
 {
 "id": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v3-53468",
 "slug": "ia-mcgilllibrary-rbsc-burney-the-wanderer-pr3316a4w31814c-v3-53468",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19613
 },
 {
 "id": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v1-53426",
 "slug": "ia-mcgilllibrary-rbsc-burney-the-wanderer-pr3316a4w31814c-v1-53426",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19821
 },
 {
 "id": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v2-53432",
 "slug": "ia-mcgilllibrary-rbsc-burney-the-wanderer-pr3316a4w31814c-v2-53432",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19813
 },
 {
 "id": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v4-53435",
 "slug": "ia-mcgilllibrary-rbsc-burney-the-wanderer-pr3316a4w31814c-v4-53435",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19518
 },
 {
 "id": "ia-McGillLibrary-rbsc_burney_the-wanderer_PR3316A4W31814c_v5-53438",
 "slug": "ia-mcgilllibrary-rbsc-burney-the-wanderer-pr3316a4w31814c-v5-53438",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19683
 },
 {
@@ -63052,7 +63024,7 @@
 "id": "ia-McGillLibrary-osl_almanac_hartman_world-1897-53198",
 "slug": "ia-mcgilllibrary-osl-almanac-hartman-world-1897-53198",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19771
 },
 {
@@ -63066,14 +63038,14 @@
 "id": "ia-b22032320",
 "slug": "ia-b22032320",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 18864
 },
 {
 "id": "ia-b29306267",
 "slug": "ia-b29306267",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 18942
 },
 {
@@ -63094,7 +63066,7 @@
 "id": "ia-torridepicenardi02somm",
 "slug": "ia-torridepicenardi02somm",
 "language": "it",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19676
 },
 {
@@ -63171,14 +63143,14 @@
 "id": "ia-b33774882",
 "slug": "ia-b33774882",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19694
 },
 {
 "id": "ia-b33774857",
 "slug": "ia-b33774857",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19910
 },
 {
@@ -63192,35 +63164,35 @@
 "id": "ia-b30529335_0002",
 "slug": "ia-b30529335-0002",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19902
 },
 {
 "id": "ia-b30537198_0001",
 "slug": "ia-b30537198-0001",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19866
 },
 {
 "id": "ia-b30452776_0002",
 "slug": "ia-b30452776-0002",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19919
 },
 {
 "id": "ia-b3377352x",
 "slug": "ia-b3377352x",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19914
 },
 {
 "id": "ia-b33774146",
 "slug": "ia-b33774146",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19912
 },
 {
@@ -63255,21 +63227,21 @@
 "id": "ia-McGillLibrary-rbsc_triton-fish-game-club-collection_SH403T75T751894-53429",
 "slug": "ia-mcgilllibrary-rbsc-triton-fish-game-club-collection-sh403t75t751894-53429",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19950
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_tuck-1877-53204",
 "slug": "ia-mcgilllibrary-osl-almanac-tuck-1877-53204",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19883
 },
 {
 "id": "ia-turnerssketchesd02finb",
 "slug": "ia-turnerssketchesd02finb",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19585
 },
 {
@@ -63290,14 +63262,14 @@
 "id": "ia-b33952620",
 "slug": "ia-b33952620",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19743
 },
 {
 "id": "ia-uitvlaanderensku00beug",
 "slug": "ia-uitvlaanderensku00beug",
 "language": "nl",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19805
 },
 {
@@ -63339,14 +63311,14 @@
 "id": "ia-b20401772",
 "slug": "ia-b20401772",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19745
 },
 {
 "id": "ia-leetaru_silurian-form",
 "slug": "ia-leetaru-silurian-form",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19631
 },
 {
@@ -63374,14 +63346,14 @@
 "id": "ia-McGillLibrary-osl_almanac_vennor-1877-53168",
 "slug": "ia-mcgilllibrary-osl-almanac-vennor-1877-53168",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19847
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_vennor-1882-53177",
 "slug": "ia-mcgilllibrary-osl-almanac-vennor-1882-53177",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19844
 },
 {
@@ -63395,42 +63367,42 @@
 "id": "ia-b3053835x",
 "slug": "ia-b3053835x",
 "language": "nl",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19683
 },
 {
 "id": "ia-vindiciaechristi00alle",
 "slug": "ia-vindiciaechristi00alle",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19623
 },
 {
 "id": "ia-b30514137",
 "slug": "ia-b30514137",
 "language": "la",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19054
 },
 {
 "id": "ia-vongriechischerm00mich",
 "slug": "ia-vongriechischerm00mich",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19052
 },
 {
 "id": "ia-vorlesungenuberd00krau_0",
 "slug": "ia-vorlesungenuberd00krau-0",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19607
 },
 {
 "id": "ia-b33773646",
 "slug": "ia-b33773646",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 18986
 },
 {
@@ -63451,49 +63423,49 @@
 "id": "ia-WAND2026511217",
 "slug": "ia-wand2026511217",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19824
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_warner-log-1888-52916",
 "slug": "ia-mcgilllibrary-osl-almanac-warner-log-1888-52916",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19692
 },
 {
 "id": "ia-weatherlore00inwa",
 "slug": "ia-weatherlore00inwa",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19770
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_wells-richardson-weather-1897-53240",
 "slug": "ia-mcgilllibrary-osl-almanac-wells-richardson-weather-1897-53240",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19825
 },
 {
 "id": "ia-b29316042",
 "slug": "ia-b29316042",
 "language": "und",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19041
 },
 {
 "id": "ia-whatischurchhist00scha_0",
 "slug": "ia-whatischurchhist00scha-0",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19948
 },
 {
 "id": "ia-wilhelmtrubnermi02rose",
 "slug": "ia-wilhelmtrubnermi02rose",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 18888
 },
 {
@@ -63514,7 +63486,7 @@
 "id": "ia-Ayer_BS345_D25_1874",
 "slug": "ia-ayer-bs345-d25-1874",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19965
 },
 {
@@ -63528,49 +63500,49 @@
 "id": "ia-McGillLibrary-rbsc_yachting-in-the-arctic-seas_G780L24x1876-53414",
 "slug": "ia-mcgilllibrary-rbsc-yachting-in-the-arctic-seas-g780l24x1876-53414",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19837
 },
 {
 "id": "ia-Ayer_BS345_A97_1889",
 "slug": "ia-ayer-bs345-a97-1889",
 "language": "en",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19602
 },
 {
 "id": "ia-b22019273_0006",
 "slug": "ia-b22019273-0006",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 18862
 },
 {
 "id": "ia-b33952590",
 "slug": "ia-b33952590",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19698
 },
 {
 "id": "ia-b28981352",
 "slug": "ia-b28981352",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19661
 },
 {
 "id": "ia-zurpsychologiede02verw_0",
 "slug": "ia-zurpsychologiede02verw-0",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19665
 },
 {
 "id": "ia-zurcherbildnisse00unse",
 "slug": "ia-zurcherbildnisse00unse",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19657
 },
 {
@@ -63612,7 +63584,7 @@
 "id": "ia-b33951470",
 "slug": "ia-b33951470",
 "language": "de",
-"reason": "template only (no description from the text)",
+"reason": "bad scan (garbled text)",
 "chars": 19659
 },
 {

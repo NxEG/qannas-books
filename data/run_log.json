@@ -224,5 +224,14 @@
   "added_other": 0,
   "numbers_for": "2026-12-27",
   "backlog_waiting": 2105
+ },
+ {
+  "ts": "2026-12-27T15:24:12Z",
+  "type": "schedule",
+  "items": 9401,
+  "added_arabic": 6,
+  "added_other": 0,
+  "numbers_for": "2026-12-27",
+  "backlog_waiting": 2105
  }
 ]

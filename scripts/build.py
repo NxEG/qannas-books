@@ -148,23 +148,32 @@ for _b in books:
 # and once written it only moves up: a later run may add to the day, nothing
 # takes the day back down. total and by_source are facts about the catalogue
 # now, so they are rewritten every run.
-# Records whose text could not be read at the source. Their page shows the
-# record's fields and says so; nothing else is claimed about them. Written down
-# with the reason so nobody re-tests them next week expecting a different answer
-# (26 Dec: 896 Latin records, all tested, none readable).
+# Records whose page shows fields instead of a description, and why. Same
+# condition the page itself uses (CONTENT has specs), so the file and the site
+# can never disagree: 4,232 pages, not the 4,089 that "ok is not true" counted -
+# 143 records did read a little text, just under the 2,000-character floor.
 try:
     _sig = json.load(open(os.path.join(D, "desc_signals.json"), encoding="utf-8"))
 except Exception:
     _sig = {}
-if _sig:
-    _nod = [{"id": b["id"], "slug": b.get("slug"), "language": b.get("language") or "",
-             "reason": "no readable text at source"}
-            for b in books if not (_sig.get(b["id"]) or {}).get("ok")]
+if CONTENT:
+    _nod = []
+    for _b in books:
+        if not ((CONTENT.get(_b["id"]) or {}).get("specs") or []):
+            continue
+        _s = _sig.get(_b["id"]) or {}
+        _nod.append({"id": _b["id"], "slug": _b.get("slug"),
+                     "language": _b.get("language") or "",
+                     "reason": "text too short to describe" if _s.get("ok") is True
+                               else "no readable text at source",
+                     "chars": _s.get("chars") or 0})
     json.dump(_nod, open(os.path.join(D, "no-description.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=0)
-    print("no description available: %d record(s), fields page + a line that says so" % len(_nod))
+    _thin = sum(1 for r in _nod if r["reason"].startswith("text too short"))
+    print("no description available: %d record(s) - %d unreadable, %d too short"
+          % (len(_nod), len(_nod) - _thin, _thin))
 else:
-    print("REFUSING to write no-description.json: desc_signals.json is empty or missing")
+    print("REFUSING to write no-description.json: content.json is empty or missing")
 
 UPDATES_P = os.path.join(D, "updates.json")
 try:
@@ -594,8 +603,7 @@ def _specs_block(c):
                        % (esc(k), esc(v)) for k, v in specs if str(v or "").strip())
         return ('<h2 class="about-h">بيانات السجل</h2>'
                 '<dl class="specs">' + rows + '</dl>'
-                '<p class="note no-desc">الوصف غير متاح لهذا السجل: نصّه لم يُقرأ آليًا من نسخته الممسوحة، '
-                'فالصفحة تعرض بيانات سجله كما هى، والقراءة والتحميل من صفحة المصدر.</p>')
+                '<p class="note no-desc">الوصف غير متاح لهذا السجل: نصّه الممسوح لم يُقرأ آليًا.</p>')
     about = c.get("about") or ""
     if about:
         return '<h2 class="about-h">عن الكتاب</h2><p class="lede">' + esc(about) + '</p>'

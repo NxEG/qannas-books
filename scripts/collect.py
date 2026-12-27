@@ -1240,7 +1240,8 @@ def main():
 
     if first_run:
         added = len(allrecs)
-    print("total books:", len(allrecs), "| new today:", added)
+    print("total books:", len(allrecs), "| created this run (before dedupe):", added,
+          "| new in the catalogue today:", sum(1 for r in allrecs if r.get("added") == TODAY))
 
 
 if __name__ == "__main__":

@@ -183,17 +183,7 @@ for _e in _log:
         _e["added_other"] = max(0, _now - _e["added_arabic"])
         print("day %s: claimed %d added, the catalogue holds %d -> %d/%d/%d"
               % (_d, _was, _now, _e["added"], _e["added_arabic"], _e["added_other"]))
-    # A split bigger than the total under it is a row that contradicts itself
-    # (20 Dec: 0 added, 1,489/927 beneath). Keep the row, drop the contradiction.
-    _a = _e.get("added_arabic")
-    _o = _e.get("added_other")
-    if isinstance(_a, int) or isinstance(_o, int):
-        _sum = (_a or 0) + (_o or 0)
-        if _sum > int(_e.get("added") or 0):
-            _e["added_arabic"] = min(_a or 0, int(_e.get("added") or 0))
-            _e["added_other"] = max(0, int(_e.get("added") or 0) - _e["added_arabic"])
-            print("day %s: split %s/%s exceeded added %s -> %s/%s"
-                  % (_d, _a, _o, _e.get("added"), _e["added_arabic"], _e["added_other"]))
+
 _prev_day = next((e for e in _log if e.get("date") == _TODAY), None)
 if _prev_day is not None and _entry["added"] <= int(_prev_day.get("added") or 0):
     # Equal or lower: keep the day exactly as first written. Taking the new

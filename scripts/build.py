@@ -704,7 +704,12 @@ def stamp(ts):
     return "%d %s %02d:%02d" % (dtv.day, MONTHS_AR[dtv.month - 1], dtv.hour, dtv.minute)
 
 
-last_auto = next((r["ts"] for r in reversed(_runs) if r.get("type") == "auto"), None)
+# Every run used to be written down as "auto": the workflow hardcoded the word,
+# so "was this the cron or a dispatch?" could not be answered from the log at all
+# (27 Dec). The workflow now records github.event_name, and "auto" stays in the
+# test for the entries written before that.
+last_auto = next((r["ts"] for r in reversed(_runs)
+                  if r.get("type") in ("auto", "schedule")), None)
 last_manual = next((r["ts"] for r in reversed(_runs) if r.get("type") == "manual"), None)
 def _asset_version():
     """Cache-buster from the asset's own bytes, not from the build clock.

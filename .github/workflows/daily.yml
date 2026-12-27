@@ -72,7 +72,7 @@ jobs:
       - name: Reject an excluded or shared description
         run: python scripts/halal_check.py
       - name: Record run
-        run: python scripts/mark_run.py auto
+        run: python scripts/mark_run.py ${{ github.event_name }}
       # A Latin-only title with no hand-written Arabic title may stay on the
       # site only while it is on the backlog. A new one fails the run.
       - name: Reject a Latin title with no Arabic title

@@ -227,21 +227,21 @@ def work(book):
     """
     src = book.get("src_id")
     if not src or book.get("source") != "archive":
-        return book["id"], [], None, "not_archive"
+        return book["id"], [], None, "not-archive"
     try:
         name = text_file(src)
-    except Exception:
-        return book["id"], [], None, "fetch_failed"
+    except Exception as _e:  # noqa: BLE001
+        return book["id"], [], None, "fetch-failed:%s" % getattr(_e, "code", "err")
     if not name:
-        return book["id"], [], None, "no_text_file"
+        return book["id"], [], None, "no-text-file"
     try:
         raw = fetch("https://archive.org/download/%s/%s"
                     % (urllib.parse.quote(src, safe=""), urllib.parse.quote(name, safe="")), 220000)
-    except Exception:
-        return book["id"], [], None, "fetch_failed"
+    except Exception as _e:  # noqa: BLE001
+        return book["id"], [], None, "fetch-failed:%s" % getattr(_e, "code", "err")
     heads = headings_from(raw)
     return book["id"], heads, round(ocr_quality.bad_ratio(raw[:200000]), 3), (
-        "ok" if heads else "read_no_headings")
+        "extracted" if heads else "read-none")
 
 
 def main():

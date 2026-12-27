@@ -129,14 +129,19 @@ def signals_for(book):
                 continue
             freq[w] = freq.get(w, 0) + 1
         ltopics = [w for w, c in sorted(freq.items(), key=lambda x: -x[1])[:14] if c > 1]
-        lhead = " ".join(good[:12])[:700]
+        lhead = " ".join(good[len(good) // 4:len(good) // 4 + 12])[:700]
         lheads = [l for l in good if len(l) < 90][:8]
         return book["id"], {"ok": bool(lhead), "chars": len(raw), "head": lhead,
                             "headings": lheads, "topics": ltopics,
                             "script": "latin"}
-    head = " ".join(good[:12])[:700]
+    # Read the book, not its cover. The first lines of a scanned book are the
+    # title page and the printer's line, and they are rubble in most scans: a
+    # description built from them describes the front matter. 27 Dec: the middle
+    # of the same file is clean Arabic while the first 400 bytes are noise.
+    _start = len(good) // 4
+    head = " ".join(good[_start:_start + 12])[:700]
     heads = [l for l in good if HEAD_RE.match(l)][:8]
-    words = re.findall(r"[\u0600-\u06FF]{3,}", " ".join(good[:400]))
+    words = re.findall(r"[\u0600-\u06FF]{3,}", " ".join(good[_start:_start + 400]))
     freq = {}
     for w in words:
         if w in STOP:

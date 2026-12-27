@@ -78,7 +78,11 @@ def signals_for(book):
             if (book.get("language") or "") != "ar":
                 _lok, _lm = text_quality.usable_latin(raw[:20000])
                 if not _lok:
-                    return book["id"], {"ok": False, "why": "text not readable %s" % _lm,
+                    # Mark it as tested under the Latin rules even when it fails,
+                    # or the retry condition picks it up again every run and the
+                    # same 896 records are re-fetched forever.
+                    return book["id"], {"ok": False, "script": "latin",
+                                        "why": "text not readable %s" % _lm,
                                         "chars": len(raw)}
                 latin = True
             else:
@@ -150,7 +154,13 @@ def main():
         return
     got = ok = 0
     with cf.ThreadPoolExecutor(max_workers=6) as ex:
+        _lang = {b["id"]: (b.get("language") or "") for b in todo}
         for bid, sig in ex.map(signals_for, todo):
+            # Whatever the outcome, a non-Arabic record has now been asked in
+            # its own script. Without this, the ones that fail before the text
+            # is even read ("no text file at source") come back every run.
+            if _lang.get(bid) != "ar" and "script" not in sig:
+                sig["script"] = "latin"
             done[bid] = sig
             got += 1
             if sig.get("ok"):

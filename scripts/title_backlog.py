@@ -80,18 +80,35 @@ def main():
         held = set(json.load(open(os.path.join(DATA, "held_titles.json"), encoding="utf-8")))
     except Exception:
         held = set()
-    new = [i for i in waiting if i not in listed_set and i not in held]
+    # 27 Dec, the owner's decision: a record with a Latin title is published
+    # with that title and a visible line saying so. The gate no longer refuses
+    # the page - it refuses a page that shows the title without the line, which
+    # is the failure that actually misleads a reader.
+    books = json.load(open(os.path.join(DATA, "books.json"), encoding="utf-8"))
+    by_id = {b["id"]: b for b in books}
+    missing_note = []
+    for i in waiting:
+        b = by_id.get(i)
+        if not b or not b.get("slug"):
+            continue
+        page = os.path.join(ROOT, "book", b["slug"] + ".html")
+        try:
+            html = open(page, encoding="utf-8").read()
+        except Exception:
+            missing_note.append((i, "no page"))
+            continue
+        if "title-note" not in html:
+            missing_note.append((i, "page has no title-note"))
     if held:
         print("held back by the build (not published): %d" % len(held))
-    print("Latin-only titles with no hand-written Arabic title: %d "
-          "(backlog lists %d)" % (len(waiting), len(listed)))
-    if new:
-        print("FAIL: %d page(s) need a hand-written Arabic title and are not on "
-              "the backlog, so they must not publish:" % len(new))
-        for i in new[:25]:
-            print("  " + i)
-        if len(new) > 25:
-            print("  … %d more" % (len(new) - 25))
+    print("Latin-only titles published: %d (backlog lists %d, held %d)"
+          % (len(waiting), len(listed), len(held)))
+    if missing_note:
+        print("FAIL: %d page(s) show a Latin title without saying so:" % len(missing_note))
+        for i, why in missing_note[:25]:
+            print("  %s (%s)" % (i, why))
+        if len(missing_note) > 25:
+            print("  … %d more" % (len(missing_note) - 25))
         return 1
     stale = len([i for i in listed if i not in waiting_set])
     if stale:

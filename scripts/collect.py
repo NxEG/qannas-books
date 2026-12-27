@@ -97,6 +97,23 @@ LANG_MAP = {
     "syriac": ("syr", "السريانية"), "coptic": ("cop", "القبطية"),
     "malay": ("ms", "الملايوية"), "ottoman turkish": ("tr", "التركية"),
     "multiple": ("mul", "لغات متعددة"), "": ("und", "غير محددة"),
+    # The source's own codes are ISO 639-2 (three letters). Without them every
+    # French/German/Italian/Latin book fell through to "und" and was then
+    # guessed to be English from the shape of its title (27 Dec: 30 of 100
+    # sampled "en" records were another language).
+    "eng": ("en", "الإنجليزية"), "fre": ("fr", "الفرنسية"), "fra": ("fr", "الفرنسية"),
+    "ger": ("de", "الألمانية"), "deu": ("de", "الألمانية"),
+    "ita": ("it", "الإيطالية"), "lat": ("la", "اللاتينية"), "spa": ("es", "الإسبانية"),
+    "dut": ("nl", "الهولندية"), "nld": ("nl", "الهولندية"),
+    "rus": ("ru", "الروسية"), "por": ("pt", "البرتغالية"),
+    "gre": ("el", "اليونانية"), "ell": ("el", "اليونانية"),
+    "ara": ("ar", "العربية"), "per": ("fa", "الفارسية"), "fas": ("fa", "الفارسية"),
+    "tur": ("tr", "التركية"), "urd": ("ur", "الأردية"), "heb": ("he", "العبرية"),
+    "san": ("sa", "السنسكريتية"), "chi": ("zh", "الصينية"), "zho": ("zh", "الصينية"),
+    "jpn": ("ja", "اليابانية"), "hin": ("hi", "الهندية"), "swe": ("sv", "السويدية"),
+    "dan": ("da", "الدنماركية"), "pol": ("pl", "البولندية"), "cat": ("ca", "الكاتالونية"),
+    "syr": ("syr", "السريانية"), "cop": ("cop", "القبطية"), "may": ("ms", "الملايوية"),
+    "msa": ("ms", "الملايوية"), "und": ("und", "غير محددة"), "mul": ("mul", "لغات متعددة"),
 }
 
 

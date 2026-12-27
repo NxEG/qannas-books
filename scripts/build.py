@@ -443,11 +443,27 @@ CAT_SYN = {
  "reference": ["مرجع", "موسوعة", "فهرس", "دورية"],
  "forms": ["عقود", "نماذج", "عقد", "صك"],
 }
+# The source's own language field is the only authority on language. When it
+# says nothing, the honest answer is "unspecified" - not a guess from the shape
+# of the title. That guess is what put 30 of 100 sampled English-shelf records
+# in the wrong language (27 Dec: French, German, Italian and Latin books all
+# stored as "en"). The one thing the text itself can settle is whether it is
+# Arabic, so that is the only inference left.
+try:
+    _sigs = json.load(open(os.path.join(D, "desc_signals.json"), encoding="utf-8"))
+except Exception:
+    _sigs = {}
+_guess_ar = _guess_und = 0
 seen = set()
 for b in books:
     if b.get("language") in (None, "", "und"):
-        b["language"] = "ar" if re.search(r"[\u0600-\u06FF]", b["title"]) else "en"
-        b["language_label"] = "العربية" if b["language"] == "ar" else "الإنجليزية"
+        _ar_ratio = ((_sigs.get(b["id"]) or {}).get("arabic_ratio") or 0)
+        if _ar_ratio >= 0.5:
+            b["language"], b["language_label"] = "ar", "العربية"
+            _guess_ar += 1
+        else:
+            b["language"], b["language_label"] = "und", "غير محددة"
+            _guess_und += 1
     b["cat_label"] = CAT.get(b["category"], b["category"])
     b["source_label"] = SRC.get(b["source"], b["source_label"])
     b["rights_label"] = b["rights"]["label"]

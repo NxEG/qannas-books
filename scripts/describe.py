@@ -53,6 +53,22 @@ def text_file(src_id):
     return None
 
 
+def gate_fields(m, sample):
+    """The numbers the gate actually looked at, in the record itself.
+
+    Every disagreement about a count today came from a number whose input was
+    invisible: which sample, how long, which measure. These fields travel with
+    the verdict so the next argument is about the data, not about memory.
+    """
+    m = m or {}
+    return {"sample_chars": len(sample),
+            "ar": round(m.get("arabic_ratio") or 0, 3),
+            "lat": round(m.get("latin_ratio") or 0, 3),
+            "one": round(m.get("one_char_ratio") or 0, 3),
+            "wl": round(m.get("avg_word_len") or 0, 2),
+            "unk": round(m.get("unknown_ratio") or 0, 3)}
+
+
 def signals_for(book):
     src = book.get("src_id")
     if not src or book.get("source") != "archive":
@@ -63,31 +79,40 @@ def signals_for(book):
             return book["id"], {"ok": False, "why": "no text file at source"}
         raw = fetch("https://archive.org/download/%s/%s"
                     % (urllib.parse.quote(src, safe=""), urllib.parse.quote(name, safe="")),
-                    limit=20000)
+                    limit=120000)
     except Exception as e:  # noqa: BLE001
         return book["id"], {"ok": False, "why": "fetch failed: %s" % str(e)[:60]}
     # A long text is not a readable one: measure it before calling it ok.
     latin = False
     try:
         import text_quality
-        _ok, _m = text_quality.usable(raw[:20000])
+        # limit above is BYTES: 20,000 bytes of Arabic is ~7,000 characters, so
+        # the gate was judging a third of the sample it meant to judge and sat
+        # on its own threshold (27 Dec: 9 of 60 rejected records pass on the
+        # full 20,000 characters). Measure the characters, and say how many.
+        _sample = raw[:20000]
+        _ok, _m = text_quality.usable(_sample)
         if not _ok:
             # A book in English is not a broken Arabic scan. When the record's
             # language is not Arabic, ask the question in that script's terms
             # before calling the text unreadable.
             if (book.get("language") or "") != "ar":
-                _lok, _lm = text_quality.usable_latin(raw[:20000])
+                _lok, _lm = text_quality.usable_latin(_sample)
                 if not _lok:
                     # Mark it as tested under the Latin rules even when it fails,
                     # or the retry condition picks it up again every run and the
                     # same 896 records are re-fetched forever.
-                    return book["id"], {"ok": False, "script": "latin",
-                                        "why": "text not readable %s" % _lm,
-                                        "chars": len(raw)}
+                    _f = {"ok": False, "script": "latin",
+                          "why": "text not readable %s" % _lm,
+                          "chars": len(raw)}
+                    _f.update(gate_fields(_lm, _sample))
+                    return book["id"], _f
                 latin = True
             else:
-                return book["id"], {"ok": False, "why": "text not readable %s" % _m,
-                                    "chars": len(raw)}
+                _f = {"ok": False, "why": "text not readable %s" % _m,
+                      "chars": len(raw)}
+                _f.update(gate_fields(_m, _sample))
+                return book["id"], _f
     except Exception:
         pass
     lines = [re.sub(r"\s+", " ", l).strip() for l in raw.splitlines()]

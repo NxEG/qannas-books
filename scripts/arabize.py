@@ -260,14 +260,11 @@ def main():
                 # The source's own language field is authoritative; never infer
                 # a language from the shape of a romanised title.
                 continue
-            t = orig_t.lower()
-            if re.search(r"[äöüß]|\b(der|die|das|und|über|von|zur)\b", t):
-                b["language"], b["language_label"] = "de", "الألمانية"
-            elif re.search(r"\b(la|le|les|des|du|et|ou|sur)\b", t):
-                b["language"], b["language_label"] = "fr", "الفرنسية"
-            else:
-                b["language"], b["language_label"] = "en", "الإنجليزية"
-            stats["reclassified"] += 1
+            # A title is not evidence of a language. Guessing de/fr/en from the
+            # words in a title is how French books ended up on the English
+            # shelf; the record keeps whatever its source said, and the title
+            # is left alone.
+            stats["left_as_source"] = stats.get("left_as_source", 0) + 1
             continue
         if new_t is None:
             # An English catalogue description ("Commentary on ... Volume 2") is not a

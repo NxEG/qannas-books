@@ -74,6 +74,10 @@ jobs:
         run: python scripts/verify_links.py
       - name: Every image the pages point at exists
         run: python scripts/asset_check.py --local
+      # A field the page refuses to print is a rejected field, not a converted
+      # one. The register is written every run so the batch line can count it.
+      - name: Register a field the page drops
+        run: python scripts/field_rejects.py && python scripts/field_rejects.py --check
       - name: Rebuild site
         run: python scripts/build.py
       # A record may not claim a description it does not have: a false label
@@ -84,10 +88,6 @@ jobs:
       # are not. The page is the thing checked, not the helper that formats it.
       - name: Reject Latin digits in interface numbers
         run: python scripts/numeral_check.py --limit=20000
-      # A field the page refuses to print is a rejected field, not a converted
-      # one. The register is written every run so the batch line can count it.
-      - name: Register a field the page drops
-        run: python scripts/field_rejects.py && python scripts/field_rejects.py --check
       # A description with no source label reads as if we wrote it. Three
       # labels, no fourth: book text, the record's own words, or none.
       - name: Reject a description with no source label

@@ -1,0 +1,39 @@
+# A failure record written from inside the failing run cannot name the step:
+# the Actions API only knows a step failed once the job is over. Run 86 proved
+# it - record_failure.py asked, got "no failed step for this run", and wrote a
+# record with no cause. This runs after the fact, on the completed run.
+name: record-failure
+on:
+  workflow_run:
+    workflows: ["daily-catalogue"]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  record:
+    if: github.event.workflow_run.conclusion != 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Record the failing step of that run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_RUN_ID: ${{ github.event.workflow_run.id }}
+          GITHUB_RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python scripts/record_failure.py || true
+          git config user.name "qannas-books-bot"
+          git config user.email "books@nxeg.local"
+          git add data/last_failure.json
+          git commit -m "record failure of run ${GITHUB_RUN_NUMBER}" || true
+          for i in 1 2 3; do
+            if git push; then break; fi
+            git fetch origin main && git rebase FETCH_HEAD || true
+            sleep 5
+          done

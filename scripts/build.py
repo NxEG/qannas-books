@@ -601,6 +601,7 @@ try:
     from slugs import slugify
     from values import clean_val, split_authors, ar_group, ar_digits
     from values import looks_like_name as _looks_like_name
+    from desclabel import source_for as _desc_source_for, label_for as _desc_label
 except Exception:  # noqa: BLE001
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from slugs import slugify
@@ -928,20 +929,19 @@ def _specs_block(c, b=None):
     # were measured as "no lede" on the live site).
     _src = _has_desc(b or {}, c)
     if _src == "about":
-        _an = ""
-        if (c.get("about_source") or "") == "book text":
-            _an = '<p class="title-note">وصف من نص الكتاب.</p>'
+        # Every lede carries its source. No page shows a description with no
+        # label: an unlabelled copy of the record reads as if we wrote it.
+        _src_key = "book text" if (c.get("about_source") or "") == "book text" else "record"
+        _an = '<p class="title-note desc-source">' + _desc_label({"desc": c.get("about") or ""},
+                                                     {"text": c.get("about") or "",
+                                                      "source": _src_key}) + '</p>'
         return ('<h2 class="about-h">عن الكتاب</h2><p class="lede">'
                 + esc(c.get("about") or "") + '</p>' + _an)
     if _src == "desc":
         _d = clean_desc(b.get("desc") or "", b.get("id") or "")
-        _note = ""
-        if (b.get("desc_source") or "") == "book text":
-            # The reader is told where the description came from: this one was
-            # written from the book's own text, not from the source record.
-            _note = '<p class="title-note">وصف من نص الكتاب.</p>'
-        elif not re.search(r"[\u0600-\u06FF]", _d):
-            _note = '<p class="title-note">الوصف كما فى السجل الأصلى.</p>'
+        # The label is decided by desclabel.source_for for every page, so a
+        # record's own words are never presented as ours.
+        _note = '<p class="title-note desc-source">' + _desc_label(b, DESCS.get(b.get("id"))) + '</p>'
         return '<h2 class="about-h">عن الكتاب</h2><p class="lede">' + esc(_d) + '</p>' + _note
     specs = c.get("specs") or []
     if specs:

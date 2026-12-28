@@ -78,6 +78,10 @@ jobs:
       # one. The register is written every run so the batch line can count it.
       - name: Register a field the page drops
         run: python scripts/field_rejects.py && python scripts/field_rejects.py --check
+      # A description with no source label reads as if we wrote it. Three
+      # labels, no fourth: book text, the record's own words, or none.
+      - name: Reject a description with no source label
+        run: python scripts/desc_source_label.py --check
       # The owner's halal filter, on the text itself: no sexual, sorcery,
       # astrology or other-faith devotional material in a description, and no
       # description shared verbatim by several records.

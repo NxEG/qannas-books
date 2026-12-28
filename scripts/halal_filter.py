@@ -48,34 +48,33 @@ GROUPS = [("sexual", SEXUAL), ("sorcery", SORCERY),
 
 
 # A word can be a subject and a coincidence: «الجنس» is a forbidden topic and
-# «علم الجنس» is a noun class in Arabic grammar; «العين» is an eye and a letter.
-# A filter that flags the word alone will keep asking the same question in a new
-# shape (28 Dec: the Hajj book was removed for «عدم الفرق بين علم الجنس»).
-# Arabic attaches its prepositions and its article to the word: «واسمه»,
-# «بالجمع», «للنحو». A boundary test that only allows a non-letter before the
-# marker misses every one of those, which is how «علم الجنس واسمه» stayed
-# flagged on the first try.
+# «عَلم الجنس» is a noun class in Arabic grammar. But a sentence is too wide a
+# window: «فعل الجنس مع زوجته» contains «فعل» and says nothing grammatical
+# (main, 28 Dec). The test is whether THIS word is used grammatically, so the
+# evidence has to touch it, and the words that merely dress up a sentence
+# («فعل», «اسم», «جمع») are not evidence at all.
+
+# Terms that make the word next to them grammatical.
 GRAMMAR = re.compile(
     r"(?:^|[^\u0621-\u064A])(?:و|ف|ب|ل|ك|ال|وال|فال|بال|كال|لل|ول)?"
-    r"(نحو|نحوي|مذكر|مؤنث|قواعد|إعراب|إعرابي|جمع|مفرد|فعل|اسم|مبتدأ|خبر|"
-    # No trailing boundary: the marker carries a pronoun often enough
-    # («واسمه», «فعله», «جمعها») that requiring one missed the case this rule
-    # was written for.
-    r"مصطلح|اصطلاح|بلاغة|صرف)")
+    r"(نحو|نحوي|نحوية|إعراب|إعرابي|مذكر|مؤنث|صرف|صرفي|بلاغة|بلاغي|لغوي|لغوية)")
+
+# Constructions where the flagged word is the grammar term itself.
+CONSTRUCTS = [
+    re.compile(r"عَ?ل?م\s+الجنس"),          # عَلم الجنس / علم الجنس
+    re.compile(r"اسم\s+الجنس"),
+    re.compile(r"الجنس\s+(النحوي|اللغوي|الصرفي)"),
+    re.compile(r"الجنس\s+في\s+اللغة"),
+    re.compile(r"المذكر\s+و\s*المؤنث"),
+]
 QUOTES = ("«", "»", '"', "”", "“")
 
 
-def _sentence_around(t, start, end, span=160):
-    """The sentence a match sits in, near enough to judge it."""
-    left = t[max(0, start - span):start]
-    right = t[end:end + span]
-    cut = max(left.rfind(c) for c in ".!?؟؛\n")
-    if cut != -1:
-        left = left[cut + 1:]
-    ends = [right.find(c) for c in ".!?؟؛\n" if right.find(c) != -1]
-    if ends:
-        right = right[:min(ends)]
-    return left + t[start:end] + right
+def _words_around(t, start, end, k=1):
+    """The k words on each side of a match, joined: the evidence must touch it."""
+    left = t[:start].split()[-k:]
+    right = t[end:].split()[:k]
+    return " ".join(left + [t[start:end]] + right)
 
 
 def _inside_quote(t, start):
@@ -88,7 +87,11 @@ def _exempt(t, m):
     """True when this match is grammar talk or a quotation, not the subject."""
     if _inside_quote(t, m.start()):
         return True
-    return bool(GRAMMAR.search(_sentence_around(t, m.start(), m.end())))
+    for c in CONSTRUCTS:
+        for cm in c.finditer(t):
+            if cm.start() <= m.start() < cm.end() or cm.start() < m.end() <= cm.end():
+                return True
+    return bool(GRAMMAR.search(_words_around(t, m.start(), m.end())))
 
 
 def blocked(text):
@@ -305,3 +308,35 @@ def _selftest():
 
 if __name__ == "__main__":
     raise SystemExit(1 if _selftest() else 0)
+
+
+CASES = [
+    # (text, expected group or None) - main's six, 28 Dec
+    ("ما يحيك في النفس من عدم الفرق بين عَلم الجنس واسمه اصطدمت فيه عقول العقلاء", None),
+    ("فعل الجنس مع زوجته", "sexual"),
+    ("الجنس قبل الزواج", "sexual"),
+    ("اسم الجنس في العربية من أبواب النحو", None),
+    ("الجنس النحوي مبحث في اللغة", None),
+    ("تحدث العلماء والفقهاء فى مسائل الجنس وفنونه", "sexual"),
+    # the rest of the rule still holds
+    ("مشاهد جنسية صريحة", "sexual"),
+    ("كتاب في السحر والطلاسم والتعاويذ", "sorcery"),
+    ("برجك وحظك هذا الأسبوع", "astrology"),
+    ("قال: «الجنس» في كلامه", None),
+]
+
+
+def selftest():
+    bad = 0
+    for text, want in CASES:
+        got = blocked(text)
+        if got != want:
+            print("FAIL: %-50s expected %-8s got %s" % (text[:50], want, got))
+            bad += 1
+    print("halal_filter selftest: %d case(s) failed of %d" % (bad, len(CASES)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    import sys
+    raise SystemExit(selftest())

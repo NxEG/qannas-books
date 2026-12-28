@@ -106,9 +106,9 @@
  {
   "date": "2026-12-25",
   "total": 9423,
-  "added": 148,
-  "added_arabic": 139,
-  "added_other": 9,
+  "added": 123,
+  "added_arabic": 123,
+  "added_other": 0,
   "by_source": {
    "archive": 9235,
    "arxiv": 39,
@@ -144,12 +144,12 @@
  },
  {
   "date": "2026-12-28",
-  "total": 9407,
+  "total": 9378,
   "added": 12,
   "added_arabic": 5,
   "added_other": 7,
   "by_source": {
-   "archive": 9219,
+   "archive": 9190,
    "arxiv": 39,
    "openstax": 122,
    "loc": 27

@@ -2317,13 +2317,6 @@
 "chars": 12745
 },
 {
-"id": "ia-DawodGISScience2014Copy",
-"slug": "ia-dawodgisscience2014copy",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11428
-},
-{
 "id": "ia-strategy_azmat",
 "slug": "ia-strategy-azmat",
 "language": "ar",
@@ -39655,13 +39648,6 @@
 "chars": 19940
 },
 {
-"id": "ia-kilmtarabymerat00fiskgoog",
-"slug": "ia-kilmtarabymerat00fiskgoog",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 19786
-},
-{
 "id": "ia-sahi-bukhari_202005",
 "slug": "ia-sahi-bukhari-202005",
 "language": "ar",
@@ -39723,13 +39709,6 @@
 "language": "en",
 "reason": "template only (no description from the text)",
 "chars": 19881
-},
-{
-"id": "ia-latifolmarifauc00jonggoog",
-"slug": "ia-latifolmarifauc00jonggoog",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 19876
 },
 {
 "id": "ia-way2sona_20170201",
@@ -41286,13 +41265,6 @@
 "chars": 14071
 },
 {
-"id": "ia-saadjaalfajjmis00schrgoog",
-"slug": "ia-saadjaalfajjmis00schrgoog",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 19883
-},
-{
 "id": "ia-shaneameeremuavia",
 "slug": "ia-shaneameeremuavia",
 "language": "ar",
@@ -41354,13 +41326,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19976
-},
-{
-"id": "ia-ablmahsinibntag00poppgoog",
-"slug": "ia-ablmahsinibntag00poppgoog",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 19667
 },
 {
 "id": "ia-ZiaUlAqaid",
@@ -42819,13 +42784,6 @@
 "chars": 19924
 },
 {
-"id": "ia-kitabelistiqali01salgoog",
-"slug": "ia-kitabelistiqali01salgoog",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 19117
-},
-{
 "id": "ia-McGillLibrary-rbsc_bw_hayat_BWLW16_v1-17154",
 "slug": "ia-mcgilllibrary-rbsc-bw-hayat-bwlw16-v1-17154",
 "language": "ar",
@@ -44086,13 +44044,6 @@
 "chars": 12031
 },
 {
-"id": "ia-McGillLibrary-isl_kitab-minhaj-al-sunnah_BP166I437791903_v4-20571",
-"slug": "ia-mcgilllibrary-isl-kitab-minhaj-al-sunnah-bp166i437791903-v4-20571",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 11640
-},
-{
 "id": "ia-poeticalworksofr00hebeiala",
 "slug": "ia-poeticalworksofr00hebeiala",
 "language": "en",
@@ -44294,13 +44245,6 @@
 "language": "fa",
 "reason": "no readable text at source",
 "chars": 11567
-},
-{
-"id": "ia-McGillLibrary-rbsc_ms-isl_0131-19674",
-"slug": "ia-mcgilllibrary-rbsc-ms-isl-0131-19674",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12021
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0076-18129",
@@ -44660,13 +44604,6 @@
 "chars": 19956
 },
 {
-"id": "ia-saadiaalfajmsar00marggoog",
-"slug": "ia-saadiaalfajmsar00marggoog",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 19895
-},
-{
 "id": "ia-northstarsouther02weppiala",
 "slug": "ia-northstarsouther02weppiala",
 "language": "en",
@@ -44910,13 +44847,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19971
-},
-{
-"id": "ia-saadiaalfajjmis00josegoog",
-"slug": "ia-saadiaalfajjmis00josegoog",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 19877
 },
 {
 "id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0184-17116",
@@ -46235,13 +46165,6 @@
 "chars": 19992
 },
 {
-"id": "ia-McGillLibrary-rbsc_isl_hidayat_KBP44076I267T541856-16805",
-"slug": "ia-mcgilllibrary-rbsc-isl-hidayat-kbp44076i267t541856-16805",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 0
-},
-{
 "id": "ia-AdaabERasool",
 "slug": "ia-adaaberasool",
 "language": "ar",
@@ -46604,13 +46527,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11624
-},
-{
-"id": "ia-McGillLibrary-rbsc_ms-isl_0152-18710",
-"slug": "ia-mcgilllibrary-rbsc-ms-isl-0152-18710",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12377
 },
 {
 "id": "ia-callfrompastothe00merriala",
@@ -47318,13 +47234,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12863
-},
-{
-"id": "ia-McGillLibrary-MS-BW-IVANOW-0201-17146",
-"slug": "ia-mcgilllibrary-ms-bw-ivanow-0201-17146",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 13521
 },
 {
 "id": "ia-McGillLibrary-rbsc_bw-ms-bw_ivanow-0200-17335",
@@ -48566,13 +48475,6 @@
 "chars": 12502
 },
 {
-"id": "ia-McGillLibrary-osl_robe_7785-83-20831",
-"slug": "ia-mcgilllibrary-osl-robe-7785-83-20831",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12924
-},
-{
 "id": "ia-McGillLibrary-rbsc-ms-bw-ivanow-0059-17198",
 "slug": "ia-mcgilllibrary-rbsc-ms-bw-ivanow-0059-17198",
 "language": "fa",
@@ -48774,13 +48676,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 13181
-},
-{
-"id": "ia-McGillLibrary-osl_ms389-39_004145226-18058",
-"slug": "ia-mcgilllibrary-osl-ms389-39-004145226-18058",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12019
 },
 {
 "id": "ia-QuranIndex_201711",
@@ -49147,20 +49042,6 @@
 "chars": 19962
 },
 {
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0009-18620",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0009-18620",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12546
-},
-{
-"id": "ia-McGillLibrary-rbsc_isl_sharh-al-bidayah_KBP300M37A34361863_v1-20102",
-"slug": "ia-mcgilllibrary-rbsc-isl-sharh-al-bidayah-kbp300m37a34361863-v1-20102",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12386
-},
-{
 "id": "ia-introductorylang00alonrich",
 "slug": "ia-introductorylang00alonrich",
 "language": "en",
@@ -49208,13 +49089,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
-},
-{
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0066-18544",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0066-18544",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12065
 },
 {
 "id": "ia-qayyumzamman_gmail_20160907",
@@ -49404,20 +49278,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11872
-},
-{
-"id": "ia-McGillLibrary-rbsc_isl_kitab-kanz_BP1872I481863-20077",
-"slug": "ia-mcgilllibrary-rbsc-isl-kitab-kanz-bp1872i481863-20077",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 11994
-},
-{
-"id": "ia-saadiaalfajjmis00gallgoog",
-"slug": "ia-saadiaalfajjmis00gallgoog",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 19414
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_kitab-al-jadwal_ISLM-OCTAVO-295-22053",
@@ -50113,13 +49973,6 @@
 "chars": 306
 },
 {
-"id": "ia-McGillLibrary-osl_robe_7785-37-20028",
-"slug": "ia-mcgilllibrary-osl-robe-7785-37-20028",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12454
-},
-{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0110-17943",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0110-17943",
 "language": "ar",
@@ -50400,13 +50253,6 @@
 "chars": 11514
 },
 {
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0121-18154",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0121-18154",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 11464
-},
-{
 "id": "ia-TafheemKhatamENabuwat",
 "slug": "ia-tafheemkhatamenabuwat",
 "language": "ar",
@@ -50554,13 +50400,6 @@
 "chars": 0
 },
 {
-"id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0128-18534",
-"slug": "ia-mcgilllibrary-rbsc-ms-bw-ivanow-0128-18534",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 14035
-},
-{
 "id": "ia-McGillLibrary-rbsc_isl_masalik-al-afham_KBP370M85A37371851_v2-19140",
 "slug": "ia-mcgilllibrary-rbsc-isl-masalik-al-afham-kbp370m85a37371851-v2-19140",
 "language": "ar",
@@ -50699,13 +50538,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 11928
-},
-{
-"id": "ia-McGillLibrary-rbsc_isl_sharh-al-jami_BP135A2S8331861_v4-18841",
-"slug": "ia-mcgilllibrary-rbsc-isl-sharh-al-jami-bp135a2s8331861-v4-18841",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12024
 },
 {
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0066-18124",
@@ -50855,13 +50687,6 @@
 "chars": 5766
 },
 {
-"id": "ia-McGillLibrary-osl_robe_389-23-20005",
-"slug": "ia-mcgilllibrary-osl-robe-389-23-20005",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12335
-},
-{
 "id": "ia-eng_715",
 "slug": "ia-eng-715",
 "language": "ar",
@@ -50937,13 +50762,6 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 2472
-},
-{
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0095-18556",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0095-18556",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 11528
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_024-19448",
@@ -52024,13 +51842,6 @@
 "chars": 148
 },
 {
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0041-18167",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0041-18167",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 11606
-},
-{
 "id": "ia-McGillLibrary-osl_robe_7786-40-20843",
 "slug": "ia-mcgilllibrary-osl-robe-7786-40-20843",
 "language": "ar",
@@ -52281,13 +52092,6 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 192
-},
-{
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0044-18119",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0044-18119",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12833
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_sharh-al-ziyarah_BP195S55A3771859-18838",
@@ -52738,13 +52542,6 @@
 "chars": 19314
 },
 {
-"id": "ia-McGillLibrary-rbsc_isl_BP194-1-B5-1895-18077",
-"slug": "ia-mcgilllibrary-rbsc-isl-bp194-1-b5-1895-18077",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 11824
-},
-{
 "id": "ia-zawalishbahfimaaahalbihilighairullah",
 "slug": "ia-zawalishbahfimaaahalbihilighairullah",
 "language": "ar",
@@ -52890,13 +52687,6 @@
 "language": "en",
 "reason": "no readable text at source",
 "chars": 0
-},
-{
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0102-18143",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0102-18143",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 13307
 },
 {
 "id": "ia-al-muatsar-al-mukhtasar",

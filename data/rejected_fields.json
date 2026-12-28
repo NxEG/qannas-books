@@ -1,6 +1,6 @@
 {
  "note": "Fields the page refuses to print, with the reason. Read by the batch counters: a dropped field is a rejected field, not a converted one.",
- "count": 41,
+ "count": 40,
  "entries": [
   {
    "id": "ia-5_20211030",
@@ -161,13 +161,6 @@
    "slug": "ia-mcgilllibrary-osl-paris-thesis-french-1887-t17-427970372-52871",
    "field": "publisher",
    "value": "1887.",
-   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
-  },
-  {
-   "id": "ia-McGillLibrary-osl_robe_7785-83-20831",
-   "slug": "ia-mcgilllibrary-osl-robe-7785-83-20831",
-   "field": "publisher",
-   "value": "1026 [1617]",
    "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
   },
   {

@@ -139,30 +139,28 @@ jobs:
           BASE=$(git rev-parse HEAD)   # the code this run built with
           git config user.name "qannas-books-bot"
           git config user.email "books@nxeg.local"
-          git add -A
+          # Only what this run wrote, named one by one. On 28 Dec a reset
+          # followed by `git add -A` staged this run's old working tree over the
+          # remote and put a book that a person had restored back on the removal
+          # list. A file this run did not touch is not ours to commit.
+          PATHS="data book cat assets sitemap.xml index.html 404.html report.html methodology.html log.html RUNBOOK.md"
+          git add -A -- $PATHS
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "daily: refresh catalogue $(date -u +%Y-%m-%d)"
-          # A person pushing to main while the run is working must not lose the
-          # day's work. Generated pages are never merged: take the incoming data,
-          # rebuild from it, and commit that.
           for i in 1 2 3; do
             if git push; then exit 0; fi
-            echo "push attempt $i failed; rebasing onto the remote head and rebuilding"
-            git rebase --abort || true
+            echo "push attempt $i rejected; rebasing on the remote head"
             git fetch origin main
-            # If scripts or the workflow changed on main while this run was
-            # building, the working tree still holds the OLD code: rebuilding
-            # with it and committing would overwrite the newer code with an
-            # older one (26 Dec: a 25-category fix was erased this way). Take
-            # the new code from the remote before rebuilding.
-            if git diff --name-only "$BASE" FETCH_HEAD 2>/dev/null | grep -qE '^(scripts/|\.github/)'; then
-              echo "code changed on main during this run; rebuilding with the new code"
-              git checkout FETCH_HEAD -- scripts .github
-            fi
-            git reset --mixed FETCH_HEAD
-            python scripts/content.py && python scripts/build.py
-            git add -A
-            git commit -m "rebuild after push race $(date -u +%Y-%m-%dT%H:%M)" || true
+            # Rebase, never reset. A reset would put this run's old tree back
+            # over whatever landed on the remote while it was working.
+            if ! git rebase FETCH_HEAD; then git rebase --abort; echo "rebase failed"; exit 1; fi
+            # The rebase may have brought newer code or data; build again so the
+            # commit that gets pushed is what this code builds from this data.
+            python scripts/content.py && python scripts/build.py || { echo "rebuild failed"; exit 1; }
+            python scripts/catalogue_delta.py --base "$BASE" || { echo "the catalogue lost records this run cannot explain"; exit 1; }
+            git add -A -- $PATHS
+            if git diff --cached --quiet; then echo "no changes after the rebase"; exit 0; fi
+            git commit -m "daily: rebuild on the remote head after a push race $(date -u +%Y-%m-%dT%H:%M)"
           done
           echo "could not push after 3 attempts"; exit 1
       # After publishing, not before: a new book's page does not exist on the

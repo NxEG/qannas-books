@@ -1493,7 +1493,9 @@ try:
                "at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")},
               open(os.path.join(D, "build_stamp.json"), "w", encoding="utf-8"),
               ensure_ascii=False)
-    print("build stamp: code %s | data %s | pages %d" % (_code, _data, len(_pages)))
+    # Say what the number is: "pages 9455" alone reads as "9455 compared".
+    print("build stamp written: code %s | data %s | pages stamped %d (compared later by "
+          "check_build_reproduces.py)" % (_code, _data, len(_pages)))
 except Exception as _e:
     print("build stamp not written: %s" % _e)
 print("built", n, "books;", len(urls), "urls")

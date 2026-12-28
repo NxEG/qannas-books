@@ -132,11 +132,24 @@
  {
   "date": "2026-12-27",
   "total": 9401,
-  "added": 9,
-  "added_arabic": 6,
-  "added_other": 3,
+  "added": 5,
+  "added_arabic": 1,
+  "added_other": 4,
   "by_source": {
    "archive": 9213,
+   "arxiv": 39,
+   "openstax": 122,
+   "loc": 27
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "total": 9408,
+  "added": 7,
+  "added_arabic": 0,
+  "added_other": 7,
+  "by_source": {
+   "archive": 9220,
    "arxiv": 39,
    "openstax": 122,
    "loc": 27

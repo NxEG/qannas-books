@@ -17,7 +17,7 @@ import os
 import re
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-from values import clean_val, split_authors  # noqa: E402
+from values import clean_val, split_authors, ar_num  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -227,8 +227,8 @@ def year_phrase(year):
         return ""
     if y < 1500:
         ce = int(round(y * 0.970224 + 621.5774))
-        return "سنة %s هجرية (نحو %s ميلادية)" % (y, ce)
-    return "سنة %s" % y
+        return "سنة %s هجرية (نحو %s ميلادية)" % (ar_num(y), ar_num(ce))
+    return "سنة %s" % ar_num(y)
 
 
 def century_of(year):
@@ -421,7 +421,9 @@ def sentences(book, sig, seed):
         if shape:
             sec["contents"] = "الكتاب مقسّم إلى %s." % shape
         else:
-            sec["contents"] = "الكتاب مرتّب على %d عنوانًا." % len(toc_heads)
+            _nh = len(toc_heads)
+            sec["contents"] = ("الكتاب مرتّب على عنوان واحد." if _nh == 1
+                               else "الكتاب مرتّب على %s عنوانًا." % ar_num(_nh))
     elif sig and sig.get("ok") and (sig.get("headings") or sig.get("topics")):
         parts = []
         if sig.get("headings"):
@@ -432,8 +434,10 @@ def sentences(book, sig, seed):
                     continue
                 hs.append(h)
             if hs:
-                parts.append("يظهر في نصّ الكتاب %d عنوانًا داخليًا، منها %s."
-                             % (len(hs), "، ".join(hs[:4])))
+                parts.append(("يظهر في نصّ الكتاب عنوان داخلي واحد، هو %s." if len(hs) == 1
+                              else "يظهر في نصّ الكتاب %s عنوانًا داخليًا، منها %s.")
+                             % ((clean_val(hs[0]),) if len(hs) == 1
+                                else (ar_num(len(hs)), "، ".join(clean_val(x) for x in hs[:4]))))
         # (28 Dec) the "most repeated in its material" line is gone: it was a word
         # count over the scan, so a site watermark ("جاهزة، للطباعة") read as a
         # subject. The same generated field removed three books from the
@@ -442,7 +446,7 @@ def sentences(book, sig, seed):
         sec["contents"] = " ".join(parts)
     elif topics:
         sec["contents"] = ("مادة الكتاب تدور — بحسب موضوعاته في سجل المصدر — حول %s%s."
-                           % ("، ".join(topics), ("، ويقع في %s صفحة" % pages) if pages else ""))
+                           % ("، ".join(topics), ("، ويقع في %s صفحة" % ar_num(pages)) if pages else ""))
     elif pages:
         sec["contents"] = ""
 
@@ -521,7 +525,7 @@ def sentences(book, sig, seed):
                         "النسخة معروضة للقراءة على صفحة المصدر وليست ملف PDF، "
                         "وحالة الحقوق: %s." % rl))
     if pages:
-        faq.append(("كم عدد صفحات الكتاب؟", "%s صفحة." % pages))
+        faq.append(("كم عدد صفحات الكتاب؟", "%s صفحة." % ar_num(pages)))
     if not faq:
         faq.append(("كيف أقرأ هذا الكتاب؟",
                     "النسخة متاحة على %s، والقراءة من صفحة المصدر مباشرة." % src))

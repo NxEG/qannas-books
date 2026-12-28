@@ -29,6 +29,19 @@ def split_authors(a):
     return [p.strip(_EDGES) for p in parts if p.strip(_EDGES)]
 
 
+_AR = str.maketrans("0123456789", "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669")
+
+
+def ar_num(n):
+    """A number as it is written inside Arabic prose.
+
+    Latin digits in an Arabic sentence read as a different language mid-sentence
+    ("يظهر في نصّ الكتاب 1 عنوانًا"). Every count that reaches a sentence goes
+    through here.
+    """
+    return str(n).translate(_AR)
+
+
 def _selftest():
     bad = 0
     if clean_val(".London ; Belfast ; New York : Marcus Ward & Co") != "London ; Belfast ; New York : Marcus Ward & Co":
@@ -40,6 +53,9 @@ def _selftest():
         bad += 1
     if split_authors("Crane, Thomas, b. 1843?") != ["Crane, Thomas, b. 1843?"]:
         print("FAIL: one author was split")
+        bad += 1
+    if ar_num(1) != "\u0661" or ar_num(1882) != "\u0661\u0668\u0668\u0662":
+        print("FAIL: ar_num did not convert digits")
         bad += 1
     if clean_val("") != "" or split_authors("") != []:
         print("FAIL: empty value")

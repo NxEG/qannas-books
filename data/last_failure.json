@@ -1,9 +1,9 @@
 {
- "run": "76",
- "sha": "da5d41c169fa817fe3a469cfc4a87bd718f930cd",
- "at": "2026-12-28T06:11:09Z",
+ "run": "78",
+ "sha": "90ec66a474c6b8211ef2c4c035f8ac8702350387",
+ "at": "2026-12-28T06:23:26Z",
  "job": "refresh",
- "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52236989539",
+ "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52237880786",
  "gates": {
   "redirect": {
    "exit": 0,
@@ -17,7 +17,7 @@
   },
   "assets": {
    "exit": 0,
-   "stdout": "pages checked: 20 | images checked: 117 | broken assets: 0 -> PASS\n",
+   "stdout": "pages checked: 20 | images checked: 146 | broken assets: 0 -> PASS\n",
    "stderr": ""
   }
  }

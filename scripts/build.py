@@ -648,7 +648,11 @@ def svg_cover(b):
     cx = 40 + seed % 220
     cy = 90 + (seed // 7) % 300
     r = 120 + seed % 160
-    title = b["title"] or ""
+    # The designed cover is our own drawing, so it may not repeat a title we know
+    # is wrong (28 Dec: the card said "مذكرة الماث" over an art note, while the H1
+    # above it said التربية الفنية). The scanned cover beside it still shows the
+    # source as it is - that one is evidence, this one is us.
+    title = ((TITLE_FIX.get(b["id"]) or {}).get("title") or b["title"] or "").strip()
     lines = _wrap(title, 22 if len(title) > 42 else 26, max_lines=5)
     size = {1: 46, 2: 44, 3: 36, 4: 30, 5: 25}.get(len(lines), 25)
     tspans = "".join(

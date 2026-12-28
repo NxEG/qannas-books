@@ -120,3 +120,23 @@ about the measuring, not the catalogue:
 element myself, or did I infer it from something near it?* If the answer is
 "inferred", it is not ready. A number that arrives five minutes late is worth
 more than a number that comes back corrected.
+
+## Visual review: a page is never judged from `file://` (28 Dec)
+
+A screenshot of a page opened as `file:///…/book/x.html` is not the page. The
+stylesheet is linked by absolute path (`/qannas-books/assets/style.css`), so on
+`file://` it 404s and the browser renders the raw HTML: no layout, the cover SVG
+at its intrinsic 600×900, the nav and the breadcrumb stacked on top of each
+other. Two "layout defects" were reported from exactly that — and they did not
+exist. The live page was fine all along.
+
+Rule: every visual review is taken from a served copy, with the real CSS and JS:
+
+    mkdir -p /tmp/serve && ln -sfn /downloads/qannas-books /tmp/serve/qannas-books
+    (cd /tmp/serve && python3 -m http.server 8899 &)
+    google-chrome --headless --disable-gpu --hide-scrollbars \
+      --window-size=1200,1300 --screenshot=/tmp/p.png \
+      http://localhost:8899/qannas-books/book/<slug>.html
+
+Before reporting a visual defect, ask where the image came from. A defect that
+is only in the screenshot is a defect in the review, not in the page.

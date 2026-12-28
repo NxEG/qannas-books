@@ -99,6 +99,14 @@ jobs:
         run: python scripts/check_build_reproduces.py
       # A merge is a decision, not an event: written once, and a merged record
       # does not come back on the next collect and get merged again.
+      # A slot the scheduler dropped is only visible in the API, never in the
+      # log. This prints it; the dispatch itself is done by the agent that reads
+      # this step, because a workflow cannot dispatch itself mid-run.
+      - name: Report a scheduled slot with no run behind it
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/cron_gap.py || true
       - name: Reject a merge written twice
         run: python scripts/check_merges.py --selftest && python scripts/check_merges.py
       # Every merged record's old address must serve a redirect stub, and must be

@@ -160,3 +160,22 @@ And for logs that are read as counts: `run_log.json` was written on the way to a
 commit, so a failed run left no line and the next check read "newest run" from a
 file that only knew about successes. A log that records events rather than
 things is read as a count of things.
+
+## A missed cron slot: ask the API, not the log
+
+`run_log.json` records what a run did. A run that failed before the log was
+fixed leaves no line, so "newest scheduled entry" said 23:51Z while a scheduled
+run had fired at 06:08Z and failed (28 Dec). The log knows what was written; the
+API knows what happened.
+
+`scripts/cron_gap.py` reads the Actions API and judges every scheduled slot in
+the last 24 hours:
+
+* a slot more than two hours past with **no successful run created after it**
+  is missed -> dispatch one run;
+* a slot with any success after it is covered -> dispatch nothing, whatever the
+  scheduled runs themselves did.
+
+A failed run does not cover a slot: failure is not work. Two hours of grace
+exists because GitHub delays scheduled runs by hours and drops some outright;
+that is the platform, not the repo.

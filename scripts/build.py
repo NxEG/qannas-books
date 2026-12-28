@@ -1406,6 +1406,33 @@ for _old, _new in (REDIR or {}).items():
     _written.add(_f)
     _redir_pages += 1
 print("redirect pages written:", _redir_pages)
+# An id that was ever published and is no longer in the catalogue keeps its old
+# address, whatever took it out: a merge, the halal filter, or a reason nobody
+# has met yet. One mechanism for all of them, and it says nothing about the
+# record: no title, no description, no snippet. 28 Dec: a halal-removed record's
+# stub was written at its current slug while the address readers had was its
+# old one, so an indexed URL went 404 and the redirect gate failed after publish.
+_now_ids = {b["id"] for b in books}
+_orphans = 0
+try:
+    for _id, _sl in (_pub or {}).items():
+        if _id in _now_ids:
+            continue
+        _f = (_sl or "") + ".html"
+        if not _sl or _f in _written:
+            continue
+        open(os.path.join(ROOT, "book", _f), "w", encoding="utf-8").write(
+            '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+            '<meta name="robots" content="noindex,follow">'
+            '<title>سجل غير متاح — قناص الكتب</title></head><body>'
+            '<p>هذا السجل لم يبقَ في الكتالوج ولا يُعرض. '
+            '<a href="' + BASE + '/">ارجع للمكتبة</a>.</p></body></html>')
+        _written.add(_f)
+        _removed_slugs.add(_f)
+        _orphans += 1
+    print("stubs for records that left the catalogue: %d" % _orphans)
+except Exception as _e:
+    print("published_ids.json not read for stubs: %s" % _e)
 for _f in os.listdir(os.path.join(ROOT, "book")):
     if _f.endswith(".html") and _f not in _written:
         os.remove(os.path.join(ROOT, "book", _f))

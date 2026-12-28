@@ -17,7 +17,7 @@
   },
   {
    "id": "ia-fnn03",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 76177,
    "avg_word_len": 4.74,
@@ -26,7 +26,7 @@
   },
   {
    "id": "ia-books-28_ahlalhdeeth",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 63691,
    "avg_word_len": 4.73,
@@ -35,7 +35,7 @@
   },
   {
    "id": "ia-ahmedsaied1003_gmail_20150118_0512",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 259303,
    "avg_word_len": 4.62,
@@ -44,7 +44,7 @@
   },
   {
    "id": "ia-adelbelkheiri_gmail_Pdf",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 25879,
    "avg_word_len": 4.61,
@@ -917,5 +917,5 @@
   "too_short": 14,
   "fetch_failed": 2
  },
- "published": 2
+ "published": 6
 }

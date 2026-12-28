@@ -1,24 +1,8 @@
 {
- "run": "78",
- "sha": "90ec66a474c6b8211ef2c4c035f8ac8702350387",
- "at": "2026-12-28T06:23:26Z",
+ "run": "86",
+ "sha": "c91ce49344594b02780c695c880100926eabca3d",
+ "at": "2026-12-28T09:27:17Z",
  "job": "refresh",
- "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52237880786",
- "gates": {
-  "redirect": {
-   "exit": 0,
-   "stdout": "removed on purpose (halal filter): 42 | page still served: 42 | stub missing: 0\npublished ids remembered: 9455 | live: 9412 | gone: 43 | with a redirect: 43\nids renamed but the URL is unchanged: 0\nof those: 0 really absent from the catalogue | 0 present anyway | 0 slugs used by more than one book\nredirects: 6 lines | old address served: 6 | target missing: 0\nPASS\n",
-   "stderr": ""
-  },
-  "titles": {
-   "exit": 0,
-   "stdout": "Latin-only titles published: 2229 (backlog lists 2105, held 0)\nnote: 109 backlog entries no longer need a title (run --prune)\nPASS\n",
-   "stderr": ""
-  },
-  "assets": {
-   "exit": 0,
-   "stdout": "pages checked: 20 | images checked: 146 | broken assets: 0 -> PASS\n",
-   "stderr": ""
-  }
- }
+ "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52265408790",
+ "error": "the Actions API listed no failed step for this run"
 }

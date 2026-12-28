@@ -1,24 +1,24 @@
 {
- "run": "61",
- "sha": "132981129028c41cc63d23464c28415b26f9e706",
- "at": "2026-12-27T10:50:16Z",
+ "run": "76",
+ "sha": "da5d41c169fa817fe3a469cfc4a87bd718f930cd",
+ "at": "2026-12-28T06:11:09Z",
  "job": "refresh",
- "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52096210228",
+ "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52236989539",
  "gates": {
   "redirect": {
    "exit": 0,
-   "stdout": "removed on purpose (halal filter): 25 | page still served: 25 | stub missing: 0\npublished ids remembered: 9226 | live: 9421 | gone: 26 | with a redirect: 26\nids renamed but the URL is unchanged: 0\nof those: 0 really absent from the catalogue | 0 present anyway | 0 slugs used by more than one book\nredirects: 1 lines | old address served: 1 | target missing: 0\nPASS\n",
+   "stdout": "removed on purpose (halal filter): 42 | page still served: 42 | stub missing: 0\npublished ids remembered: 9455 | live: 9412 | gone: 43 | with a redirect: 43\nids renamed but the URL is unchanged: 0\nof those: 0 really absent from the catalogue | 0 present anyway | 0 slugs used by more than one book\nredirects: 6 lines | old address served: 6 | target missing: 0\nPASS\n",
    "stderr": ""
   },
   "titles": {
-   "exit": 1,
-   "stdout": "Latin-only titles with no hand-written Arabic title: 2229 (backlog lists 2105)\nFAIL: 226 page(s) need a hand-written Arabic title and are not on the backlog, so they must not publish:\n  ia-brandeisuniversi2613bran\n  ia-conciseoxforddic00fowlrich\n  ia-brandeisuniversi2812bran\n  ia-howenglandsavede02fitc\n  ia-smithsonianphys00smitrich\n  ia-smithsphystables00smitrich\n  ia-guideforperplexe00maim\n  ia-sixsystemsofindi00mulliala\n  ia-historyofmexico01bancrich\n  ia-historyofphiloso01erdmiala\n  ia-logarithmicother00newcrich\n  ia-popularhistory00clerrich\n  ia-smithsonianphysi00smitrich\n  ia-practicalbusines00moorrich\n  ia-browneethics00arisrich\n  ia-tablesphysicchem00kayerich\n  ia-physismithsonian00smitrich\n  ia-earlygreekphilos00burnrich\n  ia-irishfairytales00yeatrich\n  ia-nicomacheanethic00arisrich\n  ia-testamentsoftwel00char\n  ia-graysanatomy00grayrich\n  ia-dialoguesonhindu00baneiala\n  ia-philosofindu01whewrich\n  ia-hansandersensfai00andeiala\n  … 201 more\n",
+   "exit": 0,
+   "stdout": "Latin-only titles published: 2229 (backlog lists 2105, held 0)\nnote: 109 backlog entries no longer need a title (run --prune)\nPASS\n",
    "stderr": ""
   },
   "assets": {
-   "exit": 1,
-   "stdout": "",
-   "stderr": "Traceback (most recent call last):\n  File \"/home/runner/work/qannas-books/qannas-books/scripts/asset_check.py\", line 186, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/runner/work/qannas-books/qannas-books/scripts/asset_check.py\", line 181, in main\n    paths = [\"/qannas-books/\"] + [\"/qannas-books/book/%s.html\" % b[\"slug\"] for b in sample[:19]]\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/qannas-books/qannas-books/scripts/asset_check.py\", line 181, in <listcomp>\n    paths = [\"/qannas-books/\"] + [\"/qannas-books/book/%s.html\" % b[\"slug\"] for b in sample[:19]]\n                                                                 ~^^^^^^^^\nKeyError: 'slug'\n"
+   "exit": 0,
+   "stdout": "pages checked: 20 | images checked: 117 | broken assets: 0 -> PASS\n",
+   "stderr": ""
   }
  }
 }

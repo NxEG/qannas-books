@@ -86,6 +86,11 @@ jobs:
       # labels, no fourth: book text, the record's own words, or none.
       - name: Reject a description with no source label
         run: python scripts/desc_source_label.py --check
+      # The pages committed must be the pages this code builds from this data.
+      # A run that rebuilt with older code published pages beside newer code
+      # and nothing noticed (26 Dec, and again on 28 Dec before the rebuild).
+      - name: Reject pages that are not the ones this code built
+        run: python scripts/check_build_reproduces.py
       # The owner's halal filter, on the text itself: no sexual, sorcery,
       # astrology or other-faith devotional material in a description, and no
       # description shared verbatim by several records.

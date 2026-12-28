@@ -1465,4 +1465,35 @@ if not HOLD_LATIN_TITLES:
         print("hold list after the build: %d record(s) still held" % len(_still))
     except Exception as _e:
         print("hold list not rewritten: %s" % _e)
+# A stamp of what produced these pages: the code, the data, and a hash of every
+# page file. check_build_reproduces.py compares against it, so "the published
+# pages came from this code" stops being an assumption (26 Dec: a run rebuilt
+# with old code and committed the pages beside the new code).
+try:
+    import hashlib as _hl
+    def _hfiles(paths):
+        _m = _hl.sha256()
+        for _p in sorted(paths):
+            try:
+                _m.update(_p.encode("utf-8"))
+                _m.update(open(_p, "rb").read())
+            except OSError:
+                pass
+        return _m.hexdigest()[:16]
+    _sd = os.path.dirname(os.path.abspath(__file__))
+    _code = _hfiles([os.path.join(_sd, f) for f in os.listdir(_sd) if f.endswith(".py")]
+                    + [os.path.join(ROOT, ".github", "workflows", "daily.yml")])
+    _data = _hfiles([os.path.join(D, f) for f in os.listdir(D) if f.endswith(".json")
+                     and f not in ("build_stamp.json", "page_hashes.json")])
+    _pages = {}
+    for _f in sorted(os.listdir(os.path.join(ROOT, "book"))):
+        if _f.endswith(".html"):
+            _pages[_f] = _hl.sha256(open(os.path.join(ROOT, "book", _f), "rb").read()).hexdigest()[:16]
+    json.dump({"code": _code, "data": _data, "pages": _pages, "count": len(_pages),
+               "at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")},
+              open(os.path.join(D, "build_stamp.json"), "w", encoding="utf-8"),
+              ensure_ascii=False)
+    print("build stamp: code %s | data %s | pages %d" % (_code, _data, len(_pages)))
+except Exception as _e:
+    print("build stamp not written: %s" % _e)
 print("built", n, "books;", len(urls), "urls")

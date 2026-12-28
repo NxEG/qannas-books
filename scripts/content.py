@@ -15,6 +15,9 @@ import hashlib
 import json
 import os
 import re
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from values import clean_val, split_authors  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -446,12 +449,19 @@ def sentences(book, sig, seed):
     # ---- تاريخ الكتاب ----------------------------------------------------
     hist = []
     if year:
-        hist.append("صدرت هذه النسخة %s%s."
-                    % (year_phrase(year), (" عن %s" % pub) if pub else ""))
+        # (28 Dec, the owner's rule) the publisher is a catalogue value and lives
+        # in the table: inside the sentence it produced "صدرت هذه النسخة سنة 1882
+        # عن .London ; Belfast ; New York : Marcus Ward & Co" - a MARC line with a
+        # leading dot, in Arabic prose.
+        hist.append("صدرت هذه النسخة %s." % year_phrase(year))
     elif cent:
         hist.append("الكتاب من %s، ولا يذكر السجل سنة صدور محددة." % cent)
     if author:
-        hist.append("المؤلف كما يرد في السجل: %s." % author)
+        _au = split_authors(author)
+        if len(_au) > 1:
+            hist.append("المؤلفون كما يردون في السجل: %s." % " · ".join(clean_val(x) for x in _au))
+        else:
+            hist.append("المؤلف كما يرد في السجل: %s." % clean_val(author))
     if hist:
         sec["history"] = " ".join(hist)
 

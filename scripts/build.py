@@ -578,9 +578,11 @@ def esc(s): return html.escape(str(s or ""), quote=True)
 # derive the same address from the same id, or they stop meeting.
 try:
     from slugs import slugify
+    from values import clean_val, split_authors
 except Exception:  # noqa: BLE001
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from slugs import slugify
+    from values import clean_val, split_authors
 # ---------------------------------------------------------------- designed covers
 CAT_COLORS = {
  "heritage": ("#3b2a1e", "#8a5a2b"), "literature": ("#2a1f33", "#6b3f7a"),
@@ -1194,11 +1196,11 @@ for b in books:
 </div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(_td[:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
 {('<h1>كتاب <span lang="en" dir="ltr">'+esc(_td)+'</span>' + ((' — '+esc(TITLE_AR[b["id"]])) if TITLE_AR.get(b["id"]) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}{_title_note}
-<div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
+<div class="byline">{esc(" · ".join(split_authors(b.get("author"))) or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">'+esc(dl_label(b, "تحميل "+ (b['format'] or "") +" مباشرة"))+'</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(
   '<div><dt>'+lbl+'</dt><dd>'+val+'</dd></div>' for lbl,val in [
-    ("المؤلف", esc(b['author']) if b.get('author') else ""),
+    ("المؤلف", esc(" · ".join(split_authors(b.get("author")))) if b.get('author') else ""),
     ("السنة", str(b['year']) if b.get('year') else ""),
     ("الناشر", esc((b.get('publisher') or '')[:60])),
     ("المصدر", esc(b['source_label'])), ("التصنيف", esc(b['cat_label'])),

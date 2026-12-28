@@ -79,7 +79,14 @@ def main():
         print("no descriptions file")
         return 0
     d = json.load(open(DESCS, encoding="utf-8"))
-    gen = [v["text"] for v in d.values() if v.get("source") != "curated"]
+    # A description may be the text itself or an object that also names its
+    # source. Assuming the object crashed two readers on 28 Dec; this one asks.
+    def _text_source(v):
+        if isinstance(v, dict):
+            return (v.get("text") or ""), (v.get("source") or "")
+        return (v or ""), ""
+
+    gen = [t for t, src in (_text_source(v) for v in d.values()) if src != "curated" and t]
     if not gen:
         print("no generated descriptions yet")
         return 0

@@ -68,6 +68,8 @@ def main(argv):
         if not isinstance(rec, dict):
             continue
         about = rec.get("about") or ""
+        if isinstance(about, dict):   # an entry that kept its own source object
+            about = about.get("text") or ""
         if de.is_template(titles.get(rid, ""), about):
             gone_about.append({"id": rid, "about": about[:300]})
             if apply:

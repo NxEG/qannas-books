@@ -1470,25 +1470,12 @@ if not HOLD_LATIN_TITLES:
 # pages came from this code" stops being an assumption (26 Dec: a run rebuilt
 # with old code and committed the pages beside the new code).
 try:
-    import hashlib as _hl
-    def _hfiles(paths):
-        _m = _hl.sha256()
-        for _p in sorted(paths):
-            try:
-                _m.update(_p.encode("utf-8"))
-                _m.update(open(_p, "rb").read())
-            except OSError:
-                pass
-        return _m.hexdigest()[:16]
-    _sd = os.path.dirname(os.path.abspath(__file__))
-    _code = _hfiles([os.path.join(_sd, f) for f in os.listdir(_sd) if f.endswith(".py")]
-                    + [os.path.join(ROOT, ".github", "workflows", "daily.yml")])
-    _data = _hfiles([os.path.join(D, f) for f in os.listdir(D) if f.endswith(".json")
-                     and f not in ("build_stamp.json", "page_hashes.json")])
+    import build_stamp as _bs
     _pages = {}
     for _f in sorted(os.listdir(os.path.join(ROOT, "book"))):
         if _f.endswith(".html"):
-            _pages[_f] = _hl.sha256(open(os.path.join(ROOT, "book", _f), "rb").read()).hexdigest()[:16]
+            _pages[_f] = _bs.page_hash(os.path.join(ROOT, "book", _f))
+    _code, _data = _bs.code_hash(), _bs.data_hash()
     json.dump({"code": _code, "data": _data, "pages": _pages, "count": len(_pages),
                "at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")},
               open(os.path.join(D, "build_stamp.json"), "w", encoding="utf-8"),

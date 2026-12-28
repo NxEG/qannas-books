@@ -12,38 +12,19 @@ and a hash of every page file. This compares the tree against that stamp.
   python scripts/check_build_reproduces.py            # 100 pages
   python scripts/check_build_reproduces.py --all      # every page
 """
-import argparse, hashlib, json, os, sys
+import argparse, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 STAMP = os.path.join(D, "build_stamp.json")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_stamp
 BOOK = os.path.join(ROOT, "book")
 
 
-def hfiles(paths):
-    m = hashlib.sha256()
-    for p in sorted(paths):
-        try:
-            m.update(p.encode("utf-8"))
-            m.update(open(p, "rb").read())
-        except OSError:
-            pass
-    return m.hexdigest()[:16]
-
-
-def code_hash():
-    sd = os.path.join(ROOT, "scripts")
-    return hfiles([os.path.join(sd, f) for f in os.listdir(sd) if f.endswith(".py")]
-                  + [os.path.join(ROOT, ".github", "workflows", "daily.yml")])
-
-
-def data_hash():
-    return hfiles([os.path.join(D, f) for f in os.listdir(D) if f.endswith(".json")
-                   and f not in ("build_stamp.json", "page_hashes.json")])
-
-
-def page_hash(path):
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()[:16]
+code_hash = build_stamp.code_hash
+data_hash = build_stamp.data_hash
+page_hash = build_stamp.page_hash
 
 
 def main():

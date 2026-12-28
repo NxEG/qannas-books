@@ -133,13 +133,6 @@
 "chars": 12692
 },
 {
-"id": "ia-Benseddiq",
-"slug": "ia-benseddiq",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11582
-},
-{
 "id": "ia-BidayahwanNihayah",
 "slug": "ia-bidayahwannihayah",
 "language": "ar",
@@ -224,25 +217,11 @@
 "chars": 11814
 },
 {
-"id": "ia-musnadahmed",
-"slug": "ia-musnadahmed",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11457
-},
-{
 "id": "ia-rabieaa243724372437247247247",
 "slug": "ia-rabieaa243724372437247247247",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
-},
-{
-"id": "ia-lianakallah",
-"slug": "ia-lianakallah",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11644
 },
 {
 "id": "ia-protestantethics00webe",
@@ -301,13 +280,6 @@
 "chars": 575
 },
 {
-"id": "ia-aliaasas53_gmail_201611",
-"slug": "ia-aliaasas53-gmail-201611",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11476
-},
-{
 "id": "ia-MUSHAF-ALTAGWEED-COLORED-QURAN-ALMADEENAH-HAFS-PDF-READ-ON-LINE-AND-DOWNLOAD",
 "slug": "ia-mushaf-altagweed-colored-quran-almadeenah-hafs-pdf-read-on-line-and-download",
 "language": "ar",
@@ -348,13 +320,6 @@
 "language": "ar",
 "reason": "text too short to describe",
 "chars": 334
-},
-{
-"id": "ia-abdelqaderjilani",
-"slug": "ia-abdelqaderjilani",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11509
 },
 {
 "id": "ia-ahmedsaied1003_gmail_20150116_0424",
@@ -399,25 +364,11 @@
 "chars": 215
 },
 {
-"id": "ia-alabadiaschool_gmail_20190215_1631",
-"slug": "ia-alabadiaschool-gmail-20190215-1631",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11661
-},
-{
 "id": "ia-elgatos",
 "slug": "ia-elgatos",
 "language": "ar",
 "reason": "text too short to describe",
 "chars": 1205
-},
-{
-"id": "ia-123boukrika44_maktoob_11",
-"slug": "ia-123boukrika44-maktoob-11",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11903
 },
 {
 "id": "ia-QasasulAnbiya_20160826",

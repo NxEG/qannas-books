@@ -23,6 +23,16 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None  # keep the 3xx instead of following it
 
 
+def body(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "qannas-merge-check"}), timeout=20) as r:
+            return r.status, r.read(4000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+    except Exception:  # noqa: BLE001
+        return 0, ""
+
+
 def status(url):
     opener = urllib.request.build_opener(_NoRedirect)
     try:
@@ -51,7 +61,7 @@ def main():
     except OSError:
         pass
 
-    counts = {"301": 0, "404": 0, "200": 0, "other": 0}
+    counts = {"301": 0, "404": 0, "200": 0, "other": 0, "redirect-page": 0}
     wrong_target, in_sitemap, no_redirect_entry = [], [], []
     for m in merges:
         loser, winner = m.get("loser_id"), m.get("winner_id")
@@ -62,13 +72,25 @@ def main():
             no_redirect_entry.append(lslug)
         if ("/book/%s.html" % lslug) in smap:
             in_sitemap.append(lslug)
+        # GitHub Pages is static: it cannot answer 301. The old address serves a
+        # redirect stub (meta refresh + canonical to the winner + noindex), and
+        # that is the correct answer here. Asking for a 301 measured the host,
+        # not the catalogue - the first version of this check reported "0 × 301"
+        # for 35 pages that were pointing at their winner all along.
         if a.local:
             p = os.path.join(ROOT, "book", lslug + ".html")
             code = 200 if os.path.exists(p) else 404
             loc = ""
+            html = open(p, encoding="utf-8").read()[:4000] if os.path.exists(p) else ""
         else:
             code, loc = status(BASE % lslug)
-        if code == 301 or code == 302 or code == 308:
+            if code == 200:
+                html = body(BASE % lslug)[1]
+            else:
+                html = ""
+        if code == 200 and wslug in (html or ""):
+            counts["redirect-page"] = counts.get("redirect-page", 0) + 1
+        elif code == 301 or code == 302 or code == 308:
             counts["301"] += 1
             if wslug not in (loc or ""):
                 wrong_target.append((lslug, loc))
@@ -80,8 +102,8 @@ def main():
             counts["other"] += 1
 
     print("merged records: %d" % len(merges))
-    print("301 to the winner: %d | 404: %d | still 200: %d | other: %d"
-          % (counts["301"], counts["404"], counts["200"], counts["other"]))
+    print("redirect page to the winner: %d | http 301: %d | 404: %d | still its own page: %d | other: %d"
+          % (counts.get("redirect-page", 0), counts["301"], counts["404"], counts["200"], counts["other"]))
     print("in url_redirects.json: %d | missing from it: %d"
           % (len(merges) - len(no_redirect_entry), len(no_redirect_entry)))
     print("still listed in sitemap.xml: %d" % len(in_sitemap))
@@ -93,12 +115,13 @@ def main():
     # Three conditions, and the third is the one that was true today: a merged
     # record still serving its own page is a duplicate in the catalogue, even
     # though the URL "works".
-    ok = counts["404"] == 0 and not wrong_target and not in_sitemap
+    ok = (counts["404"] == 0 and counts["200"] == 0 and not wrong_target and not in_sitemap
+          and counts.get("redirect-page", 0) + counts["301"] == len([m for m in merges if m.get("loser_id")]))
     if ok:
         print("ok: every merged URL answers by pointing at its winner, and none is in the sitemap")
     else:
-        print("FAIL: %d still serve their own page, %d are missing a redirect, %d are in the "
-              "sitemap, %d are 404" % (counts["200"], len(no_redirect_entry), len(in_sitemap), counts["404"]))
+        print("FAIL: %d still serve their own page, %d are missing a redirect entry, %d are in "
+              "the sitemap, %d are 404" % (counts["200"], len(no_redirect_entry), len(in_sitemap), counts["404"]))
     return 0 if ok else 1
 
 

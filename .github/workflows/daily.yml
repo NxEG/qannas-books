@@ -101,6 +101,11 @@ jobs:
       # does not come back on the next collect and get merged again.
       - name: Reject a merge written twice
         run: python scripts/check_merges.py --selftest && python scripts/check_merges.py
+      # Every merged record's old address must serve a redirect stub, and must be
+      # out of the sitemap. Checked on the built tree here, before the commit;
+      # the live copy is checked after publishing, where it can be.
+      - name: Reject a merged page with no redirect stub
+        run: python scripts/check_merge_redirects.py --local
       # The owner's halal filter, on the text itself: no sexual, sorcery,
       # astrology or other-faith devotional material in a description, and no
       # description shared verbatim by several records.
@@ -174,6 +179,11 @@ jobs:
           done
           echo "broken images on the live site"; exit 1
 
+      # After publishing, because the live site is what this measures. GitHub
+      # Pages cannot answer 301, so the answer here is a redirect stub.
+      - name: Verify merged addresses on the live site
+        if: always()
+        run: python scripts/check_merge_redirects.py || true
       # Last step on purpose, and it runs either way: a run that failed still
       # happened. The log used to be written only on the way to a commit, so a
       # failed run left no line and the next check read a stale "newest run"

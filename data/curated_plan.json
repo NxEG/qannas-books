@@ -2,920 +2,3515 @@
  "note": "الخطة: أوصاف من نص الكتاب. الترتيب الآن بجودة النص المقروء (avg_word_len وone_char_ratio) مش بالتحميلات — لأن ٣٨٪ من أعلى ١٠٠ تحميلًا نصّهم حطام. الحقل downloads_rank بيحفظ الترتيب الأصلى.",
  "criterion": {
   "order": "downloads desc",
+  "note": "downloads are the Internet Archive's metadata for the item, not traffic on this site",
   "language": "ar",
   "min_text_chars": 2000
  },
  "entries": [
   {
-   "id": "ia-2020_20200904_20200904_1947",
+   "id": "ia-zakat9iyam2011",
    "done": true,
-   "text": "usable",
-   "chars": 15809,
-   "avg_word_len": 4.91,
-   "one_char_ratio": 0.071,
-   "downloads_rank": 98
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 1
   },
   {
-   "id": "ia-fnn03",
+   "id": "ia-aalam_almaarifa",
    "done": true,
-   "text": "usable",
-   "chars": 76177,
-   "avg_word_len": 4.74,
-   "one_char_ratio": 0.033,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 2
+  },
+  {
+   "id": "ia-4000EssentialEnglishWordsBook6",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 3
+  },
+  {
+   "id": "ia-marocpriere",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 4
+  },
+  {
+   "id": "ia-alhelawy07",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 5
+  },
+  {
+   "id": "ia-adakm",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 6
+  },
+  {
+   "id": "ia-nccal-alam-almarifah",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 7
+  },
+  {
+   "id": "ia-ahmedsaied1003_gmail_20150118_0557",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 8
+  },
+  {
+   "id": "ia-tasawufwrdoud",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 9
+  },
+  {
+   "id": "ia-waq5776_906",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 10
+  },
+  {
+   "id": "ia-20220728_20220728_1119",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 11
+  },
+  {
+   "id": "ia-saanz",
+   "done": true,
+   "text": "",
+   "chars": 0,
    "downloads_rank": 12
   },
   {
-   "id": "ia-books-28_ahlalhdeeth",
+   "id": "ia-maleky",
    "done": true,
-   "text": "usable",
-   "chars": 63691,
-   "avg_word_len": 4.73,
-   "one_char_ratio": 0.032,
-   "downloads_rank": 95
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 13
   },
   {
-   "id": "ia-ahmedsaied1003_gmail_20150118_0512",
+   "id": "ia-alhelawy08",
    "done": true,
-   "text": "usable",
-   "chars": 259303,
-   "avg_word_len": 4.62,
-   "one_char_ratio": 0.025,
-   "downloads_rank": 72
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 14
   },
   {
-   "id": "ia-adelbelkheiri_gmail_Pdf",
-   "done": true,
-   "text": "usable",
-   "chars": 25879,
-   "avg_word_len": 4.61,
-   "one_char_ratio": 0.041,
-   "downloads_rank": 92
+   "id": "ia-adel-0055",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 15
   },
   {
-   "id": "ia-alsewak",
+   "id": "ia-raqaeeq",
    "done": true,
-   "text": "usable",
-   "chars": 55766,
-   "avg_word_len": 4.53,
-   "one_char_ratio": 0.024,
-   "downloads_rank": 57
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 16
   },
   {
-   "id": "ia-ALMALNAFS",
+   "id": "ia-quran-pdf-ar",
    "done": true,
-   "text": "usable",
-   "chars": 58546,
-   "avg_word_len": 4.49,
-   "one_char_ratio": 0.013,
-   "downloads_rank": 67
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 17
   },
   {
-   "id": "ia-yahyazekry",
+   "id": "ia-Rgal.mars.nsaa.zohra",
    "done": true,
-   "text": "usable",
-   "chars": 595691,
-   "avg_word_len": 4.47,
-   "one_char_ratio": 0.01,
-   "downloads_rank": 97
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 18
   },
   {
-   "id": "ia-ahmedsaied1003_gmail_201701",
+   "id": "ia-osouleddine",
    "done": true,
-   "text": "usable",
-   "chars": 300811,
-   "avg_word_len": 4.44,
-   "one_char_ratio": 0.006,
+   "text": "",
+   "chars": 0,
    "downloads_rank": 19
   },
   {
-   "id": "ia-ma3lama-m-00",
+   "id": "ia-tafseer_mraghi",
    "done": true,
-   "text": "usable",
-   "chars": 1105230,
-   "avg_word_len": 4.43,
-   "one_char_ratio": 0.052,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 20
+  },
+  {
+   "id": "ia-tfseer_manar",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 21
+  },
+  {
+   "id": "ia-alcha3rani",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 22
+  },
+  {
+   "id": "ia-adel-Women-1-x",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 23
+  },
+  {
+   "id": "ia-salate3lanabi",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 24
+  },
+  {
+   "id": "ia-librohistorio",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 25
+  },
+  {
+   "id": "ia-McGillLibrary-131812-5180",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 26
+  },
+  {
+   "id": "ia-ahmedsaied1003_gmail_Pdf",
+   "done": true,
+   "text": "",
+   "chars": 0,
    "downloads_rank": 27
+  },
+  {
+   "id": "ia-ahmedsaied1003_gmail_20150422",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 28
+  },
+  {
+   "id": "ia-altgweed__c2_white437243724357",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 29
+  },
+  {
+   "id": "ia-20210222_20210222_0956",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 30
+  },
+  {
+   "id": "ia-Maktotat_KSU",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 31
+  },
+  {
+   "id": "ia-ahmedsaied1003_gmail_201504",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 32
+  },
+  {
+   "id": "ia-rsnawwy",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 33
+  },
+  {
+   "id": "ia-tahrer_tanwer",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 34
+  },
+  {
+   "id": "ia-islami_naam_201611",
+   "done": false,
+   "text": "read",
+   "chars": 171774,
+   "downloads_rank": 35
+  },
+  {
+   "id": "ia-qaradawi.net",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 36
+  },
+  {
+   "id": "ia-A7gar.shtrang",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 37
+  },
+  {
+   "id": "ia-mishref_gmail_114_201509",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 38
+  },
+  {
+   "id": "ia-BooksSea.comYoutubia",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 39
+  },
+  {
+   "id": "ia-shababgamed_msn_20170906",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 40
   },
   {
    "id": "ia-20210728_20210728_1705",
    "done": true,
    "text": "usable",
    "chars": 66339,
-   "avg_word_len": 4.41,
-   "one_char_ratio": 0.047,
-   "downloads_rank": 2
+   "downloads_rank": 41
   },
   {
-   "id": "ia-BooksSea.comDirtyWar",
-   "done": true,
-   "text": "usable",
-   "chars": 274405,
-   "avg_word_len": 4.41,
-   "one_char_ratio": 0.041,
+   "id": "ia-MUSHAF-QURAN-ALMADEENAH-HAFS-PDF",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 42
+  },
+  {
+   "id": "ia-RozaTulAdabSharahFaizUlAdab",
+   "done": false,
+   "text": "",
+   "chars": 0,
    "downloads_rank": 43
-  },
-  {
-   "id": "ia-ahmedsaied1003_gmail_20150416",
-   "done": true,
-   "text": "usable",
-   "chars": 64491,
-   "avg_word_len": 4.4,
-   "one_char_ratio": 0.013,
-   "downloads_rank": 7
-  },
-  {
-   "id": "ia-Khlast.ahlag.alsalaf",
-   "done": true,
-   "text": "usable",
-   "chars": 12973,
-   "avg_word_len": 4.39,
-   "one_char_ratio": 0.014,
-   "downloads_rank": 56
-  },
-  {
-   "id": "ia-20221007_20221007_1431",
-   "done": true,
-   "text": "usable",
-   "chars": 279467,
-   "avg_word_len": 4.38,
-   "one_char_ratio": 0.027,
-   "downloads_rank": 84
-  },
-  {
-   "id": "ia-Ihsaat-Qraaniyh",
-   "done": true,
-   "text": "usable",
-   "chars": 30078,
-   "avg_word_len": 4.35,
-   "one_char_ratio": 0.019,
-   "downloads_rank": 20
-  },
-  {
-   "id": "ia-Mawlid-ibn.jazari",
-   "done": true,
-   "text": "usable",
-   "chars": 55841,
-   "avg_word_len": 4.33,
-   "one_char_ratio": 0.033,
-   "downloads_rank": 32
-  },
-  {
-   "id": "ia-pdf-1_202501",
-   "done": true,
-   "text": "usable",
-   "chars": 327256,
-   "avg_word_len": 4.29,
-   "one_char_ratio": 0.017,
-   "downloads_rank": 33
-  },
-  {
-   "id": "ia-chorouhjawahara",
-   "done": true,
-   "text": "usable",
-   "chars": 1666914,
-   "avg_word_len": 4.29,
-   "one_char_ratio": 0.018,
-   "downloads_rank": 38
-  },
-  {
-   "id": "ia-sirajeddine",
-   "done": true,
-   "text": "usable",
-   "chars": 105104,
-   "avg_word_len": 4.29,
-   "one_char_ratio": 0.019,
-   "downloads_rank": 76
-  },
-  {
-   "id": "ia-ghiloufik_gmail_20161029",
-   "done": true,
-   "text": "usable",
-   "chars": 377769,
-   "avg_word_len": 4.28,
-   "one_char_ratio": 0.071,
-   "downloads_rank": 44
-  },
-  {
-   "id": "ia-Water-life",
-   "done": true,
-   "text": "usable",
-   "chars": 56229,
-   "avg_word_len": 4.27,
-   "one_char_ratio": 0.018,
-   "downloads_rank": 46
-  },
-  {
-   "id": "ia-105-1991",
-   "done": true,
-   "text": "usable",
-   "chars": 696156,
-   "avg_word_len": 4.26,
-   "one_char_ratio": 0.046,
-   "downloads_rank": 64
-  },
-  {
-   "id": "ia-hmmt06",
-   "done": true,
-   "text": "usable",
-   "chars": 195135,
-   "avg_word_len": 4.25,
-   "one_char_ratio": 0.106,
-   "downloads_rank": 17
-  },
-  {
-   "id": "ia-20200603_20200603_0243",
-   "done": true,
-   "text": "usable",
-   "chars": 1106070,
-   "avg_word_len": 4.23,
-   "one_char_ratio": 0.037,
-   "downloads_rank": 71
-  },
-  {
-   "id": "ia-shmaathar",
-   "done": true,
-   "text": "usable",
-   "chars": 13475,
-   "avg_word_len": 4.21,
-   "one_char_ratio": 0.053,
-   "downloads_rank": 52
-  },
-  {
-   "id": "ia-Ana.and.sisters",
-   "done": false,
-   "text": "usable",
-   "chars": 311765,
-   "avg_word_len": 4.18,
-   "one_char_ratio": 0.054,
-   "downloads_rank": 77
-  },
-  {
-   "id": "ia-mn.musamratina",
-   "done": false,
-   "text": "usable",
-   "chars": 13778,
-   "avg_word_len": 4.14,
-   "one_char_ratio": 0.039,
-   "downloads_rank": 73
-  },
-  {
-   "id": "ia-ktb05",
-   "done": false,
-   "text": "usable",
-   "chars": 404347,
-   "avg_word_len": 4.12,
-   "one_char_ratio": 0.064,
-   "downloads_rank": 47
-  },
-  {
-   "id": "ia-ThilalQuran",
-   "done": false,
-   "text": "usable",
-   "chars": 1522288,
-   "avg_word_len": 4.12,
-   "one_char_ratio": 0.043,
-   "downloads_rank": 63
-  },
-  {
-   "id": "ia-TheTime-Ghali",
-   "done": false,
-   "text": "usable",
-   "chars": 29524,
-   "avg_word_len": 4.12,
-   "one_char_ratio": 0.041,
-   "downloads_rank": 66
-  },
-  {
-   "id": "ia-20250107_20250107_2009",
-   "done": false,
-   "text": "usable",
-   "chars": 137160,
-   "avg_word_len": 4.1,
-   "one_char_ratio": 0.066,
-   "downloads_rank": 85
-  },
-  {
-   "id": "ia-quranona-1",
-   "done": false,
-   "text": "usable",
-   "chars": 188437,
-   "avg_word_len": 4.09,
-   "one_char_ratio": 0.073,
-   "downloads_rank": 16
-  },
-  {
-   "id": "ia-Manteq",
-   "done": false,
-   "text": "usable",
-   "chars": 140814,
-   "avg_word_len": 4.09,
-   "one_char_ratio": 0.083,
-   "downloads_rank": 30
-  },
-  {
-   "id": "ia-massalik-mamalik-bakry",
-   "done": false,
-   "text": "usable",
-   "chars": 1323643,
-   "avg_word_len": 4.08,
-   "one_char_ratio": 0.062,
-   "downloads_rank": 79
-  },
-  {
-   "id": "ia-pdf_20250106_202501",
-   "done": false,
-   "text": "usable",
-   "chars": 183504,
-   "avg_word_len": 4.05,
-   "one_char_ratio": 0.052,
-   "downloads_rank": 22
-  },
-  {
-   "id": "ia-rodoudach3ariya",
-   "done": false,
-   "text": "usable",
-   "chars": 236186,
-   "avg_word_len": 4.03,
-   "one_char_ratio": 0.05,
-   "downloads_rank": 31
-  },
-  {
-   "id": "ia-20220820_20220820_1750",
-   "done": false,
-   "text": "usable",
-   "chars": 228231,
-   "avg_word_len": 4.03,
-   "one_char_ratio": 0.018,
-   "downloads_rank": 39
-  },
-  {
-   "id": "ia-AlawilAlawahr",
-   "done": false,
-   "text": "usable",
-   "chars": 41328,
-   "avg_word_len": 4.0,
-   "one_char_ratio": 0.052,
-   "downloads_rank": 59
-  },
-  {
-   "id": "ia-shababgamed_msn",
-   "done": false,
-   "text": "usable",
-   "chars": 343277,
-   "avg_word_len": 3.99,
-   "one_char_ratio": 0.056,
-   "downloads_rank": 5
-  },
-  {
-   "id": "ia-almoamltv_gmail_20131004",
-   "done": false,
-   "text": "usable",
-   "chars": 346429,
-   "avg_word_len": 3.95,
-   "one_char_ratio": 0.024,
-   "downloads_rank": 11
-  },
-  {
-   "id": "ia-alhelawy03",
-   "done": false,
-   "text": "usable",
-   "chars": 810898,
-   "avg_word_len": 3.95,
-   "one_char_ratio": 0.038,
-   "downloads_rank": 83
-  },
-  {
-   "id": "ia-Alfwyd.Almojrrabh",
-   "done": false,
-   "text": "usable",
-   "chars": 10457,
-   "avg_word_len": 3.94,
-   "one_char_ratio": 0.08,
-   "downloads_rank": 37
-  },
-  {
-   "id": "ia-lianakallah",
-   "done": false,
-   "text": "usable",
-   "chars": 113946,
-   "avg_word_len": 3.91,
-   "one_char_ratio": 0.052,
-   "downloads_rank": 13
-  },
-  {
-   "id": "ia-Alaathar.Annaawyah",
-   "done": false,
-   "text": "usable",
-   "chars": 51353,
-   "avg_word_len": 3.91,
-   "one_char_ratio": 0.019,
-   "downloads_rank": 51
-  },
-  {
-   "id": "ia-1_20191212_20191212_2142",
-   "done": false,
-   "text": "usable",
-   "chars": 3845995,
-   "avg_word_len": 3.91,
-   "one_char_ratio": 0.065,
-   "downloads_rank": 53
   },
   {
    "id": "ia-Benseddiq",
    "done": false,
    "text": "usable",
    "chars": 60508,
-   "avg_word_len": 3.9,
-   "one_char_ratio": 0.065,
-   "downloads_rank": 3
-  },
-  {
-   "id": "ia-63109s",
-   "done": false,
-   "text": "usable",
-   "chars": 42345,
-   "avg_word_len": 3.89,
-   "one_char_ratio": 0.109,
-   "downloads_rank": 80
-  },
-  {
-   "id": "ia-aliaasas53_gmail_201611",
-   "done": false,
-   "text": "usable",
-   "chars": 54478,
-   "avg_word_len": 3.87,
-   "one_char_ratio": 0.025,
-   "downloads_rank": 18
-  },
-  {
-   "id": "ia-20200228_20200228_0849",
-   "done": false,
-   "text": "usable",
-   "chars": 609986,
-   "avg_word_len": 3.86,
-   "one_char_ratio": 0.115,
-   "downloads_rank": 96
-  },
-  {
-   "id": "ia-20250107_20250107_2211",
-   "done": false,
-   "text": "usable",
-   "chars": 152174,
-   "avg_word_len": 3.84,
-   "one_char_ratio": 0.048,
-   "downloads_rank": 88
-  },
-  {
-   "id": "ia-Hikam.Imam.Ali",
-   "done": false,
-   "text": "usable",
-   "chars": 49201,
-   "avg_word_len": 3.82,
-   "one_char_ratio": 0.052,
-   "downloads_rank": 55
-  },
-  {
-   "id": "ia-Habib-Said-5",
-   "done": false,
-   "text": "usable",
-   "chars": 22942,
-   "avg_word_len": 3.8,
-   "one_char_ratio": 0.024,
-   "downloads_rank": 8
-  },
-  {
-   "id": "ia-alabadiaschool_gmail_20190215_1631",
-   "done": false,
-   "text": "usable",
-   "chars": 183995,
-   "avg_word_len": 3.8,
-   "one_char_ratio": 0.07,
-   "downloads_rank": 29
-  },
-  {
-   "id": "ia-vet_392",
-   "done": false,
-   "text": "usable",
-   "chars": 298559,
-   "avg_word_len": 3.79,
-   "one_char_ratio": 0.07,
-   "downloads_rank": 81
-  },
-  {
-   "id": "ia-123boukrika44_maktoob_11",
-   "done": false,
-   "text": "usable",
-   "chars": 19109,
-   "avg_word_len": 3.72,
-   "one_char_ratio": 0.111,
-   "downloads_rank": 35
-  },
-  {
-   "id": "ia-musnadahmed",
-   "done": false,
-   "text": "usable",
-   "chars": 666901,
-   "avg_word_len": 3.68,
-   "one_char_ratio": 0.061,
-   "downloads_rank": 10
-  },
-  {
-   "id": "ia-abdelqaderjilani",
-   "done": false,
-   "text": "usable",
-   "chars": 96408,
-   "avg_word_len": 3.65,
-   "one_char_ratio": 0.09,
-   "downloads_rank": 25
-  },
-  {
-   "id": "ia-sumer_201609",
-   "done": false,
-   "text": "rubble",
-   "chars": 748909,
-   "avg_word_len": 4.31,
-   "one_char_ratio": 0.034,
-   "downloads_rank": 60
-  },
-  {
-   "id": "ia-2020_20200601",
-   "done": false,
-   "text": "rubble",
-   "chars": 37800,
-   "avg_word_len": 3.98,
-   "one_char_ratio": 0.128,
-   "downloads_rank": 75
-  },
-  {
-   "id": "ia-sultanolama",
-   "done": false,
-   "text": "rubble",
-   "chars": 63102,
-   "avg_word_len": 3.7,
-   "one_char_ratio": 0.157,
-   "downloads_rank": 70
-  },
-  {
-   "id": "ia-724724724742a2035_yahoo_23",
-   "done": false,
-   "text": "rubble",
-   "chars": 66902,
-   "avg_word_len": 3.64,
-   "one_char_ratio": 0.129,
-   "downloads_rank": 89
-  },
-  {
-   "id": "ia-Mukhtasr_tafsir",
-   "done": false,
-   "text": "rubble",
-   "chars": 1516043,
-   "avg_word_len": 3.53,
-   "one_char_ratio": 0.133,
-   "downloads_rank": 78
-  },
-  {
-   "id": "ia-ozkorallh_20181023_2048",
-   "done": false,
-   "text": "rubble",
-   "chars": 3610751,
-   "avg_word_len": 3.45,
-   "one_char_ratio": 0.119,
-   "downloads_rank": 26
-  },
-  {
-   "id": "ia-diwan_20171019",
-   "done": false,
-   "text": "rubble",
-   "chars": 123536,
-   "avg_word_len": 3.45,
-   "one_char_ratio": 0.147,
-   "downloads_rank": 45
-  },
-  {
-   "id": "ia-ozkorallh_201711",
-   "done": false,
-   "text": "rubble",
-   "chars": 3610751,
-   "avg_word_len": 3.45,
-   "one_char_ratio": 0.119,
-   "downloads_rank": 86
-  },
-  {
-   "id": "ia-kotob_arabia_qadima",
-   "done": false,
-   "text": "rubble",
-   "chars": 527004,
-   "avg_word_len": 3.45,
-   "one_char_ratio": 0.116,
-   "downloads_rank": 91
-  },
-  {
-   "id": "ia-tafsir_muyassar",
-   "done": false,
-   "text": "rubble",
-   "chars": 1467601,
-   "avg_word_len": 3.42,
-   "one_char_ratio": 0.186,
-   "downloads_rank": 82
-  },
-  {
-   "id": "ia-makhtutat-aya-sofya-06",
-   "done": false,
-   "text": "rubble",
-   "chars": 48484,
-   "avg_word_len": 3.41,
-   "one_char_ratio": 0.125,
-   "downloads_rank": 68
-  },
-  {
-   "id": "ia-a1011n",
-   "done": false,
-   "text": "rubble",
-   "chars": 375257,
-   "avg_word_len": 3.39,
-   "one_char_ratio": 0.234,
-   "downloads_rank": 62
-  },
-  {
-   "id": "ia-Elkawthari",
-   "done": false,
-   "text": "rubble",
-   "chars": 27643,
-   "avg_word_len": 3.37,
-   "one_char_ratio": 0.08,
-   "downloads_rank": 9
-  },
-  {
-   "id": "ia-20191013_20191013_0534",
-   "done": false,
-   "text": "rubble",
-   "chars": 153291,
-   "avg_word_len": 3.37,
-   "one_char_ratio": 0.08,
-   "downloads_rank": 87
-  },
-  {
-   "id": "ia-aboughoda",
-   "done": false,
-   "text": "rubble",
-   "chars": 47305,
-   "avg_word_len": 3.27,
-   "one_char_ratio": 0.244,
-   "downloads_rank": 23
-  },
-  {
-   "id": "ia-kid129",
-   "done": false,
-   "text": "rubble",
-   "chars": 2561,
-   "avg_word_len": 3.2,
-   "one_char_ratio": 0.266,
-   "downloads_rank": 58
-  },
-  {
-   "id": "ia-20200516_20200516_1950",
-   "done": false,
-   "text": "rubble",
-   "chars": 413724,
-   "avg_word_len": 3.16,
-   "one_char_ratio": 0.208,
-   "downloads_rank": 74
-  },
-  {
-   "id": "ia-chorou7hikam",
-   "done": false,
-   "text": "rubble",
-   "chars": 189423,
-   "avg_word_len": 3.07,
-   "one_char_ratio": 0.194,
-   "downloads_rank": 41
-  },
-  {
-   "id": "ia-Rabeea-Alasrar",
-   "done": false,
-   "text": "rubble",
-   "chars": 330096,
-   "avg_word_len": 2.92,
-   "one_char_ratio": 0.224,
-   "downloads_rank": 99
-  },
-  {
-   "id": "ia-nhot5",
-   "done": false,
-   "text": "rubble",
-   "chars": 494498,
-   "avg_word_len": 2.83,
-   "one_char_ratio": 0.36,
-   "downloads_rank": 50
-  },
-  {
-   "id": "ia-QasasunNabiyyeenNadwi",
-   "done": false,
-   "text": "rubble",
-   "chars": 21916,
-   "avg_word_len": 2.78,
-   "one_char_ratio": 0.263,
-   "downloads_rank": 21
-  },
-  {
-   "id": "ia-islami_naam_201611",
-   "done": false,
-   "text": "rubble",
-   "chars": 171774,
-   "avg_word_len": 2.69,
-   "one_char_ratio": 0.158,
-   "downloads_rank": 1
-  },
-  {
-   "id": "ia-QasasulAnbiya_20160826",
-   "done": false,
-   "text": "rubble",
-   "chars": 53086,
-   "avg_word_len": 2.48,
-   "one_char_ratio": 0.141,
-   "downloads_rank": 36
-  },
-  {
-   "id": "ia-mishref_gmail_114_20150830",
-   "done": false,
-   "text": "rubble",
-   "chars": 4574,
-   "avg_word_len": 2.23,
-   "one_char_ratio": 0.368,
-   "downloads_rank": 40
-  },
-  {
-   "id": "ia-Library.mmn_201603",
-   "done": false,
-   "text": "rubble",
-   "chars": 66943,
-   "avg_word_len": 2.18,
-   "one_char_ratio": 0.438,
-   "downloads_rank": 65
-  },
-  {
-   "id": "ia-AlimamAlhaddad",
-   "done": false,
-   "text": "rubble",
-   "chars": 168011,
-   "avg_word_len": 2.05,
-   "one_char_ratio": 0.493,
-   "downloads_rank": 49
-  },
-  {
-   "id": "ia-elgatos",
-   "done": false,
-   "text": "too-short",
-   "chars": 1205,
-   "avg_word_len": 5.19,
-   "one_char_ratio": 0.054,
-   "downloads_rank": 34
-  },
-  {
-   "id": "ia-bnaiash",
-   "done": false,
-   "text": "too-short",
-   "chars": 215,
-   "avg_word_len": 4.3,
-   "one_char_ratio": 0.054,
-   "downloads_rank": 28
-  },
-  {
-   "id": "ia-Safwattafasir",
-   "done": false,
-   "text": "too-short",
-   "chars": 334,
-   "avg_word_len": 4.14,
-   "one_char_ratio": 0.061,
-   "downloads_rank": 24
-  },
-  {
-   "id": "ia-0035812",
-   "done": false,
-   "text": "too-short",
-   "chars": 97,
-   "avg_word_len": 3.73,
-   "one_char_ratio": 0.133,
-   "downloads_rank": 69
-  },
-  {
-   "id": "ia-Kashaf2",
-   "done": false,
-   "text": "too-short",
-   "chars": 274,
-   "avg_word_len": 3.4,
-   "one_char_ratio": 0.115,
-   "downloads_rank": 93
-  },
-  {
-   "id": "ia-eldorrelmanthor",
-   "done": false,
-   "text": "too-short",
-   "chars": 96,
-   "avg_word_len": 3.31,
-   "one_char_ratio": 0.077,
-   "downloads_rank": 61
-  },
-  {
-   "id": "ia-muntazim_tarikh_mlouk_oumm",
-   "done": false,
-   "text": "too-short",
-   "chars": 199,
-   "avg_word_len": 3.21,
-   "one_char_ratio": 0.105,
-   "downloads_rank": 100
-  },
-  {
-   "id": "ia-estzkar",
-   "done": false,
-   "text": "too-short",
-   "chars": 575,
-   "avg_word_len": 3.09,
-   "one_char_ratio": 0.233,
-   "downloads_rank": 15
-  },
-  {
-   "id": "ia-hdaik_rawh_rehan",
-   "done": false,
-   "text": "too-short",
-   "chars": 132,
-   "avg_word_len": 3.07,
-   "one_char_ratio": 0.111,
-   "downloads_rank": 94
-  },
-  {
-   "id": "ia-alhelawy05",
-   "done": false,
-   "text": "too-short",
-   "chars": 118,
-   "avg_word_len": 2.78,
-   "one_char_ratio": 0.167,
-   "downloads_rank": 6
-  },
-  {
-   "id": "ia-mishref_gmail_114_20150831",
-   "done": false,
-   "text": "too-short",
-   "chars": 425,
-   "avg_word_len": 2.75,
-   "one_char_ratio": 0.23,
-   "downloads_rank": 42
-  },
-  {
-   "id": "ia-sharh_montha_eradat",
-   "done": false,
-   "text": "too-short",
-   "chars": 151,
-   "avg_word_len": 2.7,
-   "one_char_ratio": 0.2,
-   "downloads_rank": 54
+   "downloads_rank": 44
   },
   {
    "id": "ia-BidayahwanNihayah",
    "done": false,
    "text": "too-short",
    "chars": 205,
-   "avg_word_len": 2.42,
-   "one_char_ratio": 0.387,
-   "downloads_rank": 4
+   "downloads_rank": 45
+  },
+  {
+   "id": "ia-a_20190913_201909",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 46
+  },
+  {
+   "id": "ia-jrrlq",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 47
+  },
+  {
+   "id": "ia-shababgamed_msn",
+   "done": true,
+   "text": "usable",
+   "chars": 343277,
+   "downloads_rank": 48
+  },
+  {
+   "id": "ia-abdelhalimmahmoud",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 49
+  },
+  {
+   "id": "ia-mawsoat_fikh_pdfbook_ara",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 50
+  },
+  {
+   "id": "ia-alhelawy05",
+   "done": false,
+   "text": "too-short",
+   "chars": 118,
+   "downloads_rank": 51
+  },
+  {
+   "id": "ia-firaqwmilal",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 52
+  },
+  {
+   "id": "ia-alnabahani",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 53
+  },
+  {
+   "id": "ia-ahmedsaied1003_gmail_20150416",
+   "done": true,
+   "text": "usable",
+   "chars": 64491,
+   "downloads_rank": 54
+  },
+  {
+   "id": "ia-Ghornata.Triology",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 55
+  },
+  {
+   "id": "ia-mjftitdrwf",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 56
+  },
+  {
+   "id": "ia-500-Sonnah",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 57
+  },
+  {
+   "id": "ia-english.gram",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 58
+  },
+  {
+   "id": "ia-fnn01",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 59
+  },
+  {
+   "id": "ia-kotbarabia",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 60
+  },
+  {
+   "id": "ia-ktb02",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 61
+  },
+  {
+   "id": "ia-Habib-Said-5",
+   "done": false,
+   "text": "usable",
+   "chars": 22942,
+   "downloads_rank": 62
+  },
+  {
+   "id": "ia-Elkawthari",
+   "done": false,
+   "text": "read",
+   "chars": 27643,
+   "downloads_rank": 63
+  },
+  {
+   "id": "ia-musnadahmed",
+   "done": false,
+   "text": "usable",
+   "chars": 666901,
+   "downloads_rank": 64
+  },
+  {
+   "id": "ia-khulifa_gmail_20130726",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 65
+  },
+  {
+   "id": "ia-almoamltv_gmail_20131004",
+   "done": true,
+   "text": "usable",
+   "chars": 346429,
+   "downloads_rank": 66
+  },
+  {
+   "id": "ia-fnn03",
+   "done": true,
+   "text": "usable",
+   "chars": 76177,
+   "downloads_rank": 67
+  },
+  {
+   "id": "ia-rabieaa243724372437247247247",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 68
+  },
+  {
+   "id": "ia-lianakallah",
+   "done": false,
+   "text": "usable",
+   "chars": 113946,
+   "downloads_rank": 69
+  },
+  {
+   "id": "ia-Quran29",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 70
+  },
+  {
+   "id": "ia-mishref_gmail_114_20150831_1711",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 71
+  },
+  {
+   "id": "ia-37611-foulabook.com",
+   "done": false,
+   "text": "fetch-failed:500",
+   "chars": null,
+   "downloads_rank": 72
+  },
+  {
+   "id": "ia-20191011_20191011_0820",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 73
+  },
+  {
+   "id": "ia-estzkar",
+   "done": false,
+   "text": "too-short",
+   "chars": 575,
+   "downloads_rank": 74
+  },
+  {
+   "id": "ia-quranona-1",
+   "done": true,
+   "text": "usable",
+   "chars": 188437,
+   "downloads_rank": 75
+  },
+  {
+   "id": "ia-hmmt06",
+   "done": true,
+   "text": "usable",
+   "chars": 195135,
+   "downloads_rank": 76
+  },
+  {
+   "id": "ia-aliaasas53_gmail_201611",
+   "done": false,
+   "text": "usable",
+   "chars": 54478,
+   "downloads_rank": 77
+  },
+  {
+   "id": "ia-m3alem",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 78
+  },
+  {
+   "id": "ia-MUSHAF-ALTAGWEED-COLORED-QURAN-ALMADEENAH-HAFS-PDF-READ-ON-LINE-AND-DOWNLOAD",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 79
+  },
+  {
+   "id": "ia-ahmedsaied1003_gmail_201701",
+   "done": true,
+   "text": "usable",
+   "chars": 300811,
+   "downloads_rank": 80
+  },
+  {
+   "id": "ia-Ihsaat-Qraaniyh",
+   "done": true,
+   "text": "usable",
+   "chars": 30078,
+   "downloads_rank": 81
+  },
+  {
+   "id": "ia-QasasunNabiyyeenNadwi",
+   "done": false,
+   "text": "read",
+   "chars": 21916,
+   "downloads_rank": 82
+  },
+  {
+   "id": "ia-pdf_20250106_202501",
+   "done": true,
+   "text": "usable",
+   "chars": 183504,
+   "downloads_rank": 83
+  },
+  {
+   "id": "ia-siar_noblaa",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 84
+  },
+  {
+   "id": "ia-aboughoda",
+   "done": false,
+   "text": "read",
+   "chars": 47305,
+   "downloads_rank": 85
+  },
+  {
+   "id": "ia-Safwattafasir",
+   "done": false,
+   "text": "too-short",
+   "chars": 334,
+   "downloads_rank": 86
+  },
+  {
+   "id": "ia-abdelqaderjilani",
+   "done": false,
+   "text": "usable",
+   "chars": 96408,
+   "downloads_rank": 87
+  },
+  {
+   "id": "ia-ahmedsaied1003_gmail_20150116_0424",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 88
+  },
+  {
+   "id": "ia-ayoub_islam",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 89
+  },
+  {
+   "id": "ia-sotbo",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 90
+  },
+  {
+   "id": "ia-ozkorallh_20181023_2048",
+   "done": false,
+   "text": "read",
+   "chars": 3610751,
+   "downloads_rank": 91
+  },
+  {
+   "id": "ia-ma3lama-m-00",
+   "done": true,
+   "text": "usable",
+   "chars": 1105230,
+   "downloads_rank": 92
+  },
+  {
+   "id": "ia-bnaiash",
+   "done": false,
+   "text": "too-short",
+   "chars": 215,
+   "downloads_rank": 93
+  },
+  {
+   "id": "ia-alabadiaschool_gmail_20190215_1631",
+   "done": false,
+   "text": "usable",
+   "chars": 183995,
+   "downloads_rank": 94
+  },
+  {
+   "id": "ia-Manteq",
+   "done": true,
+   "text": "usable",
+   "chars": 140814,
+   "downloads_rank": 95
+  },
+  {
+   "id": "ia-rodoudach3ariya",
+   "done": true,
+   "text": "usable",
+   "chars": 236186,
+   "downloads_rank": 96
+  },
+  {
+   "id": "ia-Mawlid-ibn.jazari",
+   "done": true,
+   "text": "usable",
+   "chars": 55841,
+   "downloads_rank": 97
+  },
+  {
+   "id": "ia-pdf-1_202501",
+   "done": true,
+   "text": "usable",
+   "chars": 327256,
+   "downloads_rank": 98
+  },
+  {
+   "id": "ia-elgatos",
+   "done": false,
+   "text": "too-short",
+   "chars": 1205,
+   "downloads_rank": 99
+  },
+  {
+   "id": "ia-123boukrika44_maktoob_11",
+   "done": false,
+   "text": "usable",
+   "chars": 19109,
+   "downloads_rank": 100
+  },
+  {
+   "id": "ia-QasasulAnbiya_20160826",
+   "done": false,
+   "text": "read",
+   "chars": 53086,
+   "downloads_rank": 101
+  },
+  {
+   "id": "ia-Alfwyd.Almojrrabh",
+   "done": false,
+   "text": "usable",
+   "chars": 10457,
+   "downloads_rank": 102
+  },
+  {
+   "id": "ia-chorouhjawahara",
+   "done": true,
+   "text": "usable",
+   "chars": 1666914,
+   "downloads_rank": 103
+  },
+  {
+   "id": "ia-TafsirTabariTurki",
+   "done": false,
+   "text": "too-short",
+   "chars": 182,
+   "downloads_rank": 104
+  },
+  {
+   "id": "ia-20220820_20220820_1750",
+   "done": true,
+   "text": "usable",
+   "chars": 228231,
+   "downloads_rank": 105
+  },
+  {
+   "id": "ia-helmelarab4",
+   "done": false,
+   "text": "read",
+   "chars": 34136,
+   "downloads_rank": 106
+  },
+  {
+   "id": "ia-adel-ab7ath-1-x",
+   "done": true,
+   "text": "usable",
+   "chars": 217553,
+   "downloads_rank": 107
+  },
+  {
+   "id": "ia-mishref_gmail_114_20150830",
+   "done": false,
+   "text": "read",
+   "chars": 4574,
+   "downloads_rank": 108
+  },
+  {
+   "id": "ia-snnkb",
+   "done": false,
+   "text": "too-short",
+   "chars": 0,
+   "downloads_rank": 109
+  },
+  {
+   "id": "ia-chorou7hikam",
+   "done": false,
+   "text": "read",
+   "chars": 189423,
+   "downloads_rank": 110
+  },
+  {
+   "id": "ia-7ashyat-Bagory",
+   "done": false,
+   "text": "usable",
+   "chars": 922508,
+   "downloads_rank": 111
+  },
+  {
+   "id": "ia-CHARH_HIKAM",
+   "done": false,
+   "text": "too-short",
+   "chars": 18,
+   "downloads_rank": 112
+  },
+  {
+   "id": "ia-HowToCallYourGod",
+   "done": false,
+   "text": "read",
+   "chars": 25084,
+   "downloads_rank": 113
+  },
+  {
+   "id": "ia-alhelawy09",
+   "done": false,
+   "text": "too-short",
+   "chars": 99,
+   "downloads_rank": 114
+  },
+  {
+   "id": "ia-mishref_gmail_114_20150831",
+   "done": false,
+   "text": "too-short",
+   "chars": 425,
+   "downloads_rank": 115
+  },
+  {
+   "id": "ia-BooksSea.comRehlat.AqL",
+   "done": false,
+   "text": "usable",
+   "chars": 420322,
+   "downloads_rank": 116
+  },
+  {
+   "id": "ia-BooksSea.comDirtyWar",
+   "done": true,
+   "text": "usable",
+   "chars": 274405,
+   "downloads_rank": 117
+  },
+  {
+   "id": "ia-ghiloufik_gmail_20161029",
+   "done": true,
+   "text": "usable",
+   "chars": 377769,
+   "downloads_rank": 118
+  },
+  {
+   "id": "ia-Khawas-99",
+   "done": false,
+   "text": "usable",
+   "chars": 41221,
+   "downloads_rank": 119
+  },
+  {
+   "id": "ia-6-1_20230924",
+   "done": false,
+   "text": "usable",
+   "chars": 365396,
+   "downloads_rank": 120
+  },
+  {
+   "id": "ia-miqwte",
+   "done": false,
+   "text": "read",
+   "chars": 122554,
+   "downloads_rank": 121
+  },
+  {
+   "id": "ia-diwan_20171019",
+   "done": false,
+   "text": "read",
+   "chars": 123536,
+   "downloads_rank": 122
+  },
+  {
+   "id": "ia-Water-life",
+   "done": true,
+   "text": "usable",
+   "chars": 56229,
+   "downloads_rank": 123
+  },
+  {
+   "id": "ia-Thnaa.algrbeyen-ala.sayed.almorsaleen",
+   "done": false,
+   "text": "read",
+   "chars": 44442,
+   "downloads_rank": 124
+  },
+  {
+   "id": "ia-mhmg00",
+   "done": false,
+   "text": "read",
+   "chars": 235555,
+   "downloads_rank": 125
+  },
+  {
+   "id": "ia-ktb05",
+   "done": true,
+   "text": "usable",
+   "chars": 404347,
+   "downloads_rank": 126
+  },
+  {
+   "id": "ia-Quran25",
+   "done": false,
+   "text": "read",
+   "chars": 1953434,
+   "downloads_rank": 127
+  },
+  {
+   "id": "ia-all-phys4arab",
+   "done": false,
+   "text": "fetch-failed:500",
+   "chars": 0,
+   "downloads_rank": 128
+  },
+  {
+   "id": "ia-LandRevenueAdministrationUnderTheMughals_201710",
+   "done": false,
+   "text": "read",
+   "chars": 363293,
+   "downloads_rank": 129
+  },
+  {
+   "id": "ia-Alarabiyah_linnasyiiyin",
+   "done": false,
+   "text": "usable",
+   "chars": 417202,
+   "downloads_rank": 130
+  },
+  {
+   "id": "ia-AlimamAlhaddad",
+   "done": false,
+   "text": "read",
+   "chars": 168011,
+   "downloads_rank": 131
+  },
+  {
+   "id": "ia-nhot5",
+   "done": false,
+   "text": "read",
+   "chars": 494498,
+   "downloads_rank": 132
+  },
+  {
+   "id": "ia-qaloon_tunisia",
+   "done": false,
+   "text": "read",
+   "chars": 266273,
+   "downloads_rank": 133
+  },
+  {
+   "id": "ia-Alaathar.Annaawyah",
+   "done": false,
+   "text": "usable",
+   "chars": 51353,
+   "downloads_rank": 134
+  },
+  {
+   "id": "ia-20221211_20221211_2052",
+   "done": false,
+   "text": "read",
+   "chars": 563595,
+   "downloads_rank": 135
+  },
+  {
+   "id": "ia-shmaathar",
+   "done": true,
+   "text": "usable",
+   "chars": 13475,
+   "downloads_rank": 136
+  },
+  {
+   "id": "ia-1_20191212_20191212_2142",
+   "done": false,
+   "text": "usable",
+   "chars": 3845995,
+   "downloads_rank": 137
+  },
+  {
+   "id": "ia-20221008_20221008_0924",
+   "done": false,
+   "text": "usable",
+   "chars": 262216,
+   "downloads_rank": 138
+  },
+  {
+   "id": "ia-sharh_montha_eradat",
+   "done": false,
+   "text": "too-short",
+   "chars": 151,
+   "downloads_rank": 139
+  },
+  {
+   "id": "ia-Hikam.Imam.Ali",
+   "done": false,
+   "text": "usable",
+   "chars": 49201,
+   "downloads_rank": 140
+  },
+  {
+   "id": "ia-Tarikh-Jazair",
+   "done": false,
+   "text": "fetch-failed:500",
+   "chars": 0,
+   "downloads_rank": 141
+  },
+  {
+   "id": "ia-Khlast.ahlag.alsalaf",
+   "done": true,
+   "text": "usable",
+   "chars": 12973,
+   "downloads_rank": 142
+  },
+  {
+   "id": "ia-alsewak",
+   "done": true,
+   "text": "usable",
+   "chars": 55766,
+   "downloads_rank": 143
+  },
+  {
+   "id": "ia-kid129",
+   "done": false,
+   "text": "read",
+   "chars": 2561,
+   "downloads_rank": 144
+  },
+  {
+   "id": "ia-kolektado",
+   "done": false,
+   "text": "read",
+   "chars": 1212808,
+   "downloads_rank": 145
+  },
+  {
+   "id": "ia-AlawilAlawahr",
+   "done": true,
+   "text": "usable",
+   "chars": 41328,
+   "downloads_rank": 146
+  },
+  {
+   "id": "ia-Almontazh",
+   "done": false,
+   "text": "read",
+   "chars": 31995,
+   "downloads_rank": 147
+  },
+  {
+   "id": "ia-sumer_201609",
+   "done": false,
+   "text": "read",
+   "chars": 748909,
+   "downloads_rank": 148
+  },
+  {
+   "id": "ia-eldorrelmanthor",
+   "done": false,
+   "text": "too-short",
+   "chars": 96,
+   "downloads_rank": 149
+  },
+  {
+   "id": "ia-a1012n",
+   "done": false,
+   "text": "read",
+   "chars": 738732,
+   "downloads_rank": 150
+  },
+  {
+   "id": "ia-Dawa.alhm",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 151
+  },
+  {
+   "id": "ia-a1011n",
+   "done": false,
+   "text": "read",
+   "chars": 375257,
+   "downloads_rank": 152
+  },
+  {
+   "id": "ia-FTMAKIA",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 153
+  },
+  {
+   "id": "ia-MokatbatWsaya",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 154
+  },
+  {
+   "id": "ia-ThilalQuran",
+   "done": true,
+   "text": "usable",
+   "chars": 1522288,
+   "downloads_rank": 155
+  },
+  {
+   "id": "ia-105-1991",
+   "done": true,
+   "text": "usable",
+   "chars": 696156,
+   "downloads_rank": 156
+  },
+  {
+   "id": "ia-Library.mmn_201603",
+   "done": false,
+   "text": "read",
+   "chars": 66943,
+   "downloads_rank": 157
+  },
+  {
+   "id": "ia-TheTime-Ghali",
+   "done": true,
+   "text": "usable",
+   "chars": 29524,
+   "downloads_rank": 158
+  },
+  {
+   "id": "ia-dorrat_annasehine",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 159
+  },
+  {
+   "id": "ia-ALMALNAFS",
+   "done": true,
+   "text": "usable",
+   "chars": 58546,
+   "downloads_rank": 160
+  },
+  {
+   "id": "ia-makhtutat-aya-sofya-06",
+   "done": false,
+   "text": "read",
+   "chars": 48484,
+   "downloads_rank": 161
+  },
+  {
+   "id": "ia-wafi_wafiat",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 162
+  },
+  {
+   "id": "ia-0035812",
+   "done": false,
+   "text": "too-short",
+   "chars": 97,
+   "downloads_rank": 163
+  },
+  {
+   "id": "ia-AlawailAlawahr",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 164
+  },
+  {
+   "id": "ia-sultanolama",
+   "done": false,
+   "text": "read",
+   "chars": 63102,
+   "downloads_rank": 165
+  },
+  {
+   "id": "ia-20200603_20200603_0243",
+   "done": true,
+   "text": "usable",
+   "chars": 1106070,
+   "downloads_rank": 166
+  },
+  {
+   "id": "ia-ahmedsaied1003_gmail_20150118_0512",
+   "done": true,
+   "text": "usable",
+   "chars": 259303,
+   "downloads_rank": 167
+  },
+  {
+   "id": "ia-mn.musamratina",
+   "done": true,
+   "text": "usable",
+   "chars": 13778,
+   "downloads_rank": 168
+  },
+  {
+   "id": "ia-20200516_20200516_1950",
+   "done": false,
+   "text": "read",
+   "chars": 413724,
+   "downloads_rank": 169
+  },
+  {
+   "id": "ia-Reading51",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 170
+  },
+  {
+   "id": "ia-2020_20200601",
+   "done": false,
+   "text": "read",
+   "chars": 37800,
+   "downloads_rank": 171
+  },
+  {
+   "id": "ia-12_20200416",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 172
+  },
+  {
+   "id": "ia-sharafi028",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 173
+  },
+  {
+   "id": "ia-sirajeddine",
+   "done": true,
+   "text": "usable",
+   "chars": 105104,
+   "downloads_rank": 174
+  },
+  {
+   "id": "ia-Ana.and.sisters",
+   "done": true,
+   "text": "usable",
+   "chars": 311765,
+   "downloads_rank": 175
+  },
+  {
+   "id": "ia-Mukhtasr_tafsir",
+   "done": false,
+   "text": "read",
+   "chars": 1516043,
+   "downloads_rank": 176
+  },
+  {
+   "id": "ia-massalik-mamalik-bakry",
+   "done": true,
+   "text": "usable",
+   "chars": 1323643,
+   "downloads_rank": 177
+  },
+  {
+   "id": "ia-63109s",
+   "done": false,
+   "text": "usable",
+   "chars": 42345,
+   "downloads_rank": 178
+  },
+  {
+   "id": "ia-vet_392",
+   "done": false,
+   "text": "usable",
+   "chars": 298559,
+   "downloads_rank": 179
+  },
+  {
+   "id": "ia-tafsir_muyassar",
+   "done": false,
+   "text": "read",
+   "chars": 1467601,
+   "downloads_rank": 180
+  },
+  {
+   "id": "ia-alhelawy03",
+   "done": true,
+   "text": "usable",
+   "chars": 810898,
+   "downloads_rank": 181
+  },
+  {
+   "id": "ia-20221007_20221007_1431",
+   "done": true,
+   "text": "usable",
+   "chars": 279467,
+   "downloads_rank": 182
+  },
+  {
+   "id": "ia-fnn05",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 183
+  },
+  {
+   "id": "ia-20250107_20250107_2009",
+   "done": true,
+   "text": "usable",
+   "chars": 137160,
+   "downloads_rank": 184
+  },
+  {
+   "id": "ia-ozkorallh_201711",
+   "done": false,
+   "text": "read",
+   "chars": 3610751,
+   "downloads_rank": 185
+  },
+  {
+   "id": "ia-20191013_20191013_0534",
+   "done": false,
+   "text": "read",
+   "chars": 153291,
+   "downloads_rank": 186
+  },
+  {
+   "id": "ia-20250107_20250107_2211",
+   "done": false,
+   "text": "usable",
+   "chars": 152174,
+   "downloads_rank": 187
+  },
+  {
+   "id": "ia-gezaa_albab",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 188
+  },
+  {
+   "id": "ia-724724724742a2035_yahoo_23",
+   "done": false,
+   "text": "read",
+   "chars": 66902,
+   "downloads_rank": 189
   },
   {
    "id": "ia-HashyatIbnAbidin",
    "done": false,
    "text": "too-short",
    "chars": 120,
-   "avg_word_len": 2.38,
-   "one_char_ratio": 0.292,
-   "downloads_rank": 90
+   "downloads_rank": 190
   },
   {
-   "id": "ia-37611-foulabook.com",
+   "id": "ia-tlebk",
    "done": false,
-   "text": "fetch-failed",
-   "chars": null,
-   "avg_word_len": null,
-   "one_char_ratio": null,
-   "downloads_rank": 14
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 191
   },
   {
-   "id": "ia-Quran25",
+   "id": "ia-kotob_arabia_qadima",
    "done": false,
-   "text": "fetch-failed",
-   "chars": null,
-   "avg_word_len": null,
-   "one_char_ratio": null,
-   "downloads_rank": 48
+   "text": "read",
+   "chars": 527004,
+   "downloads_rank": 192
+  },
+  {
+   "id": "ia-adelbelkheiri_gmail_Pdf",
+   "done": true,
+   "text": "usable",
+   "chars": 25879,
+   "downloads_rank": 193
+  },
+  {
+   "id": "ia-Kashaf2",
+   "done": false,
+   "text": "too-short",
+   "chars": 274,
+   "downloads_rank": 194
+  },
+  {
+   "id": "ia-hdaik_rawh_rehan",
+   "done": false,
+   "text": "too-short",
+   "chars": 132,
+   "downloads_rank": 195
+  },
+  {
+   "id": "ia-minhatoulallam",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 196
+  },
+  {
+   "id": "ia-awnawn",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 197
+  },
+  {
+   "id": "ia-islamic_books",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 198
+  },
+  {
+   "id": "ia-IMG08380",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 199
+  },
+  {
+   "id": "ia-50-story",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 200
+  },
+  {
+   "id": "ia-Quran4u.net",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 201
+  },
+  {
+   "id": "ia-books-28_ahlalhdeeth",
+   "done": true,
+   "text": "usable",
+   "chars": 63691,
+   "downloads_rank": 202
+  },
+  {
+   "id": "ia-20200228_20200228_0849",
+   "done": false,
+   "text": "usable",
+   "chars": 609986,
+   "downloads_rank": 203
+  },
+  {
+   "id": "ia-koakib_drari_krmani_pbfbook_ara",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 204
+  },
+  {
+   "id": "ia-yahyazekry",
+   "done": true,
+   "text": "usable",
+   "chars": 595691,
+   "downloads_rank": 205
+  },
+  {
+   "id": "ia-tafser_kaim",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 206
+  },
+  {
+   "id": "ia-2020_20200904_20200904_1947",
+   "done": true,
+   "text": "usable",
+   "chars": 15809,
+   "downloads_rank": 207
+  },
+  {
+   "id": "ia-Rabeea-Alasrar",
+   "done": false,
+   "text": "read",
+   "chars": 330096,
+   "downloads_rank": 208
+  },
+  {
+   "id": "ia-muntazim_tarikh_mlouk_oumm",
+   "done": false,
+   "text": "too-short",
+   "chars": 199,
+   "downloads_rank": 209
+  },
+  {
+   "id": "ia-TafsirQurtubiTurki",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 210
+  },
+  {
+   "id": "ia-stkhm",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 211
+  },
+  {
+   "id": "ia-dr.najeeb.al.keelany",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 212
+  },
+  {
+   "id": "ia-Fath-ul-Bari_Darrussalam",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 213
+  },
+  {
+   "id": "ia-maskeli_20170402",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 214
+  },
+  {
+   "id": "ia-al-Muqtabas_v.8",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 215
+  },
+  {
+   "id": "ia-mesen",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 216
+  },
+  {
+   "id": "ia-AlAghani__1438",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 217
+  },
+  {
+   "id": "ia-rodoud_ach3ariya",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 218
+  },
+  {
+   "id": "ia-Bookjuicepublishing_gmail_20171001_1838",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 219
+  },
+  {
+   "id": "ia-Skirej",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 220
+  },
+  {
+   "id": "ia-saidfouda",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 221
+  },
+  {
+   "id": "ia-omeoo",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 222
+  },
+  {
+   "id": "ia-m.emara",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 223
+  },
+  {
+   "id": "ia-Kholast-noor.alyageen",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 224
+  },
+  {
+   "id": "ia-magmm",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 225
+  },
+  {
+   "id": "ia-0500_20211122",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 226
+  },
+  {
+   "id": "ia-20250106_20250106_2055",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 227
+  },
+  {
+   "id": "ia-nhamadi3",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 228
+  },
+  {
+   "id": "ia-wfofaz",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 229
+  },
+  {
+   "id": "ia-tanm2014",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 230
+  },
+  {
+   "id": "ia-shroh_mutaa",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 231
+  },
+  {
+   "id": "ia-20220728_20220728_0748",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 232
+  },
+  {
+   "id": "ia-BooksEnglish",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 233
+  },
+  {
+   "id": "ia-123boukrika44_maktoob_1_20130711_1447",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 234
+  },
+  {
+   "id": "ia-Acc.PDF",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 235
+  },
+  {
+   "id": "ia-Tarikh_Tabari",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 236
+  },
+  {
+   "id": "ia-Tafseeerr",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 237
+  },
+  {
+   "id": "ia-ar_tafseer_of_alsedi",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 238
+  },
+  {
+   "id": "ia-tanbih-ghafleen",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 239
+  },
+  {
+   "id": "ia-ummaq",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 240
+  },
+  {
+   "id": "ia-zad_elmaad",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 241
+  },
+  {
+   "id": "ia-baba7baba7_yahoo_05",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 242
+  },
+  {
+   "id": "ia-17193204",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 243
+  },
+  {
+   "id": "ia-FathAlqadeer",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 244
+  },
+  {
+   "id": "ia-LaTahzan_201503",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 245
+  },
+  {
+   "id": "ia-sayedtaufek_gmail_2",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 246
+  },
+  {
+   "id": "ia-fnn07",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 247
+  },
+  {
+   "id": "ia-s0000003",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 248
+  },
+  {
+   "id": "ia-Habib-Omar",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 249
+  },
+  {
+   "id": "ia-TasheelUsSarf",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 250
+  },
+  {
+   "id": "ia-ahbab_20150627",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 251
+  },
+  {
+   "id": "ia-agovitch_mail",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 252
+  },
+  {
+   "id": "ia-quran-pdf",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 253
+  },
+  {
+   "id": "ia-adel-00011",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 254
+  },
+  {
+   "id": "ia-20210402_20210402_0501",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 255
+  },
+  {
+   "id": "ia-hilyah",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 256
+  },
+  {
+   "id": "ia-adel-00013",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 257
+  },
+  {
+   "id": "ia-1Baheeet.blogspot.com",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 258
+  },
+  {
+   "id": "ia-SharhWiqayah",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 259
+  },
+  {
+   "id": "ia-bidayawnihaya",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 260
+  },
+  {
+   "id": "ia-almaghrib-3abra-tarikh",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 261
+  },
+  {
+   "id": "ia-azm101010_gmail_20160720_0444",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 262
+  },
+  {
+   "id": "ia-MarifUlAdabSharahMajaniUlAdab",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 263
+  },
+  {
+   "id": "ia-10000_201807",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 264
+  },
+  {
+   "id": "ia-K_Resources",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 265
+  },
+  {
+   "id": "ia-IslamSpirit-Aqida-Sunnah-PDF-01",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 266
+  },
+  {
+   "id": "ia-dr.mohammad.fathy",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 267
+  },
+  {
+   "id": "ia-LissanaAlArab",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 268
+  },
+  {
+   "id": "ia-SahihMuslimKarmi",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 269
+  },
+  {
+   "id": "ia-Charhmawaqef",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 270
+  },
+  {
+   "id": "ia-ashaL_elmasalek",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 271
+  },
+  {
+   "id": "ia-abuarialkurdy_gmail_20150831_1729",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 272
+  },
+  {
+   "id": "ia-sayedqutb",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 273
+  },
+  {
+   "id": "ia-Tanmiabacharia",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 274
+  },
+  {
+   "id": "ia-Khotab-Gomaa-Arefe-Word",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 275
+  },
+  {
+   "id": "ia-almorasalat_attejarya",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 276
+  },
+  {
+   "id": "ia-123boukrika44_maktoob_20140117_1958",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 277
+  },
+  {
+   "id": "ia-madarej_salekeen",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 278
+  },
+  {
+   "id": "ia-48-robert-green-elsiyasa-online.com",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 279
+  },
+  {
+   "id": "ia-FathulMuiin",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 280
+  },
+  {
+   "id": "ia-ghiloufik_gmail_201611",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 281
+  },
+  {
+   "id": "ia-hal-shuda-tamareen-khulasa-tul-nahve-hal-tmareen",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 282
+  },
+  {
+   "id": "ia-almoajam_alfalsafi",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 283
+  },
+  {
+   "id": "ia-adel-olmaa1-3000",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 284
+  },
+  {
+   "id": "ia-IRFANULSARF_201802",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 285
+  },
+  {
+   "id": "ia-tarikh_almaghrib",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 286
+  },
+  {
+   "id": "ia-LissanuAlArab",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 287
+  },
+  {
+   "id": "ia-ba7ith",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 288
+  },
+  {
+   "id": "ia-adel-olmaa-3000-x",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 289
+  },
+  {
+   "id": "ia-20200605_20200605_0202",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 290
+  },
+  {
+   "id": "ia-adel-00017",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 291
+  },
+  {
+   "id": "ia-adel-Quraan1-3500",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 292
+  },
+  {
+   "id": "ia-alfiya_201812",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 293
+  },
+  {
+   "id": "ia-mashrou3_al-nahdah",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 294
+  },
+  {
+   "id": "ia-1-1-3",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 295
+  },
+  {
+   "id": "ia-aysar-attfaseer",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 296
+  },
+  {
+   "id": "ia-lis01626",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 297
+  },
+  {
+   "id": "ia-MatnSulam",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 298
+  },
+  {
+   "id": "ia-Ghoryani",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 299
+  },
+  {
+   "id": "ia-qalooon-tones",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 300
+  },
+  {
+   "id": "ia-hadithwoloumh",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 301
+  },
+  {
+   "id": "ia-7ashya_alshrqawy",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 302
+  },
+  {
+   "id": "ia-youcef02",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 303
+  },
+  {
+   "id": "ia-adel-Quraan2-3500-x",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 304
+  },
+  {
+   "id": "ia-lis-aalamulmaarifah",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 305
+  },
+  {
+   "id": "ia-20thcenturyencyclopedia",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 306
+  },
+  {
+   "id": "ia-istesh2014",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 307
+  },
+  {
+   "id": "ia-adel--serah-1-x",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 308
+  },
+  {
+   "id": "ia-FazaileAamalbySheikhZakariaKandhlaviUrduVol1-2",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 309
+  },
+  {
+   "id": "ia-idarat-al-mwaqif",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 310
+  },
+  {
+   "id": "ia-5-2_20250126_202501",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 311
+  },
+  {
+   "id": "ia-hebron-master",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 312
+  },
+  {
+   "id": "ia-qftht",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 313
+  },
+  {
+   "id": "ia-Alkamil_Fi_Tarikh",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 314
+  },
+  {
+   "id": "ia-20210518_20210518_2123",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 315
+  },
+  {
+   "id": "ia-hashit_alrud_almurbie",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 316
+  },
+  {
+   "id": "ia-mokademat_ibn_salah",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 317
+  },
+  {
+   "id": "ia-hashytsawi",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 318
+  },
+  {
+   "id": "ia-vet_916",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 319
+  },
+  {
+   "id": "ia-20230104_20230104",
+   "done": true,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 320
+  },
+  {
+   "id": "ia-arif-hajjawi-books-collection_202106",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 321
+  },
+  {
+   "id": "ia-taha_862",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 322
+  },
+  {
+   "id": "ia-altafsir-almawdueiu",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 323
+  },
+  {
+   "id": "ia-mt11_1",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 324
+  },
+  {
+   "id": "ia-ibnataa",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 325
+  },
+  {
+   "id": "ia-smaja",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 326
+  },
+  {
+   "id": "ia-helmelarab5",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 327
+  },
+  {
+   "id": "ia-mkhzn01_gmail_20140529_1415",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 328
+  },
+  {
+   "id": "ia-naser_3",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 329
+  },
+  {
+   "id": "ia-201409_201409",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 330
+  },
+  {
+   "id": "ia-maktabaty2211_yahoo",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 331
+  },
+  {
+   "id": "ia-fnn06",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 332
+  },
+  {
+   "id": "ia-jsnum",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 333
+  },
+  {
+   "id": "ia-mfsiaitm10",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 334
+  },
+  {
+   "id": "ia-Rasa2ilJami3iaMJJ",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 335
+  },
+  {
+   "id": "ia-plaintive27_gmail_20160814",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 336
+  },
+  {
+   "id": "ia-9_20201220",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 337
+  },
+  {
+   "id": "ia-20211024_20211024_0800",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 338
+  },
+  {
+   "id": "ia-allesanyat.nashaah",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 339
+  },
+  {
+   "id": "ia-adab_01",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 340
+  },
+  {
+   "id": "ia-1930-1931",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 341
+  },
+  {
+   "id": "ia-ibnajiba",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 342
+  },
+  {
+   "id": "ia-Qsh-alhdarh",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 343
+  },
+  {
+   "id": "ia-all-jn-press",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 344
+  },
+  {
+   "id": "ia-Annfahat-Arramdaniyh",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 345
+  },
+  {
+   "id": "ia-risala-qushayriyya",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 346
+  },
+  {
+   "id": "ia-jame3karamate",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 347
+  },
+  {
+   "id": "ia-leqaaashr",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 348
+  },
+  {
+   "id": "ia-waqmagm",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 349
+  },
+  {
+   "id": "ia-4-2_20250125_20250125",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 350
+  },
+  {
+   "id": "ia-adel-arbic-6001-x",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 351
+  },
+  {
+   "id": "ia-helmelarab2",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 352
+  },
+  {
+   "id": "ia-gafqh",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 353
+  },
+  {
+   "id": "ia-Kotob2ch3ariya",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 354
+  },
+  {
+   "id": "ia-20220820_20220820_1805",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 355
+  },
+  {
+   "id": "ia-20200217_20200217_0819",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 356
+  },
+  {
+   "id": "ia-matwiyatramadaniya",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 357
+  },
+  {
+   "id": "ia-adel-Arabi1-3500",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 358
+  },
+  {
+   "id": "ia-123boukrika44_maktoob_20131226",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 359
+  },
+  {
+   "id": "ia-JawaherQuran",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 360
+  },
+  {
+   "id": "ia-azhria",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 361
+  },
+  {
+   "id": "ia-Tahthib_Al_Kamal_Mazi",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 362
+  },
+  {
+   "id": "ia-AbaghaatAlanwaarfarsi",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 363
+  },
+  {
+   "id": "ia-tbmih",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 364
+  },
+  {
+   "id": "ia-HespresTamuda",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 365
+  },
+  {
+   "id": "ia-foulabook.com_202501",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 366
+  },
+  {
+   "id": "ia-808-1970",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 367
+  },
+  {
+   "id": "ia-DawodGISScience2014Copy",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 368
+  },
+  {
+   "id": "ia-strategy_azmat",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 369
+  },
+  {
+   "id": "ia-a947n",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 370
+  },
+  {
+   "id": "ia-tajweed_wa_ta7feez",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 371
+  },
+  {
+   "id": "ia-mokni_sharhkbeer_insaaf_pdfbook_ara",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 372
+  },
+  {
+   "id": "ia-alfbf",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 373
+  },
+  {
+   "id": "ia-abuarialkurdy_gmail_20140924",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 374
+  },
+  {
+   "id": "ia-20230812_20230812_1634",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 375
+  },
+  {
+   "id": "ia-Rasa2ilJami3iaMJJ-4",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 376
+  },
+  {
+   "id": "ia-jamharat-ansab-al3arab",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 377
+  },
+  {
+   "id": "ia-Quran27",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 378
+  },
+  {
+   "id": "ia-Al-kabrit.Al-ahmar",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 379
+  },
+  {
+   "id": "ia-benzima_tutanota_20180506_1530",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 380
+  },
+  {
+   "id": "ia-30_20200509",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 381
+  },
+  {
+   "id": "ia-adel-book0010",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 382
+  },
+  {
+   "id": "ia-adel_hadeeth1-3500",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 383
+  },
+  {
+   "id": "ia-adel-00015",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 384
+  },
+  {
+   "id": "ia-foulabook.com_20250119",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 385
+  },
+  {
+   "id": "ia-sealed_nectar",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 386
+  },
+  {
+   "id": "ia-20190923_20190923_1650",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 387
+  },
+  {
+   "id": "ia-sa71mir_gmail_201906",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 388
+  },
+  {
+   "id": "ia-Sci_Unit_Microbiology_books",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 389
+  },
+  {
+   "id": "ia-alfouyoudat-alrabaniya",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 390
+  },
+  {
+   "id": "ia-mr_104",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 391
+  },
+  {
+   "id": "ia-Earab_Mufassal",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 392
+  },
+  {
+   "id": "ia-1-1_20200709_20200709",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 393
+  },
+  {
+   "id": "ia-20200605_20200605_0155",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 394
+  },
+  {
+   "id": "ia-ALMagmoa-bin.taher",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 395
+  },
+  {
+   "id": "ia-Jalaalafham",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 396
+  },
+  {
+   "id": "ia-TarikhDimashq",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 397
+  },
+  {
+   "id": "ia-rodoud_Ach3ariya2",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 398
+  },
+  {
+   "id": "ia-MuldAlbrzngyothers",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 399
+  },
+  {
+   "id": "ia-123boukrika44_maktoob_31_201402",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 400
+  },
+  {
+   "id": "ia-ali_289",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 401
+  },
+  {
+   "id": "ia-bad-alz",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 402
+  },
+  {
+   "id": "ia-20210410_20210410_1037",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 403
+  },
+  {
+   "id": "ia-moajam_al-mostalahat_al-ilmia",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 404
+  },
+  {
+   "id": "ia-1-www.-maktbah.-net-1",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 405
+  },
+  {
+   "id": "ia-adel-Arabi3500-7000",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 406
+  },
+  {
+   "id": "ia-Poems01",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 407
+  },
+  {
+   "id": "ia-6-1_20240806",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 408
+  },
+  {
+   "id": "ia-al-marjea_fi_souobat_al-taallom",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 409
+  },
+  {
+   "id": "ia-talkhees-ul-miftah-urdu-sharah",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 410
+  },
+  {
+   "id": "ia-adel-00016",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 411
+  },
+  {
+   "id": "ia-hit02_20220419",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 412
+  },
+  {
+   "id": "ia-books4arab_201702",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 413
+  },
+  {
+   "id": "ia-foulabook.com_20250119_1506",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 414
+  },
+  {
+   "id": "ia-10654",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 415
+  },
+  {
+   "id": "ia-2-1_20200716_202007",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 416
+  },
+  {
+   "id": "ia-ahbab_20150626",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 417
+  },
+  {
+   "id": "ia-IslamSpirit-Mawsoaat-Hadith-PDF-01",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 418
+  },
+  {
+   "id": "ia-09_20200515",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 419
+  },
+  {
+   "id": "ia-mohamadqutb",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 420
+  },
+  {
+   "id": "ia-tfseel-mishkat",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 421
+  },
+  {
+   "id": "ia-Re7laty.alfekriah.almeseery",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 422
+  },
+  {
+   "id": "ia-mkhzn01_gmail_20140523",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 423
+  },
+  {
+   "id": "ia-90_20210730",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 424
+  },
+  {
+   "id": "ia-100resaerch",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 425
+  },
+  {
+   "id": "ia-haama",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 426
+  },
+  {
+   "id": "ia-tarekh-alaslam-alse",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 427
+  },
+  {
+   "id": "ia-KalimatQuran",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 428
+  },
+  {
+   "id": "ia-TasheelUnNahw",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 429
+  },
+  {
+   "id": "ia-almoamltv_gmail_20130913",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 430
+  },
+  {
+   "id": "ia-4siy2018_gmail_48_201811",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 431
+  },
+  {
+   "id": "ia-mshkc",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 432
+  },
+  {
+   "id": "ia-Sharh_AlKharida",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 433
+  },
+  {
+   "id": "ia-Almanar",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 434
+  },
+  {
+   "id": "ia-2021_20200906",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 435
+  },
+  {
+   "id": "ia-Alrasol.Almoallm",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 436
+  },
+  {
+   "id": "ia-sanbz",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 437
+  },
+  {
+   "id": "ia-Koutoub_Imlaa",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 438
+  },
+  {
+   "id": "ia-Tabaqatalmanaoui",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 439
+  },
+  {
+   "id": "ia-mabu_dawood_tialsy_pdfbook_ara",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 440
+  },
+  {
+   "id": "ia-Qotqoloub",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 441
+  },
+  {
+   "id": "ia-Nayl.Alraja",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 442
+  },
+  {
+   "id": "ia-Umm.Al-barahin",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 443
+  },
+  {
+   "id": "ia-Knz.Annajahwassoror",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 444
+  },
+  {
+   "id": "ia-20210704_20210704_1517",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 445
+  },
+  {
+   "id": "ia-Math5thElmiRaad",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 446
+  },
+  {
+   "id": "ia-addor_athamin",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 447
+  },
+  {
+   "id": "ia-NKRWT",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 448
+  },
+  {
+   "id": "ia-Maliki_Mouamalet",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 449
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_shumus_BF1608A7I131874-16700",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 450
+  },
+  {
+   "id": "ia-mohamedalla10_gmail",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 451
+  },
+  {
+   "id": "ia-warsh-quran2012-04-06.warsh-quran",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 452
+  },
+  {
+   "id": "ia-20221018_202210",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 453
+  },
+  {
+   "id": "ia-phonetics_201601",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 454
+  },
+  {
+   "id": "ia-khadiga_geo_yahoo_201611",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 455
+  },
+  {
+   "id": "ia-20190905_20190905_1519",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 456
+  },
+  {
+   "id": "ia-20211204_20211204_1016",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 457
+  },
+  {
+   "id": "ia-20230721_20230721_1149",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 458
+  },
+  {
+   "id": "ia-Tareh-Hadramoot",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 459
+  },
+  {
+   "id": "ia-mosanaf_taaseel_2",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 460
+  },
+  {
+   "id": "ia-gamie_azhr",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 461
+  },
+  {
+   "id": "ia-123boukrika44_maktoob_20140118",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 462
+  },
+  {
+   "id": "ia-GAZ2007ENAR",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 463
+  },
+  {
+   "id": "ia-adel-Figh-3000-6000",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 464
+  },
+  {
+   "id": "ia-aakamel18_gmail_20190131",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 465
+  },
+  {
+   "id": "ia-tkather",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 466
+  },
+  {
+   "id": "ia-knill",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 467
+  },
+  {
+   "id": "ia-20210721_20210721_1117",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 468
+  },
+  {
+   "id": "ia-6_20201220",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 469
+  },
+  {
+   "id": "ia-2-1_20240810",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 470
+  },
+  {
+   "id": "ia-Estmt3.b7yatk",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 471
+  },
+  {
+   "id": "ia-Tafsirmaturidi",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 472
+  },
+  {
+   "id": "ia-al-taallom_nadhariat_wa_tatbiqat",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 473
+  },
+  {
+   "id": "ia-shari3ati_201405",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 474
+  },
+  {
+   "id": "ia-aa_137_20160921",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 475
+  },
+  {
+   "id": "ia-Safa7at_Abu_Ghudda",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 476
+  },
+  {
+   "id": "ia-Fath_alqarib_almujib_fi_sharah_alfaz_altaqrib",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 477
+  },
+  {
+   "id": "ia-Minhaj-alabidine",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 478
+  },
+  {
+   "id": "ia-HashiyatSawi",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 479
+  },
+  {
+   "id": "ia-1_20210716_20210716_2159",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 480
+  },
+  {
+   "id": "ia-adel-arbic-1-300",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 481
+  },
+  {
+   "id": "ia-sharh_shothor_althahab",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 482
+  },
+  {
+   "id": "ia-ramy_488",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 483
+  },
+  {
+   "id": "ia-Attachawof_866",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 484
+  },
+  {
+   "id": "ia-colored--big-35683653653568",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 485
+  },
+  {
+   "id": "ia-Hlyat.Albnatwal.banin",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 486
+  },
+  {
+   "id": "ia-pdf_20250106",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 487
+  },
+  {
+   "id": "ia-SirajEssalek",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 488
+  },
+  {
+   "id": "ia-20230703_20230703_1508",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 489
+  },
+  {
+   "id": "ia-asrar-al7reem",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 490
+  },
+  {
+   "id": "ia-Asaladz",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 491
+  },
+  {
+   "id": "ia-kawkb-zahiri",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 492
+  },
+  {
+   "id": "ia-hakimtirmizi",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 493
+  },
+  {
+   "id": "ia-way2sona_20160510_2146",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 494
+  },
+  {
+   "id": "ia-rodoud_Ach3ariya3",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 495
+  },
+  {
+   "id": "ia-7-j-t",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 496
+  },
+  {
+   "id": "ia-MirghatAlmafatih",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 497
+  },
+  {
+   "id": "ia-Tahrirmar2a",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 498
+  },
+  {
+   "id": "ia-bajoury",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 499
+  },
+  {
+   "id": "ia-etsam",
+   "done": false,
+   "text": "",
+   "chars": 0,
+   "downloads_rank": 500
   }
  ],
  "measured": {
-  "script": "scripts/reading_metric.py",
-  "passage": "من منتصف الكتاب (٤٠٪ + ٤٠٠٠٠ حرف)",
-  "min_chars": 2000,
-  "read": 84,
-  "usable": 58,
-  "rubble": 26,
-  "too_short": 14,
-  "fetch_failed": 2
+  "entries": 500,
+  "unmeasured": 376
  },
  "published": 26
 }

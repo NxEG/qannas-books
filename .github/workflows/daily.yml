@@ -39,6 +39,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         run: python scripts/toc.py --limit 400
+      # The plan is a rolling window on the most-downloaded records, not a
+      # fixed number: 6,629 records is an archive, not a queue.
+      - name: Keep the curated plan at the top of the catalogue
+        run: python scripts/curated_plan_extend.py --to 500
       - name: Write descriptions from those signals
         run: python scripts/write_descriptions.py --curated-only
       - name: Build page content from facts

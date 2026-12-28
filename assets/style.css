@@ -200,7 +200,7 @@ p,li,dd,dt{line-height:1.95}
 .prose p,.prose li{max-width:var(--measure)}
 .prose h2{font-size:1.42rem;margin:var(--s4) 0 var(--s2);line-height:1.4}
 .prose h3{font-size:1.12rem;margin:var(--s3) 0 var(--s1);line-height:1.5;color:var(--brass-2)}
-.detail h1{font-size:clamp(1.45rem,2.3vw,1.95rem);line-height:1.4;letter-spacing:0;margin:0 0 var(--s1)}
+.detail h1{font-size:clamp(1.45rem,2.3vw,1.95rem);line-height:1.45;letter-spacing:0;margin:0 0 var(--s2);text-wrap:balance}
 .detail .byline{font-size:.98rem;margin-bottom:var(--s3)}
 /* Latin text never inherits Arabic metrics */
 [lang="en"],.latin,[dir="ltr"]{font-family:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
@@ -213,12 +213,12 @@ p,li,dd,dt{line-height:1.95}
 .detail .coverbox{position:sticky;top:96px;width:320px;max-width:100%}
 .detail .coverbox .cover{width:100%;position:relative}
 .lede{font-size:1.05rem;line-height:1.95;max-width:var(--measure);margin:var(--s3) 0 var(--s2)}
-.title-note{font-size:.9rem;color:var(--muted,#666);margin:var(--s1) 0 0;border-inline-start:3px solid var(--line,#ddd);padding-inline-start:.6rem}
+.title-note{font-size:.9rem;color:var(--muted,#666);margin:var(--s1) 0 var(--s2);border-inline-start:3px solid var(--line,#ddd);padding-inline-start:.6rem}
 .detail .cta{margin:var(--s3) 0 var(--s2)}
 /* facts: a clean grid, only the fields that exist */
 .facts{display:flex;flex-wrap:wrap;gap:0;
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:var(--s3) 0;padding:0}
-.facts div{background:transparent;padding:14px 16px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);flex:1 1 150px;min-width:0}
+.facts div{background:transparent;padding:16px 18px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);flex:1 1 170px;min-width:0}
 .facts dt{font-size:.72rem;letter-spacing:.5px;color:var(--muted);margin:0 0 4px}
 .facts dd{margin:0;font-weight:600;font-size:.95rem}
 /* bilingual block for English books */

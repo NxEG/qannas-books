@@ -303,6 +303,16 @@ def _hand_titles():
 def sentences(book, sig, seed):
     """Return the page sections for one book."""
     t = (book.get("title") or "").strip()
+    # A corrected title (data/title_fix.json) is the book's name everywhere it is
+    # spoken, including the FAQ question. The record's own title stays visible on
+    # the page as a note, so the correction is never silent.
+    try:
+        _fx = (json.load(open(os.path.join(ROOT, "data", "title_fix.json"),
+                              encoding="utf-8")).get(book.get("id")) or {})
+        if (_fx.get("title") or "").strip():
+            t = _fx["title"].strip()
+    except Exception:
+        pass
     subjects = book.get("subjects") or []
     kind = kind_of(t, subjects)
     topics = ar_topics(subjects, t)
@@ -421,10 +431,11 @@ def sentences(book, sig, seed):
             if hs:
                 parts.append("يظهر في نصّ الكتاب %d عنوانًا داخليًا، منها %s."
                              % (len(hs), "، ".join(hs[:4])))
-        tw = [t for t in (sig.get("topics") or [])
-              if not re.match(r"^و[\u0600-\u06FF]{2,4}$", t)]
-        if tw:
-            parts.append("ومن أكثر ما يتكرر في مادته: %s." % "، ".join(tw[:5]))
+        # (28 Dec) the "most repeated in its material" line is gone: it was a word
+        # count over the scan, so a site watermark ("جاهزة، للطباعة") read as a
+        # subject. The same generated field removed three books from the
+        # catalogue by mistake on 27 Dec. A description built from the book's own
+        # text replaces it.
         sec["contents"] = " ".join(parts)
     elif topics:
         sec["contents"] = ("مادة الكتاب تدور — بحسب موضوعاته في سجل المصدر — حول %s%s."
@@ -455,7 +466,12 @@ def sentences(book, sig, seed):
         extra = " ويُقرأ بحسب الموضوع لا بالتتابع."
     elif kind == "مادة دراسية":
         extra = " ويصلح للمراجعة قبل الامتحان وللتدريس في الفصل."
-    sec["audience"] = "هذا الكتاب يناسب %s.%s" % (who, extra)
+    # (28 Dec, the owner's decision) no template sentence about who the book is
+    # for: a category-level guess said a prep-school art note "suits readers of
+    # the heritage". A section that states something untrue about the book is
+    # worse than a section that is absent, so it is absent until it can be built
+    # from the record itself.
+    sec["audience"] = ""
 
     # ---- قراءة وتحميل ----------------------------------------------------
     rights = (book.get("rights") or {})

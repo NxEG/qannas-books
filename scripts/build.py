@@ -79,6 +79,15 @@ try:
     DESCS = json.load(open(os.path.join(D, "descriptions.json"), encoding="utf-8"))
 except Exception:
     DESCS = {}
+# A record's own title can be wrong: 28 Dec, a prep-school art note was titled
+# "مذكرة الماث" (math). The page may not put a wrong claim in the largest type on
+# it, so a corrected title is written down in data/title_fix.json, used as the
+# H1 and the <title>, and the record's own title is shown under it as a note.
+TITLE_FIX = {}
+try:
+    TITLE_FIX = json.load(open(os.path.join(D, "title_fix.json"), encoding="utf-8"))
+except Exception:
+    TITLE_FIX = {}
 # ---- the halal rule on what we SAY, not on what the book is ----------------
 # 28 Dec, the owner's decision: the filter removes a *record* only on the
 # source's own fields. The words we generate are not evidence about the book, so
@@ -1124,6 +1133,12 @@ for b in books:
     _ar_title = (TITLE_AR.get(b["id"]) or "").strip()
     _t = (b["title"] or "").strip()
     _td = strip_site(_t) or _t
+    # A corrected title (data/title_fix.json) is the page's title everywhere it
+    # is spoken: H1, breadcrumb, FAQ and the structured data. The record's own
+    # title is shown under the H1 as a note, so nothing is hidden.
+    _fix_t = (TITLE_FIX.get(b["id"]) or {}).get("title") or ""
+    if _fix_t.strip():
+        _td = _fix_t.strip()
     _pdf = "" if re.search(r"\bPDF\s*$", _t, re.I) else " PDF"
     _lead = "" if _td.startswith("كتاب") else "كتاب "
     _h1 = "%s%s%s%s%s" % (_lead, _td,
@@ -1135,6 +1150,10 @@ for b in books:
     # build (27 Dec: 224 such records came in without it).
     _latin_title = bool(re.search(r"[A-Za-z]", _t)) and not re.search(r"[\u0600-\u06FF]", _t)
     _title_note = ""
+    _fix = TITLE_FIX.get(b["id"]) or {}
+    if (_fix.get("title") or "").strip():
+        _title_note = ('<p class="title-note">العنوان كما فى السجل الأصلى: '
+                       + esc(b.get("title") or "") + '</p>')
     if _latin_title:
         _title_note = ('<p class="title-note">العنوان مكتوب بحروف لاتينية فى السجل، والكتاب بالعربية.</p>'
                        if (b.get("language") == "ar") else
@@ -1154,18 +1173,18 @@ for b in books:
                            for q, a in _c["faq"][:6] if q and a]},
             ensure_ascii=False) + '</script>'
     page = head(_h1[:120], _meta[:200], f'https://nxeg.github.io/qannas-books/book/{_SLUG.get(CANON.get(b["id"]), b["slug"])}.html',
-      '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Book","name":b["title"],
+      '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Book","name":_td,
       "author":{"@type":"Person","name":b["author"] or "غير محدد"},"datePublished":str(b["year"] or ""),
       "inLanguage":b["language"],"numberOfPages":b["pages"] or None,"url":b["source_url"],
       "description":(clean_desc(b.get("desc") or "", b["id"]))[:300]},ensure_ascii=False)+'</script>'
       '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://nxeg.github.io/qannas-books/"},
       {"@type":"ListItem","position":2,"name":CAT.get(b["category"],""),"item":"https://nxeg.github.io/qannas-books/?cat="+b["category"]},
-      {"@type":"ListItem","position":3,"name":b["title"][:60],"item":"https://nxeg.github.io/qannas-books/book/"+b["slug"]+".html"}]},ensure_ascii=False)+'</script>'+_faq_ld) + NAV + f'''
+      {"@type":"ListItem","position":3,"name":_td[:60],"item":"https://nxeg.github.io/qannas-books/book/"+b["slug"]+".html"}]},ensure_ascii=False)+'</script>'+_faq_ld) + NAV + f'''
 <div class="wrap"><nav class="breadcrumb"><a href="/">الرئيسية</a> / <a href="/cat/{b['category']}.html">{esc(b['cat_label'])}</a> / {esc(_td[:60])}</nav>
 <div class="detail"><div class="coverbox"><div class="cover">
 <img src="{esc(b['design_cover'])}" alt="غلاف {esc(_td[:60])}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-</div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(b["title"][:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
+</div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(_td[:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
 {('<h1>كتاب <span lang="en" dir="ltr">'+esc(_td)+'</span>' + ((' — '+esc(TITLE_AR[b["id"]])) if TITLE_AR.get(b["id"]) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}{_title_note}
 <div class="byline">{esc(b['author'] or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}

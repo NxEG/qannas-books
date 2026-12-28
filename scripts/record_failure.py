@@ -118,9 +118,12 @@ def step_log(token, job_id, step_name, tail=4000):
 def main():
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
     repo = os.environ.get("GITHUB_REPOSITORY", "NxEG/qannas-books")
-    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    # Actions reserves the GITHUB_* names: a workflow cannot pass them in, and
+    # the recorder read its own run id and wrote "run 1, no failed step". The
+    # post-run workflow passes TARGET_* instead.
+    run_id = os.environ.get("TARGET_RUN_ID") or os.environ.get("GITHUB_RUN_ID", "")
     rec = {
-        "run": os.environ.get("GITHUB_RUN_NUMBER", "?"),
+        "run": os.environ.get("TARGET_RUN_NUMBER") or os.environ.get("GITHUB_RUN_NUMBER", "?"),
         "sha": os.environ.get("GITHUB_SHA", "?"),
         "at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
         "job": os.environ.get("GITHUB_JOB", "?"),

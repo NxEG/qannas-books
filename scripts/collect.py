@@ -1257,9 +1257,20 @@ def main():
     # dropped when its winner is still in this run, so a merge whose winner
     # disappeared does not silently lose the book.
     _before = len(allrecs)
-    allrecs = _merge_rules.drop_known_losers(allrecs, load(_MERGES_PATH, []))
+    _merges_now = load(_MERGES_PATH, [])
+    allrecs = _merge_rules.drop_known_losers(allrecs, _merges_now)
     if _before != len(allrecs):
         print("  already merged into another record, not collected again:", _before - len(allrecs))
+        # A record dropped here never reaches dedupe, so dedupe never writes its
+        # redirect - and the page would leave the catalogue with a 404. Run 87
+        # failed on exactly that: 30 records dropped, no redirects written.
+        _wmap = _merge_rules.winners_of(_merges_now)
+        _left = {r.get("id") for r in allrecs}
+        for _l, _wins in _wmap.items():
+            for _w in _wins:
+                if _w in _left and _l not in _left:
+                    _MERGED_REDIRECTS[_slug(_l)] = _slug(_w)
+                    break
     allrecs = dedupe(allrecs, known=_published_ids)
     if _MERGED_REDIRECTS:
         REDIR = os.path.join(ROOT, "data", "url_redirects.json")

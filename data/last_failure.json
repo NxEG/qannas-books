@@ -1,8 +1,16 @@
 {
- "run": "1",
- "sha": "1aa9cd6da0403626196d379a5e9fe1d06c5c6767",
- "at": "2026-12-28T09:55:05Z",
- "job": "record",
- "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52270501505",
- "error": "the Actions API listed no failed step for this run"
+ "run": "87",
+ "sha": "?",
+ "at": "2026-12-28T10:12:35Z",
+ "job": "?",
+ "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52268361872",
+ "failed_step": {
+  "job": "refresh",
+  "job_id": 161638867702,
+  "step": "Reject a page that left the catalogue with no redirect",
+  "number": 30,
+  "started_at": "2026-12-28T09:47:01Z",
+  "completed_at": "2026-12-28T09:47:02Z"
+ },
+ "log_tail": "##[group]Run python scripts/redirect_check.py\n\u001b[36;1mpython scripts/redirect_check.py\u001b[0m\nshell: /usr/bin/bash -e {0}\nenv:\n  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64\n  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig\n  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib\n##[endgroup]\nremoved on purpose (halal filter): 42 | page still served: 42 | stub missing: 0\npublished ids remembered: 9455 | live: 9378 | gone: 77 | with a redirect: 48\nids renamed but the URL is unchanged: 0\nof those: 29 really absent from the catalogue | 0 present anyway | 0 slugs used by more than one book\nredirects: 6 lines | old address served: 6 | target missing: 0\nFAIL: 29 page(s) left the catalogue with no redirect:\n  ia-kilmtarabymerat00fiskgoog -> ia-kilmtarabymerat00fiskgoog\n  ia-latifolmarifauc00jonggoog -> ia-latifolmarifauc00jonggoog\n  ia-saadjaalfajjmis00schrgoog -> ia-saadjaalfajjmis00schrgoog\n  ia-ablmahsinibntag00poppgoog -> ia-ablmahsinibntag00poppgoog\n  ia-kitabelistiqali01salgoog -> ia-kitabelistiqali01salgoog\n  ia-McGillLibrary-rbsc_ms-isl_0131-19674 -> ia-mcgilllibrary-rbsc-ms-isl-0131-19674\n  ia-saadiaalfajmsar00marggoog -> ia-saadiaalfajmsar00marggoog\n  ia-saadiaalfajjmis00josegoog -> ia-saadiaalfajjmis00josegoog\n  ia-McGillLibrary-rbsc_isl_hidayat_KBP44076I267T541856-16805 -> ia-mcgilllibrary-rbsc-isl-hidayat-kbp44076i267t541856-16805\n  ia-McGillLibrary-rbsc_ms-isl_0152-18710 -> ia-mcgilllibrary-rbsc-ms-isl-0152-18710\n  ia-McGillLibrary-MS-BW-IVANOW-0201-17146 -> ia-mcgilllibrary-ms-bw-ivanow-0201-17146\n  ia-McGillLibrary-osl_robe_7785-83-20831 -> ia-mcgilllibrary-osl-robe-7785-83-20831\n  ia-McGillLibrary-osl_ms389-39_004145226-18058 -> ia-mcgilllibrary-osl-ms389-39-004145226-18058\n  ia-McGillLibrary-rbsc_islam-ms-isl-0009-18620 -> ia-mcgilllibrary-rbsc-islam-ms-isl-0009-18620\n  ia-McGillLibrary-rbsc_islam-ms-isl-0066-18544 -> ia-mcgilllibrary-rbsc-islam-ms-isl-0066-18544\n  ia-McGillLibrary-rbsc_isl_kitab-kanz_BP1872I481863-20077 -> ia-mcgilllibrary-rbsc-isl-kitab-kanz-bp1872i481863-20077\n  ia-saadiaalfajjmis00gallgoog -> ia-saadiaalfajjmis00gallgoog\n  ia-McGillLibrary-osl_robe_7785-37-20028 -> ia-mcgilllibrary-osl-robe-7785-37-20028\n  ia-McGillLibrary-rbsc_islam-ms-isl-0121-18154 -> ia-mcgilllibrary-rbsc-islam-ms-isl-0121-18154\n  ia-McGillLibrary-rbsc_ms-bw-ivanow-0128-18534 -> ia-mcgilllibrary-rbsc-ms-bw-ivanow-0128-18534\n##[error]Process completed with exit code 1."
 }

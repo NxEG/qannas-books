@@ -685,5 +685,21 @@
    "year": true
   },
   "at": "2026-12-27"
+ },
+ {
+  "loser_id": "ia-bsimleforgerone00landgoog",
+  "loser_title": "مخطوط أو مطبوع عربي قديم — عنوانه الأصلي بالتركية العثمانية",
+  "loser_author": "Bâsim, the smith Bâsim, Carlo Landberg",
+  "loser_year": 1888,
+  "winner_id": "ia-bsimleforgerone01landgoog",
+  "winner_title": "مخطوط أو مطبوع عربي قديم — عنوانه الأصلي بالتركية العثمانية",
+  "winner_author": "Bâsim, the smith Bâsim, Carlo Landberg",
+  "winner_year": 1888,
+  "same": {
+   "title": true,
+   "author": true,
+   "year": true
+  },
+  "at": "2026-12-28"
  }
 ]

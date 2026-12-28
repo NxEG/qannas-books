@@ -164,6 +164,10 @@ jobs:
       # Last step on purpose: a failure in any step above must be recorded.
       - name: Record the failure
         if: failure()
+        env:
+          # The step that failed is read from the Actions API, not guessed by
+          # re-running gates: run 78 recorded three passing gates and no cause.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/record_failure.py || true
           git config user.name "qannas-books-bot"

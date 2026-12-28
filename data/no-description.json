@@ -161,13 +161,6 @@
 "chars": 3785
 },
 {
-"id": "ia-shababgamed_msn",
-"slug": "ia-shababgamed-msn",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11350
-},
-{
 "id": "ia-mawsoat_fikh_pdfbook_ara",
 "slug": "ia-mawsoat-fikh-pdfbook-ara",
 "language": "ar",
@@ -236,13 +229,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11457
-},
-{
-"id": "ia-almoamltv_gmail_20131004",
-"slug": "ia-almoamltv-gmail-20131004",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11302
 },
 {
 "id": "ia-rabieaa243724372437247247247",
@@ -336,13 +322,6 @@
 "chars": 12135
 },
 {
-"id": "ia-pdf_20250106_202501",
-"slug": "ia-pdf-20250106-202501",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11481
-},
-{
 "id": "ia-englishtshiasant00evaniala",
 "slug": "ia-englishtshiasant00evaniala",
 "language": "en",
@@ -427,13 +406,6 @@
 "chars": 11661
 },
 {
-"id": "ia-rodoudach3ariya",
-"slug": "ia-rodoudach3ariya",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11320
-},
-{
 "id": "ia-elgatos",
 "slug": "ia-elgatos",
 "language": "ar",
@@ -467,13 +439,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
-},
-{
-"id": "ia-20220820_20220820_1750",
-"slug": "ia-20220820-20220820-1750",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11571
 },
 {
 "id": "ia-helmelarab4",
@@ -749,13 +714,6 @@
 "chars": 19361
 },
 {
-"id": "ia-AlawilAlawahr",
-"slug": "ia-alawilalawahr",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11451
-},
-{
 "id": "ia-Almontazh",
 "slug": "ia-almontazh",
 "language": "ar",
@@ -945,13 +903,6 @@
 "chars": 19893
 },
 {
-"id": "ia-massalik-mamalik-bakry",
-"slug": "ia-massalik-mamalik-bakry",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11506
-},
-{
 "id": "ia-63109s",
 "slug": "ia-63109s",
 "language": "ar",
@@ -971,13 +922,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 12498
-},
-{
-"id": "ia-alhelawy03",
-"slug": "ia-alhelawy03",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11548
 },
 {
 "id": "ia-fnn05",

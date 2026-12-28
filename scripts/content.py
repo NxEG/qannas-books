@@ -619,7 +619,16 @@ def main():
         seed = int(hashlib.md5(b["id"].encode()).hexdigest()[:6], 16)
         sec = sentences(b, sigs.get(b["id"]), seed)
         if curated.get(b["id"]):
-            sec["about"] = curated[b["id"]]      # hand-written text wins
+            # A curated entry is either the text itself or an object that also
+            # says where it came from ({"text":…, "source":"book text"}). Both
+            # are read here; writing the object straight into `about` put a dict
+            # where every reader expects a string (28 Dec, and the run stopped).
+            _cv = curated[b["id"]]
+            sec["about"] = ((_cv.get("text") if isinstance(_cv, dict) else _cv) or "").strip()
+            # The page labels a description by where it came from, and that fact
+            # travels with the text: "book text" means it was written from the
+            # book itself, and the reader is told so.
+            sec["about_source"] = ((_cv.get("source") if isinstance(_cv, dict) else "") or "curated")
             sec["curated"] = True
         out[b["id"]] = sec
     json.dump(out, open(os.path.join(DATA, "content.json"), "w", encoding="utf-8"),

@@ -886,8 +886,11 @@ def _specs_block(c, b=None):
     # were measured as "no lede" on the live site).
     _src = _has_desc(b or {}, c)
     if _src == "about":
+        _an = ""
+        if (c.get("about_source") or "") == "book text":
+            _an = '<p class="title-note">وصف من نص الكتاب.</p>'
         return ('<h2 class="about-h">عن الكتاب</h2><p class="lede">'
-                + esc(c.get("about") or "") + '</p>')
+                + esc(c.get("about") or "") + '</p>' + _an)
     if _src == "desc":
         _d = clean_desc(b.get("desc") or "", b.get("id") or "")
         _note = ""

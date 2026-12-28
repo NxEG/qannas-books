@@ -337,7 +337,15 @@ def first50_check(n=200, threshold=0.80, strict=False):
         _log_exemption(a, b, va, vb, bare)
         return True
 
-    ids = [k for k, v in c.items() if (v.get("about") or "").strip()]
+    # `about` must be text. A non-string here used to crash the run with an
+    # AttributeError instead of saying what was wrong, so it is coerced and the
+    # bad value is named.
+    _bad_about = [k for k, v in c.items() if v.get("about") and not isinstance(v.get("about"), str)]
+    if _bad_about:
+        print("FAIL: %d record(s) carry a non-string `about`: %s"
+              % (len(_bad_about), ", ".join(_bad_about[:5])))
+        return False
+    ids = [k for k, v in c.items() if str(v.get("about") or "").strip()]
     random.seed(23)
     sample = random.sample(ids, min(n, len(ids)))
     heads = {i: set(norm(c[i]["about"]).split()[:50]) for i in sample}

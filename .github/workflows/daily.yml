@@ -70,6 +70,10 @@ jobs:
       # are not. The page is the thing checked, not the helper that formats it.
       - name: Reject Latin digits in interface numbers
         run: python scripts/numeral_check.py --limit=20000
+      # A field the page refuses to print is a rejected field, not a converted
+      # one. The register is written every run so the batch line can count it.
+      - name: Register a field the page drops
+        run: python scripts/field_rejects.py && python scripts/field_rejects.py --check
       # The owner's halal filter, on the text itself: no sexual, sorcery,
       # astrology or other-faith devotional material in a description, and no
       # description shared verbatim by several records.

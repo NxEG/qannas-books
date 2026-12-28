@@ -600,10 +600,12 @@ def _tag_list(b):
 try:
     from slugs import slugify
     from values import clean_val, split_authors, ar_group, ar_digits
+    from values import looks_like_name as _looks_like_name
 except Exception:  # noqa: BLE001
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from slugs import slugify
-    from values import clean_val, split_authors
+    from values import clean_val, split_authors, ar_group, ar_digits
+    from values import looks_like_name as _looks_like_name
 # ---------------------------------------------------------------- designed covers
 CAT_COLORS = {
  "heritage": ("#3b2a1e", "#8a5a2b"), "literature": ("#2a1f33", "#6b3f7a"),
@@ -901,7 +903,7 @@ def _person(author):
     """Author names as written, or nothing. A source row whose author is only
     digits is a data defect from the source, not a name."""
     names = " · ".join(split_authors(author or ""))
-    return esc(names) if re.search(r"[^\W\d_]{2,}", names) else ""
+    return esc(names) if _looks_like_name(names) else ""
 
 
 def _publisher(b):
@@ -909,7 +911,7 @@ def _publisher(b):
     digits or punctuation is a data defect, not a name, so it is left out
     instead of printed as a bare number."""
     pub = (b.get("publisher") or "")[:60]
-    return esc(pub) if re.search(r"[^\W\d_]{2,}", pub) else ""
+    return esc(pub) if _looks_like_name(pub) else ""
 
 
 def _specs_block(c, b=None):

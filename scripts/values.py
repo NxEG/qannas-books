@@ -42,6 +42,16 @@ def ar_num(n):
     return str(n).translate(_AR)
 
 
+def looks_like_name(v, letters=2):
+    """True when a value carries an actual word (two letters or more).
+
+    A source row whose author or publisher is "444" or "1" is a defect in the
+    row, not a name. The page and the rejected-register both ask this function,
+    so the page cannot drop a field the register never records.
+    """
+    return bool(re.search(r"[^\W\d_]{%d,}" % letters, str(v or "")))
+
+
 def ar_digits(t):
     """Digits translated, nothing else: for a zero-padded time like "٠١:٥١"."""
     return str(t).translate(_AR)

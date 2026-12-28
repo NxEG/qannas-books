@@ -1,0 +1,293 @@
+{
+ "note": "Fields the page refuses to print, with the reason. Read by the batch counters: a dropped field is a rejected field, not a converted one.",
+ "count": 41,
+ "entries": [
+  {
+   "id": "ia-5_20211030",
+   "slug": "ia-5-20211030",
+   "field": "publisher",
+   "value": "1",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-105264-421",
+   "slug": "ia-mcgilllibrary-105264-421",
+   "field": "publisher",
+   "value": "1026 [1617]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-107547-405",
+   "slug": "ia-mcgilllibrary-107547-405",
+   "field": "publisher",
+   "value": "1045 [1635]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-107550-407",
+   "slug": "ia-mcgilllibrary-107550-407",
+   "field": "publisher",
+   "value": "1102 [1690]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-107557-410",
+   "slug": "ia-mcgilllibrary-107557-410",
+   "field": "publisher",
+   "value": "1076 A.H. [1665].",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-107558-411",
+   "slug": "ia-mcgilllibrary-107558-411",
+   "field": "publisher",
+   "value": "1067 [1656]-1078 [1668]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-107561-414",
+   "slug": "ia-mcgilllibrary-107561-414",
+   "field": "publisher",
+   "value": "[1242, i.e., 1846]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-107566-418",
+   "slug": "ia-mcgilllibrary-107566-418",
+   "field": "publisher",
+   "value": "1179 [1765]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-108349-420",
+   "slug": "ia-mcgilllibrary-108349-420",
+   "field": "publisher",
+   "value": "1152 [1739]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-108939-443",
+   "slug": "ia-mcgilllibrary-108939-443",
+   "field": "publisher",
+   "value": "1215.",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-108940-448",
+   "slug": "ia-mcgilllibrary-108940-448",
+   "field": "publisher",
+   "value": "1508.",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-109589-465",
+   "slug": "ia-mcgilllibrary-109589-465",
+   "field": "publisher",
+   "value": "1246 [1830-1831]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-116819-1391",
+   "slug": "ia-mcgilllibrary-116819-1391",
+   "field": "publisher",
+   "value": "1289 [1880-81]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-117953-1402",
+   "slug": "ia-mcgilllibrary-117953-1402",
+   "field": "publisher",
+   "value": "1055 [1645]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-118422-1404",
+   "slug": "ia-mcgilllibrary-118422-1404",
+   "field": "publisher",
+   "value": "980 [1573]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-126688-4225",
+   "slug": "ia-mcgilllibrary-126688-4225",
+   "field": "publisher",
+   "value": "[1837]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-126692-4229",
+   "slug": "ia-mcgilllibrary-126692-4229",
+   "field": "publisher",
+   "value": "1027 [1618]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-131576-5142",
+   "slug": "ia-mcgilllibrary-131576-5142",
+   "field": "publisher",
+   "value": "1310 [1893]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-131595-5167",
+   "slug": "ia-mcgilllibrary-131595-5167",
+   "field": "publisher",
+   "value": "1095 [1684]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-131601-5171",
+   "slug": "ia-mcgilllibrary-131601-5171",
+   "field": "author",
+   "value": "\"",
+   "reason": "حقل المؤلف في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-131632-5173",
+   "slug": "ia-mcgilllibrary-131632-5173",
+   "field": "publisher",
+   "value": "1087 [1676]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-131633-5174",
+   "slug": "ia-mcgilllibrary-131633-5174",
+   "field": "publisher",
+   "value": "1248 [1833]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-osl_paris-thesis_french_1887-t17_427970372-52871",
+   "slug": "ia-mcgilllibrary-osl-paris-thesis-french-1887-t17-427970372-52871",
+   "field": "publisher",
+   "value": "1887.",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-osl_robe_7785-83-20831",
+   "slug": "ia-mcgilllibrary-osl-robe-7785-83-20831",
+   "field": "publisher",
+   "value": "1026 [1617]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_divan-i-afi_MSRBDPersian0003-15359",
+   "slug": "ia-mcgilllibrary-rbsc-isl-divan-i-afi-msrbdpersian0003-15359",
+   "field": "publisher",
+   "value": "1144 [1732]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_habib-al-siyar_persian_ms-isl-0016-15557",
+   "slug": "ia-mcgilllibrary-rbsc-isl-habib-al-siyar-persian-ms-isl-0016-15557",
+   "field": "publisher",
+   "value": "1035 [1626]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_hadha-al-majmu_BP18331861865-19985",
+   "slug": "ia-mcgilllibrary-rbsc-isl-hadha-al-majmu-bp18331861865-19985",
+   "field": "publisher",
+   "value": "[1865]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_khulasah_BX3202K481928-17721",
+   "slug": "ia-mcgilllibrary-rbsc-isl-khulasah-bx3202k481928-17721",
+   "field": "author",
+   "value": "\"",
+   "reason": "حقل المؤلف في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_isl_vazir_DS485O94A71876-17204",
+   "slug": "ia-mcgilllibrary-rbsc-isl-vazir-ds485o94a71876-17204",
+   "field": "publisher",
+   "value": "1876.",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0172-18156",
+   "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0172-18156",
+   "field": "publisher",
+   "value": "1236 [1821]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_ms-rbd-persian-0013-17795",
+   "slug": "ia-mcgilllibrary-rbsc-ms-rbd-persian-0013-17795",
+   "field": "publisher",
+   "value": ";",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-McGillLibrary-rbsc_triton-fish-game-club-collection_SH403T75T751894-53429",
+   "slug": "ia-mcgilllibrary-rbsc-triton-fish-game-club-collection-sh403t75t751894-53429",
+   "field": "publisher",
+   "value": "1894-1905.",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-alkamela2000_gmail_20150208_1343",
+   "slug": "ia-alkamela2000-gmail-20150208-1343",
+   "field": "author",
+   "value": "-",
+   "reason": "حقل المؤلف في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-alkamela2000_gmail_20150227_0204",
+   "slug": "ia-alkamela2000-gmail-20150227-0204",
+   "field": "author",
+   "value": "-",
+   "reason": "حقل المؤلف في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-catalogueofchine00lius",
+   "slug": "ia-catalogueofchine00lius",
+   "field": "publisher",
+   "value": "[S.l. : s.n.]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-chalakmuhamad_201309",
+   "slug": "ia-chalakmuhamad-201309",
+   "field": "author",
+   "value": "444",
+   "reason": "حقل المؤلف في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-efiklanguage00unafrich",
+   "slug": "ia-efiklanguage00unafrich",
+   "field": "publisher",
+   "value": "[S.l. : s.n.",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "ia-folklorelegends07cjttiala",
+   "slug": "ia-folklorelegends07cjttiala",
+   "field": "author",
+   "value": "C. J. T T., C. J",
+   "reason": "حقل المؤلف في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "loc-2008486662",
+   "slug": "loc-2008486662",
+   "field": "publisher",
+   "value": "[S.l. : s.n., 1892?]",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "loc-75972287",
+   "slug": "loc-75972287",
+   "field": "publisher",
+   "value": "1915.",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  },
+  {
+   "id": "loc-79970525",
+   "slug": "loc-79970525",
+   "field": "publisher",
+   "value": "1936-",
+   "reason": "حقل الناشر في السجل قيمته رقم أو علامات، مش اسم"
+  }
+ ]
+}

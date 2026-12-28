@@ -441,6 +441,26 @@
    "source_file": "_djvu.txt",
    "status": "ready",
    "note": ""
+  },
+  {
+   "id": "ia-lbfkhsnk",
+   "label": "وصف من نص الكتاب",
+   "published": true,
+   "text": "فقه على طريقة التخريج: لكل مسألة حديثها مع العزو إلى المصادر — البخاري ومسلم والسنن والدارمي وأحمد — وحكم المحدّثين على الأسانيد، مثل قول الترمذي «حديث حسن صحيح» وتصحيح الألباني في «الإرواء». يبدأ بكتاب الطهارة، ومنه حديث كبشة بنت كعب في هرة شرِبت من الإناء فصبّ لها النبي ﷺ حتى شرِبت.",
+   "source_passage": "«قال الترمذي: حديث حسن صحيح. وقال الألباني في الإرواء: أعل تصحيح الترمذي من أجل شواهده الكثيرة … فجاءت هرة تشرّب منه فصبّ لها الإناء حتى شرِبت»",
+   "source_file": "_djvu.txt",
+   "status": "ready",
+   "note": ""
+  },
+  {
+   "id": "ia-sixsystemsofindi00mulliala",
+   "label": "وصف من نص الكتاب",
+   "published": true,
+   "text": "عرض للأنظمة الستة في الفلسفة الهندية، من الفيدا إلى الفيدانتا والميمامسا والسامخيا واليوغا والنيابا والفايسيشيكا. وفي موضع منه يعتمد على روايات الحجّاج البوذيين الصينيين عن الهند: فاهيان في القرن الخامس، وهْيُوَنْ تسانغ بين ٦٢٩ و٦٤٥، مع ترجمة ستانيسلاس جوليان لرحلته.",
+   "source_passage": "«Chinese Buddhists who made their pilgrimages to India … Fa-hian, saw Buddhism flourishing in the fifth century … Hiouen-thsang who visited India from 629 to 645, and whose travels have been translated by my late friend, Stanislas Julien»",
+   "source_file": "_djvu.txt",
+   "status": "ready",
+   "note": ""
   }
  ]
 }

@@ -8,7 +8,7 @@
  "entries": [
   {
    "id": "ia-2020_20200904_20200904_1947",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 15809,
    "avg_word_len": 4.91,
@@ -916,5 +916,6 @@
   "rubble": 26,
   "too_short": 14,
   "fetch_failed": 2
- }
+ },
+ "published": 1
 }

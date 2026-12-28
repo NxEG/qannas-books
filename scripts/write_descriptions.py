@@ -379,7 +379,15 @@ def main():
     sigs = json.load(open(SIGNALS, encoding="utf-8")) if os.path.exists(SIGNALS) else {}
     out = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     if args.curated_only:
-        out = {k: {"text": v, "grounded": True, "source": "curated"} for k, v in curated.items()}
+        # A curated entry may be a plain string (hand-written) or an object that
+        # says where it came from: {"text": ..., "source": "book text"} is a
+        # description written from the book's own text, and the page labels it
+        # "وصف من نص الكتاب" so the reader knows what they are reading.
+        out = {k: ({"text": v, "grounded": True, "source": "curated"} if isinstance(v, str)
+                   else {"text": (v or {}).get("text") or "",
+                         "grounded": True,
+                         "source": (v or {}).get("source") or "curated"})
+               for k, v in curated.items()}
         json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False)
         print("descriptions published (curated only): %d" % len(out))
         return

@@ -574,6 +574,27 @@ def strip_site(s):
 
 
 def esc(s): return html.escape(str(s or ""), quote=True)
+
+def _tag_list(b):
+    """The source's subjects, minus anything that just repeats the title.
+
+    A tag describes the subject ("تراث عربي وإسلامي"); a tag that is a piece of
+    the record's own title is the title again, wearing a chip ("المجموعة 03").
+    The owner's rule, 28 Dec: a chip that repeats the title is not a tag.
+    """
+    t = " ".join(str(b.get("title") or "").split())
+    out = []
+    for x in (b.get("subjects") or []):
+        x = " ".join(str(x).split())
+        if not x or _SITE.search(x):
+            continue
+        if t and (x in t or t in x):
+            continue
+        out.append(x)
+    return out
+
+
+
 # One slug rule, in scripts/slugs.py: the page writer and the removal stub must
 # derive the same address from the same id, or they stop meeting.
 try:
@@ -1222,7 +1243,7 @@ for b in books:
 {('<div class="orig-block"><h2>النص الأصلي</h2><p lang="en" dir="ltr">'+esc((b.get('desc') or b.get('original_description') or '')[:900])+'</p></div>') if (_c.get('is_latin') and re.search(r'[A-Za-z]{3,}', (b.get('desc') or b.get('original_description') or ''))) else ''}
 {('<h2>أسئلة شائعة</h2>'+''.join('<h3>'+esc(q)+'</h3><p>'+esc(a)+'</p>' for q,a in _c.get('faq') or [])) if _c.get('faq') else ''}
 <div class="note">الملف مستضاف عند المصدر الأصلي ({esc(b['source_label'])}). الموقع لا يستضيف أو يعيد نشر أي ملف.</div>
-{f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in [x for x in b["subjects"] if not _SITE.search(x)][:6])}</div>' if [x for x in b["subjects"] if not _SITE.search(x)] else ''}</div>
+{f'<div class="pill-row">{"".join(f"<span class=tag>{esc(s)}</span>" for s in _tag_list(b)[:6])}</div>' if _tag_list(b) else ''}</div>
 </div></div>
 {f'<div class="section"><div class="section-head"><div><h2>كتب أخرى لنفس المؤلف</h2><p>من نفس الفهرس، للمؤلف نفسه.</p></div></div><div class="grid">{"".join(card(x) for x in same_author)}</div></div>' if same_author else ''}
 {f'<div class="section"><div class="section-head"><div><h2>كتب ذات صلة</h2><p>من التصنيف نفسه.</p></div></div><div class="grid">{"".join(card(x) for x in rel)}</div></div>' if rel else ''}

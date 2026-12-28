@@ -955,6 +955,20 @@ def title_key(s):
 
 _MERGED_REDIRECTS = {}
 _MERGE_LOG = []
+# A merge is a decision, not an event: once a record has been merged into
+# another, that is true until someone undoes it. Recording it again on every
+# run made merges.json grow with the same pairs (28 Dec: 13 lines for 6
+# records, and the same six merged again four hours later), and the count in
+# every report described the process instead of the catalogue.
+_MERGES_PATH = os.path.join(ROOT, "data", "merges.json")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import merge_rules as _merge_rules  # noqa: E402
+try:
+    _KNOWN_MERGES = {(m.get("loser_id"), m.get("winner_id"))
+                     for m in (load(_MERGES_PATH, []) or []) if isinstance(m, dict)}
+except Exception:  # noqa: BLE001
+    _KNOWN_MERGES = set()
+_KNOWN_LOSERS = {l for l, w in _KNOWN_MERGES if l}
 
 # Titles this project generates when a record carries no title of its own
 # (written by arabize.py, which also sets `generated_title` on the record).
@@ -1064,7 +1078,9 @@ def dedupe(records, known=None):
             loser = best[k] if winner is r else r
             # A merge that swallows an already-published book would move a live
             # URL. Keep the winner and leave a redirect behind from the loser.
-            if loser.get("id") in known and loser.get("id") != winner.get("id"):
+            _pair = (loser.get("id"), winner.get("id"))
+            if (loser.get("id") in known and loser.get("id") != winner.get("id")
+                    and _pair not in _KNOWN_MERGES):
                 _MERGED_REDIRECTS[_slug(loser["id"])] = _slug(winner["id"])
                 # Every merge is written down with both sides and the reason.
                 # A count alone hides a wrong merge; a line with the two titles
@@ -1236,6 +1252,14 @@ def main():
             print("halal removals dropped from the store: %d" % (_before_gone - len(allrecs)))
     # drop records whose rights check is missing (defensive)
     allrecs = [r for r in allrecs if r.get("rights") and r.get("file_url")]
+    # merges.json is a source, not a log: a record already merged away does not
+    # come back on the next collect and get merged a second time. It is only
+    # dropped when its winner is still in this run, so a merge whose winner
+    # disappeared does not silently lose the book.
+    _before = len(allrecs)
+    allrecs = _merge_rules.drop_known_losers(allrecs, load(_MERGES_PATH, []))
+    if _before != len(allrecs):
+        print("  already merged into another record, not collected again:", _before - len(allrecs))
     allrecs = dedupe(allrecs, known=_published_ids)
     if _MERGED_REDIRECTS:
         REDIR = os.path.join(ROOT, "data", "url_redirects.json")

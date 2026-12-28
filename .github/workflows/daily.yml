@@ -91,6 +91,10 @@ jobs:
       # and nothing noticed (26 Dec, and again on 28 Dec before the rebuild).
       - name: Reject pages that are not the ones this code built
         run: python scripts/check_build_reproduces.py
+      # A merge is a decision, not an event: written once, and a merged record
+      # does not come back on the next collect and get merged again.
+      - name: Reject a merge written twice
+        run: python scripts/check_merges.py --selftest && python scripts/check_merges.py
       # The owner's halal filter, on the text itself: no sexual, sorcery,
       # astrology or other-faith devotional material in a description, and no
       # description shared verbatim by several records.

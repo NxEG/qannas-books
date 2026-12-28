@@ -43925,13 +43925,6 @@
 "chars": 12977
 },
 {
-"id": "ia-bsimleforgerone00landgoog",
-"slug": "ia-bsimleforgerone00landgoog",
-"language": "tr",
-"reason": "no readable text at source",
-"chars": 119047
-},
-{
 "id": "ia-McGillLibrary-rbsc_isl_prayer-calligram-MSRBDArabic0037-18531",
 "slug": "ia-mcgilllibrary-rbsc-isl-prayer-calligram-msrbdarabic0037-18531",
 "language": "ar",
@@ -49378,13 +49371,6 @@
 "chars": 19840
 },
 {
-"id": "ia-McGillLibrary-rbsc_blackerwood_folioMSBWIvanow0222-16920",
-"slug": "ia-mcgilllibrary-rbsc-blackerwood-foliomsbwivanow0222-16920",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12624
-},
-{
 "id": "ia-elucidateddoub00fostrich",
 "slug": "ia-elucidateddoub00fostrich",
 "language": "en",
@@ -49721,13 +49707,6 @@
 "chars": 11360
 },
 {
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0033-18164",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0033-18164",
-"language": "ar",
-"reason": "bad scan (garbled text)",
-"chars": 11726
-},
-{
 "id": "ia-LibasEMustafa",
 "slug": "ia-libasemustafa",
 "language": "ar",
@@ -49740,13 +49719,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12889
-},
-{
-"id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0171-17288",
-"slug": "ia-mcgilllibrary-rbsc-ms-bw-ivanow-0171-17288",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 14187
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_030-19454",
@@ -50463,13 +50435,6 @@
 "chars": 12616
 },
 {
-"id": "ia-McGillLibrary-osl_robe_0389-29-19413",
-"slug": "ia-mcgilllibrary-osl-robe-0389-29-19413",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 12493
-},
-{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0137-17950",
 "language": "ar",
@@ -50776,13 +50741,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12207
-},
-{
-"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0092-18138",
-"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0092-18138",
-"language": "ar",
-"reason": "no readable text at source",
-"chars": 13542
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_risalat_BP1941B51899-15614",

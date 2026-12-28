@@ -797,5 +797,101 @@
    "year": true
   },
   "at": "2026-12-28"
+ },
+ {
+  "loser_id": "ia-bsimleforgerone00landgoog",
+  "loser_title": "مخطوط أو مطبوع عربي قديم — عنوانه الأصلي بالتركية العثمانية",
+  "loser_author": "Bâsim, the smith Bâsim, Carlo Landberg",
+  "loser_year": 1888,
+  "winner_id": "ia-bsimleforgerone01landgoog",
+  "winner_title": "مخطوط أو مطبوع عربي قديم — عنوانه الأصلي بالتركية العثمانية",
+  "winner_author": "Bâsim, the smith Bâsim, Carlo Landberg",
+  "winner_year": 1888,
+  "same": {
+   "title": true,
+   "author": true,
+   "year": true
+  },
+  "at": "2026-12-28"
+ },
+ {
+  "loser_id": "ia-McGillLibrary-rbsc_blackerwood_folioMSBWIvanow0222-16920",
+  "loser_title": "مجمع بحار الأنوار في غرائب التنزيل ولطائف الأخبار",
+  "loser_author": "Fattanī, Muḥammad Ṭāhir, 1504 or 1505-1578 or 1579, author",
+  "loser_year": 1083,
+  "winner_id": "ia-McGillLibrary-rbsc_blackerwood_folioMSBWIvanow0221-17353",
+  "winner_title": "مجمع بحار الأنوار في غرائب التنزيل ولطائف الأخبار",
+  "winner_author": "Fattanī, Muḥammad Ṭāhir, 1504 or 1505-1578 or 1579, author",
+  "winner_year": 1083,
+  "same": {
+   "title": true,
+   "author": true,
+   "year": true
+  },
+  "at": "2026-12-28"
+ },
+ {
+  "loser_id": "ia-McGillLibrary-rbsc_islam-ms-isl-0033-18164",
+  "loser_title": "إرشاد الأذهان إلا أحكام الإيمان",
+  "loser_author": "Ibn al-Muṭahhar al-Ḥillī, al-Ḥasan ibn Yūsuf, 1250-1325, author",
+  "loser_year": 1600,
+  "winner_id": "ia-McGillLibrary-rbsc_ms-isl_0133-18695",
+  "winner_title": "إرشاد الأذهان إلا أحكام الإيمان",
+  "winner_author": "Ibn al-Muṭahhar al-Ḥillī, al-Ḥasan ibn Yūsuf, 1250-1325, author",
+  "winner_year": 1600,
+  "same": {
+   "title": true,
+   "author": true,
+   "year": true
+  },
+  "at": "2026-12-28"
+ },
+ {
+  "loser_id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0171-17288",
+  "loser_title": "أنوار التنزيل وأسرار التاءويل",
+  "loser_author": "Bayḍāwī, ʻAbd Allāh ibn ʻUmar, -1286? author",
+  "loser_year": 1600,
+  "winner_id": "ia-McGillLibrary-rbsc_islam-ms-isl-0004-17850",
+  "winner_title": "أنوار التنزيل وأسرار التاءويل",
+  "winner_author": "Bayḍāwī, ʻAbd Allāh ibn ʻUmar, -1286? author",
+  "winner_year": 1600,
+  "same": {
+   "title": true,
+   "author": true,
+   "year": true
+  },
+  "at": "2026-12-28"
+ },
+ {
+  "loser_id": "ia-McGillLibrary-osl_robe_0389-29-19413",
+  "loser_title": "كتاب حنين بن إسحاق في تركيب العين وعلها وعلجها علا رعي بقرات وجالينوس",
+  "loser_author": "Ḥunain ibn Isḥāq, author",
+  "loser_year": 1928,
+  "winner_id": "ia-McGillLibrary-osl_robe_0389-30-19851",
+  "winner_title": "كتاب حنين بن إسحاق في تركيب العين وعلها وعلجها علا رعي بقرات وجالينوس",
+  "winner_author": "Ḥunain ibn Isḥāq, author",
+  "winner_year": 1928,
+  "same": {
+   "title": true,
+   "author": true,
+   "year": true
+  },
+  "at": "2026-12-28"
+ },
+ {
+  "loser_id": "ia-McGillLibrary-rbsc_islam-ms-isl-0092-18138",
+  "loser_title": "الصحيفة السجادية",
+  "loser_author": "Zayn al-ʻĀbidīn ʻAlī ibn al-Ḥusayn, -710?, author",
+  "loser_year": 1700,
+  "winner_id": "ia-McGillLibrary-rbsc_ms-isl_0168-18287",
+  "winner_title": "الصحيفة السجادية",
+  "winner_author": "Zayn al-ʻĀbidīn ʻAlī ibn al-Ḥusayn, -710?, author",
+  "winner_year": 1700,
+  "same": {
+   "title": true,
+   "author": true,
+   "year": true
+  },
+  "at": "2026-12-28"
  }
 ]

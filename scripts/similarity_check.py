@@ -27,6 +27,9 @@ MIN_CHARS = 60            # shorter text is not a description worth comparing
 
 
 def norm(t):
+    if not isinstance(t, str):
+        # Never crash on a value that is not text: say nothing is comparable.
+        return ""
     t = (t or "").lower()
     t = re.sub(r"[\u064B-\u0652\u0640]", "", t)
     t = re.sub(r"[^\w\u0600-\u06FF]+", " ", t)
@@ -222,7 +225,12 @@ def load_items():
             text = " ".join(str(v) for k, v in sec["specs"]
                             if str(v or "").strip() and k not in _const)
         else:
-            text = (curated.get(b["id"]) or sec.get("about")
+            # A curated entry may be the text or an object that also names its
+            # source; either way what reaches the comparison is text.
+            _cv = curated.get(b["id"])
+            if isinstance(_cv, dict):
+                _cv = _cv.get("text") or ""
+            text = (_cv or sec.get("about")
                     or (descs.get(b["id"]) or {}).get("text") or b.get("desc") or "")
         # Compare page text, not titles. A record with no prose of its own (a
         # fields-only page, or one whose text is just its title) has nothing to

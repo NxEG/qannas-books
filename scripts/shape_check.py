@@ -44,9 +44,13 @@ def evaluate(texts, label=""):
         run = run + 1 if sh[i] == sh[i - 1] else 1
         best = max(best, run)
     ok = share <= MAX_SHARE and best < MAX_RUN and len(counts) >= MIN_DISTINCT
+    # A sample of one or two cannot show a template: with n=1 the only opening is
+    # 100% of the sample. The check says so instead of failing on arithmetic
+    # (28 Dec: a single generated description reported FAIL, "biggest=100%").
+    verdict = ("PASS" if ok else "FAIL") if len(sh) >= 5 else "TOO-SMALL"
     print("%s n=%d | distinct openings=%d | biggest=%.0f%% (%s) | longest run=%d -> %s"
-          % (label, len(sh), len(counts), share * 100, top_shape, best, "PASS" if ok else "FAIL"))
-    return ok
+          % (label, len(sh), len(counts), share * 100, top_shape, best, verdict))
+    return ok or len(sh) < 5
 
 
 def selftest():

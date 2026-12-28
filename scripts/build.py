@@ -878,7 +878,11 @@ def _specs_block(c, b=None):
     if _src == "desc":
         _d = clean_desc(b.get("desc") or "", b.get("id") or "")
         _note = ""
-        if not re.search(r"[\u0600-\u06FF]", _d):
+        if (b.get("desc_source") or "") == "book text":
+            # The reader is told where the description came from: this one was
+            # written from the book's own text, not from the source record.
+            _note = '<p class="title-note">وصف من نص الكتاب.</p>'
+        elif not re.search(r"[\u0600-\u06FF]", _d):
             _note = '<p class="title-note">الوصف كما فى السجل الأصلى.</p>'
         return '<h2 class="about-h">عن الكتاب</h2><p class="lede">' + esc(_d) + '</p>' + _note
     specs = c.get("specs") or []

@@ -1,10 +1,5 @@
 [
  {
-  "ts": "2026-12-22T10:45:52Z",
-  "type": "manual",
-  "items": 4242
- },
- {
   "ts": "2026-12-22T19:25:24Z",
   "type": "auto",
   "items": 4569
@@ -282,6 +277,15 @@
   "ts": "2026-12-28T06:50:37Z",
   "type": "workflow_dispatch",
   "items": 9408,
+  "added_arabic": 5,
+  "added_other": 6,
+  "numbers_for": "2026-12-28",
+  "backlog_waiting": 2105
+ },
+ {
+  "ts": "2026-12-28T07:02:55Z",
+  "type": "workflow_dispatch",
+  "items": 9407,
   "added_arabic": 5,
   "added_other": 6,
   "numbers_for": "2026-12-28",

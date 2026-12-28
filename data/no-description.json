@@ -357,13 +357,6 @@
 "chars": 19234
 },
 {
-"id": "ia-ahmedsaied1003_gmail_201701",
-"slug": "ia-ahmedsaied1003-gmail-201701",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11311
-},
-{
 "id": "ia-Ihsaat-Qraaniyh",
 "slug": "ia-ihsaat-qraaniyh",
 "language": "ar",
@@ -847,13 +840,6 @@
 "chars": 11344
 },
 {
-"id": "ia-alsewak",
-"slug": "ia-alsewak",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11385
-},
-{
 "id": "ia-kid129",
 "slug": "ia-kid129",
 "language": "ar",
@@ -978,13 +964,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
-},
-{
-"id": "ia-ALMALNAFS",
-"slug": "ia-almalnafs",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11263
 },
 {
 "id": "ia-makhtutat-aya-sofya-06",
@@ -1328,13 +1307,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
-},
-{
-"id": "ia-yahyazekry",
-"slug": "ia-yahyazekry",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11190
 },
 {
 "id": "ia-tafser_kaim",
@@ -44168,13 +44140,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12903
-},
-{
-"id": "ia-bsimleforgerone00landgoog",
-"slug": null,
-"language": "tr",
-"reason": "no readable text at source",
-"chars": 119047
 },
 {
 "id": "ia-McGillLibrary-rbsc_bw_asadullah_bwlw7-16937",

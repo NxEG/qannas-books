@@ -1,10 +1,10 @@
 {
-"run": "80",
-"sha": "b31eb58d49350db12ffdf4a9f1249b811085db06",
+"run": "81",
+"sha": "a3048c4e928fbf094498a84e27cbfb1a2e1e87f9",
 "counts": {
 "remembered": 9455,
-"live": 9408,
-"gone": 47,
+"live": 9407,
+"gone": 48,
 "missing": 0,
 "really_absent": 0,
 "present_anyway": 0,
@@ -2936,7 +2936,6 @@
 "ia-browneethics00arisrich",
 "ia-bsa0026",
 "ia-bsa0054",
-"ia-bsimleforgerone00landgoog",
 "ia-bsimleforgerone01landgoog",
 "ia-bstermskq",
 "ia-bthirteenblog-gmail-20180428",

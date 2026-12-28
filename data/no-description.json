@@ -315,13 +315,6 @@
 "chars": 575
 },
 {
-"id": "ia-quranona-1",
-"slug": "ia-quranona-1",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11413
-},
-{
 "id": "ia-aliaasas53_gmail_201611",
 "slug": "ia-aliaasas53-gmail-201611",
 "language": "ar",
@@ -432,13 +425,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11661
-},
-{
-"id": "ia-Manteq",
-"slug": "ia-manteq",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11959
 },
 {
 "id": "ia-rodoudach3ariya",
@@ -621,13 +607,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 19316
-},
-{
-"id": "ia-ktb05",
-"slug": "ia-ktb05",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11292
 },
 {
 "id": "ia-Quran25",
@@ -833,13 +812,6 @@
 "chars": 19296
 },
 {
-"id": "ia-ThilalQuran",
-"slug": "ia-thilalquran",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11521
-},
-{
 "id": "ia-Library.mmn_201603",
 "slug": "ia-library-mmn-201603",
 "language": "ar",
@@ -859,13 +831,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19851
-},
-{
-"id": "ia-TheTime-Ghali",
-"slug": "ia-thetime-ghali",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11405
 },
 {
 "id": "ia-dorrat_annasehine",
@@ -917,13 +882,6 @@
 "chars": 19981
 },
 {
-"id": "ia-mn.musamratina",
-"slug": "ia-mn-musamratina",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11845
-},
-{
 "id": "ia-20200516_20200516_1950",
 "slug": "ia-20200516-20200516-1950",
 "language": "ar",
@@ -971,13 +929,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 4918
-},
-{
-"id": "ia-Ana.and.sisters",
-"slug": "ia-ana-and-sisters",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11714
 },
 {
 "id": "ia-Mukhtasr_tafsir",
@@ -1041,13 +992,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19970
-},
-{
-"id": "ia-20250107_20250107_2009",
-"slug": "ia-20250107-20250107-2009",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11557
 },
 {
 "id": "ia-ozkorallh_201711",

@@ -1169,9 +1169,11 @@ for b in books:
                        '<p class="title-note">الكتاب بلغة أخرى، والعنوان كما هو فى السجل.</p>')
     _desc = clean_desc(b.get("desc") or "", b["id"])
 
-    _meta = "%s%s. %s تحميل وقراءة نسخة PDF من %s، مع بيانات المؤلف والمصدر وأساس الحقوق." % (
-        _h1, (" — " + "، ".join(_c.get("keywords") or [])[:80]) if _c.get("keywords") else "",
-        _desc[:90], b["source_label"])
+    # The keywords list is built from the record's own words, so it repeats a
+    # wrong title in the <meta> description - the one place a search engine
+    # quotes us. The description says what the page says; the keywords stay out.
+    _meta = "%s. %s تحميل وقراءة نسخة PDF من %s، مع بيانات المؤلف والمصدر وأساس الحقوق." % (
+        _h1, _desc[:110], b["source_label"])
     _faq_ld = ""
     if (_c.get("faq") or []):
         _faq_ld = '<script type="application/ld+json">' + json.dumps({

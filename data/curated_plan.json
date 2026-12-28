@@ -53,7 +53,7 @@
   },
   {
    "id": "ia-alsewak",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 55766,
    "avg_word_len": 4.53,
@@ -62,7 +62,7 @@
   },
   {
    "id": "ia-ALMALNAFS",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 58546,
    "avg_word_len": 4.49,
@@ -71,7 +71,7 @@
   },
   {
    "id": "ia-yahyazekry",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 595691,
    "avg_word_len": 4.47,
@@ -80,7 +80,7 @@
   },
   {
    "id": "ia-ahmedsaied1003_gmail_201701",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 300811,
    "avg_word_len": 4.44,
@@ -917,5 +917,5 @@
   "too_short": 14,
   "fetch_failed": 2
  },
- "published": 6
+ "published": 10
 }

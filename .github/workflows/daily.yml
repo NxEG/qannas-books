@@ -66,6 +66,10 @@ jobs:
       # hides the gap a blank would show.
       - name: Reject a description label with no description
         run: python scripts/desc_source_check.py
+      # Interface numbers are Arabic-Indic; identifiers (ISBN, archive id, URL)
+      # are not. The page is the thing checked, not the helper that formats it.
+      - name: Reject Latin digits in interface numbers
+        run: python scripts/numeral_check.py --limit=20000
       # The owner's halal filter, on the text itself: no sexual, sorcery,
       # astrology or other-faith devotional material in a description, and no
       # description shared verbatim by several records.

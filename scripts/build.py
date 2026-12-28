@@ -599,7 +599,7 @@ def _tag_list(b):
 # derive the same address from the same id, or they stop meeting.
 try:
     from slugs import slugify
-    from values import clean_val, split_authors, ar_group
+    from values import clean_val, split_authors, ar_group, ar_digits
 except Exception:  # noqa: BLE001
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from slugs import slugify
@@ -779,7 +779,9 @@ def stamp(ts):
         dtv = dtv.replace(tzinfo=datetime.timezone.utc).astimezone(ZoneInfo("Africa/Cairo"))
     except Exception:
         dtv = dtv + datetime.timedelta(hours=2)
-    return "%d %s %02d:%02d" % (dtv.day, MONTHS_AR[dtv.month - 1], dtv.hour, dtv.minute)
+    # Interface numbers are one system (28 Dec): the day and the time too.
+    return "%s %s %s:%s" % (ar_digits(dtv.day), MONTHS_AR[dtv.month - 1],
+                            ar_digits("%02d" % dtv.hour), ar_digits("%02d" % dtv.minute))
 
 
 # Every run used to be written down as "auto": the workflow hardcoded the word,
@@ -883,7 +885,7 @@ def card(b):
 <span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}{(' · متعدد اللغات' if b.get('multi_language') else '')}</span></div></a>
 <div class="body"><a href="book/{esc(b['slug'])}.html"><h3>{esc(b['title'])}</h3></a>
 <div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
-<div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span>{'<span>·</span><span class="undoc">بلا ترخيص موثّق</span>' if b.get('no_detail') else ''}</div>
+<div class="meta"><span>{ar_digits(b['year']) if b['year'] else 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span>{'<span>·</span><span class="undoc">بلا ترخيص موثّق</span>' if b.get('no_detail') else ''}</div>
 <div class="actions">{'<a class="btn sm" href="' + esc(b['source_url']) + '" target="_blank" rel="noopener nofollow">صفحة المصدر</a>' if b.get('no_detail') else '<a class="btn sm" href="' + esc(b['file_url']) + '" target="_blank" rel="noopener nofollow">' + esc(dl_label(b, "تحميل " + (b['format'] or ""))) + '</a><a class="btn sm ghost" href="book/' + b['slug'] + '.html">التفاصيل</a>'}</div></div></article>'''
     return f'''<article class="card"><a href="book/{b['slug']}.html"><div class="cover">
 <div class="fallback" style="--c1:#2f4858;--c2:#1d2b36"><b>{esc(b['title'][:62])}</b><span>PDF</span></div>
@@ -891,9 +893,24 @@ def card(b):
 <span class="badge">{esc(b['format'])}</span><span class="badge lang">{esc(b['language_label'])}{(' · متعدد اللغات' if b.get('multi_language') else '')}</span></div></a>
 <div class="body"><a href="book/{b['slug']}.html"><h3>{esc(b['title'])}</h3></a>
 <div class="auth">{esc(b['author'] or 'مؤلف غير محدد')}</div>{('<div class="orig">'+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
-<div class="meta"><span>{b['year'] or 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span></div>
+<div class="meta"><span>{ar_digits(b['year']) if b['year'] else 'بلا تاريخ'}</span><span>·</span><span>{esc(b['cat_label'])}</span></div>
 <div class="actions"><a class="btn sm" href="{esc(b['file_url'])}" target="_blank" rel="noopener nofollow">{esc(dl_label(b, "تحميل " + (b['format'] or "")))}</a>
 <a class="btn sm ghost" href="book/{b['slug']}.html">التفاصيل</a></div></div></article>'''
+
+def _person(author):
+    """Author names as written, or nothing. A source row whose author is only
+    digits is a data defect from the source, not a name."""
+    names = " · ".join(split_authors(author or ""))
+    return esc(names) if re.search(r"[^\W\d_]{2,}", names) else ""
+
+
+def _publisher(b):
+    """The publisher name, or nothing. A source row whose publisher is only
+    digits or punctuation is a data defect, not a name, so it is left out
+    instead of printed as a bare number."""
+    pub = (b.get("publisher") or "")[:60]
+    return esc(pub) if re.search(r"[^\W\d_]{2,}", pub) else ""
+
 
 def _specs_block(c, b=None):
     """The record's own fields, when the book's text could not be read.
@@ -926,8 +943,13 @@ def _specs_block(c, b=None):
         return '<h2 class="about-h">عن الكتاب</h2><p class="lede">' + esc(_d) + '</p>' + _note
     specs = c.get("specs") or []
     if specs:
+        # A spec value that is a plain number is interface copy, not an
+        # identifier, so it is written in Arabic-Indic digits like the rest of
+        # the page (ISBNs and archive ids never match this shape).
+        from values import ar_digits as _ad
         rows = "".join('<div class="spec"><dt>%s</dt><dd>%s</dd></div>'
-                       % (esc(k), esc(v)) for k, v in specs if str(v or "").strip())
+                       % (esc(k), esc(_ad(v) if re.fullmatch(r"[0-9][0-9,]*", str(v).strip()) else v))
+                       for k, v in specs if str(v or "").strip())
         return ('<h2 class="about-h">بيانات السجل</h2>'
                 '<dl class="specs">' + rows + '</dl>'
                 '<p class="note no-desc">الوصف غير متاح لهذا السجل: نصّه الممسوح لم يُقرأ آليًا.</p>')
@@ -961,7 +983,7 @@ def foot():
 <div><h4>عن الموقع</h4><ul><li><a href="/methodology.html">المنهجية والحقوق</a></li><li><a href="/report.html">إبلاغ عن حقوق أو حذف رابط</a></li><li><a href="/log.html">سجل التحديثات</a></li><li><a href="/data/books.json">قاعدة البيانات (JSON)</a></li></ul></div>
 </div><div class="copy"><span>آخر تحديث تلقائي: {stamp(last_auto)} · آخر تحديث يدوي: {stamp(last_manual)} · {ar_group(n)} عنصر</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
 
-chips = "".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{cats.get(k,0)}</b></button>' for k,v in CAT.items() if cats.get(k))
+chips = "".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{ar_group(cats.get(k,0))}</b></button>' for k,v in CAT.items() if cats.get(k))
 front = [b for b in books if not b.get("off_front")]
 top = front[:8]
 textbooks = [b for b in front if b["category"]=="textbooks"][:4]
@@ -1219,16 +1241,16 @@ for b in books:
 </div>{('<div class="scan-cover"><div class="lbl">غلاف النسخة عند المصدر</div><img referrerpolicy="no-referrer" src="'+esc(b["cover"])+'" alt="غلاف النسخة الممسوحة من '+esc(_td[:40])+'" loading="lazy" onerror="this.remove()"></div>') if b.get("cover") else ''}</div><div>
 <span class="rights-pill {b['rights']['key']}">{esc(b['rights']['label'])}</span>
 {('<h1>كتاب <span lang="en" dir="ltr">'+esc(_td)+'</span>' + ((' — '+esc(TITLE_AR[b["id"]])) if TITLE_AR.get(b["id"]) else '') + ((' — '+esc(_kind)) if _kind else '') + ' PDF</h1>') if _c.get("is_latin") else '<h1>'+esc(_h1)+'</h1>'}{_title_note}
-<div class="byline">{esc(" · ".join(split_authors(b.get("author"))) or 'مؤلف غير محدد')}{' · '+str(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
+<div class="byline">{esc(" · ".join(split_authors(b.get("author"))) or 'مؤلف غير محدد')}{' · '+ar_digits(b['year']) if b['year'] else ''}</div>{('<div class="orig" style="margin:-10px 0 14px">العنوان الأصلي في المصدر: '+esc(b['original_title'])+'</div>') if b.get('original_title') else ''}
 <div class="cta">{('<a class="btn" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">فتح صفحة المصدر</a>') if b.get('no_detail') else ('<a class="btn" href="'+esc(b['file_url'])+'" target="_blank" rel="noopener nofollow">'+esc(dl_label(b, "تحميل "+ (b['format'] or "") +" مباشرة"))+'</a><a class="btn ghost" href="'+esc(b['source_url'])+'" target="_blank" rel="noopener nofollow">صفحة المصدر</a>')}</div>
 <dl class="facts">{''.join(
   '<div><dt>'+lbl+'</dt><dd>'+val+'</dd></div>' for lbl,val in [
-    ("المؤلف", esc(" · ".join(split_authors(b.get("author")))) if b.get('author') else ""),
-    ("السنة", str(b['year']) if b.get('year') else ""),
-    ("الناشر", esc((b.get('publisher') or '')[:60])),
+    ("المؤلف", _person(b.get("author"))),
+    ("السنة", ar_digits(b['year']) if b.get('year') else ""),
+    ("الناشر", _publisher(b)),
     ("المصدر", esc(b['source_label'])), ("التصنيف", esc(b['cat_label'])),
     ("اللغة", esc(b['language_label'])),
-    ("الصفحات", str(b['pages']) if b.get('pages') else ""),
+    ("الصفحات", ar_digits(b['pages']) if b.get('pages') else ""),
     ("التحميلات", ar_group(b['downloads']) if b.get('downloads') else ""),
   ] if val)}</dl>
 {_specs_block(_c, b)}

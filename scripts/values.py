@@ -42,6 +42,11 @@ def ar_num(n):
     return str(n).translate(_AR)
 
 
+def ar_digits(t):
+    """Digits translated, nothing else: for a zero-padded time like "٠١:٥١"."""
+    return str(t).translate(_AR)
+
+
 def ar_group(n):
     """A count as it is read in Arabic: Arabic-Indic digits, Arabic thousands mark.
 

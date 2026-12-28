@@ -119,13 +119,6 @@
 "chars": 19843
 },
 {
-"id": "ia-20210728_20210728_1705",
-"slug": "ia-20210728-20210728-1705",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 14047
-},
-{
 "id": "ia-MUSHAF-QURAN-ALMADEENAH-HAFS-PDF",
 "slug": "ia-mushaf-quran-almadeenah-hafs-pdf",
 "language": "ar",
@@ -194,13 +187,6 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 18915
-},
-{
-"id": "ia-ahmedsaied1003_gmail_20150416",
-"slug": "ia-ahmedsaied1003-gmail-20150416",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11363
 },
 {
 "id": "ia-Ghornata.Triology",
@@ -357,13 +343,6 @@
 "chars": 19234
 },
 {
-"id": "ia-Ihsaat-Qraaniyh",
-"slug": "ia-ihsaat-qraaniyh",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11643
-},
-{
 "id": "ia-QasasunNabiyyeenNadwi",
 "slug": "ia-qasasunnabiyyeennadwi",
 "language": "ar",
@@ -476,20 +455,6 @@
 "chars": 11320
 },
 {
-"id": "ia-Mawlid-ibn.jazari",
-"slug": "ia-mawlid-ibn-jazari",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11421
-},
-{
-"id": "ia-pdf-1_202501",
-"slug": "ia-pdf-1-202501",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11284
-},
-{
 "id": "ia-elgatos",
 "slug": "ia-elgatos",
 "language": "ar",
@@ -516,13 +481,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 10457
-},
-{
-"id": "ia-chorouhjawahara",
-"slug": "ia-chorouhjawahara",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11500
 },
 {
 "id": "ia-TafsirTabariTurki",
@@ -621,13 +579,6 @@
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 11517
-},
-{
-"id": "ia-BooksSea.comDirtyWar",
-"slug": "ia-bookssea-comdirtywar",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11665
 },
 {
 "id": "ia-ghiloufik_gmail_20161029",
@@ -831,13 +782,6 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 19595
-},
-{
-"id": "ia-Khlast.ahlag.alsalaf",
-"slug": "ia-khlast-ahlag-alsalaf",
-"language": "ar",
-"reason": "template only (no description from the text)",
-"chars": 11344
 },
 {
 "id": "ia-kid129",
@@ -44149,6 +44093,13 @@
 "chars": 12977
 },
 {
+"id": "ia-bsimleforgerone00landgoog",
+"slug": "ia-bsimleforgerone00landgoog",
+"language": "tr",
+"reason": "no readable text at source",
+"chars": 119047
+},
+{
 "id": "ia-McGillLibrary-rbsc_isl_prayer-calligram-MSRBDArabic0037-18531",
 "slug": "ia-mcgilllibrary-rbsc-isl-prayer-calligram-msrbdarabic0037-18531",
 "language": "ar",
@@ -49595,6 +49546,13 @@
 "chars": 19840
 },
 {
+"id": "ia-McGillLibrary-rbsc_blackerwood_folioMSBWIvanow0222-16920",
+"slug": "ia-mcgilllibrary-rbsc-blackerwood-foliomsbwivanow0222-16920",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 12624
+},
+{
 "id": "ia-elucidateddoub00fostrich",
 "slug": "ia-elucidateddoub00fostrich",
 "language": "en",
@@ -49931,6 +49889,13 @@
 "chars": 11360
 },
 {
+"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0033-18164",
+"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0033-18164",
+"language": "ar",
+"reason": "bad scan (garbled text)",
+"chars": 11726
+},
+{
 "id": "ia-LibasEMustafa",
 "slug": "ia-libasemustafa",
 "language": "ar",
@@ -49943,6 +49908,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12889
+},
+{
+"id": "ia-McGillLibrary-rbsc_ms-bw-ivanow-0171-17288",
+"slug": "ia-mcgilllibrary-rbsc-ms-bw-ivanow-0171-17288",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 14187
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_arabic-calligraphy_030-19454",
@@ -50659,6 +50631,13 @@
 "chars": 12616
 },
 {
+"id": "ia-McGillLibrary-osl_robe_0389-29-19413",
+"slug": "ia-mcgilllibrary-osl-robe-0389-29-19413",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 12493
+},
+{
 "id": "ia-McGillLibrary-rbsc_islam-ms-isl-0137-17950",
 "slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0137-17950",
 "language": "ar",
@@ -50965,6 +50944,13 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 12207
+},
+{
+"id": "ia-McGillLibrary-rbsc_islam-ms-isl-0092-18138",
+"slug": "ia-mcgilllibrary-rbsc-islam-ms-isl-0092-18138",
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 13542
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_risalat_BP1941B51899-15614",

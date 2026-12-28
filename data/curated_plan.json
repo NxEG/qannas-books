@@ -134,7 +134,7 @@
   },
   {
    "id": "ia-20221007_20221007_1431",
-   "done": true,
+   "done": false,
    "text": "usable",
    "chars": 279467,
    "avg_word_len": 4.38,
@@ -179,7 +179,7 @@
   },
   {
    "id": "ia-sirajeddine",
-   "done": true,
+   "done": false,
    "text": "usable",
    "chars": 105104,
    "avg_word_len": 4.29,
@@ -188,7 +188,7 @@
   },
   {
    "id": "ia-ghiloufik_gmail_20161029",
-   "done": true,
+   "done": false,
    "text": "usable",
    "chars": 377769,
    "avg_word_len": 4.28,
@@ -197,7 +197,7 @@
   },
   {
    "id": "ia-Water-life",
-   "done": true,
+   "done": false,
    "text": "usable",
    "chars": 56229,
    "avg_word_len": 4.27,
@@ -206,7 +206,7 @@
   },
   {
    "id": "ia-105-1991",
-   "done": true,
+   "done": false,
    "text": "usable",
    "chars": 696156,
    "avg_word_len": 4.26,
@@ -215,7 +215,7 @@
   },
   {
    "id": "ia-hmmt06",
-   "done": true,
+   "done": false,
    "text": "usable",
    "chars": 195135,
    "avg_word_len": 4.25,
@@ -224,7 +224,7 @@
   },
   {
    "id": "ia-20200603_20200603_0243",
-   "done": true,
+   "done": false,
    "text": "usable",
    "chars": 1106070,
    "avg_word_len": 4.23,
@@ -233,7 +233,7 @@
   },
   {
    "id": "ia-shmaathar",
-   "done": true,
+   "done": false,
    "text": "usable",
    "chars": 13475,
    "avg_word_len": 4.21,
@@ -917,5 +917,5 @@
   "too_short": 14,
   "fetch_failed": 2
  },
- "published": 26
+ "published": 18
 }

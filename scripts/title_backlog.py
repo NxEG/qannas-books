@@ -10,7 +10,7 @@ publish by accident.
   --seed    write the backlog for the first time (refused once the file exists)
   --prune   drop entries that no longer need a title; never adds an entry
 """
-import json
+import datetime, json
 import os
 import re
 import sys
@@ -68,9 +68,24 @@ def main():
 
     if mode == "--prune":
         kept = [i for i in listed if i in waiting_set]
-        dropped = len(listed) - len(kept)
+        gone = [i for i in listed if i not in waiting_set]
+        dropped = len(gone)
         json.dump(kept, open(backlog_path, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=0)
+        # What was dropped is kept: a prune that cannot be undone is a delete.
+        try:
+            dp = os.path.join(DATA, "title_ar_backlog_dropped.json")
+            prev = []
+            if os.path.exists(dp):
+                prev = json.load(open(dp, encoding="utf-8")).get("ids") or []
+            seen = set(prev)
+            allgone = prev + [i for i in gone if i not in seen]
+            json.dump({"note": "مدخلات خرجت من طابور العناوين بـ--prune لأنها مابقاش محتاجة عنوان.",
+                       "at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                       "count": len(allgone), "ids": allgone},
+                      open(dp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception as _e:
+            print("dropped list not written: %s" % _e)
         print("backlog pruned: %d entries, %d dropped, %d still waiting"
               % (len(kept), dropped, len(waiting)))
         return 0

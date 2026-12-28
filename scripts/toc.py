@@ -20,7 +20,7 @@ whether a page may quote its text at all.
 import argparse
 import concurrent.futures as cf
 import difflib
-import json
+import datetime, json
 import os
 import re
 import sys
@@ -323,6 +323,9 @@ def main():
     todo.sort(key=lambda b: (0 if b.get("language") == "ar" else 1, -int(b.get("downloads") or 0)))
     todo = todo[: args.limit]
     print("toc: cached %d, fetching %d" % (len(done), len(todo)))
+    _run = {"attempted": 0, "extracted": 0, "read-none": 0, "fetch-failed": 0,
+            "no-text-file": 0, "not-archive": 0, "at": datetime.datetime.utcnow()
+            .strftime("%Y-%m-%dT%H:%M:%SZ")}
     got = ok = 0
     status_of = {}
     sp = os.path.join(DATA, "toc_status.json")
@@ -337,6 +340,14 @@ def main():
             if q is not None:
                 quality[bid] = q
             got += 1
+            _k = ("fetch-failed" if str(status).startswith("fetch-failed") else status)
+            if str(status).startswith("fetch-failed:"):
+                _code = str(status).split(":", 1)[1]
+                _run.setdefault("codes", {})
+                _run["codes"][_code] = _run["codes"].get(_code, 0) + 1
+            if _k in _run:
+                _run[_k] += 1
+            _run["attempted"] += 1
             if len(heads) >= 5:
                 ok += 1
             if got % 50 == 0:
@@ -347,6 +358,11 @@ def main():
     json.dump(quality, open(QUALITY, "w", encoding="utf-8"), ensure_ascii=False)
     try:
         json.dump(status_of, open(sp, "w", encoding="utf-8"), ensure_ascii=False)
+        try:
+            json.dump(_run, open(os.path.join(DATA, "toc_run.json"), "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=1)
+        except Exception as _e:  # noqa: BLE001
+            print("toc run counts not written: %s" % _e)
         from collections import Counter
         c = Counter(status_of.values())
         print("toc status: " + " | ".join("%s=%d" % (k, v) for k, v in c.most_common()))

@@ -11,6 +11,11 @@ word-length checks.
 
 A fetch that fails is recorded as a fetch failure with its HTTP status, never as
 "no text": the two are different facts and only one of them is about the book.
+
+Length is part of legibility: a 1,200-character file (one page, sometimes the
+same page twice) reads cleanly and describes nothing. It is recorded as
+`too-short`, not as usable - 28 Dec, after the first pass put a one-page file at
+the top of the queue because its Arabic was clean.
 """
 import argparse
 import json
@@ -30,6 +35,7 @@ import text_quality  # noqa: E402
 
 DATA = os.path.join(ROOT, "data")
 UA = "qannas-books/1.0 (catalogue description audit; contact via site)"
+MIN_CHARS = 2000  # the plan's own rule: a description needs a book, not a page
 
 
 def _get(url, timeout=90):
@@ -75,8 +81,9 @@ def measure_one(rid):
         return rec
     passage = _middle(raw)
     ok, m = text_quality.usable(passage)
-    rec.update(status="read", chars=len(raw), passage_chars=len(passage),
-               usable=bool(ok), **m)
+    status = "read" if len(raw) >= MIN_CHARS else "too-short"
+    rec.update(status=status, chars=len(raw), passage_chars=len(passage),
+               usable=bool(ok and len(raw) >= MIN_CHARS), **m)
     return rec
 
 
@@ -110,9 +117,11 @@ def main():
     read = [r for r in out if r["status"] == "read"]
     usable = [r for r in read if r.get("usable")]
     failed = [r for r in out if r["status"].startswith("fetch-failed")]
+    short = [r for r in out if r["status"] == "too-short"]
     summary = {"measured": len(out), "read": len(read), "usable": len(usable),
                "fetch_failed": len(failed),
                "no_text_file": sum(1 for r in out if r["status"] == "no-text-file"),
+               "too_short": len(short), "min_chars": MIN_CHARS,
                "sample": "curated_plan.json entries %d-%d (order = downloads desc)"
                          % (a.offset, a.offset + len(ids))}
     prev = {}

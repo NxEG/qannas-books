@@ -140,3 +140,23 @@ Rule: every visual review is taken from a served copy, with the real CSS and JS:
 
 Before reporting a visual defect, ask where the image came from. A defect that
 is only in the screenshot is a defect in the review, not in the page.
+
+## A guard that fails on a known state is noise
+
+A check that is red on every run for a reason everybody already knows teaches
+people to skip it, and then it gets skipped when it is right. On 28 Dec
+`check_merge_redirects.py` measured 35 merged records still serving their own
+pages; wiring it in that day would have made every run red until `collect`
+cleared them. It went in with the run that cleared them, so its first run was
+green and the first red is a real red.
+
+Same rule for the failure register: `record_failure.py` re-ran three gates that
+passed and wrote `gates: exit 0` for a run that had failed somewhere else. A
+failure record with no failure in it is worse than none: it makes you think you
+know the cause. It now asks the Actions API which step failed and keeps that
+step's log.
+
+And for logs that are read as counts: `run_log.json` was written on the way to a
+commit, so a failed run left no line and the next check read "newest run" from a
+file that only knew about successes. A log that records events rather than
+things is read as a count of things.

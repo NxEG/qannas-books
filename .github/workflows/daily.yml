@@ -23,6 +23,10 @@ jobs:
           python-version: "3.11"
       - name: Reject a merge on a generated title
         run: python scripts/test_dedupe.py
+      # Archive file names carry spaces and Arabic; a name pasted into a URL
+      # unencoded fails the fetch and the record looks like it has no text.
+      - name: Reject a text-file URL that is not encoded
+        run: python scripts/test_describe_url.py
       - name: Collect new items
         env:
           REFRESH: "1"

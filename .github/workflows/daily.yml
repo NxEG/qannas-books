@@ -100,8 +100,6 @@ jobs:
       # one the filter excludes is withheld instead of taking the book down.
       - name: Reject a halal rule that reads our own words
         run: python scripts/halal_filter.py && python scripts/halal_withhold.py
-      - name: Record run
-        run: python scripts/mark_run.py ${{ github.event_name }}
       # A Latin-only title with no hand-written Arabic title may stay on the
       # site only while it is on the backlog. A new one fails the run.
       - name: Reject a Latin title with no Arabic title
@@ -161,19 +159,26 @@ jobs:
           done
           echo "broken images on the live site"; exit 1
 
-      # Last step on purpose: a failure in any step above must be recorded.
-      - name: Record the failure
-        if: failure()
+      # Last step on purpose, and it runs either way: a run that failed still
+      # happened. The log used to be written only on the way to a commit, so a
+      # failed run left no line and the next check read a stale "newest run"
+      # while three runs had happened since (28 Dec).
+      - name: Record how this run ended
+        if: always()
         env:
           # The step that failed is read from the Actions API, not guessed by
           # re-running gates: run 78 recorded three passing gates and no cause.
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_STATUS: ${{ job.status }}
         run: |
-          python scripts/record_failure.py || true
+          python scripts/mark_run.py ${{ github.event_name }} --status "$RUN_STATUS" || true
+          if [ "$RUN_STATUS" != "success" ]; then
+            python scripts/record_failure.py || true
+          fi
           git config user.name "qannas-books-bot"
           git config user.email "books@nxeg.local"
-          git add data/last_failure.json
-          git commit -m "record failure of run ${GITHUB_RUN_NUMBER}" || true
+          git add data/run_log.json data/last_failure.json
+          git commit -m "record run ${GITHUB_RUN_NUMBER} ($RUN_STATUS)" || true
           # A person pushing while the run was working must not swallow the
           # record: rebase onto the remote head and try again.
           for i in 1 2 3; do

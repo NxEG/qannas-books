@@ -4,6 +4,14 @@ import json, os, sys, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "data", "run_log.json")
 kind = sys.argv[1] if len(sys.argv) > 1 else "manual"
+# A run that failed still happened. The log used to be written only on the way
+# to a commit, so a failed run left no line at all and the next check read
+# "newest scheduled run: 23:51" while three runs had happened since (28 Dec).
+status = "success"
+if "--status" in sys.argv:
+    i = sys.argv.index("--status")
+    if i + 1 < len(sys.argv):
+        status = sys.argv[i + 1]
 log = []
 if os.path.exists(P):
     try:
@@ -38,12 +46,12 @@ try:
 except Exception:
     pass
 log.append({"ts": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
-            "type": kind, "items": items,
+            "type": kind, "status": status, "items": items,
             "added_arabic": added_ar, "added_other": added_other,
             "numbers_for": numbers_for,
             "backlog_waiting": backlog_waiting})
 json.dump(log[-40:], open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("run recorded:", kind, items)
+print("run recorded:", kind, status, items)
 
 # One number that has to fall every day: pages whose title is Latin only and
 # still has no hand-written Arabic title.

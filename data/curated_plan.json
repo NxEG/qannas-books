@@ -98,7 +98,7 @@
   },
   {
    "id": "ia-20210728_20210728_1705",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 66339,
    "avg_word_len": 4.41,
@@ -107,7 +107,7 @@
   },
   {
    "id": "ia-BooksSea.comDirtyWar",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 274405,
    "avg_word_len": 4.41,
@@ -116,7 +116,7 @@
   },
   {
    "id": "ia-ahmedsaied1003_gmail_20150416",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 64491,
    "avg_word_len": 4.4,
@@ -125,7 +125,7 @@
   },
   {
    "id": "ia-Khlast.ahlag.alsalaf",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 12973,
    "avg_word_len": 4.39,
@@ -143,7 +143,7 @@
   },
   {
    "id": "ia-Ihsaat-Qraaniyh",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 30078,
    "avg_word_len": 4.35,
@@ -152,7 +152,7 @@
   },
   {
    "id": "ia-Mawlid-ibn.jazari",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 55841,
    "avg_word_len": 4.33,
@@ -161,7 +161,7 @@
   },
   {
    "id": "ia-pdf-1_202501",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 327256,
    "avg_word_len": 4.29,
@@ -170,7 +170,7 @@
   },
   {
    "id": "ia-chorouhjawahara",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 1666914,
    "avg_word_len": 4.29,
@@ -917,5 +917,5 @@
   "too_short": 14,
   "fetch_failed": 2
  },
- "published": 10
+ "published": 18
 }

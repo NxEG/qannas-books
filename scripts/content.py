@@ -491,9 +491,13 @@ def sentences(book, sig, seed):
 
     # ---- أسئلة شائعة ------------------------------------------------------
     faq = []
-    if topics:
-        faq.append(("ما موضوع كتاب %s؟" % t[:40], "موضوعه في %s، ويدور في السجل حول %s."
-                    % (area, "، ".join(topics[:3]))))
+    # (28 Dec, the owner's decision) the answer comes from the description, never
+    # from the category: a prep-school art note was answered "its subject is the
+    # Arab and Islamic heritage", which describes the shelf, not the book. With no
+    # description there is no answer, and a question with no answer is not asked.
+    _desc_for_faq = (sec.get("about") or book.get("desc") or "").strip()
+    if _desc_for_faq:
+        faq.append(("ما موضوع كتاب %s؟" % t[:40], _desc_for_faq[:300]))
     if author:
         faq.append(("من مؤلف الكتاب؟", "المؤلف كما في سجل المصدر: %s." % author))
     if year:

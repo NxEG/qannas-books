@@ -1198,7 +1198,6 @@ for b in books:
     ("اللغة", esc(b['language_label'])),
     ("الصفحات", str(b['pages']) if b.get('pages') else ""),
     ("التحميلات", ("%s"%format(int(b['downloads'] or 0), ',')) if b.get('downloads') else ""),
-    ("الصيغة", esc(b['format']) if b.get('format') and b['format'] != 'صفحة' else ""),
   ] if val)}</dl>
 {_specs_block(_c, b)}
 <div class="prose">

@@ -599,7 +599,7 @@ def _tag_list(b):
 # derive the same address from the same id, or they stop meeting.
 try:
     from slugs import slugify
-    from values import clean_val, split_authors
+    from values import clean_val, split_authors, ar_group
 except Exception:  # noqa: BLE001
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from slugs import slugify
@@ -959,7 +959,7 @@ def foot():
 <div><h4>المكتبة</h4><ul><li><a href="/#workspace">كل الكتب</a></li><li><a href="/?cat=textbooks">مناهج وكتب دراسية</a></li><li><a href="/?cat=research">أبحاث</a></li><li><a href="/?lang=ar">كتب عربية</a></li></ul></div>
 <div><h4>المصادر</h4><ul><li><a href="https://archive.org" rel="noopener">أرشيف الإنترنت</a></li><li><a href="https://openstax.org" rel="noopener">OpenStax</a></li><li><a href="https://arxiv.org" rel="noopener">arXiv</a></li></ul></div>
 <div><h4>عن الموقع</h4><ul><li><a href="/methodology.html">المنهجية والحقوق</a></li><li><a href="/report.html">إبلاغ عن حقوق أو حذف رابط</a></li><li><a href="/log.html">سجل التحديثات</a></li><li><a href="/data/books.json">قاعدة البيانات (JSON)</a></li></ul></div>
-</div><div class="copy"><span>آخر تحديث تلقائي: {stamp(last_auto)} · آخر تحديث يدوي: {stamp(last_manual)} · {n:,} عنصر</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
+</div><div class="copy"><span>آخر تحديث تلقائي: {stamp(last_auto)} · آخر تحديث يدوي: {stamp(last_manual)} · {ar_group(n)} عنصر</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
 
 chips = "".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{cats.get(k,0)}</b></button>' for k,v in CAT.items() if cats.get(k))
 front = [b for b in books if not b.get("off_front")]
@@ -993,7 +993,7 @@ for _k, _lab in CAT.items():
         _p = head("%s — قناص الكتب وال PDF" % _lab,
                   "%s: %d كتاباً في رفّ %s، كل عنصر بمصدره وحالة حقوقه ورابط تحميله." % (_lab, len(_sel), _lab),
                   _u) + NAV + f'''<div class="wrap section"><nav class="breadcrumb"><a href="/">الرئيسية</a> / {esc(_lab)}</nav>
-<h1>{esc(_lab)}</h1><p class="lead">{len(_sel):,} كتاباً في هذا الرف{(" — الصفحة %d" % (_i + 1)) if _i else ""}. كل عنصر بمصدره وأساس حقوقه ورابط تحميله.</p>
+<h1>{esc(_lab)}</h1><p class="lead">{ar_group(len(_sel))} كتاباً في هذا الرف{(" — الصفحة %d" % (_i + 1)) if _i else ""}. كل عنصر بمصدره وأساس حقوقه ورابط تحميله.</p>
 <div class="grid">{"".join(card(b) for b in _chunk)}</div>
 <div style="text-align:center;margin:26px 0">{_prev} {_next}</div></div>''' + foot()
         open(os.path.join(ROOT, "cat", _slug + ".html"), "w", encoding="utf-8").write(fix(_p))
@@ -1007,8 +1007,8 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 <p class="lead">فهرس يقتنص يومياً أقوى الكتب والمراجع والأبحاث المتاحة قانونياً للتحميل: نسخ ملكية عامة من مكتبات جامعية، مناهج مفتوحة، وأبحاث بوصول مفتوح. كل عنصر بمصدره وأساس حقوقه ورابط تحميل مباشر.</p>
 <form class="searchbar" id="search-form" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="q" type="search" placeholder="ابحث باسم الكتاب أو المؤلف أو الموضوع… (اضغط /)" aria-label="بحث"><button class="btn" type="submit">اقتنص</button></form>
-<div class="stats"><div class="stat"><b>{n:,}</b><span>عنصر مفهرس</span></div><div class="stat"><b>{n_ar:,}</b><span>كتاب عربي</span></div>
-<div class="stat"><b>{n_tb:,}</b><span>كتب دراسية مفتوحة</span></div><div class="stat"><b>{n_res:,}</b><span>أبحاث مفتوحة</span></div><div class="stat"><b>{n_forms:,}</b><span>نماذج وعقود</span></div></div>
+<div class="stats"><div class="stat"><b>{ar_group(n)}</b><span>عنصر مفهرس</span></div><div class="stat"><b>{ar_group(n_ar)}</b><span>كتاب عربي</span></div>
+<div class="stat"><b>{ar_group(n_tb)}</b><span>كتب دراسية مفتوحة</span></div><div class="stat"><b>{ar_group(n_res)}</b><span>أبحاث مفتوحة</span></div><div class="stat"><b>{ar_group(n_forms)}</b><span>نماذج وعقود</span></div></div>
 </div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>أرفف القناص</h2><p>اختر رفاً لعرض كتبه، أو استخدم الفلاتر الكاملة بالأسفل.</p></div></div>
 <div class="chips">{"".join(
@@ -1017,7 +1017,7 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
              for j in range(2, CAT_PAGES.get(k, 1) + 1)) if CAT_PAGES.get(k, 1) > 1 else "")
   for k, v in CAT.items() if cats.get(k))}</div>
 <p class="note">كل رف مقسوم على صفحات؛ الأرقام بجانبه تفتح بقية كتبه مباشرة.</p></div></section>
-<section class="section" id="workspace"><div class="wrap"><div class="section-head"><div><h2>المكتبة</h2><p>بحث فوري داخل {n:,} عنصر، مع فلاتر التصنيف واللغة والمصدر والحقوق والحقبة.</p></div><a class="more" href="/methodology.html">كيف نختار؟</a></div>
+<section class="section" id="workspace"><div class="wrap"><div class="section-head"><div><h2>المكتبة</h2><p>بحث فوري داخل {ar_group(n)} عنصر، مع فلاتر التصنيف واللغة والمصدر والحقوق والحقبة.</p></div><a class="more" href="/methodology.html">كيف نختار؟</a></div>
 <div class="workspace"><aside class="filters" id="facets" aria-label="الفلاتر"></aside>
 <div><div class="toolbar"><span class="found" id="found">…</span><span class="grow"></span>
 <button class="btn ghost sm mobile-only" id="filters-toggle">الفلاتر</button>
@@ -1027,7 +1027,7 @@ index = head("قناص الكتب وال PDF — فهرس يومي للكتب ا
 <div id="empty" class="empty" style="display:none">لا نتائج مطابقة. جرّب كلمة أقصر أو امسح الفلاتر.</div>
 <div style="text-align:center;margin:26px 0"><button class="btn" id="more">عرض المزيد</button></div></div></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>الأكثر تحميلاً</h2><p>ترتيب مبني على عدّاد التحميل الفعلي في المصدر، وليس على رأي.</p></div></div>
-<div class="rank">{"".join(f'<a href="book/{b["slug"]}.html"><div><div class="t">{esc(b["title"])}</div><div class="s">{esc(b["author"] or "—")} · {b["year"] or ""} · {int(b["downloads"] or 0):,} تحميل</div></div></a>' for b in top)}</div></div></section>
+<div class="rank">{"".join(f'<a href="book/{b["slug"]}.html"><div><div class="t">{esc(b["title"])}</div><div class="s">{esc(b["author"] or "—")} · {b["year"] or ""} · {ar_group(b["downloads"] or 0)} تحميل</div></div></a>' for b in top)}</div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>كتب دراسية مفتوحة</h2><p>كتب جامعية مفتوحة برخص تسمح بالتحميل والمشاركة. لا نضمّن أي منهج رسمي حتى نتحقق من مصدر رسمي يسمح بالنشر.</p></div><a class="more" href="/?cat=textbooks">الكل</a></div>{rail(textbooks,"t")}</div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><h2>أبحاث مختارة</h2><p>أوراق بوصول مفتوح، نسخة PDF مباشرة.</p></div><a class="more" href="/?cat=research">الكل</a></div>{rail(research,"r")}</div></section>
 {f'<section class="section"><div class="wrap"><div class="section-head"><div><h2>من الرف العربي</h2><p>نسخ عربية من مكتبات جامعية، معظمها ملكية عامة.</p></div><a class="more" href="/?lang=ar">الكل</a></div>{rail(ar,"a")}</div></section>' if ar else ''}
@@ -1229,7 +1229,7 @@ for b in books:
     ("المصدر", esc(b['source_label'])), ("التصنيف", esc(b['cat_label'])),
     ("اللغة", esc(b['language_label'])),
     ("الصفحات", str(b['pages']) if b.get('pages') else ""),
-    ("التحميلات", ("%s"%format(int(b['downloads'] or 0), ',')) if b.get('downloads') else ""),
+    ("التحميلات", ar_group(b['downloads']) if b.get('downloads') else ""),
   ] if val)}</dl>
 {_specs_block(_c, b)}
 <div class="prose">

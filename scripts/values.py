@@ -42,6 +42,20 @@ def ar_num(n):
     return str(n).translate(_AR)
 
 
+def ar_group(n):
+    """A count as it is read in Arabic: Arabic-Indic digits, Arabic thousands mark.
+
+    "144,544" beside "١٩٩٥" is two numbering systems on one page. Interface
+    numbers are one system; a foreign identifier (an ISBN, an archive id, a URL)
+    stays in Latin digits because that is what it is.
+    """
+    try:
+        n = int(n)
+    except Exception:
+        return str(n)
+    return ("{:,}".format(n).replace(",", "\u066c")).translate(_AR)
+
+
 def _selftest():
     bad = 0
     if clean_val(".London ; Belfast ; New York : Marcus Ward & Co") != "London ; Belfast ; New York : Marcus Ward & Co":
@@ -56,6 +70,9 @@ def _selftest():
         bad += 1
     if ar_num(1) != "\u0661" or ar_num(1882) != "\u0661\u0668\u0668\u0662":
         print("FAIL: ar_num did not convert digits")
+        bad += 1
+    if ar_group(144544) != "\u0661\u0664\u0664\u066c\u0665\u0664\u0664":
+        print("FAIL: ar_group: %r" % ar_group(144544))
         bad += 1
     if clean_val("") != "" or split_authors("") != []:
         print("FAIL: empty value")

@@ -62,6 +62,23 @@ def main():
         if not e.get("field") or not (e.get("matched") or e.get("text")):
             bad.append("no evidence behind the removal: %s" % e.get("id"))
 
+    # A removal decided on words we generated is not a halal judgement on the
+    # book (28 Dec). New ones must not happen at all; the ones already made have
+    # to be dispositioned in the review queue instead of sitting there silent.
+    review = {}
+    try:
+        _q = json.load(open(os.path.join(D, "halal_review.json"), encoding="utf-8"))
+        review = {e.get("id"): e for e in _q.get("entries") or []}
+    except Exception as ex:
+        bad.append("halal_review.json not read: %s" % ex)
+    for e in removed:
+        f = str(e.get("field") or "")
+        if f.endswith("(generated)") or f in ("curated", "desc-generated"):
+            r = review.get(e.get("id")) or {}
+            if r.get("verdict") in (None, "", "unread"):
+                bad.append("removed on a generated field with no disposition: %s (%s)"
+                           % (e.get("id"), f))
+
     if bad:
         print("FAIL: %d halal-removal problem(s)" % len(bad))
         for b in bad[:20]:

@@ -2,7 +2,7 @@
  "generated_at": "2026-12-27T17:41:27",
  "note": "Every record the halal filter removed, with the field and text that removed it. A record here never returns on its own: restoring one is an explicit edit to data/halal_removed.json.",
  "count": 42,
- "unread": 42,
+ "unread": 39,
  "evidence_missing": 0,
  "entries": [
   {
@@ -523,7 +523,11 @@
    "evidence_from": "git:c36b54ddf03",
    "evidence_missing": false,
    "state": "stub-only",
-   "verdict": "unread"
+   "verdict": "likely-correct",
+   "book_sentence": "أكثرها أو جلها منشأها الفراش والحياة الجنسية بين الزوجين",
+   "book_sentence_source": "archive.org text file (djvu.txt) of the record itself",
+   "verdict_reason": "الكتاب فعلًا فى العلاقات الزوجية والجنسية — الإزالة تبدو صح، والسبب الغلط (قايمة كلمات) ماغيّرش النتيجة.",
+   "needs_owner": true
   },
   {
    "id": "ia-plaintive27_gmail_20190420",
@@ -536,7 +540,11 @@
    "evidence_from": "git:c36b54ddf03",
    "evidence_missing": false,
    "state": "stub-only",
-   "verdict": "unread"
+   "verdict": "uncertain",
+   "book_sentence": "ولا شك أن الستيريا أكثر شيوعا بين النساء منها بين الرجال ومردها الانفعالات الجنسية المكبوتة",
+   "book_sentence_source": "archive.org text file (djvu.txt) of the record itself",
+   "verdict_reason": "«الكبت» لفرويد: الكلمة فى سياق نظري/طبي (علم نفس)، مش مادة جنسية. محتاج حكم أحمد.",
+   "needs_owner": true
   },
   {
    "id": "ia-rehlat_haj",
@@ -549,7 +557,13 @@
    "evidence_from": "git:65929093ec3",
    "evidence_missing": false,
    "state": "published-again",
-   "verdict": "unread"
+   "verdict": "likely-false-positive",
+   "book_sentence": "أولاهما: ما يحيك في النفس من عدم الفرق بين عَلم الجنس .",
+   "book_sentence_source": "archive.org text file (djvu.txt) of the record itself",
+   "verdict_reason": "«الجنس» هنا مصطلح نحوي (عَلم الجنس = مذكّر/مؤنّث)، والكتاب رحلة حج. الإزالة كانت من قايمة كلمات متكررة، مش من مضمون.",
+   "needs_owner": true
   }
- ]
+ ],
+ "reviewed_at": "2026-12-28T07:42:16",
+ "generated_field_removals": 3
 }

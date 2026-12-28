@@ -79,6 +79,23 @@ try:
     DESCS = json.load(open(os.path.join(D, "descriptions.json"), encoding="utf-8"))
 except Exception:
     DESCS = {}
+# ---- the halal rule on what we SAY, not on what the book is ----------------
+# 28 Dec, the owner's decision: the filter removes a *record* only on the
+# source's own fields. The words we generate are not evidence about the book, so
+# a description that trips the filter is withheld (the page shows no
+# description) instead of taking the book out of the catalogue with it. Both
+# stores are covered, in one place: halal_withhold.withhold().
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import halal_withhold as _hw_mod
+    _withheld = _hw_mod.withhold(books, CONTENT)
+    if _withheld:
+        print("descriptions withheld by the halal filter: %d (the record stays)"
+              % len(_withheld))
+        for _i, _w in _withheld[:5]:
+            print("  - %s | %s" % (_i, _w))
+except Exception as _e:
+    print("halal display check not run: %s" % _e)
 # A title that is Latin only and has no hand-written Arabic title may stay on
 # the site only while it is on the backlog. Anything newer waits here until its
 # title is written: a page never publishes with the source title standing in

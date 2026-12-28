@@ -70,18 +70,34 @@ def _exempt_ids():
         return set()
 
 
+# The fields that say what the book is, as the source gave them. A description
+# we generated is not evidence about the book: on 27 Dec the filter removed a
+# Hajj travelogue because the topic list we had written from its own text
+# happened to contain the word "الجنس" (a word that in that book means people,
+# not sex). That is word matching on our own summary, not a halal judgement on
+# the book, so generated text is out of the input.
+SOURCE_FIELDS = ("title", "original_title")
+SOURCE_DESC = "source record"
+
+
 def blocked_record(book):
     """The group that removes this record from the catalogue, or None.
 
     The owner's rule is a hard limit, not a trade-off: a book whose own title or
     record carries the excluded material does not belong in the catalogue with
-    its description removed - the title is on the page either way. Five records
-    left the catalogue on 27 Dec for this reason.
+    its description removed - the title is on the page either way. What counts
+    as the record is the source's own words: its title, its subjects, and the
+    description the source itself published. Never the description we generated
+    (28 Dec, the owner's decision).
     """
     if book.get("id") in _exempt_ids():
         return None
-    for field in ("title", "desc", "original_title"):
+    for field in SOURCE_FIELDS:
         g = blocked(book.get(field))
+        if g:
+            return g
+    if (book.get("desc_source") or "") == SOURCE_DESC:
+        g = blocked(book.get("desc"))
         if g:
             return g
     g = blocked(" ".join(str(x) for x in (book.get("subjects") or [])))
@@ -97,7 +113,10 @@ def blocked_evidence(book):
     """
     if book.get("id") in _exempt_ids():
         return None
-    for field in ("title", "desc", "original_title"):
+    fields = list(SOURCE_FIELDS)
+    if (book.get("desc_source") or "") == SOURCE_DESC:
+        fields.append("desc")
+    for field in fields:
         text = book.get(field)
         g = blocked(text)
         if g:
@@ -184,6 +203,23 @@ def _selftest():
         if got != want:
             print("FAIL: record should be removed as %s, got %s: %r" % (want, got, rec["title"][:40]))
             bad += 1
+    # A generated description is not evidence about the book (28 Dec).
+    must_keep_generated = [
+        {"id": "ia-haj", "title": "رحلة الحج إلى بيت الله الحرام",
+         "desc": "رحلة الحج. ويكثر في نصّه ذكر الجنس، الفرق، الله.", "desc_source": "curated"},
+        {"id": "ia-haj2", "title": "رحلة الحج", "desc": "an erotic novel", "desc_source": None},
+    ]
+    for rec in must_keep_generated:
+        got = blocked_record(rec)
+        if got:
+            print("FAIL: a generated description removed the record as %s: %r"
+                  % (got, rec["title"][:40]))
+            bad += 1
+    # ... but the source's own description still does.
+    if blocked_record({"id": "ia-x", "title": "كتاب نظيف",
+                       "desc": "كتاب في الجنس والشهوة", "desc_source": "source record"}) != "sexual":
+        print("FAIL: the source record's own description must still remove the record")
+        bad += 1
     for rec in must_keep:
         got = blocked_record(rec)
         if got:
@@ -194,7 +230,8 @@ def _selftest():
     if not ev or ev.get("field") != "title" or ev.get("group") != "sorcery" or not ev.get("matched"):
         print("FAIL: evidence for a sorcery title: %r" % (ev,))
         bad += 1
-    ev = blocked_evidence({"title": "مغني اللبيب عن كتب الأعاريب", "desc": "an erotic novel"})
+    ev = blocked_evidence({"title": "مغني اللبيب عن كتب الأعاريب",
+                           "desc": "an erotic novel", "desc_source": "source record"})
     if not ev or ev.get("field") != "desc" or ev.get("matched") != "erotic":
         print("FAIL: evidence should point at desc/erotic: %r" % (ev,))
         bad += 1

@@ -89,7 +89,7 @@
   },
   {
    "id": "ia-ma3lama-m-00",
-   "done": false,
+   "done": true,
    "text": "usable",
    "chars": 1105230,
    "avg_word_len": 4.43,
@@ -917,5 +917,5 @@
   "too_short": 14,
   "fetch_failed": 2
  },
- "published": 1
+ "published": 2
 }

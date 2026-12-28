@@ -48,6 +48,13 @@ def main():
         problems.append("the data changed after the build: data was %s when the pages were "
                         "written, %s now" % (stamp.get("data"), now_data))
 
+    # A file written after the build that nobody declared: name it, so the next
+    # person does not have to find it in the log.
+    undeclared = build_stamp.changed_after(stamp.get("at") or "")
+    if undeclared:
+        problems.append("written after the build and not declared in "
+                        "build_stamp.POST_BUILD_OUTPUTS: " + ", ".join(undeclared[:6]))
+
     pages = stamp.get("pages") or {}
     names = sorted(pages)
     if not a.all and len(names) > a.sample:

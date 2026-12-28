@@ -14,15 +14,22 @@ import hashlib, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 
-# Written by the build or by the gates that run after it: not inputs. Run 86
-# failed on rejected_fields.json, which field_rejects.py writes after the build:
-# the guard was right about the rule and wrong about the file. The code
-# hash and the page hashes are what make this guard strong; the data hash is the
-# second signal, and it must not fire on a file the build itself just wrote.
-NOT_INPUTS = {"build_stamp.json", "page_hashes.json", "books.json",
-              "held_records.json", "published_ids.json", "first50_review.json",
-              "quarantine.json", "similarity_review.json", "last_failure.json",
-              "run_log.json", "updates.json", "rejected_fields.json"}
+# Declared in one place, not discovered one failure at a time. Three times in
+# one day the build guard failed because a file was written after the build
+# (run_log, first50_review, rejected_fields) and each time the file was added
+# to the list by hand; the next writer broke it again. A file that changes
+# after the build and is not declared here is a failure the guard NAMES.
+
+# Written by the build itself.
+BUILD_OUTPUTS = {"build_stamp.json", "page_hashes.json", "books.json",
+                 "held_records.json", "published_ids.json"}
+
+# Written by the gates that run after the build, on purpose.
+POST_BUILD_OUTPUTS = {"similarity_review.json", "first50_review.json",
+                      "quarantine.json", "rejected_fields.json",
+                      "last_failure.json", "run_log.json", "updates.json"}
+
+NOT_INPUTS = BUILD_OUTPUTS | POST_BUILD_OUTPUTS
 
 
 def hfiles(paths):
@@ -45,6 +52,39 @@ def code_hash():
 def data_hash():
     return hfiles([os.path.join(D, f) for f in os.listdir(D)
                    if f.endswith(".json") and f not in NOT_INPUTS])
+
+
+def changed_after(stamp_time, declared=None):
+    """Data files written after the build that nobody declared.
+
+    The guard must say which file it is looking at, and why: "the data changed
+    after the build" sent me to the log three times today to find a filename
+    the check already knew.
+    """
+    import datetime
+    declared = set(declared if declared is not None else NOT_INPUTS)
+    # The stamp FILE's own mtime is the moment the build stopped writing; the
+    # timestamp inside it is only accurate to the second, which is how a file
+    # written one second later slipped past the first version of this check.
+    try:
+        t = os.path.getmtime(os.path.join(D, "build_stamp.json"))
+    except OSError:
+        try:
+            t = datetime.datetime.strptime(stamp_time, "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=datetime.timezone.utc).timestamp()
+        except Exception:  # noqa: BLE001
+            return []
+    out = []
+    for f in sorted(os.listdir(D)):
+        if not f.endswith(".json") or f in declared:
+            continue
+        p = os.path.join(D, f)
+        try:
+            if os.path.getmtime(p) > t:
+                out.append(f)
+        except OSError:
+            pass
+    return out
 
 
 def page_hash(path):

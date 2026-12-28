@@ -244,6 +244,47 @@ def work(book):
         "extracted" if heads else "read-none")
 
 
+def report(books):
+    """The three states as proportions of attempts, and how many are unknown.
+
+    "This book has no table of contents" and "we could not read this book" were
+    the same empty list until 27 Dec, so the cache holds one row for both. The
+    status file is the only place that tells them apart, and it only covers the
+    books attempted since. The unknown count is printed rather than folded into
+    read-none: a proportion that hides its own gap is not a proportion.
+    """
+    from collections import Counter
+    st = {}
+    try:
+        st = json.load(open(os.path.join(DATA, "toc_status.json"), encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001
+        st = {}
+    ids = {b["id"] for b in books}
+    st = {k: v for k, v in st.items() if k in ids}
+    c = Counter()
+    for v in st.values():
+        if v == "extracted":
+            c["extracted"] += 1
+        elif v == "read-none":
+            c["read-none"] += 1
+        elif str(v).startswith("fetch-failed"):
+            c["fetch-failed"] += 1
+        elif v == "no-text-file":
+            c["no-text-file"] += 1
+        else:
+            c["not-archive"] += 1
+    attempts = sum(c.values())
+    unknown = len(ids) - attempts
+    print("books in the catalogue: %d" % len(ids))
+    print("attempts with a recorded state: %d (%.1f%% of the catalogue)"
+          % (attempts, 100.0 * attempts / max(1, len(ids))))
+    if attempts:
+        for k in ("extracted", "read-none", "fetch-failed", "no-text-file", "not-archive"):
+            print("  %-14s %5d  (%.1f%% of attempts)" % (k, c[k], 100.0 * c[k] / attempts))
+    print("no recorded state (attempted before 27 Dec): %d" % unknown)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=400)
@@ -251,8 +292,12 @@ def main():
     ap.add_argument("--force", action="store_true", help="re-read every selected book, cached or not")
     ap.add_argument("--lang", default="", help="only books in this language, e.g. ar")
     ap.add_argument("--ids-file", default="", help="only the book ids listed in this JSON array")
+    ap.add_argument("--report", action="store_true",
+                    help="print the three states as proportions of attempts, change nothing")
     args = ap.parse_args()
     books = json.load(open(BOOKS, encoding="utf-8"))
+    if args.report:
+        return report(books)
     if args.lang:
         books = [b for b in books if b.get("language") == args.lang]
     if args.ids_file:

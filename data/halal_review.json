@@ -431,13 +431,14 @@
    "matched": "الجنس",
    "removed_at": "2026-12-27",
    "field_that_triggered": "about (generated)",
-   "status": "likely-false-positive",
+   "status": "restored",
    "matched_word": "الجنس",
    "sentence_from_book_text": "«ما يحيك في النفس من عدم الفرق بين علم الجنس … فكان جوابنا عن المسألة الأولى: أن الفرق بين علم الجنس واسمه اصطدمت فيه عقول العقلاء»",
    "source_file": "rehlat_haj_djvu.txt",
    "note": "«علم الجنس» مصطلح فى المنطق وأصول اللغة (الجنسى والاسمى)، مش كلامًا عن الشهوة. ده أوضح false positive من التلاتة.",
    "reviewed_at": "2026-12-28",
-   "verdict": "likely-false-positive"
+   "verdict": "restored",
+   "decision": "main قرر الرجوع (٢٨ ديسمبر): الكلمة نحوية مش محتوى"
   }
  ]
 }

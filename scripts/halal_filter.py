@@ -47,15 +47,64 @@ GROUPS = [("sexual", SEXUAL), ("sorcery", SORCERY),
           ("astrology", ASTROLOGY), ("other-faith", OTHER_FAITH)]
 
 
+# A word can be a subject and a coincidence: «الجنس» is a forbidden topic and
+# «علم الجنس» is a noun class in Arabic grammar; «العين» is an eye and a letter.
+# A filter that flags the word alone will keep asking the same question in a new
+# shape (28 Dec: the Hajj book was removed for «عدم الفرق بين علم الجنس»).
+# Arabic attaches its prepositions and its article to the word: «واسمه»,
+# «بالجمع», «للنحو». A boundary test that only allows a non-letter before the
+# marker misses every one of those, which is how «علم الجنس واسمه» stayed
+# flagged on the first try.
+GRAMMAR = re.compile(
+    r"(?:^|[^\u0621-\u064A])(?:و|ف|ب|ل|ك|ال|وال|فال|بال|كال|لل|ول)?"
+    r"(نحو|نحوي|مذكر|مؤنث|قواعد|إعراب|إعرابي|جمع|مفرد|فعل|اسم|مبتدأ|خبر|"
+    # No trailing boundary: the marker carries a pronoun often enough
+    # («واسمه», «فعله», «جمعها») that requiring one missed the case this rule
+    # was written for.
+    r"مصطلح|اصطلاح|بلاغة|صرف)")
+QUOTES = ("«", "»", '"', "”", "“")
+
+
+def _sentence_around(t, start, end, span=160):
+    """The sentence a match sits in, near enough to judge it."""
+    left = t[max(0, start - span):start]
+    right = t[end:end + span]
+    cut = max(left.rfind(c) for c in ".!?؟؛\n")
+    if cut != -1:
+        left = left[cut + 1:]
+    ends = [right.find(c) for c in ".!?؟؛\n" if right.find(c) != -1]
+    if ends:
+        right = right[:min(ends)]
+    return left + t[start:end] + right
+
+
+def _inside_quote(t, start):
+    """A match inside «…» or "…" is a citation, not our own sentence."""
+    before = t[:start]
+    return (before.count("«") > before.count("»")) or (before.count('"') % 2 == 1)
+
+
+def _exempt(t, m):
+    """True when this match is grammar talk or a quotation, not the subject."""
+    if _inside_quote(t, m.start()):
+        return True
+    return bool(GRAMMAR.search(_sentence_around(t, m.start(), m.end())))
+
+
 def blocked(text):
-    """Return the group name that blocks this description, or None."""
+    """Return the group name that blocks this description, or None.
+
+    A match in a sentence about grammar, or inside a quotation, is not a
+    statement about the book. Anything else still blocks.
+    """
     t = text or ""
     if not t.strip():
         return None
     for name, pats in GROUPS:
         for p in pats:
-            if p.search(t):
-                return name
+            for m in p.finditer(t):
+                if not _exempt(t, m):
+                    return name
     return None
 
 

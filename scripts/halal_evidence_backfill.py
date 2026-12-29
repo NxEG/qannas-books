@@ -147,7 +147,10 @@ def main():
             "evidence_from": e.get("evidence_from"),
             "evidence_missing": bool(e.get("evidence_missing")),
             "state": "published-again" if e.get("id") in books_now else "stub-only",
-            "verdict": "unread",
+            # A decision recorded on the removal travels into the queue: a run
+            # must not reopen a question that was already closed (29 Dec).
+            "verdict": e.get("decision") and "closed-out" or "unread",
+            "decision": e.get("decision") or "",
         })
     q = {"generated_at": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
          "note": ("Every record the halal filter removed, with the field and text that "

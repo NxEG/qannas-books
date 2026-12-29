@@ -422,7 +422,8 @@
    "source_file": "plaintive27_gmail_20190420_djvu.txt",
    "note": "الكلمة فى نص فرويد عن الكبت، والكتاب ترجمة فى التحليل النفسى.",
    "reviewed_at": "2026-12-28",
-   "verdict": "likely-false-positive"
+   "verdict": "closed-out",
+   "decision": "kept out permanently: asked twice, no reply; the safe assumption is that it stays out"
   },
   {
    "id": "ia-rehlat_haj",

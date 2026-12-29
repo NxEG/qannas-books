@@ -407,7 +407,10 @@
   "field": "about (generated)",
   "matched": "جنسية",
   "text": "يقع كتاب «الكبت فرويد» في كتب ممنوعة ونادرة. ويكثر في نصّه ذكر الذى، الى، لان، الجنسية.",
-  "evidence_from": "git:c36b54ddf03"
+  "evidence_from": "git:c36b54ddf03",
+  "decision": "kept out permanently: asked twice, no reply; the safe assumption is that it stays out",
+  "decided_at": "2026-12-29",
+  "decision_by": "main (29 Dec), after the second unanswered question"
  },
  {
   "id": "ia-20191013_20191013_0534",

@@ -55986,6 +55986,13 @@
 "chars": 19802
 },
 {
+"id": "ia-christmasbooksch04dick",
+"slug": null,
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 117472
+},
+{
 "id": "ia-McGillLibrary-osl_almanac_comstock_cleopatra-1900-53357",
 "slug": "ia-mcgilllibrary-osl-almanac-comstock-cleopatra-1900-53357",
 "language": "en",
@@ -56054,6 +56061,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19904
+},
+{
+"id": "ia-comediaentresact00vele",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 77497
 },
 {
 "id": "ia-comediafamosaqua00cani_0",
@@ -56264,6 +56278,13 @@
 "language": "es",
 "reason": "no readable text at source",
 "chars": 79199
+},
+{
+"id": "ia-comediacarlosqui00cani",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 97289
 },
 {
 "id": "ia-comediaeldominel00cani",
@@ -57603,6 +57624,13 @@
 "chars": 18908
 },
 {
+"id": "ia-hwl6henrywlangdo1897lang",
+"slug": null,
+"language": "en",
+"reason": "no readable text at source",
+"chars": 81460
+},
+{
 "id": "ia-McGillLibrary-osl_almanac_milburn_bentley_pearson-1880-53093",
 "slug": "ia-mcgilllibrary-osl-almanac-milburn-bentley-pearson-1880-53093",
 "language": "en",
@@ -58604,6 +58632,13 @@
 "chars": 19541
 },
 {
+"id": "ia-lostresportentos00vele_0",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 74824
+},
+{
 "id": "ia-louisgdestremps00unse",
 "slug": "ia-louisgdestremps00unse",
 "language": "en",
@@ -58819,6 +58854,13 @@
 "language": "fr",
 "reason": "no readable text at source",
 "chars": 19212
+},
+{
+"id": "ia-montereygenerals1857unse",
+"slug": null,
+"language": "en",
+"reason": "no readable text at source",
+"chars": 117725
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_comstock-1893-53015",

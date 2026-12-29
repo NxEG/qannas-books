@@ -1036,7 +1036,7 @@ print("category pages:", len(CAT_URLS))
 index = head("قناص الكتب وال PDF — فهرس يومي للكتب المتاحة قانونياً",
   "فهرس عربي يومي يقتنص أفضل الكتب والـPDF المتاحة قانونياً: ملكية عامة، مناهج مفتوحة، أبحاث بوصول مفتوح. فلاتر وبحث وتحميل مباشر.",
   "https://nxeg.github.io/qannas-books/") + NAV + f'''
-<section class="hero"><div class="wrap"><span class="kicker">تحديث يومي · {last}</span>
+<section class="hero"><div class="wrap"><span class="kicker">تحديث يومي · <span dir="ltr" style="unicode-bidi:isolate">{last}</span></span>
 <h1>قناص الكتب <em>والـPDF</em></h1>
 <p class="lead">فهرس يقتنص يومياً أقوى الكتب والمراجع والأبحاث المتاحة قانونياً للتحميل: نسخ ملكية عامة من مكتبات جامعية، مناهج مفتوحة، وأبحاث بوصول مفتوح. كل عنصر بمصدره وأساس حقوقه ورابط تحميل مباشر.</p>
 <form class="searchbar" id="search-form" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>

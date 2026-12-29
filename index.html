@@ -306,4 +306,49 @@
 <div><h4>المكتبة</h4><ul><li><a href="/qannas-books/#workspace">كل الكتب</a></li><li><a href="/qannas-books/?cat=textbooks">مناهج وكتب دراسية</a></li><li><a href="/qannas-books/?cat=research">أبحاث</a></li><li><a href="/qannas-books/?lang=ar">كتب عربية</a></li></ul></div>
 <div><h4>المصادر</h4><ul><li><a href="https://archive.org" rel="noopener">أرشيف الإنترنت</a></li><li><a href="https://openstax.org" rel="noopener">OpenStax</a></li><li><a href="https://arxiv.org" rel="noopener">arXiv</a></li></ul></div>
 <div><h4>عن الموقع</h4><ul><li><a href="/qannas-books/methodology.html">المنهجية والحقوق</a></li><li><a href="/qannas-books/report.html">إبلاغ عن حقوق أو حذف رابط</a></li><li><a href="/qannas-books/log.html">سجل التحديثات</a></li><li><a href="/qannas-books/data/books.json">قاعدة البيانات (JSON)</a></li></ul></div>
-</div><div class="copy"><span>آخر تحديث تلقائي: ٢٩ ديسمبر ٠٩:٠٣ · آخر تحديث يدوي: لا يوجد بعد · ٩٬٤٠٠ عنصر</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer><script src="/qannas-books/assets/app.js?v=97f1c51740" defer></script></body></html>
+</div><div class="copy"><span>آخر تحديث تلقائي: ٢٩ ديسمبر ٠٩:٠٣ · آخر تحديث يدوي: لا يوجد بعد · ٩٬٤٠٠ عنصر</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer><script src="/qannas-books/assets/app.js?v=97f1c51740" defer></script>
+<script>
+// === bidi isolation pass (29 Dec 2026) =====================================
+// Any date or two-number run that sits in an RTL paragraph reverses on screen:
+// "2026-12-29" reads right-to-left and "70,000 – 80,000" puts the first number on
+// the right. The template helper wraps what it is told to; this pass catches every
+// node the template renders, including the ones added on filter and paging.
+const __ISO_RE = /(\d{4}-\d{2}-\d{2})|([\d\u0660-\u0669][\d,\.\u0660-\u0669]*\s*[–\-:\|]\s*[\d\u0660-\u0669][\d,\.\u0660-\u0669]*)/;
+function __isolate(root){
+  const SKIP = {SCRIPT:1, STYLE:1, NOSCRIPT:1, TEXTAREA:1};
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const jobs = []; let n;
+  while ((n = w.nextNode())) {
+    const p = n.parentElement;
+    if (!p || SKIP[p.tagName]) continue;
+    if (p.closest('[data-iso]')) continue;
+    if (!__ISO_RE.test(n.data)) continue;
+    jobs.push(n);
+  }
+  for (const node of jobs) {
+    const parts = node.data.split(__ISO_RE);
+    if (parts.length < 2) continue;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 3 === 1 || i % 3 === 2) {
+        if (!parts[i]) continue;
+        const sp = document.createElement('span');
+        sp.setAttribute('data-iso', '1');
+        sp.style.unicodeBidi = 'isolate-override';
+        sp.style.direction = 'ltr';
+        sp.textContent = parts[i];
+        frag.appendChild(sp);
+      } else if (parts[i]) {
+        frag.appendChild(document.createTextNode(parts[i]));
+      }
+    }
+    node.parentNode.replaceChild(frag, node);
+  }
+}
+let __isoT = null;
+function __isoSoon(){ clearTimeout(__isoT); __isoT = setTimeout(function(){ try { __isolate(document.body); } catch(e){} }, 60); }
+document.addEventListener('DOMContentLoaded', __isoSoon);
+new MutationObserver(__isoSoon).observe(document.documentElement, {childList:true, subtree:true});
+
+</script>
+</body></html>

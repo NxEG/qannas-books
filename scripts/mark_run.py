@@ -45,9 +45,17 @@ try:
     backlog_waiting = len(json.load(open(os.path.join(ROOT, "data", "title_ar_backlog.json"), encoding="utf-8")))
 except Exception:
     pass
+# added_arabic/added_other are the DAY's numbers (every record published today,
+# from every run of that day), not this run's. 29 Dec: a run's row said 18 added
+# while that run's own delta was 6, and the row read like six records had gone
+# missing. A number whose scope is unstated gets read as the scope the reader
+# assumes, so the row now says which is which and carries its own delta.
+_prev_items = log[-1].get("items") if log else None
 log.append({"ts": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
             "type": kind, "status": status, "items": items,
+            "items_delta": (items - _prev_items) if isinstance(_prev_items, int) else None,
             "added_arabic": added_ar, "added_other": added_other,
+            "numbers_scope": "day" if numbers_for else None,
             "numbers_for": numbers_for,
             "backlog_waiting": backlog_waiting})
 json.dump(log[-40:], open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

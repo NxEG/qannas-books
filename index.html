@@ -313,7 +313,7 @@
 // "2026-12-29" reads right-to-left and "70,000 – 80,000" puts the first number on
 // the right. The template helper wraps what it is told to; this pass catches every
 // node the template renders, including the ones added on filter and paging.
-const __ISO_RE = /(\d{4}-\d{2}-\d{2})|([\d\u0660-\u0669][\d,\.\u0660-\u0669]*\s*[–\-:\|]\s*[\d\u0660-\u0669][\d,\.\u0660-\u0669]*)/;
+const __ISO_RE = /(\d{4}-\d{2}-\d{2})|([\d\u0660-\u0669][\d,\.\u0660-\u0669]*\s*[–\-:\|\u00b7\u2022]\s*[\d\u0660-\u0669][\d,\.\u0660-\u0669]*)/;
 function __isolate(root){
   const SKIP = {SCRIPT:1, STYLE:1, NOSCRIPT:1, TEXTAREA:1};
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);

@@ -26,6 +26,7 @@ BUILD_OUTPUTS = {"build_stamp.json", "page_hashes.json", "books.json",
 
 # Written by the gates that run after the build, on purpose.
 POST_BUILD_OUTPUTS = {"similarity_review.json", "first50_review.json",
+                      "redirect_diag.json",   # written by redirect_check.py, read by nobody
                       "quarantine.json", "rejected_fields.json",
                       "last_failure.json", "run_log.json", "updates.json"}
 

@@ -56077,11 +56077,25 @@
 "chars": 19789
 },
 {
+"id": "ia-comediafamosacad00cuel_1",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 78108
+},
+{
 "id": "ia-comediafamosacom00pere_1",
 "slug": "ia-comediafamosacom00pere-1",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 19718
+},
+{
+"id": "ia-comediafamosaelc00cald",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 117969
 },
 {
 "id": "ia-comediafamosaelm00pere_0",
@@ -56096,6 +56110,27 @@
 "language": "es",
 "reason": "no readable text at source",
 "chars": 19649
+},
+{
+"id": "ia-comediafamosaelm00cald_1",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 99307
+},
+{
+"id": "ia-comediafamosaeln00leiv",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 88058
+},
+{
+"id": "ia-comediafamosaelp00cald_2",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 100097
 },
 {
 "id": "ia-comediafamosaels00cani",
@@ -56120,7 +56155,7 @@
 },
 {
 "id": "ia-comediafamosalac00cald",
-"slug": null,
+"slug": "ia-comediafamosalac00cald",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 89988
@@ -56196,6 +56231,13 @@
 "chars": 19694
 },
 {
+"id": "ia-comediafamosania00cald",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 109025
+},
+{
 "id": "ia-comediafamosanoh00cald",
 "slug": "ia-comediafamosanoh00cald",
 "language": "es",
@@ -56224,11 +56266,25 @@
 "chars": 19770
 },
 {
+"id": "ia-comedianuevaentr00reyf_0",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 79199
+},
+{
 "id": "ia-comediaeldominel00cani",
 "slug": "ia-comediaeldominel00cani",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 19601
+},
+{
+"id": "ia-comediaelmayormo00cald",
+"slug": null,
+"language": "es",
+"reason": "no readable text at source",
+"chars": 115446
 },
 {
 "id": "ia-comedialamascons00pere",
@@ -57440,6 +57496,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19863
+},
+{
+"id": "ia-georgebarnwellno00surr",
+"slug": null,
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 117304
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_georgen-1868-53336",

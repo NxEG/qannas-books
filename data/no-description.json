@@ -56078,7 +56078,7 @@
 },
 {
 "id": "ia-comediafamosacad00cuel_1",
-"slug": null,
+"slug": "ia-comediafamosacad00cuel-1",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 78108
@@ -56092,7 +56092,7 @@
 },
 {
 "id": "ia-comediafamosaelc00cald",
-"slug": null,
+"slug": "ia-comediafamosaelc00cald",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 117969
@@ -56113,21 +56113,21 @@
 },
 {
 "id": "ia-comediafamosaelm00cald_1",
-"slug": null,
+"slug": "ia-comediafamosaelm00cald-1",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 99307
 },
 {
 "id": "ia-comediafamosaeln00leiv",
-"slug": null,
+"slug": "ia-comediafamosaeln00leiv",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 88058
 },
 {
 "id": "ia-comediafamosaelp00cald_2",
-"slug": null,
+"slug": "ia-comediafamosaelp00cald-2",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 100097
@@ -56232,7 +56232,7 @@
 },
 {
 "id": "ia-comediafamosania00cald",
-"slug": null,
+"slug": "ia-comediafamosania00cald",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 109025
@@ -56267,7 +56267,7 @@
 },
 {
 "id": "ia-comedianuevaentr00reyf_0",
-"slug": null,
+"slug": "ia-comedianuevaentr00reyf-0",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 79199
@@ -56281,7 +56281,7 @@
 },
 {
 "id": "ia-comediaelmayormo00cald",
-"slug": null,
+"slug": "ia-comediaelmayormo00cald",
 "language": "es",
 "reason": "no readable text at source",
 "chars": 115446
@@ -57499,7 +57499,7 @@
 },
 {
 "id": "ia-georgebarnwellno00surr",
-"slug": null,
+"slug": "ia-georgebarnwellno00surr",
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 117304

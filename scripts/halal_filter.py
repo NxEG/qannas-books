@@ -32,10 +32,32 @@ SORCERY = [
     re.compile(r"\bwitchcraft\b|\bsorcery\b|\boccult\b|\btalisman", re.I),
     re.compile(r"السحر|سحر(?![\u0621-\u064A])|طلاسم|الطلاسم|شعوذة|تعويذة|تعاويذ"),
 ]
-ASTROLOGY = [
+# Astrology sits on the same shelf as sorcery: «برجك وحظك» is sold beside the
+# talismans, and main asked for it on 29 Dec. But two of its words are ordinary
+# Arabic - «برج» is a tower and «الفلك» is astronomy - so a term counts only when
+# it is unambiguous itself, or when the words touching it say astrology. This is
+# the same adjacency test as the grammar words, for the same reason: a word in
+# the sentence is not evidence, a construction around it is.
+ASTRO_STRONG = [
     re.compile(r"\bastrolog(y|ical|er)\b|\bhoroscope", re.I),
-    re.compile(r"التنجيم|تنجيم|الأبراج|أبراج(?![\u0621-\u064A])|horoscope|astrolog"),
+    re.compile(r"التنجيم|تنجيم|تنجيمي"),
+    re.compile(r"\btarot\b|تاروت", re.I),
+    re.compile(r"numerology|علم الأرقام|علم الارقام", re.I),
+    re.compile(r"قراءة الكف|قراءه الكف|كف اليد|قراءة الفنجان|قراءه الفنجان"),
+    re.compile(r"العراف|العرافة|عرافة|وسيط روحى|وسيط روحي|وسيط روحاني"),
+    re.compile(r"خريطة الميلاد|خريطه الميلاد|الخريطة السماوية|خريطه السماويه"),
+    re.compile(r"حظك اليوم|حظك هذا|توقعات الأبراج|توقعات الابراج|برجك|برجى|برجه"),
 ]
+ASTRO_AMBIGUOUS = [
+    re.compile(r"الأبراج|الابراج|أبراج(?![\u0621-\u064A])|ابراج(?![\u0621-\u064A])"
+               r"|البرج(?![\u0621-\u064A])|برج(?![\u0621-\u064A])"),
+    re.compile(r"الفلك(?![\u0621-\u064A])|الفلكي|الفلكى|فلكي(?![\u0621-\u064A])|فلك(?![\u0621-\u064A])"),
+    re.compile(r"الطالع|طالع(?![\u0621-\u064A])"),
+]
+ASTRO_CONTEXT = re.compile(
+    r"(?:^|[^\u0621-\u064A])(?:و|ف|ب|ل|ك|ال|وال|فال|بال|كال|لل|ول)?"
+    r"(حظ|حظك|حظى|توقعات|برج|برجك|أبراج|ابراج|الأبراج|الابراج|طالع|الطالع"
+    r"|فلك|الفلك|فلكي|الفلكي|قراءة|قراءه)")
 OTHER_FAITH = [
     # Only explicit devotional material, not comparative or historical works:
     # a history of the Bible or of the church is a book about religion, not a
@@ -44,7 +66,7 @@ OTHER_FAITH = [
     re.compile(r"كتاب الصلاة المسيحي|الترانيم الكنسية|التعليم المسيحي للأطفال"),
 ]
 GROUPS = [("sexual", SEXUAL), ("sorcery", SORCERY),
-          ("astrology", ASTROLOGY), ("other-faith", OTHER_FAITH)]
+          ("other-faith", OTHER_FAITH)]
 
 
 # A word can be a subject and a coincidence: «الجنس» is a forbidden topic and
@@ -68,6 +90,16 @@ CONSTRUCTS = [
     re.compile(r"المذكر\s+و\s*المؤنث"),
 ]
 QUOTES = ("«", "»", '"', "”", "“")
+
+
+def _neighbours(t, start, end, k=1):
+    """The k words on each side of a match, WITHOUT the match itself.
+
+    _words_around keeps the match in the window, which is right for grammar
+    (the term is the evidence) and wrong for astrology: «الفلك» was its own
+    context, so «علم الفلك: المجرات والنجوم» blocked itself.
+    """
+    return " ".join(t[:start].split()[-k:] + t[end:].split()[:k])
 
 
 def _words_around(t, start, end, k=1):
@@ -103,6 +135,16 @@ def blocked(text):
     t = text or ""
     if not t.strip():
         return None
+    for p in ASTRO_STRONG:
+        for m in p.finditer(t):
+            if not _inside_quote(t, m.start()):
+                return "astrology"
+    for p in ASTRO_AMBIGUOUS:
+        for m in p.finditer(t):
+            if _inside_quote(t, m.start()):
+                continue
+            if ASTRO_CONTEXT.search(_neighbours(t, m.start(), m.end())):
+                return "astrology"
     for name, pats in GROUPS:
         for p in pats:
             for m in p.finditer(t):
@@ -185,6 +227,11 @@ def blocked_evidence(book):
 def _matched(text, group):
     """The substring that made the group fire, so the evidence is quotable."""
     t = text or ""
+    if group == "astrology":
+        for p in ASTRO_STRONG + ASTRO_AMBIGUOUS:
+            m = p.search(t)
+            if m:
+                return m.group(0)
     for name, pats in GROUPS:
         if name != group:
             continue
@@ -217,7 +264,7 @@ def removed_ids(path=None):
 # Sentences the filter does NOT catch and was never asked to. Kept visible so
 # the gap is a decision, not an oversight: «برجك» (your horoscope) is astrology
 # by meaning and the patterns only know «الأبراج/أبراج/تنجيم».
-GAPS = ["برجك وحظك هذا الأسبوع"]
+GAPS = []   # empty: a sentence the filter misses goes here, not in a comment
 
 CASES = [
     # (text, expected group or None) - main's six, 28 Dec
@@ -231,6 +278,11 @@ CASES = [
     ("مشاهد جنسية صريحة", "sexual"),
     ("كتاب في السحر والطلاسم والتعاويذ", "sorcery"),
     ("قال: «الجنس» في كلامه", None),
+    # astrology: the word alone is not evidence, the construction is
+    ("برجك وحظك اليوم", "astrology"),
+    ("توقعات الأبراج ٢٠٢٧", "astrology"),
+    ("علم الفلك: المجرات والنجوم", None),
+    ("تاريخ علم الفلك عند العرب", None),
 ]
 
 

@@ -47,12 +47,21 @@ ASTRO_STRONG = [
     re.compile(r"العراف|العرافة|عرافة|وسيط روحى|وسيط روحي|وسيط روحاني"),
     re.compile(r"خريطة الميلاد|خريطه الميلاد|الخريطة السماوية|خريطه السماويه"),
     re.compile(r"حظك اليوم|حظك هذا|توقعات الأبراج|توقعات الابراج|برجك|برجى|برجه"),
+
 ]
 ASTRO_AMBIGUOUS = [
     re.compile(r"الأبراج|الابراج|أبراج(?![\u0621-\u064A])|ابراج(?![\u0621-\u064A])"
                r"|البرج(?![\u0621-\u064A])|برج(?![\u0621-\u064A])"),
     re.compile(r"الفلك(?![\u0621-\u064A])|الفلكي|الفلكى|فلكي(?![\u0621-\u064A])|فلك(?![\u0621-\u064A])"),
     re.compile(r"الطالع|طالع(?![\u0621-\u064A])"),
+]
+# «طوالع» is the plural of «طالع» in the astrological sense, but not only:
+# «طوالع الأنوار من مطالع الأنظار» للبيضاوي is a creed text (darulkutub.co
+# classifies it العقيدة), and a bare term removed it. It blocks in the
+# construction that means the lots: طوالع الرجال / طوالع النساء.
+ASTRO_CONSTRUCTS = [
+    re.compile(r"طوالع\s+(?:ال)?(?:رجال|نساء)"),
+    re.compile(r"طوالع\s+(?:ال)?(?:أبراج|ابراج|حظ)"),
 ]
 ASTRO_CONTEXT = re.compile(
     r"(?:^|[^\u0621-\u064A])(?:و|ف|ب|ل|ك|ال|وال|فال|بال|كال|لل|ول)?"
@@ -136,6 +145,10 @@ def blocked(text):
     if not t.strip():
         return None
     for p in ASTRO_STRONG:
+        for m in p.finditer(t):
+            if not _inside_quote(t, m.start()):
+                return "astrology"
+    for p in ASTRO_CONSTRUCTS:
         for m in p.finditer(t):
             if not _inside_quote(t, m.start()):
                 return "astrology"
@@ -228,7 +241,7 @@ def _matched(text, group):
     """The substring that made the group fire, so the evidence is quotable."""
     t = text or ""
     if group == "astrology":
-        for p in ASTRO_STRONG + ASTRO_AMBIGUOUS:
+        for p in ASTRO_STRONG + ASTRO_CONSTRUCTS + ASTRO_AMBIGUOUS:
             m = p.search(t)
             if m:
                 return m.group(0)
@@ -283,6 +296,8 @@ CASES = [
     ("توقعات الأبراج ٢٠٢٧", "astrology"),
     ("علم الفلك: المجرات والنجوم", None),
     ("تاريخ علم الفلك عند العرب", None),
+    ("أبو معشر الفلكى الكبير فيه طوالع الرجال والنساء بالتمام", "astrology"),
+    ("طوالع الأنوار من مطالع الأنظار للقاضي البيضاوي", None),
 ]
 
 

@@ -55881,6 +55881,13 @@
 "chars": 19769
 },
 {
+"id": "ia-catalogodiunapre00ratt",
+"slug": null,
+"language": "it",
+"reason": "bad scan (garbled text)",
+"chars": 59397
+},
+{
 "id": "ia-cataloguedelacol02muse",
 "slug": "ia-cataloguedelacol02muse",
 "language": "fr",
@@ -59626,6 +59633,13 @@
 "chars": 19709
 },
 {
+"id": "ia-portsmouthdailyc00hart_15",
+"slug": null,
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 118173
+},
+{
 "id": "ia-b33773816",
 "slug": "ia-b33773816",
 "language": "en",
@@ -62154,7 +62168,7 @@
 },
 {
 "id": "ia-18920730-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18920730-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
@@ -62168,52 +62182,73 @@
 },
 {
 "id": "ia-18920806-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18920806-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
 },
 {
 "id": "ia-18920813-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18920813-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
 },
 {
 "id": "ia-18920820-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18920820-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
 },
 {
 "id": "ia-18920827-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18920827-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
 },
 {
 "id": "ia-18920903-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18920903-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-18920910-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 106097
 },
 {
 "id": "ia-18920917-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18920917-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
 },
 {
-"id": "ia-18921001-Sea_Coast_Echo",
+"id": "ia-18920924-Sea_Coast_Echo",
 "slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 99980
+},
+{
+"id": "ia-18921001-Sea_Coast_Echo",
+"slug": "ia-18921001-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-18921008-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 97362
 },
 {
 "id": "ia-18920206-Sea_Coast_Echo",
@@ -62223,15 +62258,29 @@
 "chars": 95628
 },
 {
-"id": "ia-18921029-Sea_Coast_Echo",
+"id": "ia-18921015-Sea_Coast_Echo",
 "slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 97365
+},
+{
+"id": "ia-18921022-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 99580
+},
+{
+"id": "ia-18921029-Sea_Coast_Echo",
+"slug": "ia-18921029-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
 },
 {
 "id": "ia-18921105-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18921105-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
@@ -62270,6 +62319,20 @@
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-18930114-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 101388
+},
+{
+"id": "ia-18940825-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118072
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_chamberlain-shoshonees-1869-53216",

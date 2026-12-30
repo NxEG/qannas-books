@@ -34,10 +34,19 @@ NOT_INPUTS = BUILD_OUTPUTS | POST_BUILD_OUTPUTS
 
 
 def hfiles(paths):
+    """Hash the files' contents and their paths INSIDE the repo.
+
+    30 Dec: the absolute path went into the hash, so the same commit hashed
+    d6d0c2c6 in CI, 635e5dcf in a clean export and af969900 in the working copy.
+    The guard says "are the committed pages the ones this code produces from this
+    data", and with a location-dependent hash it could only ever answer for one
+    directory: it cried wolf anywhere else and could never compare a page against
+    the code that made it in another checkout.
+    """
     m = hashlib.sha256()
-    for p in sorted(paths):
+    for p in sorted(paths, key=lambda x: os.path.relpath(x, ROOT)):
         try:
-            m.update(p.encode("utf-8"))
+            m.update(os.path.relpath(p, ROOT).encode("utf-8"))
             m.update(open(p, "rb").read())
         except OSError:
             pass

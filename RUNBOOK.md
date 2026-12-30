@@ -166,3 +166,16 @@ And for logs that are read as counts: `run_log.json` was written on the way to a
 commit, so a failed run left no line and the next check read "newest run" from a
 file that only knew about successes. A log that records events rather than
 things is read as a count of things.
+
+## Never dispatch on top of a running workflow
+
+30 Dec: run 109 was dispatched while run 108 was still building. Both wrote the
+same generated pages, the rebase conflicted, and 109 died at the commit step
+while the site looked perfectly healthy. **A concurrent run on the same branch
+costs more time than waiting for it.**
+
+- `scripts/cron_gap.py --dispatch` refuses to dispatch when any run is
+  `in_progress`, `queued` or `pending`, and says which run it is waiting for.
+- Before dispatching by hand: `curl .../runs?per_page=3` and look at `status`.
+- The recorder that records a failure can fail too: a failure record that never
+  lands reads exactly like "no failure". It is in the failure alert now.

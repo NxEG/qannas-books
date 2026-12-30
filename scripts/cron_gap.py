@@ -148,6 +148,16 @@ def main():
     if not a.dispatch:
         print("run with --dispatch to fire one run for the oldest missed slot")
         return 1
+    # Never dispatch on top of a run that is still working. 30 Dec: run 109 was
+    # dispatched while run 108 was mid-build, their rebase conflicted on generated
+    # pages, and 109 died at the commit step while the site looked healthy.
+    # A concurrent run on the same branch costs more time than waiting.
+    busy = [r for r in rs if r.get("status") in ("in_progress", "queued", "pending")]
+    if busy:
+        b = busy[0]
+        print("not dispatching: run #%s is %s since %s - waiting for it"
+              % (b.get("run_number"), b.get("status"), b.get("created_at")))
+        return 0
     req = urllib.request.Request(
         "%s/repos/%s/actions/workflows/daily.yml/dispatches" % (API, a.repo),
         data=json.dumps({"ref": "main"}).encode("utf-8"), method="POST",

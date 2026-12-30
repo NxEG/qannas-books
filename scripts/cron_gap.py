@@ -82,6 +82,12 @@ def evaluate(all_runs, now, grace_hours=GRACE_HOURS):
 
 
 def selftest():
+    busy = [{"run_number": 7, "status": "in_progress", "created_at": "x"}]
+    idle = [{"run_number": 7, "status": "completed", "created_at": "x"}]
+    if busy_run(busy) is None or busy_run(idle) is not None:
+        print("FAIL: the busy-run check does not tell a working run from a finished one")
+        return 1
+    print("selftest: a working run blocks a dispatch, a finished one does not")
     """The decision rule, on made-up runs, so it can fail on purpose."""
     now = parse("2026-12-28T15:00:00Z")
     slot = parse("2026-12-28T12:10:00Z")
@@ -111,6 +117,18 @@ def selftest():
         print("selftest FAIL: a slot inside the two-hour grace was judged"); fails += 1
     print("cron_gap selftest: %d case(s) failed" % fails)
     return 1 if fails else 0
+
+
+def busy_run(runs_list):
+    """The run that is still working, or None.
+
+    Dispatching on top of a working run is how run 109 died on 30 Dec: two runs
+    writing the same generated pages, a rebase conflict at the commit step.
+    """
+    for r in runs_list:
+        if r.get("status") in ("in_progress", "queued", "pending"):
+            return r
+    return None
 
 
 def main():
@@ -152,9 +170,8 @@ def main():
     # dispatched while run 108 was mid-build, their rebase conflicted on generated
     # pages, and 109 died at the commit step while the site looked healthy.
     # A concurrent run on the same branch costs more time than waiting.
-    busy = [r for r in rs if r.get("status") in ("in_progress", "queued", "pending")]
-    if busy:
-        b = busy[0]
+    b = busy_run(rs)
+    if b:
         print("not dispatching: run #%s is %s since %s - waiting for it"
               % (b.get("run_number"), b.get("status"), b.get("created_at")))
         return 0

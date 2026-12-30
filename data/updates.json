@@ -170,12 +170,12 @@
  },
  {
   "date": "2026-12-30",
-  "total": 9430,
-  "added": 1,
+  "total": 9432,
+  "added": 3,
   "added_arabic": 0,
-  "added_other": 1,
+  "added_other": 3,
   "by_source": {
-   "archive": 9242,
+   "archive": 9244,
    "arxiv": 39,
    "openstax": 122,
    "loc": 27

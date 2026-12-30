@@ -54796,6 +54796,13 @@
 "chars": 19877
 },
 {
+"id": "ia-childshistoryofe03dick_0",
+"slug": null,
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 119227
+},
+{
 "id": "ia-b33772216",
 "slug": "ia-b33772216",
 "language": "en",
@@ -57013,6 +57020,13 @@
 "language": "la",
 "reason": "bad scan (garbled text)",
 "chars": 19771
+},
+{
+"id": "ia-dombeyson06dick",
+"slug": null,
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 116706
 },
 {
 "id": "ia-donjuandeespinae00cani",

@@ -50,7 +50,7 @@ def main():
 
     # A file written after the build that nobody declared: name it, so the next
     # person does not have to find it in the log.
-    undeclared = build_stamp.changed_after(stamp.get("at") or "")
+    undeclared = build_stamp.changed_after(stamp.get("at") or "", recorded=stamp.get("files"))
     if undeclared:
         problems.append("written after the build and not declared in "
                         "build_stamp.POST_BUILD_OUTPUTS: " + ", ".join(undeclared[:6]))

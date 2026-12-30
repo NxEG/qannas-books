@@ -1514,6 +1514,7 @@ try:
             _pages[_f] = _bs.page_hash(os.path.join(ROOT, "book", _f))
     _code, _data = _bs.code_hash(), _bs.data_hash()
     json.dump({"code": _code, "data": _data, "pages": _pages, "count": len(_pages),
+               "files": _bs.file_hashes(),
                "at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")},
               open(os.path.join(D, "build_stamp.json"), "w", encoding="utf-8"),
               ensure_ascii=False)

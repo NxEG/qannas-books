@@ -64,18 +64,38 @@ def data_hash():
                    if f.endswith(".json") and f not in NOT_INPUTS])
 
 
-def changed_after(stamp_time, declared=None):
-    """Data files written after the build that nobody declared.
+def file_hashes():
+    """sha256[:16] of every data file, keyed by name. Content, not time.
 
-    The guard must say which file it is looking at, and why: "the data changed
-    after the build" sent me to the log three times today to find a filename
-    the check already knew.
+    30 Dec: this check used mtimes, and a plain `git reset --hard` rewrote every
+    mtime, so a correct tree reported six files "written after the build". A
+    guard that cries wolf on every checkout is a guard people learn to ignore.
+    """
+    out = {}
+    for f in sorted(os.listdir(D)):
+        if not f.endswith(".json"):
+            continue
+        try:
+            out[f] = hfiles([os.path.join(D, f)])
+        except OSError:
+            pass
+    return out
+
+
+def changed_after(stamp_time, declared=None, recorded=None):
+    """Data files whose CONTENT differs from what the build stamped.
+
+    The guard must say which file it is looking at: "the data changed after the
+    build" sent me to the log three times in one day to find a filename the
+    check already knew. Falls back to mtimes only for a stamp that has no
+    recorded hashes (older builds).
     """
     import datetime
     declared = set(declared if declared is not None else NOT_INPUTS)
-    # The stamp FILE's own mtime is the moment the build stopped writing; the
-    # timestamp inside it is only accurate to the second, which is how a file
-    # written one second later slipped past the first version of this check.
+    now = file_hashes()
+    if isinstance(recorded, dict) and recorded:
+        return sorted(f for f, h in now.items()
+                      if f not in declared and f in recorded and recorded[f] != h)
     try:
         t = os.path.getmtime(os.path.join(D, "build_stamp.json"))
     except OSError:
@@ -85,12 +105,11 @@ def changed_after(stamp_time, declared=None):
         except Exception:  # noqa: BLE001
             return []
     out = []
-    for f in sorted(os.listdir(D)):
-        if not f.endswith(".json") or f in declared:
+    for f in sorted(now):
+        if f in declared:
             continue
-        p = os.path.join(D, f)
         try:
-            if os.path.getmtime(p) > t:
+            if os.path.getmtime(os.path.join(D, f)) > t:
                 out.append(f)
         except OSError:
             pass

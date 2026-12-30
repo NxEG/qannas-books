@@ -4,6 +4,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
 
+# What the source said about each record's rights, asked on 30 Dec
+# (scripts/rights_verify.py). The label is derived from this, not copied from
+# whatever the record happened to store: the catalogue carried two labels for
+# public_domain and one of them was never defined on the methodology page.
+try:
+    _RIGHTS_CHECK = json.load(open(os.path.join(D, "rights_check.json"), encoding="utf-8"))
+except Exception:  # noqa: BLE001
+    _RIGHTS_CHECK = {}
+RIGHTS_LABEL = {"public_domain": "موثّق ملكية عامة", "open_license": "رخصة مفتوحة",
+                "open_access": "وصول مفتوح", "undocumented": "بلا ترخيص موثّق",
+                "unknown": "غير معروف"}
+
 # ---- lastmod: a date only when the page really changed ---------------------
 # A sitemap that says all 9,251 pages changed today says nothing, and Google
 # stops trusting lastmod on the whole site. Each page gets a fingerprint of its
@@ -763,6 +775,20 @@ for b in books:
             _guess_und += 1
     b["cat_label"] = CAT.get(b["category"], b["category"])
     b["source_label"] = SRC.get(b["source"], b["source_label"])
+    _rv = _RIGHTS_CHECK.get(b["id"]) if _RIGHTS_CHECK else None
+    if _rv:
+        if _rv.get("verdict") == "documented":
+            b["rights"]["key"] = "public_domain"
+            _f, _v = _rv.get("field") or "", _rv.get("value") or ""
+            b["rights"]["evidence"] = (("المصدر نفسه: %s = %s (تحقق %s)"
+                                        % (_f, _v, (_rv.get("at") or "")[:10])) if _f else
+                                       ("المصدر نفسه يؤكد الملكية العامة (تحقق %s)"
+                                        % (_rv.get("at") or "")[:10]))
+        elif _rv.get("verdict") == "unknown":
+            b["rights"]["key"] = "unknown"
+            b["rights"]["evidence"] = ("المصدر لا يذكر حالة الحقوق (تحقق %s): %s"
+                                       % ((_rv.get("at") or "")[:10], _rv.get("value") or "لا شيء"))
+    b["rights"]["label"] = RIGHTS_LABEL.get(b["rights"].get("key"), b["rights"].get("label") or "")
     b["rights_label"] = b["rights"]["label"]
     b["kw"] = (" ".join(CAT_SYN.get(b["category"], []) + [b["cat_label"], b["source_label"],
                        b["language_label"], b["title"], b.get("author") or "",
@@ -1317,10 +1343,13 @@ blocked = "".join("<li><b>%s</b> — %s <span class=\"orig\">(%s)</span></li>" %
 open(os.path.join(ROOT,"methodology.html"),"w",encoding="utf-8").write(fix(head("المنهجية والحقوق — قناص الكتب","كيف نختار الكتب، وما هي المصادر المسموح بها، وكيف نتعامل مع حقوق النشر.","https://nxeg.github.io/qannas-books/methodology.html")+NAV+f'''<div class="wrap section prose"><h1>المنهجية والحقوق</h1>
 <p>الموقع فهرس، لا مكتبة. لا نستضيف أي ملف ولا نعيد نشره؛ كل رابط تحميل يفتح الملف من خادم المصدر الأصلي.</p>
 <h2>ما الذي نقبله</h2><p>ثلاثة أنواع فقط: (١) ملكية عامة موثقة — نسخ مؤسسية من مكتبات جامعية لطبعات صدرت قبل ١٩٢٩، أو عناصر يحمل سجل الأرشيف لها وسم NOT_IN_COPYRIGHT. (٢) رخصة مفتوحة تسمح بالتحميل والمشاركة مثل رخص مشاع إبداعي على كتب OpenStax. (٣) أبحاث بوصول مفتوح من arXiv حيث يحتفظ المؤلف بحق النشر المفتوح.</p>
-<h2>حالات الحقوق الثلاث</h2><p>كل عنصر في الفهرس بيحمل واحدة من ثلاث حالات، ومكتوبة صريحة في الكارت وصفحة الكتاب:</p>
-<ul><li><b>موثّق ملكية عامة</b>: فيه توثيق فعلي (وسم NOT_IN_COPYRIGHT من الأرشيف، أو رخصة ملكية عامة، أو نسخة مؤسسية لطبعة قبل ١٩٢٩).</li>
-<li><b>بلا ترخيص موثّق</b>: السجل نفسه لا يحمل أي توثيق للحقوق — لا تاريخ نشر ولا وسم ولا رخصة. بنعرضه كرابط لصفحة الكتاب عند المصدر الأصلي فقط، مش بنستضيف الملف ولا بنقدّم تحميل مباشر، وما بنقولش عليه ملكية عامة.</li>
-<li><b>غير معروف</b>: بيانات ناقصة بتمنع أي حكم.</li></ul>
+<h2>حالات الحقوق الخمس</h2><p>كل عنصر في الفهرس بيحمل حالة واحدة، بنفس الاسم في الكارت وصفحة الكتاب وفي قاعدة البيانات:</p>
+<ul><li><b>موثّق ملكية عامة</b>: المصدر نفسه بيقولها — وسم <code>NOT_IN_COPYRIGHT</code> من الأرشيف، أو علامة ملكية عامة، أو رخصة ملكية عامة، أو نسخة مؤسسية لطبعة صدرت قبل ١٩٢٩. <b>والدليل مكتوب على صفحة الكتاب بالحقل والقيمة</b> («المصدر نفسه: possible-copyright-status = NOT_IN_COPYRIGHT»).</li>
+<li><b>رخصة مفتوحة</b>: رخصة تسمح بالتحميل والمشاركة (مشاع إبداعي وغيرها).</li>
+<li><b>وصول مفتوح</b>: بحث أو كتاب منشور بوصول مفتوح ويحتفظ مؤلفه بحق النشر المفتوح.</li>
+<li><b>بلا ترخيص موثّق</b>: السجل نفسه لا يحمل أي توثيق للحقوق. بنعرضه كرابط لصفحة الكتاب عند المصدر الأصلي فقط، وما بنستضيفش الملف ولا بنقدّم تحميل مباشر، وما بنقولش عليه ملكية عامة.</li>
+<li><b>غير معروف</b>: سجل سألنا عنه المصدر فماقالش. <b>وده مش «بلا ترخيص» ومش «ملكية عامة»</b> — الحياد لما منعرفش، والدليل مكتوب على الصفحه («المصدر لا يذكر حالة الحقوق»).</li></ul>
+<p>والحالة بتتكتب من مصدر واحد: <code>rights.key</code> — مفتاح واحد ووسم واحد، مفيش وسطين لحالة واحدة.</p>
 <h2>ما الذي نرفضه</h2><p>أي نسخة مقرصرة أو مرفوعة بغير حق لكتاب ما زال تحت حقوق النشر. عند الشك نستبعد العنصر، ونكتفي برابط المصدر الرسمي أو المكتبة التي تبيعه. لا نستخدم محركات تحميل غير قانونية ولا مواقع قرصنة.</p>
 <h2>كيف نجمع</h2><p>عبر واجهات API الرسمية لكل مصدر فقط (Archive.org Advanced Search وMetadata، OpenStax CMS API، arXiv API)، بوتيرة بطيئة ومعرّف واضح للبوت، احتراماً لشروط كل موقع وملف robots.txt. لا كشط لصفحات البحث.</p>
 <h2>الاختيار</h2><p>الترتيب يعتمد على إشارات موضوعية: عدد التحميلات الفعلي في المصدر، اكتمال البيانات (وصف، صفحات، مؤلف، تاريخ)، وتنوع التصنيفات واللغات. لا ننشر حكماً على جودة المحتوى لم نقرأه.</p>

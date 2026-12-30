@@ -1,9 +1,12 @@
 {
- "attempted": 9,
+ "attempted": 75,
  "extracted": 0,
- "read-none": 9,
- "fetch-failed": 0,
- "no-text-file": 0,
+ "read-none": 55,
+ "fetch-failed": 1,
+ "no-text-file": 19,
  "not-archive": 0,
- "at": "2026-12-30T19:29:44Z"
+ "at": "2026-12-30T22:03:37Z",
+ "codes": {
+  "404": 1
+ }
 }

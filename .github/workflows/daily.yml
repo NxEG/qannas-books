@@ -151,11 +151,20 @@ jobs:
             if git push; then exit 0; fi
             echo "push attempt $i rejected; rebasing on the remote head"
             git fetch origin main
-            # Rebase, never reset. A reset would put this run's old tree back
-            # over whatever landed on the remote while it was working.
-            if ! git rebase FETCH_HEAD; then git rebase --abort; echo "rebase failed"; exit 1; fi
-            # The rebase may have brought newer code or data; build again so the
-            # commit that gets pushed is what this code builds from this data.
+            # Rebase first: it keeps a person's edit that landed mid-run.
+            if ! git rebase FETCH_HEAD; then
+              # Generated pages and data cannot be merged line by line, and a
+              # rebase conflict here is not a decision to hand to a person: run
+              # 109 (30 Dec) died at this step while run 108's refresh was on the
+              # remote, and the failure was invisible because 108 had published.
+              # Take the remote tree and rebuild from it - collect is idempotent,
+              # so nothing is lost that the next run would not pick up again.
+              git rebase --abort
+              echo "rebase conflicted on generated files; rebuilding on the remote head"
+              git reset --hard FETCH_HEAD
+            fi
+            # Build again so the commit that gets pushed is what this code builds
+            # from this data, whichever head we ended up on.
             python scripts/content.py && python scripts/build.py || { echo "rebuild failed"; exit 1; }
             python scripts/catalogue_delta.py --base "$BASE" || { echo "the catalogue lost records this run cannot explain"; exit 1; }
             git add -A -- $PATHS

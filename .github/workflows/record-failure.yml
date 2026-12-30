@@ -31,7 +31,10 @@ jobs:
           git config user.name "qannas-books-bot"
           git config user.email "books@nxeg.local"
           git add data/last_failure.json
-          git commit -m "record failure of run ${GITHUB_RUN_NUMBER}" || true
+          # GITHUB_RUN_NUMBER is THIS workflow's run number, not the failing
+          # run's: the commit said "record failure of run 23" for a failure of
+          # daily run 109 (30 Dec) and read like a failure from weeks ago.
+          git commit -m "record failure of daily run ${TARGET_RUN_NUMBER}" || true
           for i in 1 2 3; do
             if git push; then break; fi
             git fetch origin main && git rebase FETCH_HEAD || true

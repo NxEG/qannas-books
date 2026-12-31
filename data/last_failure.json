@@ -1,8 +1,16 @@
 {
  "run": "117",
- "sha": "9a3d24b8500c588f11e2e4b8c65941059843e236",
- "at": "2026-12-31T12:15:26Z",
- "job": "refresh",
+ "sha": "6f3c04ee843f0106b594347e42de2cc2846272df",
+ "at": "2026-12-31T12:15:50Z",
+ "job": "record",
  "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52962324830",
- "error": "the Actions API listed no failed step for this run"
+ "failed_step": {
+  "job": "refresh",
+  "job_id": 163977932865,
+  "step": "Reject a toc run the archive is throttling",
+  "number": 9,
+  "started_at": "2026-12-31T12:15:13Z",
+  "completed_at": "2026-12-31T12:15:13Z"
+ },
+ "log_tail": "##[group]Run python scripts/check_toc_health.py\n\u001b[36;1mpython scripts/check_toc_health.py\u001b[0m\nshell: /usr/bin/bash -e {0}\nenv:\n  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64\n  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig\n  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib\n##[endgroup]\nlast toc run: 33 attempts | fetch-failed 28 (84.8%) | extracted 0 | read-none 4\nFAIL: 84.8% of fetches failed (ceiling 12.8%) — the archive is throttling. Set `python scripts/toc.py --limit` back to 400 and say so.\n##[error]Process completed with exit code 1."
 }

@@ -26,6 +26,12 @@ INPUT_FILES = (os.path.join("assets", "style.css"), os.path.join("assets", "app.
 
 # Written by the gates that run AFTER the build, on purpose: they are not the
 # build's output, so comparing them would report a difference that is not one.
+# The stamp is a measuring tool, not an output. Comparing it against a fresh
+# build compares the ruler with itself: the only file that ever differed was the
+# stamp, in every run, while two builds agreed on all 19,256 others. Excluding
+# exactly this one file keeps every real data file in the comparison.
+EXCLUDE_FROM_CHECKOUT = {"data/build_stamp.json"}
+
 POST_BUILD = {"run_log.json", "redirect_diag.json", "quarantine.json",
               "last_failure.json", "similarity_review.json", "first50_review.json",
               "rejected_fields.json", "rights_check.json", "crawl_check.json",
@@ -101,6 +107,13 @@ def compare(a, b, label, limit=10):
     return problems
 
 
+def checkout_problems(build_tree, checkout_tree):
+    """The checkout against a fresh build, with the ruler left out of both sides."""
+    bt = {k: v for k, v in build_tree.items() if k not in EXCLUDE_FROM_CHECKOUT}
+    ct = {k: v for k, v in checkout_tree.items() if k not in EXCLUDE_FROM_CHECKOUT}
+    return compare(bt, {k: ct[k] for k in bt if k in ct}, "this checkout vs a fresh build")
+
+
 def _run_selftest(a_tree, tmp):
     """Plant a random seed in a copy of the code: the comparison must notice."""
     c = os.path.join(tmp, "C")
@@ -124,6 +137,17 @@ def _run_selftest(a_tree, tmp):
     if rc != 0:
         print("FAIL: the planted copy did not build: %s" % out[-300:])
         return 1
+    # The exclusion is only allowed to cover the stamp. Plant a difference in a
+    # real data file and the checkout comparison must still name it.
+    checkout = dict(a_tree)
+    planted_key = "data/books.json"
+    if planted_key in checkout:
+        checkout[planted_key] = "0" * 16
+        if not checkout_problems(a_tree, checkout):
+            print("FAIL: a planted difference in %s was NOT caught - the exclusion "
+                  "is too wide" % planted_key)
+            return 1
+        print("ok: a planted difference in %s was caught" % planted_key)
     problems = compare(a_tree, tree(c), "planted random seed vs the clean build")
     if problems:
         print("ok: the planted random seed was caught")
@@ -158,9 +182,7 @@ def main():
         problems += compare(t1, t2, "two builds of the same tree")
         # Only the files the build writes: the checkout also holds the repo's
         # own files (.github, RUNBOOK, .gitignore), which the build never writes.
-        repo = tree(ROOT)
-        problems += compare(t1, {k: repo[k] for k in t1 if k in repo},
-                            "this checkout vs a fresh build")
+        problems += checkout_problems(t1, tree(ROOT))
         if a.selftest:
             bad = _run_selftest(t1, tmp)
             if bad:

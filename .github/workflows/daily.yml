@@ -38,7 +38,7 @@ jobs:
       - name: Extract each book's own table of contents
         continue-on-error: true
         timeout-minutes: 15
-        run: python scripts/toc.py --limit 600
+        run: python scripts/toc.py --limit 400
       # Reading the archive's text is a favour, not a right. This step has no
       # continue-on-error on purpose: the scan above may fail a book and carry
       # on, but a run where the archive started refusing us must stop and say

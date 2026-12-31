@@ -818,6 +818,38 @@ for b in books:
         b["slug"] += "-x"
     seen.add(b["slug"])
 books.sort(key=lambda x: (-int(x.get("downloads") or 0), x["title"]))
+# ---- when the catalogue last changed, not when it was built ----------------
+# The footer used the last run's clock, so a commit that changed only a script
+# still said "updated now" while the catalogue was byte-identical (31 Dec: four
+# tool commits moved the stamp with the count still 9,548). The date follows the
+# content: it moves when a record is added, removed or edited, and stays put
+# when the build produces the same catalogue.
+_STAMP_P = os.path.join(D, "catalogue_stamp.json")
+
+
+def _catalogue_fingerprint(recs):
+    h = hashlib.sha256()
+    for _r in sorted(recs, key=lambda x: x["id"]):
+        h.update(("%s|%s|%s|%s|%s|%s|%s\n" % (
+            _r["id"], _r.get("title") or "", _r.get("author") or "", _r.get("year") or "",
+            _r.get("slug") or "", _r.get("rights_label") or "",
+            (_r.get("desc") or "")[:400])).encode("utf-8"))
+    return h.hexdigest()[:16]
+
+
+_fp = _catalogue_fingerprint(books)
+try:
+    _cat_stamp = json.load(open(_STAMP_P, encoding="utf-8")) or {}
+except Exception:  # noqa: BLE001
+    _cat_stamp = {}
+if _cat_stamp.get("fingerprint") != _fp:
+    _cat_stamp = {"fingerprint": _fp, "at": datetime.date.today().isoformat(),
+                  "count": len(books)}
+    json.dump(_cat_stamp, open(_STAMP_P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("catalogue changed: stamp moved to %s" % _cat_stamp["at"])
+else:
+    print("catalogue unchanged: stamp stays at %s" % (_cat_stamp.get("at") or "?"))
+catalogue_at = _cat_stamp.get("at") or ""
 for _b in books:
     _b["design_cover"] = write_cover(_b)
 today = datetime.date.today().isoformat()
@@ -827,6 +859,15 @@ except Exception:
     _runs = []
 MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
              "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def stamp_date(d):
+    """A date, in the site's own words: the day the catalogue last changed."""
+    try:
+        dtv = datetime.date.fromisoformat(d)
+    except Exception:  # noqa: BLE001
+        return "لا يوجد بعد"
+    return "%s %s" % (ar_group(dtv.day), MONTHS_AR[dtv.month - 1])
 
 
 def stamp(ts):
@@ -1039,7 +1080,7 @@ def foot():
 <div><h4>المكتبة</h4><ul><li><a href="{BASE}/#workspace">كل الكتب</a></li><li><a href="{BASE}/?cat=textbooks">مناهج وكتب دراسية</a></li><li><a href="{BASE}/?cat=research">أبحاث</a></li><li><a href="{BASE}/?lang=ar">كتب عربية</a></li></ul></div>
 <div><h4>المصادر</h4><ul><li><a href="https://archive.org" rel="noopener">أرشيف الإنترنت</a></li><li><a href="https://openstax.org" rel="noopener">OpenStax</a></li><li><a href="https://arxiv.org" rel="noopener">arXiv</a></li></ul></div>
 <div><h4>عن الموقع</h4><ul><li><a href="{BASE}/methodology.html">المنهجية والحقوق</a></li><li><a href="{BASE}/report.html">إبلاغ عن حقوق أو حذف رابط</a></li><li><a href="{BASE}/log.html">سجل التحديثات</a></li><li><a href="{BASE}/data/books.json">قاعدة البيانات (JSON)</a></li></ul></div>
-</div><div class="copy"><span>آخر تحديث تلقائي: {stamp(last_auto)} · آخر تحديث يدوي: {stamp(last_manual)} · {ar_group(n)} عنصر</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
+</div><div class="copy"><span>آخر تحديث تلقائي: {stamp_date(catalogue_at)} · آخر تحديث يدوي: {stamp(last_manual)} · {ar_group(n)} عنصر</span><span>لا نستضيف أي ملف؛ نربط بالمصدر الأصلي فقط.</span></div></div></footer>'''
 
 chips = "".join(f'<button class="chip" data-chip="{k}">{esc(v)} <b>{ar_group(cats.get(k,0))}</b></button>' for k,v in CAT.items() if cats.get(k))
 front = [b for b in books if not b.get("off_front")]

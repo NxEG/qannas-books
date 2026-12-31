@@ -74,7 +74,7 @@ def main():
           % (len(truly), len(present), len(dupes)))
     try:
         json.dump({
-            "run": os.environ.get("GITHUB_RUN_NUMBER") or ("local-" + datetime.datetime.now().strftime("%Y%m%dT%H%M%S")),
+            "run": os.environ.get("GITHUB_RUN_NUMBER") or "local",   # no wall clock: this file is committed
             "sha": os.environ.get("GITHUB_SHA") or _head_sha(),
             "counts": {"remembered": len(pub), "live": len(live_ids), "gone": len(gone),
                        "missing": len(missing), "really_absent": len(truly),

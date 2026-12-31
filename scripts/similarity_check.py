@@ -384,8 +384,9 @@ def first50_check(n=200, threshold=0.80, strict=False):
                 band.append({"a": sample[a], "b": sample[b], "score": round(j, 3)})
     band.sort(key=lambda r: -r["score"])
     try:
-        json.dump({"generated": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-                   "count": len(band), "pairs": band[:200]},
+        # No "generated" timestamp: it made a committed file differ between two
+        # builds of the same tree for no change in what it says.
+        json.dump({"count": len(band), "pairs": band[:200]},
                   open(os.path.join(ROOT, "data", "first50_review.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
     except Exception:

@@ -101,8 +101,12 @@ jobs:
       # The pages committed must be the pages this code builds from this data.
       # A run that rebuilt with older code published pages beside newer code
       # and nothing noticed (26 Dec, and again on 28 Dec before the rebuild).
-      - name: Reject pages that are not the ones this code built
-        run: python scripts/check_build_reproduces.py
+      # Two builds in two separate directories, compared to each other. The old
+      # version compared the tree to a stamp the same build wrote, so a build
+      # that drew different numbers each run approved itself (31 Dec: salted
+      # hash() in the cover seed, ~19,000 files changed every commit).
+      - name: Reject a build that does not reproduce
+        run: python scripts/check_build_reproduces.py --selftest
       # A merge is a decision, not an event: written once, and a merged record
       # does not come back on the next collect and get merged again.
       # A slot the scheduler dropped is only visible in the API, never in the

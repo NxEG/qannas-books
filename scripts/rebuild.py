@@ -97,12 +97,13 @@ quotas = {"heritage": 420, "literature": 110, "history": 90, "religion": 160,
 allrecs = C.quota_trim(allrecs, quotas)
 allrecs.sort(key=lambda r: (-int(r.get('downloads') or 0), r['title']))
 json.dump(allrecs, open(C.BOOKS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-log = C.load(C.UPDATES, [])
-entry = {"date": C.TODAY, "total": len(allrecs), "added": added, "by_source": {}}
-for r in allrecs:
-    entry['by_source'][r['source']] = entry['by_source'].get(r['source'], 0) + 1
-log = [e for e in log if e.get('date') != C.TODAY] + [entry]
-json.dump(log, open(C.UPDATES, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+# The day ledger is NOT written here. A tool that keeps its own count of what
+# the catalogue holds is how updates.json drifted from the records (31 Dec: 65
+# claimed against 279 records, and an added_arabic larger than its own added).
+# The ledger is derived from the records by build.py, so this calls the build.
+import subprocess
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build.py")],
+               check=True)
 import collections
 print('total', len(allrecs), 'added', added)
 print(collections.Counter(r['language'] for r in allrecs).most_common(5))

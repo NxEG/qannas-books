@@ -73,7 +73,9 @@ def file_hashes():
     """
     out = {}
     for f in sorted(os.listdir(D)):
-        if not f.endswith(".json"):
+        if not f.endswith(".json") or f == "build_stamp.json":
+            # The stamp cannot record its own hash: it would record the previous
+            # generation's, so two identical builds would still differ by one.
             continue
         try:
             out[f] = hfiles([os.path.join(D, f)])

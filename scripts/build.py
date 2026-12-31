@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import difflib, json, os, re, html, datetime, collections, sys
+import difflib, json, os, re, html, datetime, collections, sys, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
@@ -676,7 +676,11 @@ def svg_cover(b):
     """A designed cover, unique per book: category palette, seeded geometry,
     the title set in Arabic, author/year, and the site wordmark."""
     c1, c2 = CAT_COLORS.get(b["category"], ("#1f2b36", "#3d566e"))
-    seed = abs(hash(b["id"])) % 10000
+    # A seed that is the same in every process. Python's hash() is salted per
+    # process, so the same id drew different geometry on every build and all
+    # 9,544 covers were rewritten each run (31 Dec: every commit touched
+    # ~19,000 files, and a diff could not show what really changed).
+    seed = int(hashlib.sha256(b["id"].encode("utf-8")).hexdigest()[:8], 16) % 10000
     rot = seed % 60
     cx = 40 + seed % 220
     cy = 90 + (seed // 7) % 300
@@ -1527,9 +1531,10 @@ try:
         if _f.endswith(".html"):
             _pages[_f] = _bs.page_hash(os.path.join(ROOT, "book", _f))
     _code, _data = _bs.code_hash(), _bs.data_hash()
+    # No wall clock in the stamp: a timestamp made the file differ between two
+    # builds of the same tree, so "nothing changed" could never be shown.
     json.dump({"code": _code, "data": _data, "pages": _pages, "count": len(_pages),
-               "files": _bs.file_hashes(),
-               "at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")},
+               "files": _bs.file_hashes()},
               open(os.path.join(D, "build_stamp.json"), "w", encoding="utf-8"),
               ensure_ascii=False)
     # Say what the number is: "pages 9455" alone reads as "9455 compared".

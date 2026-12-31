@@ -1,158 +1,162 @@
 [
  {
   "date": "2026-12-16",
-  "total": 1395,
+  "total": 405,
   "added": 405,
-  "by_source": {
-   "archive": 1232,
-   "arxiv": 39,
-   "openstax": 124
-  },
   "added_arabic": 0,
-  "added_other": 405
+  "added_other": 405,
+  "by_source": {
+   "archive": 405
+  }
  },
  {
   "date": "2026-12-17",
-  "total": 2348,
-  "added": 269,
+  "total": 1922,
+  "added": 1517,
+  "added_arabic": 436,
+  "added_other": 1081,
   "by_source": {
-   "archive": 2185,
+   "archive": 1762,
    "arxiv": 39,
-   "openstax": 124
+   "openstax": 121
   }
  },
  {
   "date": "2026-12-18",
-  "total": 2382,
-  "added": 0,
+  "total": 1924,
+  "added": 2,
+  "added_arabic": 2,
+  "added_other": 0,
   "by_source": {
-   "archive": 2219,
+   "archive": 1764,
    "arxiv": 39,
-   "openstax": 124
+   "openstax": 121
   }
  },
  {
   "date": "2026-12-19",
-  "total": 2656,
-  "added": 11,
+  "total": 2172,
+  "added": 248,
+  "added_arabic": 0,
+  "added_other": 248,
   "by_source": {
-   "archive": 2493,
+   "archive": 2012,
    "arxiv": 39,
-   "openstax": 124
+   "openstax": 121
   }
  },
  {
   "date": "2026-12-20",
-  "total": 5061,
-  "added": 0,
-  "added_arabic": 1489,
-  "added_other": 927,
+  "total": 3232,
+  "added": 1060,
+  "added_arabic": 246,
+  "added_other": 814,
   "by_source": {
-   "archive": 4898,
+   "archive": 3072,
    "arxiv": 39,
-   "openstax": 124
+   "openstax": 121
   }
  },
  {
   "date": "2026-12-21",
-  "total": 3868,
-  "added": 32,
+  "total": 3269,
+  "added": 37,
   "added_arabic": 0,
-  "added_other": 38,
+  "added_other": 37,
   "by_source": {
-   "archive": 3705,
+   "archive": 3109,
    "arxiv": 39,
-   "openstax": 124
+   "openstax": 121
   }
  },
  {
   "date": "2026-12-22",
-  "total": 4574,
-  "added": 5,
-  "added_arabic": 589,
-  "added_other": 117,
+  "total": 3619,
+  "added": 350,
+  "added_arabic": 290,
+  "added_other": 60,
   "by_source": {
-   "archive": 4411,
+   "archive": 3459,
    "arxiv": 39,
-   "openstax": 124
+   "openstax": 121
   }
  },
  {
   "date": "2026-12-23",
-  "total": 6250,
-  "added": 51,
-  "added_arabic": 1858,
-  "added_other": 150,
+  "total": 5541,
+  "added": 1922,
+  "added_arabic": 1803,
+  "added_other": 119,
   "by_source": {
-   "archive": 6073,
+   "archive": 5367,
    "arxiv": 39,
-   "openstax": 124,
-   "loc": 14
+   "loc": 14,
+   "openstax": 121
   }
  },
  {
   "date": "2026-12-24",
-  "total": 9037,
-  "added": 467,
-  "added_arabic": 3217,
-  "added_other": 256,
+  "total": 8964,
+  "added": 3423,
+  "added_arabic": 3168,
+  "added_other": 255,
   "by_source": {
-   "archive": 8850,
+   "archive": 8777,
    "arxiv": 39,
-   "openstax": 121,
-   "loc": 27
+   "loc": 27,
+   "openstax": 121
   }
  },
  {
   "date": "2026-12-25",
-  "total": 9423,
+  "total": 9087,
   "added": 123,
   "added_arabic": 123,
   "added_other": 0,
   "by_source": {
-   "archive": 9235,
+   "archive": 8900,
    "arxiv": 39,
-   "openstax": 122,
-   "loc": 27
+   "loc": 27,
+   "openstax": 121
   }
  },
  {
   "date": "2026-12-26",
-  "total": 9438,
-  "added": 65,
-  "added_arabic": 65,
-  "added_other": 0,
+  "total": 9366,
+  "added": 279,
+  "added_arabic": 67,
+  "added_other": 212,
   "by_source": {
-   "archive": 9250,
+   "archive": 9178,
    "arxiv": 39,
-   "openstax": 122,
-   "loc": 27
+   "loc": 27,
+   "openstax": 122
   }
  },
  {
   "date": "2026-12-27",
-  "total": 9401,
-  "added": 5,
-  "added_arabic": 1,
+  "total": 9372,
+  "added": 6,
+  "added_arabic": 2,
   "added_other": 4,
   "by_source": {
-   "archive": 9213,
+   "archive": 9184,
    "arxiv": 39,
-   "openstax": 122,
-   "loc": 27
+   "loc": 27,
+   "openstax": 122
   }
  },
  {
   "date": "2026-12-28",
-  "total": 9382,
+  "total": 9381,
   "added": 9,
   "added_arabic": 0,
   "added_other": 9,
   "by_source": {
-   "archive": 9194,
+   "archive": 9193,
    "arxiv": 39,
-   "openstax": 122,
-   "loc": 27
+   "loc": 27,
+   "openstax": 122
   }
  },
  {
@@ -164,8 +168,8 @@
   "by_source": {
    "archive": 9241,
    "arxiv": 39,
-   "openstax": 122,
-   "loc": 27
+   "loc": 27,
+   "openstax": 122
   }
  },
  {
@@ -177,8 +181,8 @@
   "by_source": {
    "archive": 9338,
    "arxiv": 39,
-   "openstax": 122,
-   "loc": 27
+   "loc": 27,
+   "openstax": 122
   }
  },
  {
@@ -190,8 +194,8 @@
   "by_source": {
    "archive": 9358,
    "arxiv": 39,
-   "openstax": 122,
-   "loc": 27
+   "loc": 27,
+   "openstax": 122
   }
  }
 ]

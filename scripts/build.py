@@ -380,18 +380,15 @@ for _b in books:
         _dupes += 1
 print("halal filter removed %d record(s) from the catalogue %s | duplicated descriptions removed: %d"
       % (sum(_blocked.values()), dict(_blocked), _dupes))
-# ---- the day's numbers: published only, and they never go back down --------
-# Two defects fixed here (26 Dec):
-#  * collect.py counted the day from what it had just collected, before this
-#    build holds back records waiting for a hand-written Arabic title, so the
-#    day's numbers included 218 records that never reached the site.
-#  * with several runs a day the same day was rewritten four times
-#    (215/73, 71/217, 222/72, 215/68): four answers to one question, and any
-#    monitor reading the site saw movement that did not exist.
-# The day's number is now the count of PUBLISHED records carrying that date,
-# and once written it only moves up: a later run may add to the day, nothing
-# takes the day back down. total and by_source are facts about the catalogue
-# now, so they are rewritten every run.
+# ---- the day's numbers: published only, counted from the records ------------
+# Two defects were fixed here on 26 Dec: collect.py counted the day from what
+# it had just collected (before this build holds back records waiting for a
+# hand-written Arabic title), and several runs a day rewrote the same day four
+# times (215/73, 71/217, 222/72, 215/68) so a monitor saw movement that did not
+# exist. The day's number is the count of PUBLISHED records carrying that date.
+# 31 Dec: keeping the history by hand let it drift from the records (65 against
+# 279 on 26 Dec, and an added_arabic larger than its own added), so the whole
+# file is now derived from `books` on every build - see the block below.
 # Records whose page shows fields instead of a description, and why. Same
 # condition the page itself uses (CONTENT has specs), so the file and the site
 # can never disagree: 4,232 pages, not the 4,089 that "ok is not true" counted -
@@ -441,56 +438,44 @@ else:
     print("REFUSING to write no-description.json: content.json is empty or missing")
 
 UPDATES_P = os.path.join(D, "updates.json")
-try:
-    _log = json.load(open(UPDATES_P, encoding="utf-8"))
-except Exception:
-    _log = []
+# ---- the day's numbers are counted from the records, never kept by hand -----
+# 31 Dec: the file said 65 added on 26 Dec while the catalogue held 279 records
+# carrying that date, and 24 Dec said added_arabic 3217 beside added 467 - a
+# number larger than its own total. A ledger kept by hand drifts away from the
+# thing it describes, and a reader cannot tell which number is the site's.
+# Every field is now counted from `books` in this same build, so the file cannot
+# disagree with the catalogue it describes: sum(added) is len(books), the split
+# adds up to added, and each day's total is the catalogue up to that day.
+# scripts/updates_check.py is the gate that keeps it that way.
 _TODAY = datetime.date.today().isoformat()
-_new_today = [b for b in books if b.get("added") == _TODAY]
-_by_src = {}
+_day_added = collections.Counter()
+_day_ar = collections.Counter()
+_day_src = {}
 for _b in books:
-    _by_src[_b["source"]] = _by_src.get(_b["source"], 0) + 1
-_entry = {"date": _TODAY, "total": len(books), "added": len(_new_today),
-          "added_arabic": sum(1 for b in _new_today if b.get("language") == "ar"),
-          "added_other": sum(1 for b in _new_today if b.get("language") != "ar"),
-          "by_source": _by_src}
-# A day may not claim more records than the catalogue holds for it. That was
-# the defect: 26 Dec said 283 added while 65 of that day's records reached the
-# site (218 held for a missing Arabic title), and 16 and 25 Dec were inflated
-# the same way. Days that were reported LOW are left exactly as they were -
-# rewriting old numbers would make the log impossible to follow, and the point
-# of the fix is that a number must not claim what the site does not have.
-# From today on the number is the published catalogue's, every run.
-_pub_by_day = collections.Counter(b.get("added") for b in books)
-_pub_ar_by_day = collections.Counter(b.get("added") for b in books if b.get("language") == "ar")
-for _e in _log:
-    _d = _e.get("date")
-    if _d == _TODAY:
-        continue
-    _now = _pub_by_day.get(_d, 0)
-    _was = int(_e.get("added") or 0)
-    if _was > _now:
-        _e["added"] = _now
-        _e["added_arabic"] = min(int(_e.get("added_arabic") or 0), _pub_ar_by_day.get(_d, 0))
-        _e["added_other"] = max(0, _now - _e["added_arabic"])
-        print("day %s: claimed %d added, the catalogue holds %d -> %d/%d/%d"
-              % (_d, _was, _now, _e["added"], _e["added_arabic"], _e["added_other"]))
-
-_prev_day = next((e for e in _log if e.get("date") == _TODAY), None)
-if _prev_day is not None and _entry["added"] <= int(_prev_day.get("added") or 0):
-    # Equal or lower: keep the day exactly as first written. Taking the new
-    # split on an equal total is what made 215/73 become 71/217 with nothing
-    # added in between.
-    for _k in ("added", "added_arabic", "added_other"):
-        _entry[_k] = _prev_day.get(_k)
-    if _entry["added"] != len(_new_today):
-        print("day %s keeps its number: %s added (this build publishes %d)"
-              % (_TODAY, _entry["added"], len(_new_today)))
-_log = [e for e in _log if e.get("date") != _TODAY] + [_entry]
-_log.sort(key=lambda e: e["date"])
+    _d = _b.get("added") or _TODAY   # a record with no date belongs to the day it appeared
+    _day_added[_d] += 1
+    if _b.get("language") == "ar":
+        _day_ar[_d] += 1
+    _s = _day_src.setdefault(_d, {})
+    _s[_b["source"]] = _s.get(_b["source"], 0) + 1
+_log = []
+_running_total = 0
+_running_src = {}
+for _d in sorted(set(_day_added) | {_TODAY}):
+    _n = _day_added.get(_d, 0)
+    _ar = _day_ar.get(_d, 0)
+    _running_total += _n
+    for _k, _v in (_day_src.get(_d) or {}).items():
+        _running_src[_k] = _running_src.get(_k, 0) + _v
+    _log.append({"date": _d, "total": _running_total, "added": _n,
+                 "added_arabic": _ar, "added_other": _n - _ar,
+                 "by_source": dict(sorted(_running_src.items()))})
 json.dump(_log, open(UPDATES_P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("day %s: added %s (ar %s / other %s) | catalogue %d"
-      % (_TODAY, _entry["added"], _entry["added_arabic"], _entry["added_other"], len(books)))
+_today_row = _log[-1] if _log else {"added": 0, "added_arabic": 0, "added_other": 0}
+print("days: %d | records %d = sum(added) %d | %s: added %s (ar %s / other %s)"
+      % (len(_log), len(books), sum(e["added"] for e in _log), _TODAY,
+         _today_row["added"], _today_row["added_arabic"], _today_row["added_other"]))
+
 log = json.load(open(UPDATES_P, encoding="utf-8"))
 CAT = {"heritage":"تراث عربي وإسلامي","literature":"أدب وشعر","history":"تاريخ وجغرافيا",
  "religion":"دين ودراسات إسلامية","philosophy":"فلسفة وعلم نفس","science":"علوم وطب",

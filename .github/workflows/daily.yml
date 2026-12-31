@@ -80,6 +80,12 @@ jobs:
         run: python scripts/field_rejects.py && python scripts/field_rejects.py --check
       - name: Rebuild site
         run: python scripts/build.py
+      # build.py counts every day in updates.json from the records it just
+      # published; this is what notices when a number stops matching them.
+      # 31 Dec: 26 Dec claimed 65 added while 279 records carried that date, and
+      # 24 Dec claimed added_arabic 3217 beside added 467.
+      - name: Reject a day count the catalogue does not hold
+        run: python scripts/updates_check.py --selftest && python scripts/updates_check.py
       # A record may not claim a description it does not have: a false label
       # hides the gap a blank would show.
       - name: Reject a description label with no description

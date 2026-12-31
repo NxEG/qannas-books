@@ -1,6 +1,26 @@
 # -*- coding: utf-8 -*-
 import difflib, json, os, re, html, datetime, collections, sys, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Which data files this build actually READS. The stamp used to hash every .json
+# in data/, including files that later gates rewrite (link_state.json, written by
+# asset_check after the build), so the committed stamp never matched a fresh
+# build: 31 Dec, run 114 failed on exactly that one file. Recording what was read
+# needs no list to maintain.
+_READ_DATA = set()
+
+
+def _audit_open(event, args):
+    if event != "open":
+        return
+    try:
+        _rp = os.path.relpath(os.path.abspath(args[0]), os.path.join(ROOT, "data"))
+    except Exception:  # noqa: BLE001
+        return
+    if not _rp.startswith("..") and _rp.endswith(".json"):
+        _READ_DATA.add(_rp)
+
+
+sys.addaudithook(_audit_open)
 D = os.path.join(ROOT, "data")
 books = json.load(open(os.path.join(D, "books.json"), encoding="utf-8"))
 
@@ -1530,11 +1550,12 @@ try:
     for _f in sorted(os.listdir(os.path.join(ROOT, "book"))):
         if _f.endswith(".html"):
             _pages[_f] = _bs.page_hash(os.path.join(ROOT, "book", _f))
-    _code, _data = _bs.code_hash(), _bs.data_hash()
+    _names = sorted(n for n in _READ_DATA if n != "build_stamp.json")
+    _code, _data = _bs.code_hash(), _bs.data_hash(_names)
     # No wall clock in the stamp: a timestamp made the file differ between two
     # builds of the same tree, so "nothing changed" could never be shown.
     json.dump({"code": _code, "data": _data, "pages": _pages, "count": len(_pages),
-               "files": _bs.file_hashes()},
+               "files": _bs.file_hashes(_names)},
               open(os.path.join(D, "build_stamp.json"), "w", encoding="utf-8"),
               ensure_ascii=False)
     # Say what the number is: "pages 9455" alone reads as "9455 compared".

@@ -59,12 +59,14 @@ def code_hash():
                   + [os.path.join(ROOT, ".github", "workflows", "daily.yml")])
 
 
-def data_hash():
-    return hfiles([os.path.join(D, f) for f in os.listdir(D)
-                   if f.endswith(".json") and f not in NOT_INPUTS])
+def data_hash(names=None):
+    """Hash the data files the build READ (names), or every input if not given."""
+    if names is None:
+        names = [f for f in os.listdir(D) if f.endswith(".json") and f not in NOT_INPUTS]
+    return hfiles([os.path.join(D, f) for f in names if f not in NOT_INPUTS])
 
 
-def file_hashes():
+def file_hashes(names=None):
     """sha256[:16] of every data file, keyed by name. Content, not time.
 
     30 Dec: this check used mtimes, and a plain `git reset --hard` rewrote every
@@ -72,7 +74,7 @@ def file_hashes():
     guard that cries wolf on every checkout is a guard people learn to ignore.
     """
     out = {}
-    for f in sorted(os.listdir(D)):
+    for f in sorted(os.listdir(D) if names is None else names):
         if not f.endswith(".json") or f == "build_stamp.json" or f in POST_BUILD_OUTPUTS:
             # The stamp cannot record its own hash (it would record the previous
             # generation's, so two identical builds would still differ by one),

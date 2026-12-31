@@ -73,9 +73,12 @@ def file_hashes():
     """
     out = {}
     for f in sorted(os.listdir(D)):
-        if not f.endswith(".json") or f == "build_stamp.json":
-            # The stamp cannot record its own hash: it would record the previous
-            # generation's, so two identical builds would still differ by one.
+        if not f.endswith(".json") or f == "build_stamp.json" or f in POST_BUILD_OUTPUTS:
+            # The stamp cannot record its own hash (it would record the previous
+            # generation's, so two identical builds would still differ by one),
+            # and a file a later gate rewrites cannot be a fact about the build:
+            # redirect_diag.json changed after the stamp and made every run
+            # report one file different.
             continue
         try:
             out[f] = hfiles([os.path.join(D, f)])

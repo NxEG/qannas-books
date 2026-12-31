@@ -22,7 +22,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Inputs the build reads. Everything else in the tree is an output of it.
 INPUT_DIRS = ("scripts", ".github", ".git", "__pycache__")
-INPUT_FILES = (os.path.join("assets", "style.css"), os.path.join("assets", "app.js"))
+# Every file that goes into the asset version hash: a file the build READS but
+# the staged tree does not carry makes the two builds differ on every page that
+# quotes ?v= (31 Dec: theme.js, 9,636 pages "different" for one missing input).
+INPUT_FILES = (os.path.join("assets", "style.css"), os.path.join("assets", "app.js"),
+               os.path.join("assets", "theme.js"))
 
 # Written by the gates that run AFTER the build, on purpose: they are not the
 # build's output, so comparing them would report a difference that is not one.

@@ -92,7 +92,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.3;margin:0}
 .orig{font-size:.72rem;color:#5b5446;direction:ltr;text-align:left;line-height:1.4;margin-top:2px}
 .card .meta{display:flex;gap:10px;font-size:.76rem;color:var(--muted);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
 .card .meta b{color:var(--brass-2);font-weight:600}
-.card .actions{display:flex;gap:8px;margin-top:9px}
+.card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
 .card .actions .btn{flex:1}
 /* layout with filters */
 .workspace{display:grid;grid-template-columns:262px 1fr;gap:30px;align-items:start;padding:34px 0 10px}
@@ -277,4 +277,4 @@ html:not([data-theme="dark"]) .hero p.lead{color:#5F5748}
   html:not([data-theme="light"]) .hero p.lead{color:var(--muted)}
 }
 
-.undoc-note{display:block;font-size:11px;color:var(--warn);margin-top:4px;line-height:1.4;font-weight:600}
+.undoc-note{display:block;flex:1 1 100%;font-size:11px;color:var(--warn);margin-top:2px;line-height:1.4;font-weight:600}

@@ -54048,14 +54048,14 @@
 },
 {
 "id": "ia-bayan_2026",
-"slug": null,
+"slug": "ia-bayan-2026",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 17367
 },
 {
 "id": "ia-sham_book_1",
-"slug": null,
+"slug": "ia-sham-book-1",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 67045
@@ -54159,6 +54159,13 @@
 "chars": 19787
 },
 {
+"id": "ia-reda_boudraa_book_2",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 46957
+},
+{
 "id": "ia-bibliografiadela02ribe",
 "slug": "ia-bibliografiadela02ribe",
 "language": "es",
@@ -54258,7 +54265,7 @@
 },
 {
 "id": "ia-alhares_magazine",
-"slug": null,
+"slug": "ia-alhares-magazine",
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 2680
@@ -54783,7 +54790,7 @@
 },
 {
 "id": "ia-2026-mib",
-"slug": null,
+"slug": "ia-2026-mib",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
@@ -55896,7 +55903,7 @@
 },
 {
 "id": "ia-catalogodilibrid00ratt",
-"slug": null,
+"slug": "ia-catalogodilibrid00ratt",
 "language": "it",
 "reason": "no readable text at source",
 "chars": 99286
@@ -62132,6 +62139,195 @@
 "chars": 19011
 },
 {
+"id": "ia-18990318-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118451
+},
+{
+"id": "ia-18990408-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118721
+},
+{
+"id": "ia-18990415-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118448
+},
+{
+"id": "ia-18990422-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118168
+},
+{
+"id": "ia-18990429-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 119095
+},
+{
+"id": "ia-18990506-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118626
+},
+{
+"id": "ia-18990513-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118954
+},
+{
+"id": "ia-18990520-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118938
+},
+{
+"id": "ia-18990610-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118639
+},
+{
+"id": "ia-18990624-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118427
+},
+{
+"id": "ia-18990708-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 118545
+},
+{
+"id": "ia-18990715-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118951
+},
+{
+"id": "ia-18990617-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118763
+},
+{
+"id": "ia-18980326-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18980402-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118472
+},
+{
+"id": "ia-18980409-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18980430-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118411
+},
+{
+"id": "ia-18980514-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118211
+},
+{
+"id": "ia-18980521-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118103
+},
+{
+"id": "ia-18980205-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18981022-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118761
+},
+{
+"id": "ia-18981029-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 118318
+},
+{
+"id": "ia-18981119-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118522
+},
+{
+"id": "ia-18981126-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 119047
+},
+{
+"id": "ia-18981217-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 119034
+},
+{
+"id": "ia-18980226-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18980319-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
 "id": "ia-18920109-Sea_Coast_Echo",
 "slug": "ia-18920109-sea-coast-echo",
 "language": "und",
@@ -63036,98 +63232,98 @@
 },
 {
 "id": "ia-18951005-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951005-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 114758
 },
 {
 "id": "ia-18951012-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951012-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 116559
 },
 {
 "id": "ia-18951019-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951019-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118394
 },
 {
 "id": "ia-18951026-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951026-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 77643
 },
 {
 "id": "ia-18951102-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951102-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118548
 },
 {
 "id": "ia-18951109-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951109-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 116636
 },
 {
 "id": "ia-18951116-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951116-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 76375
 },
 {
 "id": "ia-18951123-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951123-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 108508
 },
 {
 "id": "ia-18951130-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951130-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 112487
 },
 {
 "id": "ia-18951207-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951207-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 112228
 },
 {
 "id": "ia-18951214-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951214-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 107539
 },
 {
 "id": "ia-18951221-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18951221-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 101529
 },
 {
 "id": "ia-18960104-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960104-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 107040
 },
 {
 "id": "ia-18960111-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960111-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 101429
@@ -63141,73 +63337,360 @@
 },
 {
 "id": "ia-18960321-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960321-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 107695
 },
 {
 "id": "ia-18960328-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960328-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 101787
 },
 {
 "id": "ia-18960404-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960404-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 106968
 },
 {
 "id": "ia-18960411-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960411-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 75413
 },
 {
-"id": "ia-18960208-Sea_Coast_Echo",
+"id": "ia-18960530-Sea_Coast_Echo",
 "slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 110166
+},
+{
+"id": "ia-18960606-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118389
+},
+{
+"id": "ia-18960613-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118438
+},
+{
+"id": "ia-18960620-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118688
+},
+{
+"id": "ia-18960815-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 94977
+},
+{
+"id": "ia-18960822-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118373
+},
+{
+"id": "ia-18960208-Sea_Coast_Echo",
+"slug": "ia-18960208-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 109799
 },
 {
 "id": "ia-18960215-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960215-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 107477
 },
 {
-"id": "ia-18960222-Sea_Coast_Echo",
+"id": "ia-18970109-Sea_Coast_Echo",
 "slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 115534
+},
+{
+"id": "ia-18960222-Sea_Coast_Echo",
+"slug": "ia-18960222-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 70717
 },
 {
 "id": "ia-18960229-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960229-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 77441
 },
 {
 "id": "ia-18960307-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960307-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 108639
 },
 {
 "id": "ia-18960314-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960314-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 106297
+},
+{
+"id": "ia-18970327-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 111206
+},
+{
+"id": "ia-18970410-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 116721
+},
+{
+"id": "ia-18970417-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 115671
+},
+{
+"id": "ia-18970424-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 107274
+},
+{
+"id": "ia-18970501-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 116304
+},
+{
+"id": "ia-18970508-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 116406
+},
+{
+"id": "ia-18970515-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 102258
+},
+{
+"id": "ia-18970529-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 109742
+},
+{
+"id": "ia-18970605-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 111383
+},
+{
+"id": "ia-18970612-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 72935
+},
+{
+"id": "ia-18970703-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 109875
+},
+{
+"id": "ia-18970710-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18970717-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118763
+},
+{
+"id": "ia-18970724-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18970828-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 92307
+},
+{
+"id": "ia-18970904-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18970911-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18970918-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18970925-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 69763
+},
+{
+"id": "ia-18971002-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18971009-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 70276
+},
+{
+"id": "ia-18971016-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 59288
+},
+{
+"id": "ia-18971023-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18971030-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18971106-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18971113-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18971120-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18971127-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118805
+},
+{
+"id": "ia-18971204-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18971211-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118533
+},
+{
+"id": "ia-18971218-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18971225-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18980108-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18980115-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-18930107-Sea_Coast_Echo",
@@ -63215,6 +63698,34 @@
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 95326
+},
+{
+"id": "ia-18970731-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118502
+},
+{
+"id": "ia-18970807-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 111891
+},
+{
+"id": "ia-18970814-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 0
+},
+{
+"id": "ia-18970821-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 90317
 },
 {
 "id": "ia-McGillLibrary-osl_almanac_chamberlain-shoshonees-1869-53216",
@@ -64450,63 +64961,63 @@
 },
 {
 "id": "ia-Ansar_al-Nabi_Magazine",
-"slug": null,
+"slug": "ia-ansar-al-nabi-magazine",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 67839
 },
 {
 "id": "ia-al-Dorar_al-Maqdissia",
-"slug": null,
+"slug": "ia-al-dorar-al-maqdissia",
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 20563
 },
 {
 "id": "ia-Walid_Salim_Abd_al-Hayy_books",
-"slug": null,
+"slug": "ia-walid-salim-abd-al-hayy-books",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 119172
 },
 {
 "id": "ia-EQB_books",
-"slug": null,
+"slug": "ia-eqb-books",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 9718
 },
 {
 "id": "ia-Mahfouz_Ould_al-Walid_Abu_Hafs_al-Mauritani",
-"slug": null,
+"slug": "ia-mahfouz-ould-al-walid-abu-hafs-al-mauritani",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 69488
 },
 {
 "id": "ia-kayfa-yabni-al-quran-3-al-usra-fi-al-quran",
-"slug": null,
+"slug": "ia-kayfa-yabni-al-quran-3-al-usra-fi-al-quran",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 67307
 },
 {
 "id": "ia-kayfa-yabni-al-quran-6-al-amthal-fi-al-quran",
-"slug": null,
+"slug": "ia-kayfa-yabni-al-quran-6-al-amthal-fi-al-quran",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 66667
 },
 {
 "id": "ia-kayfa-yabni-al-quran-7-al-hiwar-fi-al-quran",
-"slug": null,
+"slug": "ia-kayfa-yabni-al-quran-7-al-hiwar-fi-al-quran",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 66715
 },
 {
 "id": "ia-kayfa-yabni-al-quran-4-al-sunan-al-ilahiyya-fi-al-quran",
-"slug": null,
+"slug": "ia-kayfa-yabni-al-quran-4-al-sunan-al-ilahiyya-fi-al-quran",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 67105
@@ -64520,7 +65031,7 @@
 },
 {
 "id": "ia-Palestine_Chronology_2014",
-"slug": null,
+"slug": "ia-palestine-chronology-2014",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 39112
@@ -64548,49 +65059,49 @@
 },
 {
 "id": "ia-muthar_abu_al-haijaa_revolutions__movements__change-projects",
-"slug": null,
+"slug": "ia-muthar-abu-al-haijaa-revolutions-movements-change-projects",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 4713
 },
 {
 "id": "ia-Muthar_Abu_al-Haijaa_Islamic_affairs",
-"slug": null,
+"slug": "ia-muthar-abu-al-haijaa-islamic-affairs",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 4477
 },
 {
 "id": "ia-Muthar_Abu_al-Haijaa_Syrian_affairs",
-"slug": null,
+"slug": "ia-muthar-abu-al-haijaa-syrian-affairs",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 4414
 },
 {
 "id": "ia-Muthar_Abu_al-Haijaa_Palestinian_affairs",
-"slug": null,
+"slug": "ia-muthar-abu-al-haijaa-palestinian-affairs",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 1319
 },
 {
 "id": "ia-Biographies_of_the_Martyrs_of_the_Syrian_Revolution",
-"slug": null,
+"slug": "ia-biographies-of-the-martyrs-of-the-syrian-revolution",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 66283
 },
 {
 "id": "ia-when-the-dollar-enters-the-construction-site",
-"slug": null,
+"slug": "ia-when-the-dollar-enters-the-construction-site",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 70739
 },
 {
 "id": "ia-kayfa-yabni-al-quran-2-qisas-al-quran",
-"slug": null,
+"slug": "ia-kayfa-yabni-al-quran-2-qisas-al-quran",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 67498
@@ -64625,14 +65136,14 @@
 },
 {
 "id": "ia-Muthar_Abu_al-Haijaa_kalimat_fi_al-samim",
-"slug": null,
+"slug": "ia-muthar-abu-al-haijaa-kalimat-fi-al-samim",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 73309
 },
 {
 "id": "ia-kayfa-yabni-al-quran-1-aqidah-al-muslim-wa-sulukuh",
-"slug": null,
+"slug": "ia-kayfa-yabni-al-quran-1-aqidah-al-muslim-wa-sulukuh",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 67454
@@ -64646,14 +65157,14 @@
 },
 {
 "id": "ia-Al-Mirqat_Magazine",
-"slug": null,
+"slug": "ia-al-mirqat-magazine",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 67988
 },
 {
 "id": "ia-Bayyinat_Magazine",
-"slug": null,
+"slug": "ia-bayyinat-magazine",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 67526
@@ -64674,7 +65185,7 @@
 },
 {
 "id": "ia-kayfa-yabni-al-quran-5-mafatih-al-tadabbur",
-"slug": null,
+"slug": "ia-kayfa-yabni-al-quran-5-mafatih-al-tadabbur",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 66894
@@ -64688,42 +65199,42 @@
 },
 {
 "id": "ia-Hassad_al-Quds",
-"slug": null,
+"slug": "ia-hassad-al-quds",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 9237
 },
 {
 "id": "ia-Mirsad_Newsletter_2022",
-"slug": null,
+"slug": "ia-mirsad-newsletter-2022",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 20959
 },
 {
 "id": "ia-Mirsad_Newsletter_2023",
-"slug": null,
+"slug": "ia-mirsad-newsletter-2023",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 35493
 },
 {
 "id": "ia-Mirsad_Newsletter_2024",
-"slug": null,
+"slug": "ia-mirsad-newsletter-2024",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 20148
 },
 {
 "id": "ia-Mirsad_Newsletter_2025",
-"slug": null,
+"slug": "ia-mirsad-newsletter-2025",
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 31437
 },
 {
 "id": "ia-Mirsad_Newsletter_2026",
-"slug": null,
+"slug": "ia-mirsad-newsletter-2026",
 "language": "ar",
 "reason": "template only (no description from the text)",
 "chars": 35611

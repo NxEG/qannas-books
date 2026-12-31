@@ -1065,8 +1065,7 @@ def head(title, desc, canonical, extra=""):
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website"><meta name="theme-color" content="#f6f1e6">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{BASE}/assets/style.css?v={ASSET_V}"><link rel="icon" href="{BASE}/assets/logo.svg" type="image/svg+xml">
 <script>try{{var t=localStorage.getItem("qk-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script><script src="/assets/theme.js?v={ASSET_V}" defer></script>{extra}</head><body>'''
 

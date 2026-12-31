@@ -133,7 +133,7 @@ jobs:
       # out of the sitemap, its old address still answers as a noindex stub, and
       # every removal carries the field and the text that removed it.
       - name: Reject a removed record that came back
-        run: python scripts/halal_consistency_check.py
+        run: python scripts/halal_consistency_check.py --selftest && python scripts/halal_consistency_check.py
       # The rule itself: a generated description may never remove a record, and
       # one the filter excludes is withheld instead of taking the book down.
       - name: Reject a halal rule that reads our own words

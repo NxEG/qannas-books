@@ -35,6 +35,9 @@ except Exception:  # noqa: BLE001
 RIGHTS_LABEL = {"public_domain": "موثّق ملكية عامة", "open_license": "رخصة مفتوحة",
                 "open_access": "وصول مفتوح", "undocumented": "بلا ترخيص موثّق",
                 "unknown": "غير معروف"}
+# A licence the source states is published under its own name (CC BY-NC-ND 4.0),
+# never as "unknown" and never merged with CC0: one forbids commercial use and
+# derivatives, the other has no conditions at all (31 Dec).
 
 # ---- lastmod: a date only when the page really changed ---------------------
 # A sitemap that says all 9,251 pages changed today says nothing, and Google
@@ -793,11 +796,19 @@ for b in books:
                                         % (_f, _v, (_rv.get("at") or "")[:10])) if _f else
                                        ("المصدر نفسه يؤكد الملكية العامة (تحقق %s)"
                                         % (_rv.get("at") or "")[:10]))
+        elif _rv.get("verdict") == "licensed":
+            _name = _rv.get("value") or "رخصة"
+            b["rights"]["key"] = "licensed"
+            b["rights"]["label"] = _name
+            b["rights"]["evidence"] = ("المصدر نفسه يذكر الترخيص: %s (تحقق %s)"
+                                       % (_name, (_rv.get("at") or "")[:10]))
         elif _rv.get("verdict") == "unknown":
             b["rights"]["key"] = "unknown"
             b["rights"]["evidence"] = ("المصدر لا يذكر حالة الحقوق (تحقق %s): %s"
                                        % ((_rv.get("at") or "")[:10], _rv.get("value") or "لا شيء"))
-    b["rights"]["label"] = RIGHTS_LABEL.get(b["rights"].get("key"), b["rights"].get("label") or "")
+    b["rights"]["label"] = (b["rights"].get("label")
+                            if b["rights"].get("key") == "licensed"
+                            else RIGHTS_LABEL.get(b["rights"].get("key"), b["rights"].get("label") or ""))
     b["rights_label"] = b["rights"]["label"]
     b["kw"] = (" ".join(CAT_SYN.get(b["category"], []) + [b["cat_label"], b["source_label"],
                        b["language_label"], b["title"], b.get("author") or "",

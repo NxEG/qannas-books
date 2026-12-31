@@ -51,6 +51,27 @@ def _year(md):
     return None
 
 
+CC_PARTS = (("by-nc-nd", "CC BY-NC-ND"), ("by-nc-sa", "CC BY-NC-SA"),
+            ("by-nc", "CC BY-NC"), ("by-sa", "CC BY-SA"), ("by-nd", "CC BY-ND"),
+            ("/by/", "CC BY"))
+
+
+def licence_name(value):
+    """The licence's own name, version included, or "" when it is not one we read."""
+    s = str(value or "")
+    m = re.search(r"creativecommons\.org/licenses/([a-z-]+)/([0-9.]+)", s, re.I)
+    if m:
+        code, ver = m.group(1).lower(), m.group(2)
+        for part, name in CC_PARTS:
+            if part.strip("/") == code or ("/" + code + "/") == part:
+                return "%s %s" % (name, ver)
+        return "CC %s %s" % (code.upper(), ver)
+    m = re.search(r"creativecommons\.org/publicdomain/(zero|mark)/([0-9.]+)", s, re.I)
+    if m:
+        return ""      # public domain, handled as documented above
+    return ""
+
+
 def verdict_of(md):
     """(verdict, field, value) for one archive.org metadata document."""
     meta = md.get("metadata") or {}
@@ -63,6 +84,12 @@ def verdict_of(md):
                 or PD_URL.search(s):
             return "documented", field, s[:120]
         if re.search(r"copyrighted|in copyright|licen[cs]e", s, re.I) and not PD_URL.search(s):
+            # A licence we can read is not an unknown right. Name it: CC BY-NC-ND
+            # is not CC0, and putting both in one bucket either forbids what is
+            # allowed or allows what is not (31 Dec).
+            name = licence_name(s)
+            if name:
+                return "licensed", field, name
             return "unknown", field, s[:120]
     coll = md.get("collections") or meta.get("collection") or []
     if isinstance(coll, str):

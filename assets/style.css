@@ -275,3 +275,5 @@ html:not([data-theme="dark"]) .hero p.lead{color:#5F5748}
 @media (prefers-color-scheme: dark){
   html:not([data-theme="light"]) .hero p.lead{color:var(--muted)}
 }
+
+.undoc-note{display:block;font-size:11px;color:#8a6d3b;margin-top:4px;line-height:1.4}

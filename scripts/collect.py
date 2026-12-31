@@ -567,7 +567,12 @@ def collect_archive(existing):
             print("  cursor %-24s page %d/%d -> next %d (%d docs, %d total)"
                   % (q.split("collection:(")[-1].split(")")[0][:24], page, pages, nxt, len(docs), total))
             if not docs:
-                print("    (empty page — logged, moving on)")
+                # A cursor past the last page returns nothing, quietly: 31 Dec the
+                # undocumented Arabic path sat on page 9 of 1 and admitted 0 every
+                # run while the log said nothing. A silent zero is worse than a
+                # loud error.
+                print("    WARNING: cursor page %d of %d returned 0 documents - the "
+                      "cursor is past the end; it resets to 1 next run" % (page, pages))
         for d in docs:
             ident = d.get("identifier")
             if ident and ident not in seen:

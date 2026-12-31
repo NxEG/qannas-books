@@ -504,8 +504,16 @@ FRESH_COLLECTIONS = [
 ]
 
 
+# Measured 31 Dec, the rolling 60-day window (2026-11-01 → 2026-12-31), Arabic
+# texts per collection: mcgilluniversityislamicstudies 1, mcgilluniversity 1,
+# toronto 1, islamic_studies 0, americana 1, library_of_congress 0 — four items
+# in two months, which is why the new intake was zero Arabic for five days while
+# the catalogue is 64% Arabic. The Arabic uploads are in booksbylanguage_arabic
+# (225 in the same window, 328,131 in total; the 200 newest were all new to the
+# catalogue) and opensource (46). Added, not swapped: the six above stay.
 FRESH_ARABIC = ["mcgilluniversityislamicstudies", "mcgilluniversity", "toronto",
-                "islamic_studies", "americana", "library_of_congress"]
+                "islamic_studies", "americana", "library_of_congress",
+                "booksbylanguage_arabic", "opensource"]
 
 
 def fresh_queries(days=60):

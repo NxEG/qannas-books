@@ -1674,7 +1674,7 @@
 },
 {
 "id": "ia-anewandcomplete01boilgoog",
-"slug": null,
+"slug": "ia-anewandcomplete01boilgoog",
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 119518
@@ -2899,7 +2899,7 @@
 },
 {
 "id": "ia-anenglishnyanja00lawsgoog",
-"slug": null,
+"slug": "ia-anenglishnyanja00lawsgoog",
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 119747

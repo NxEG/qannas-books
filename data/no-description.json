@@ -54047,6 +54047,20 @@
 "chars": 19252
 },
 {
+"id": "ia-bayan_2026",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 17367
+},
+{
+"id": "ia-sham_book_1",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 67045
+},
+{
 "id": "ia-seriesdelosmasim02madr",
 "slug": "ia-seriesdelosmasim02madr",
 "language": "es",
@@ -54241,6 +54255,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 19886
+},
+{
+"id": "ia-alhares_magazine",
+"slug": null,
+"language": "ar",
+"reason": "template only (no description from the text)",
+"chars": 2680
 },
 {
 "id": "ia-dasangelsachsisc00feli",
@@ -54759,6 +54780,13 @@
 "language": "en",
 "reason": "bad scan (garbled text)",
 "chars": 5950
+},
+{
+"id": "ia-2026-mib",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 0
 },
 {
 "id": "ia-capelladesfructu02barr",
@@ -55865,6 +55893,13 @@
 "language": "it",
 "reason": "bad scan (garbled text)",
 "chars": 19727
+},
+{
+"id": "ia-catalogodilibrid00ratt",
+"slug": null,
+"language": "it",
+"reason": "no readable text at source",
+"chars": 99286
 },
 {
 "id": "ia-catalogodimedagl00ratt",
@@ -63000,11 +63035,179 @@
 "chars": 118463
 },
 {
+"id": "ia-18951005-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 114758
+},
+{
+"id": "ia-18951012-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 116559
+},
+{
+"id": "ia-18951019-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118394
+},
+{
+"id": "ia-18951026-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 77643
+},
+{
+"id": "ia-18951102-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 118548
+},
+{
+"id": "ia-18951109-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 116636
+},
+{
+"id": "ia-18951116-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 76375
+},
+{
+"id": "ia-18951123-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 108508
+},
+{
+"id": "ia-18951130-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 112487
+},
+{
+"id": "ia-18951207-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 112228
+},
+{
+"id": "ia-18951214-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "no readable text at source",
+"chars": 107539
+},
+{
+"id": "ia-18951221-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 101529
+},
+{
+"id": "ia-18960104-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 107040
+},
+{
+"id": "ia-18960111-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 101429
+},
+{
 "id": "ia-18950309-Sea_Coast_Echo",
 "slug": "ia-18950309-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-18960321-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 107695
+},
+{
+"id": "ia-18960328-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 101787
+},
+{
+"id": "ia-18960404-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 106968
+},
+{
+"id": "ia-18960411-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 75413
+},
+{
+"id": "ia-18960208-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 109799
+},
+{
+"id": "ia-18960215-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 107477
+},
+{
+"id": "ia-18960222-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 70717
+},
+{
+"id": "ia-18960229-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 77441
+},
+{
+"id": "ia-18960307-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 108639
+},
+{
+"id": "ia-18960314-Sea_Coast_Echo",
+"slug": null,
+"language": "und",
+"reason": "bad scan (garbled text)",
+"chars": 106297
 },
 {
 "id": "ia-18930107-Sea_Coast_Echo",
@@ -64246,11 +64449,81 @@
 "chars": 0
 },
 {
+"id": "ia-Ansar_al-Nabi_Magazine",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 67839
+},
+{
+"id": "ia-al-Dorar_al-Maqdissia",
+"slug": null,
+"language": "ar",
+"reason": "template only (no description from the text)",
+"chars": 20563
+},
+{
+"id": "ia-Walid_Salim_Abd_al-Hayy_books",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 119172
+},
+{
+"id": "ia-EQB_books",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 9718
+},
+{
+"id": "ia-Mahfouz_Ould_al-Walid_Abu_Hafs_al-Mauritani",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 69488
+},
+{
+"id": "ia-kayfa-yabni-al-quran-3-al-usra-fi-al-quran",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 67307
+},
+{
+"id": "ia-kayfa-yabni-al-quran-6-al-amthal-fi-al-quran",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 66667
+},
+{
+"id": "ia-kayfa-yabni-al-quran-7-al-hiwar-fi-al-quran",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 66715
+},
+{
+"id": "ia-kayfa-yabni-al-quran-4-al-sunan-al-ilahiyya-fi-al-quran",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 67105
+},
+{
 "id": "loc-2018672801",
 "slug": "loc-2018672801",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-Palestine_Chronology_2014",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 39112
 },
 {
 "id": "loc-2018672800",
@@ -64272,6 +64545,55 @@
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-muthar_abu_al-haijaa_revolutions__movements__change-projects",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 4713
+},
+{
+"id": "ia-Muthar_Abu_al-Haijaa_Islamic_affairs",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 4477
+},
+{
+"id": "ia-Muthar_Abu_al-Haijaa_Syrian_affairs",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 4414
+},
+{
+"id": "ia-Muthar_Abu_al-Haijaa_Palestinian_affairs",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 1319
+},
+{
+"id": "ia-Biographies_of_the_Martyrs_of_the_Syrian_Revolution",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 66283
+},
+{
+"id": "ia-when-the-dollar-enters-the-construction-site",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 70739
+},
+{
+"id": "ia-kayfa-yabni-al-quran-2-qisas-al-quran",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 67498
 },
 {
 "id": "loc-2018672685",
@@ -64302,11 +64624,39 @@
 "chars": 0
 },
 {
+"id": "ia-Muthar_Abu_al-Haijaa_kalimat_fi_al-samim",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 73309
+},
+{
+"id": "ia-kayfa-yabni-al-quran-1-aqidah-al-muslim-wa-sulukuh",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 67454
+},
+{
 "id": "loc-2022399629",
 "slug": "loc-2022399629",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-Al-Mirqat_Magazine",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 67988
+},
+{
+"id": "ia-Bayyinat_Magazine",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 67526
 },
 {
 "id": "loc-2018672662",
@@ -64323,11 +64673,60 @@
 "chars": 0
 },
 {
+"id": "ia-kayfa-yabni-al-quran-5-mafatih-al-tadabbur",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 66894
+},
+{
 "id": "loc-2018672601",
 "slug": "loc-2018672601",
 "language": "ar",
 "reason": "no readable text at source",
 "chars": 0
+},
+{
+"id": "ia-Hassad_al-Quds",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 9237
+},
+{
+"id": "ia-Mirsad_Newsletter_2022",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 20959
+},
+{
+"id": "ia-Mirsad_Newsletter_2023",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 35493
+},
+{
+"id": "ia-Mirsad_Newsletter_2024",
+"slug": null,
+"language": "ar",
+"reason": "no readable text at source",
+"chars": 20148
+},
+{
+"id": "ia-Mirsad_Newsletter_2025",
+"slug": null,
+"language": "ar",
+"reason": "template only (no description from the text)",
+"chars": 31437
+},
+{
+"id": "ia-Mirsad_Newsletter_2026",
+"slug": null,
+"language": "ar",
+"reason": "template only (no description from the text)",
+"chars": 35611
 },
 {
 "id": "ia-McGillLibrary-rbsc_isl_hadha-kitab-tafsir_folioBP1304Q571897-52792",

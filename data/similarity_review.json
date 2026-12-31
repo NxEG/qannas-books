@@ -1,5 +1,30 @@
 {
- "generated": "2026-12-31T11:28:59Z",
- "count": 0,
- "pairs": []
+ "generated": "2026-12-31T16:50:17Z",
+ "count": 3,
+ "pairs": [
+  {
+   "a": "ia-Muthar_Abu_al-Haijaa_Islamic_affairs",
+   "b": "ia-Muthar_Abu_al-Haijaa_Syrian_affairs",
+   "score": 0.857,
+   "title_a": "رؤية نقدية في الشأن الإسلامي",
+   "title_b": "رؤية نقدية في الشأن السوري",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-Muthar_Abu_al-Haijaa_Islamic_affairs",
+   "b": "ia-Muthar_Abu_al-Haijaa_Palestinian_affairs",
+   "score": 0.857,
+   "title_a": "رؤية نقدية في الشأن الإسلامي",
+   "title_b": "رؤية نقدية في الشأن الفلسطيني",
+   "reason": "different records (titles differ)"
+  },
+  {
+   "a": "ia-Muthar_Abu_al-Haijaa_Palestinian_affairs",
+   "b": "ia-Muthar_Abu_al-Haijaa_Syrian_affairs",
+   "score": 0.857,
+   "title_a": "رؤية نقدية في الشأن الفلسطيني",
+   "title_b": "رؤية نقدية في الشأن السوري",
+   "reason": "different records (titles differ)"
+  }
+ ]
 }

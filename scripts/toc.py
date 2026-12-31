@@ -57,7 +57,19 @@ def text_file(src_id):
     """
     raw = fetch("https://archive.org/metadata/" + urllib.parse.quote(src_id, safe=""), 4000000)
     m = re.search(r'"name"\s*:\s*"([^"]*_djvu\.txt)"', raw)
-    return m.group(1) if m else None
+    if not m:
+        return None
+    name = m.group(1)
+    # The metadata is JSON, so an Arabic filename arrives escaped
+    # ("\u0627\u0644..."). Quoting the escaped text asks the archive for a file
+    # literally named "ا...", which it answers 401/404 — and the health gate
+    # read those as throttling (31 Dec: 63 of the 401s were items whose text file
+    # name is Arabic, all of them with a DjVuTXT file present).
+    try:
+        name = json.loads('"%s"' % name)
+    except Exception:  # noqa: BLE001
+        pass
+    return name
 
 
 def clean(line):

@@ -1,14 +1,5 @@
 [
  {
-  "ts": "2026-12-27T10:26:34Z",
-  "type": "auto",
-  "items": 9180,
-  "added_arabic": 6,
-  "added_other": 0,
-  "numbers_for": "2026-12-27",
-  "backlog_waiting": 2105
- },
- {
   "ts": "2026-12-27T11:55:55Z",
   "type": "auto",
   "items": 9405,
@@ -408,6 +399,18 @@
   "ts": "2026-12-31T11:16:31Z",
   "type": "workflow_dispatch",
   "status": "failure",
+  "items": 9548,
+  "items_delta": 0,
+  "added_arabic": 0,
+  "added_other": 22,
+  "numbers_scope": "day",
+  "numbers_for": "2026-12-31",
+  "backlog_waiting": 1996
+ },
+ {
+  "ts": "2026-12-31T11:35:13Z",
+  "type": "workflow_dispatch",
+  "status": "success",
   "items": 9548,
   "items_delta": 0,
   "added_arabic": 0,

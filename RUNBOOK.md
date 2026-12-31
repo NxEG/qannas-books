@@ -179,3 +179,15 @@ costs more time than waiting for it.**
 - Before dispatching by hand: `curl .../runs?per_page=3` and look at `status`.
 - The recorder that records a failure can fail too: a failure record that never
   lands reads exactly like "no failure". It is in the failure alert now.
+
+## حارس بيقول سبب مش مقاس بيوجّه التصليح للمكان الغلط (31 Dec)
+`check_toc_health.py` كان بيطبع «the archive is throttling» مع أى نسبة فشل عالية،
+فوقف جولتين وخلّى الشغل يروح على `--limit`. الحقيقة: ٦٣ فشل كانوا **401** على عناصر
+**عندها ملف نصى**، والسبب عندنا: اسم الملف طالع من ميتاداتا JSON لسه مشفّر
+(`\u0627\u0644...`)، فطلبنا ملف اسمه حرفيًا `\u0627...`. بعد فكّ الاسم: ٣/٣ نزّلوا 200.
+
+**القاعدة:** الحارس يقول الرقم اللى قاسه، والسبب يتشخّص بعده.
+- الطبع: `fetch-failed 28 of 33 (84.8%) — status breakdown: 401×20 · 429×3 · 5xx×5`.
+- الحد الأقصى (12.8%) بيتطبّق على **429 و5xx بس** — دول اللى معناهم رفض/حجب.
+- **401/404 تتسجّل وتتطبع، ومتوقفش الجولة** — غالبًا عيب عندنا (URL أو اسم ملف) مش رفض عندهم.
+- أى حارس بيسمّى سبب (throttling / rights / duplicate) لازم يكون قاسه، وإلا يسمّيه «سبب غير معروف» ويطبع أرقامه.

@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
-"""Reading the archive's text is a favour, not a right.
+"""Reading the archive's text is a favour, not a right — but say what you saw.
 
-Raising the table-of-contents scan to 600 books a run (28 Dec) is only safe
-while the archive keeps answering. This looks at the LAST run only, not at a
-lifetime average: throttling shows up as a run whose fetches fail, and an
-average over 9,000 books would hide it.
+This used to print "the archive is throttling" and stop the run whenever fetches
+failed. On 31 Dec that sentence sent two rounds of work to the wrong place: 63
+of the failures were 401s on items that DO have a text file, and the real cause
+was our own URL — the file name came out of the JSON metadata still escaped
+(\\u0627\\u0644...) and we asked for a file literally named that.
+
+So this gate reports the numbers it measured and draws no conclusion. It stops
+the run only for the answers that mean the archive is refusing us (429, 5xx).
+401/404 are printed and recorded: they are usually our bug, not their refusal,
+and a gate that halts on them hides the bug behind a diagnosis.
 
   python scripts/check_toc_health.py
 """
@@ -12,8 +18,18 @@ import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "data", "toc_run.json")
-CEILING = 0.128          # the share of failed fetches in the measured sample
-THROTTLE = ("429", "503")
+CEILING = 0.128          # the share of refused fetches in the measured sample
+BLOCKING = ("429", "5xx")
+
+
+def _bucket(code):
+    """429 and 5xx mean "slow down"; everything else is just a number."""
+    c = str(code)
+    if c == "429":
+        return "429"
+    if c[:1] == "5" and len(c) == 3 and c.isdigit():
+        return "5xx"
+    return c
 
 
 def main():
@@ -27,21 +43,30 @@ def main():
         print("ok: the last run fetched nothing")
         return 0
     failed = int(r.get("fetch-failed") or 0)
-    share = failed / n
-    print("last toc run: %d attempts | fetch-failed %d (%.1f%%) | extracted %d | read-none %d"
-          % (n, failed, 100 * share, r.get("extracted") or 0, r.get("read-none") or 0))
-    codes = r.get("codes") or {}
-    throttled = {c: n2 for c, n2 in codes.items() if str(c) in THROTTLE}
-    if throttled:
-        print("FAIL: the archive answered with %s (%s) — it is asking us to slow down. "
-              "Set `python scripts/toc.py --limit` back to 400 and say so."
-              % ("/".join(sorted(throttled)), throttled))
-        return 1
+    codes = {str(k): int(v) for k, v in (r.get("codes") or {}).items()}
+    buckets = {}
+    for c, v in codes.items():
+        b = _bucket(c)
+        buckets[b] = buckets.get(b, 0) + v
+    breakdown = " · ".join("%s×%d" % (b, buckets[b])
+                           for b in sorted(buckets, key=lambda x: -buckets[x])) or "none recorded"
+    print("fetch-failed %d of %d (%.1f%%) — status breakdown: %s | extracted %d | read-none %d"
+          % (failed, n, 100.0 * failed / n, breakdown,
+             r.get("extracted") or 0, r.get("read-none") or 0))
+    refused = sum(v for b, v in buckets.items() if b in BLOCKING)
+    share = refused / n
+    if not codes:
+        print("note: this run recorded no status codes, so the ceiling falls back to "
+              "every failure (%.1f%% of %d)" % (100.0 * failed / n, n))
+        share = failed / n
     if share > CEILING:
-        print("FAIL: %.1f%% of fetches failed (ceiling %.1f%%) — the archive is throttling. "
-              "Set `python scripts/toc.py --limit` back to 400 and say so." % (100 * share, 100 * CEILING))
+        print("FAIL: the archive refused %d of %d fetches (%.1f%%, ceiling %.1f%%) — "
+              "429/5xx are the answers that mean it is asking us to slow down. "
+              "Set `python scripts/toc.py --limit` back to 400 and say so."
+              % (refused, n, 100 * share, 100 * CEILING))
         return 1
-    print("ok: the archive is answering (%.1f%% failed, ceiling %.1f%%)" % (100 * share, 100 * CEILING))
+    print("ok: no refusal pattern (%.1f%% refused, ceiling %.1f%%); 401/404 are recorded, "
+          "not fatal — they are usually our own URL" % (100 * share, 100 * CEILING))
     return 0
 
 

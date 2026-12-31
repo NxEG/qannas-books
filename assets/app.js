@@ -277,12 +277,7 @@
     });
     var toggle = el("filters-toggle");
     if (toggle) toggle.addEventListener("click", function () { el("facets").classList.toggle("open"); });
-    var theme = el("theme-toggle");
-    if (theme) theme.addEventListener("click", function () {
-      var dark = document.documentElement.getAttribute("data-theme") === "dark";
-      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-      try { localStorage.setItem("qk-theme", dark ? "light" : "dark"); } catch (e) {}
-    });
+    /* the theme toggle now lives in assets/theme.js, loaded on every page */
     document.addEventListener("keydown", function (e) {
       if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
         e.preventDefault();

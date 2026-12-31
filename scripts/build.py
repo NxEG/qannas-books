@@ -902,7 +902,7 @@ def _asset_version():
     """
     import hashlib
     _h = hashlib.sha1()
-    for _n in ("style.css", "app.js"):
+    for _n in ("style.css", "app.js", "theme.js"):
         try:
             _h.update(open(os.path.join(ROOT, "assets", _n), "rb").read())
         except Exception:
@@ -1068,7 +1068,7 @@ def head(title, desc, canonical, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/assets/style.css?v={ASSET_V}"><link rel="icon" href="{BASE}/assets/logo.svg" type="image/svg+xml">
-<script>try{{var t=localStorage.getItem("qk-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>{extra}</head><body>'''
+<script>try{{var t=localStorage.getItem("qk-theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script><script src="/assets/theme.js?v={ASSET_V}" defer></script>{extra}</head><body>'''
 
 NAV = f'''<header class="topbar"><div class="wrap"><a class="brand" href="{BASE}/"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="#a97a2f" stroke-width="1.6"/><circle cx="24" cy="24" r="8" stroke="#a97a2f" stroke-width="1.2" opacity=".7"/><path d="M24 2v9M24 37v9M2 24h9M37 24h9" stroke="#a97a2f" stroke-width="1.6"/><path d="M18 20h12v11a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3z" fill="#7a2d2d"/><path d="M18 20h12" stroke="#7a2d2d" stroke-width="2"/></svg><span>قناص الكتب<small>KITAB SNIPER</small></span></a>
 <nav class="nav"><a href="{BASE}/">الرئيسية</a><a href="{BASE}/#workspace">المكتبة</a><a href="{BASE}/methodology.html">المنهجية والحقوق</a><a href="{BASE}/log.html">سجل التحديثات</a></nav>

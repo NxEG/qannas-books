@@ -1,9 +1,9 @@
 {
- "attempted": 20,
+ "attempted": 0,
  "extracted": 0,
- "read-none": 20,
+ "read-none": 0,
  "fetch-failed": 0,
  "no-text-file": 0,
  "not-archive": 0,
- "at": "2026-12-31T01:02:48Z"
+ "at": "2026-12-31T06:09:04Z"
 }

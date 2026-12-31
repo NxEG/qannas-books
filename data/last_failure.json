@@ -1,8 +1,16 @@
 {
  "run": "119",
- "sha": "98adb8a65168d1d605eabc9e544914e532a2e8d7",
- "at": "2026-12-31T16:33:59Z",
- "job": "refresh",
+ "sha": "953e76162b73b082007a5927ae1c404d5641a153",
+ "at": "2026-12-31T16:34:49Z",
+ "job": "record",
  "run_url": "https://github.com/NxEG/qannas-books/actions/runs/52998745376",
- "error": "the Actions API listed no failed step for this run"
+ "failed_step": {
+  "job": "refresh",
+  "job_id": 164099321626,
+  "step": "Reject a build that does not reproduce",
+  "number": 25,
+  "started_at": "2026-12-31T16:30:16Z",
+  "completed_at": "2026-12-31T16:33:47Z"
+ },
+ "log_tail": "##[group]Run python scripts/check_build_reproduces.py --selftest\n\u001b[36;1mpython scripts/check_build_reproduces.py --selftest\u001b[0m\nshell: /usr/bin/bash -e {0}\nenv:\n  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64\n  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig\n  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib\n##[endgroup]\nok: two builds of the same tree - 19373 file(s) identical\nok: a planted difference in data/books.json was caught\nok: the planted random seed was caught\nFAIL: the build does not reproduce\n  - this checkout vs a fresh build: 9636 file(s) differ, e.g. 404.html, book/ax-2612-23145v1.html, book/ax-2612-23250v1.html, book/ax-2612-23510v1.html, book/ax-2612-24046v1.html, book/ax-2612-24200v1.html, book/ax-2612-24383v1.html, book/ax-2612-24547v1.html, book/ax-2612-24576v1.html, book/ax-2612-24667v1.html\n##[error]Process completed with exit code 1."
 }

@@ -180,5 +180,18 @@
    "openstax": 122,
    "loc": 27
   }
+ },
+ {
+  "date": "2026-12-31",
+  "total": 9546,
+  "added": 20,
+  "added_arabic": 0,
+  "added_other": 20,
+  "by_source": {
+   "archive": 9358,
+   "arxiv": 39,
+   "openstax": 122,
+   "loc": 27
+  }
  }
 ]

@@ -200,12 +200,12 @@
  },
  {
   "date": "2027-01-01",
-  "total": 9694,
-  "added": 2,
+  "total": 9696,
+  "added": 4,
   "added_arabic": 1,
-  "added_other": 1,
+  "added_other": 3,
   "by_source": {
-   "archive": 9506,
+   "archive": 9508,
    "arxiv": 39,
    "loc": 27,
    "openstax": 122

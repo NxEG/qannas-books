@@ -110,8 +110,10 @@ jobs:
       # The home page is painted twice: build.py writes the cards and app.js
       # replaces them. 1 Jan: the source label was added to the server card
       # only, so the reader saw it on 4 cards instead of 270. Compare the two.
+      - name: Reject a card parity selftest that cannot catch a dropped class
+        run: python scripts/check_card_parity.py --selftest
       - name: Reject a client card that dropped what the server card shows
-        run: python scripts/check_card_parity.py --selftest && python scripts/check_card_parity.py
+        run: python scripts/check_card_parity.py
       # A merge is a decision, not an event: written once, and a merged record
       # does not come back on the next collect and get merged again.
       # A slot the scheduler dropped is only visible in the API, never in the

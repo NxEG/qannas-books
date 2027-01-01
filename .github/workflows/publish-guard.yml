@@ -1,0 +1,26 @@
+name: publish-guard
+# GitHub's schedule is late more often than not (median 168 minutes over the
+# 14 days to 1 Jan, up to 883), so the guard does not trust it: every hour it
+# checks the published state - last successful daily run, live vs main count -
+# and dispatches one run when the catalogue has gone stale.
+on:
+  schedule:
+    - cron: "35 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reject a guard that cannot tell a stale catalogue from a fresh one
+        run: python scripts/publish_guard.py --selftest
+      - name: Publish the catalogue again when the last success is stale
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/publish_guard.py --dispatch

@@ -28654,5 +28654,13 @@
 "stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
 "stored_label": "بلا ترخيص موثّق",
 "at": "2027-01-01T11:06:31Z"
+},
+"ia-tzkerah_gmail_20170905_2236": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:17:42Z"
 }
 }

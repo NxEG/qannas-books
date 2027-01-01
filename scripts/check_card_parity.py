@@ -90,6 +90,13 @@ def main():
     print("cards compared: %d | server undoc-note: %d | client undoc-note: %d"
           % (len(server), sum(1 for c in server.values() if "undoc-note" in classes(c)),
              sum(1 for c in client.values() if "undoc-note" in classes(c))))
+    if selftest:
+        # the planted card must be caught: the selftest passes when the guard fails
+        if len(bad) == 1 and bad[0][0] == k:
+            print("selftest: the planted dropped class was caught")
+            return 0
+        print("selftest FAIL: the planted dropped class was not caught")
+        return 1
     if bad:
         print("FAIL: %d card(s) differ between build.py and app.js" % len(bad))
         for s, a, b in bad[:10]:

@@ -28014,5 +28014,645 @@
 "stored_evidence": "نسخة مؤسسية (مكتبة جامعية) لطبعة صدرت عام 1897 قبل 1929",
 "stored_label": "ملكية عامة",
 "at": "2026-12-30T11:03:03Z"
+},
+"ia-aalam_almaarifa": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/licenses/publicdomain/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-QasasunNabiyyeenNadwi": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-QasasulAnbiya_20160826": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-qaloon_tunisia": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Library.mmn_201603": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-tafsir_muyassar": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Quran4u.net": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC 4.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-TasheelUnNahw": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/zero/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-AlQiraaturRashidaComplete3vol": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-tajweed_20131219": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/zero/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Library.mmn_201510": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Library.mmn_20150901": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-fethibriredj_live_20160425": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-3_20220129_20220129_2247": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-mscodex42": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Hidayatul-Mustafid": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-pziulcmk_c1oramn_1_201712": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-146.40": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Minhaj-al-thalibin-Al-nawawi": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/licenses/publicdomain/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-mdzarms": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Qiraat_Nafs": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-mssfaris1": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Library.mmn_201608": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-digrari_gmail_201609": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-QasasKhamisUrdu": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-hussien.abdelrazek.benaa.talebo.al-eilm.mulahaqat": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-kcajs_rar_ms143": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-xux_live": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-ShiaMss": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-FakirlerinHizmetcisi_20150818": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-ChoucheneMoudhakirates": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-magik22_live": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-MushafWarsh": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-BukhariSahih": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-QasimiyaMss": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-chalakmuhamad_201309": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-ljs459": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-FakirlerinHizmetcisi_20150813_2243": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-ljs268": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Egypt_school_books": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 4.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-mscodex27_v1": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Aqidatal3awam": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Library.mmn_201604": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-hussien.abdelrazek.el-resala.el-shaf3i": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-AL-Tajdeedi.library": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-SayyidAhmadShaheedBooks": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-alidawdi77_gmail_20160507": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-najahulqari": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Library.mmn": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Ibn_Ghannaam-Tareekh_Najd": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-mscodex27_v2": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-TareekhAlAlaam02": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-halim.j90": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Moajam_Soufi": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-daerat-al-maaref-01": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 4.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Yacine_20180301_1108": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-FakirlerinHizmetcisi_20150818_1430": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-mottoon": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 4.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-1830195418301954": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Library.mmn_20150920": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-shar7-fadhl-al-islam-salih-al-sheikh": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-KholasetTarikhAlKord": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-Library.mmn_20151017": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-harris_056": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-ElmAlTarikh": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-daerat-al-maaref-08": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 4.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-TeacherGuideP1YEGRAII": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-DrasatFiUsoolAl-hadees": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-FakirlerinHizmetcisi_20150823_0216": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-tayseer-taiseer-ul-bari-sharah-sahi-bukhari-allama-waheed-uz-zaman": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY 4.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-abusalim67_yahoo_201607": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-ppti_329": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-20200713_ABUYAALA_RAWDMURBII": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-QuranWarshFromNafi": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-NniaqimusaJarullah": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-SA 3.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-okba_560": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-mtawhied_yahoo_1": {
+"verdict": "licensed",
+"field": "licenseurl",
+"value": "CC BY-NC-ND 4.0",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-stelwany_gmail": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-tzkerah_gmail_20170906": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
+},
+"ia-okba_144": {
+"verdict": "documented",
+"field": "licenseurl",
+"value": "http://creativecommons.org/publicdomain/mark/1.0/",
+"stored_evidence": "لا يوجد في سجل الأرشيف أي توثيق لحالة الحقوق (لا تاريخ نشر ولا وسم ملكية عامة ولا رخصة)",
+"stored_label": "بلا ترخيص موثّق",
+"at": "2027-01-01T11:06:31Z"
 }
 }

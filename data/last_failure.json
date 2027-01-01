@@ -1,8 +1,16 @@
 {
  "run": "127",
- "sha": "74d517f71671a63fe3927d8c882d2b574e071895",
- "at": "2027-01-01T12:47:20Z",
- "job": "refresh",
+ "sha": "3289c7140af370f07baa7aaaf5ee03f85c2c511b",
+ "at": "2027-01-01T12:47:47Z",
+ "job": "record",
  "run_url": "https://github.com/NxEG/qannas-books/actions/runs/53139908558",
- "error": "the Actions API listed no failed step for this run"
+ "failed_step": {
+  "job": "refresh",
+  "job_id": 164555070312,
+  "step": "Reject a client card that dropped what the server card shows",
+  "number": 26,
+  "started_at": "2027-01-01T12:46:59Z",
+  "completed_at": "2027-01-01T12:46:59Z"
+ },
+ "log_tail": "##[group]Run python scripts/check_card_parity.py --selftest && python scripts/check_card_parity.py\n\u001b[36;1mpython scripts/check_card_parity.py --selftest && python scripts/check_card_parity.py\u001b[0m\nshell: /usr/bin/bash -e {0}\nenv:\n  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64\n  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig\n  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64\n  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib\n##[endgroup]\ncards compared: 24 | server undoc-note: 18 | client undoc-note: 17\nFAIL: 1 card(s) differ between build.py and app.js\n  - ia-zakat9iyam2011  server-only=['undoc-note']  client-only=['undoc-note-gone']\n##[error]Process completed with exit code 1."
 }

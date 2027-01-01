@@ -96,7 +96,9 @@
     var url = b.no_detail ? b.source_url : "book/" + b.slug + ".html";
     var ext = b.no_detail ? ' target="_blank" rel="noopener nofollow"' : "";
     var actions = b.no_detail
-      ? '<a class="btn sm" href="' + esc(b.source_url) + '" target="_blank" rel="noopener nofollow">صفحة الكتاب</a>'
+      ? '<a class="btn sm" href="' + esc(b.source_url) + '" target="_blank" rel="noopener nofollow">رابط لصفحة المصدر</a>' +
+        '<span class="undoc-note">المصدر: أرشيف الإنترنت — إحنا مش بنستضيف الملف' +
+        (b.rights && b.rights.key === "undocumented" ? " · الترخيص غير موثّق" : "") + "</span>"
       : '<a class="btn sm" href="' + esc(b.file_url) + '" target="_blank" rel="noopener nofollow">تحميل ' + esc(b.format) + "</a>" +
         '<a class="btn sm ghost" href="book/' + b.slug + '.html">التفاصيل</a>';
     return '<article class="card"><a href="' + esc(url) + '"' + ext + ' aria-label="' + esc(b.title) + '">' + cover(b) + "</a>" +

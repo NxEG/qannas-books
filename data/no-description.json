@@ -55882,7 +55882,7 @@
 },
 {
 "id": "ia-catalogodellacol00ratt_13",
-"slug": null,
+"slug": "ia-catalogodellacol00ratt-13",
 "language": "it",
 "reason": "no readable text at source",
 "chars": 118307
@@ -57545,6 +57545,13 @@
 "language": "fr",
 "reason": "no readable text at source",
 "chars": 19160
+},
+{
+"id": "ia-leetaru_leslie-1876_1",
+"slug": null,
+"language": "en",
+"reason": "bad scan (garbled text)",
+"chars": 119428
 },
 {
 "id": "ia-franzosischekuns02unse",
@@ -62154,14 +62161,14 @@
 },
 {
 "id": "ia-18990325-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18990325-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 118652
 },
 {
 "id": "ia-18990401-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18990401-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118532
@@ -62217,7 +62224,7 @@
 },
 {
 "id": "ia-18990527-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18990527-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118864
@@ -62252,35 +62259,35 @@
 },
 {
 "id": "ia-18990805-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18990805-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 118821
 },
 {
 "id": "ia-18990819-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18990819-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118594
 },
 {
 "id": "ia-18991007-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18991007-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 118301
 },
 {
 "id": "ia-18991028-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18991028-sea-coast-echo",
 "language": "und",
 "reason": "no readable text at source",
 "chars": 118428
 },
 {
 "id": "ia-18991118-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18991118-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118908
@@ -62315,7 +62322,7 @@
 },
 {
 "id": "ia-18980423-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18980423-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118818
@@ -62385,7 +62392,7 @@
 },
 {
 "id": "ia-18990107-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18990107-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118746
@@ -63470,7 +63477,7 @@
 },
 {
 "id": "ia-18960808-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960808-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118837
@@ -63491,7 +63498,7 @@
 },
 {
 "id": "ia-18960829-Sea_Coast_Echo",
-"slug": null,
+"slug": "ia-18960829-sea-coast-echo",
 "language": "und",
 "reason": "bad scan (garbled text)",
 "chars": 118681

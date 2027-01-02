@@ -1,15 +1,5 @@
 [
  {
-  "ts": "2026-12-28T16:46:47Z",
-  "type": "workflow_dispatch",
-  "status": "success",
-  "items": 9380,
-  "added_arabic": 5,
-  "added_other": 7,
-  "numbers_for": "2026-12-28",
-  "backlog_waiting": 1996
- },
- {
   "ts": "2026-12-28T19:04:48Z",
   "type": "schedule",
   "status": "success",
@@ -473,6 +463,19 @@
  {
   "ts": "2027-01-02T10:34:50Z",
   "type": "workflow_dispatch",
+  "status": "success",
+  "items": 9697,
+  "items_delta": 0,
+  "published": true,
+  "added_arabic": 0,
+  "added_other": 1,
+  "numbers_scope": "day",
+  "numbers_for": "2027-01-02",
+  "backlog_waiting": 1996
+ },
+ {
+  "ts": "2027-01-02T11:28:54Z",
+  "type": "schedule",
   "status": "success",
   "items": 9697,
   "items_delta": 0,
